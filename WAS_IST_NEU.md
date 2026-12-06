@@ -1,20 +1,15 @@
-## 🆕 Was ist neu in 8.8
+## 🆕 Was ist neu in 8.9
 
-**⚔️ Kampf**
-- ⏩ 2× Tempo wirkt sofort, auch mitten im Kampf. Im Shop eingeschaltet, gilt es für den nächsten Kampf.
-- Epischere Angriffe: Schwerter und Äxte schlitzen, Dolche schneiden doppelt, Keulen schlagen mit Druckwelle und Trümmern ein, Bögen und Speere schießen Pfeile, Magie zerstiebt in Sternen. Krits blitzen hell auf.
-- Nach dem Kampf zeigt der Shop, was du bekommen hast (z. B. Kopien vom Nachahmerstab, Tränke, Bomben).
+**👹 Neue Monster**
+- Alle Monster und Bosse haben eigene, gezeichnete 2D-Grafiken statt Emojis, z. B. Drache Ignis mit Krone und Schwert, Frostpinguin, Blutgraf mit Umhang oder Leerenkrake mit Dreizack.
+- Sie sind animiert: Sie atmen, blinzeln, schlagen mit den Flügeln und wedeln mit dem Schwanz.
+- Beim Angriff holen sie mit ihrer Waffe aus und schlagen zu. Im Wutmodus hauen sie doppelt.
+- Auch der Steckbrief im Shop zeigt die neue Grafik.
 
-**🏪 Shop**
-- Beim Ziehen eines Items steht der Verkaufspreis dabei. Über dem Laden wird er grün.
-- „Neue Angebote“ wird pro Klick 1 Münze teurer und startet jede Runde wieder bei 1.
+**🌀 Wandeltrank & Chaostrank**
+- Bevor ein Item verwandelt wird, fragt der Tracker jetzt nach („Verwandeln“ / „Abbrechen“). Das gilt bei Rechtsklick, Mehrfachauswahl und Ziehen. Enter bestätigt, Esc bricht ab.
 
-**🔧 Repariert**
-- Geteiltes Inventar: Nach „Sortieren“ konnten Tränke beim Mitspieler liegen bleiben und doppelt benutzt werden. Das passiert nicht mehr.
-- Sehr viele Tränke auf einmal werden in Paketen geschickt und gehen nicht mehr verloren.
-
-*Teurere Rerolls gelten in neu eröffneten Räumen.*
-
+**8.8:** Tempo sofort, Waffen-Animationen, Verkaufspreis beim Ziehen, teurere Rerolls, Kampfbeute-Anzeige, Fix für doppelte Tränke.
 **8.7:** 2× Tempo, Live-Schaden, Bereit zurücknehmen, Monster-Eigenschaften über dem Kopf, kurze Zahlen.
 **8.6:** Tränke per Rechtsklick und Mehrfachauswahl, Krit ohne Obergrenze.
 **8.5:** Auto-Update repariert.
