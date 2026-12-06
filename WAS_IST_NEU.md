@@ -1,22 +1,21 @@
-## 🆕 Was ist neu in 8.7
+## 🆕 Was ist neu in 8.8
 
 **⚔️ Kampf**
-- ⏩ **2× Tempo**: Der Knopf oben rechts schaltet das Kampf-Tempo für alle um. Gilt ab dem nächsten Kampf.
-- Schadenswerte der Items steigen schon während des Kampfes, nicht erst im Shop (z. B. durch Blutpakt oder Kriegshorn). Auch die Info beim Drüberfahren zeigt den aktuellen Wert.
-- Items mit Ladungen zeigen den Abklingbalken wie alle anderen. Sind die Ladungen leer, bleibt er aus.
-- Große Zahlen werden abgekürzt wie in Incremental-Spielen (K, M, B, T, Qa, Qi, Sx …), z. B. bei Gift, Brand, Leben und Treffern.
-
-**👹 Monster**
-- Normale Monster haben jetzt **eine** Eigenschaft, zufällig eine Schwäche oder eine Stärke. Bosse haben immer eine Stärke und eine Schwäche.
-- Die Eigenschaften stehen über dem Kopf des Monsters statt unter der Lebensleiste.
+- ⏩ 2× Tempo wirkt sofort, auch mitten im Kampf. Im Shop eingeschaltet, gilt es für den nächsten Kampf.
+- Epischere Angriffe: Schwerter und Äxte schlitzen, Dolche schneiden doppelt, Keulen schlagen mit Druckwelle und Trümmern ein, Bögen und Speere schießen Pfeile, Magie zerstiebt in Sternen. Krits blitzen hell auf.
+- Nach dem Kampf zeigt der Shop, was du bekommen hast (z. B. Kopien vom Nachahmerstab, Tränke, Bomben).
 
 **🏪 Shop**
-- Den Besuch (z. B. Ältester) schließt die Auswahl automatisch.
-- Zu zweit oder zu dritt lässt sich „Bereit“ per Klick wieder zurücknehmen, solange noch nicht alle bereit sind.
-- Die Pfeile über dem eigenen Turm sind weg. Die Mitspieler-Türme stehen ja daneben.
+- Beim Ziehen eines Items steht der Verkaufspreis dabei. Über dem Laden wird er grün.
+- „Neue Angebote“ wird pro Klick 1 Münze teurer und startet jede Runde wieder bei 1.
 
-*Tempo, Bereit-Zurücknehmen und die neuen Monster-Eigenschaften gelten in neu eröffneten Räumen.*
+**🔧 Repariert**
+- Geteiltes Inventar: Nach „Sortieren“ konnten Tränke beim Mitspieler liegen bleiben und doppelt benutzt werden. Das passiert nicht mehr.
+- Sehr viele Tränke auf einmal werden in Paketen geschickt und gehen nicht mehr verloren.
 
+*Teurere Rerolls gelten in neu eröffneten Räumen.*
+
+**8.7:** 2× Tempo, Live-Schaden, Bereit zurücknehmen, Monster-Eigenschaften über dem Kopf, kurze Zahlen.
 **8.6:** Tränke per Rechtsklick und Mehrfachauswahl, Krit ohne Obergrenze.
 **8.5:** Auto-Update repariert.
 **8.4:** Verbindung repariert („certificate verify failed“), eigene Zertifikatsliste.
