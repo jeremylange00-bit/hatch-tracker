@@ -1,0 +1,9 @@
+konten.json
+spiele_stand.json
+einstellungen.json
+*.tmp
+test*.html
+__pycache__/
+build/
+dist/
+*.spec
