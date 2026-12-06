@@ -20,7 +20,20 @@ import urllib.request
 import webbrowser
 from datetime import datetime, timedelta, timezone
 
-VERSION = "8.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+# 8.2: Nach einem Auto-Update erbt die neue exe manchmal Zertifikat-Pfade (SSL_CERT_FILE ...) aus dem schon gelöschten
+# Temp-Ordner der alten exe -> jede HTTPS-Anfrage scheitert mit URLError. Kaputte Pfade hier sofort entfernen.
+def _zertifikate_reparieren():
+    meipass = getattr(sys, "_MEIPASS", "")
+    for k in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
+        v = os.environ.get(k)
+        if v and (not os.path.exists(v) or ("_MEI" in v and meipass and not v.startswith(meipass))):
+            del os.environ[k]
+    eigen = os.path.join(meipass, "certifi", "cacert.pem") if meipass else ""
+    if eigen and os.path.exists(eigen) and "SSL_CERT_FILE" not in os.environ:
+        os.environ["SSL_CERT_FILE"] = eigen
+_zertifikate_reparieren()
+
+VERSION = "8.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -763,7 +776,8 @@ class Tracker:
         flags = 0x08000000 | 0x00000200  # CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
         # Saubere Umgebung: Ohne das erbt die neue exe die PyInstaller-Variablen der alten und sucht deren
         # (dann schon gelöschten) Temp-Ordner -> "Failed to load Python DLL ... _MEI...\python3xx.dll"
-        umgebung = {k: v for k, v in os.environ.items() if not k.upper().startswith(("_PYI", "_MEI"))}
+        umgebung = {k: v for k, v in os.environ.items() if not k.upper().startswith(("_PYI", "_MEI")) and "_MEI" not in v
+                    and k.upper() not in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE")}
         umgebung["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
         subprocess.Popen(["cmd", "/c", skript], creationflags=flags, close_fds=True, env=umgebung,
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

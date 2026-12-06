@@ -1,22 +1,9 @@
-## 🆕 Was ist neu in 8.1
+## 🆕 Was ist neu in 8.2
 
-**🔋 Ladungen**
-- Items mit Ladungen zeigen oben links, wie viele noch übrig sind (z. B. 4/4).
-- Im Kampf zählt die Anzeige herunter. Leere Items werden grau.
-- Der Ladestab füllt die Anzeige sichtbar wieder auf.
+**🔧 Repariert**
+- Nach einem Auto-Update konnten Update-Prüfung und Rangliste manchmal keine Verbindung aufbauen („URLError“). Das passiert nicht mehr.
 
-**✨ Kampf-Animationen**
-- Nachahmerstab & Co.: Ein Strahl trifft das kopierte Item, und die leuchtende Kopie fliegt ins Inventar.
-- Items, die Tränke erschaffen, lassen die Flasche herausploppen („+1 Trank“).
-- Items, die neue Items erschaffen (z. B. Bombenwagen), zeigen das ebenfalls.
-
-**👹 Stärken und Schwächen der Monster**
-- Jedes Monster ist jetzt anfällig für eine Schadensart und widerstandsfähig gegen eine andere (Bosse gegen zwei).
-- Die Werte wirken wirklich: Bei „Blutung +20 %“ macht deine Blutung 20 % mehr Schaden.
-- Betroffen sind Treffer, Gift, Brand, Blutung, Schock und Frost.
-- Familien-Bonus (+50 % / −50 %) steht jetzt mit Namen dabei.
-- Gilt für neu eröffnete Räume.
-
+**8.1:** Ladungsanzeige an Items, Animationen für Kopien und Tränke im Kampf, Monster mit Stärken und Schwächen je Schadensart.
 **8.0:** Alle Türme im Kampf sichtbar, Gift und Co. bleiben beim Spielerwechsel, Verschmelzen aus dem geteilten Inventar.
 **7.9:** Startspieler wechselt jede Runde, Rechtsklick rüstet aus.
 **7.8:** Staffel-Kampf am selben Monster, kein Auto-Verschmelzen im geteilten Inventar.
