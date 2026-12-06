@@ -1,8 +1,9 @@
-## 🆕 Was ist neu in 8.2
+## 🆕 Was ist neu in 8.3
 
-**🔧 Repariert**
-- Nach einem Auto-Update konnten Update-Prüfung und Rangliste manchmal keine Verbindung aufbauen („URLError“). Das passiert nicht mehr.
+**🔧 Verbindungsprobleme**
+- Wenn keine Verbindung möglich ist, steht jetzt der genaue Grund dabei, z. B. Firewall, Virenscanner oder Zertifikat. Bisher stand dort nur „URLError“.
 
+**8.2:** Verbindungsfehler nach einem Auto-Update behoben.
 **8.1:** Ladungsanzeige an Items, Animationen für Kopien und Tränke im Kampf, Monster mit Stärken und Schwächen je Schadensart.
 **8.0:** Alle Türme im Kampf sichtbar, Gift und Co. bleiben beim Spielerwechsel, Verschmelzen aus dem geteilten Inventar.
 **7.9:** Startspieler wechselt jede Runde, Rechtsklick rüstet aus.

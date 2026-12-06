@@ -33,7 +33,7 @@ def _zertifikate_reparieren():
         os.environ["SSL_CERT_FILE"] = eigen
 _zertifikate_reparieren()
 
-VERSION = "8.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "8.3"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -150,6 +150,25 @@ class ApiFehler(Exception):
         super().__init__(f"HTTP {status} {text}".strip())
         self.status = status
         self.warte = warte
+
+
+def fehler_kurz(e):   # 8.3: genauer Grund statt nur "URLError" (z.B. Zertifikat, Firewall, DNS, Zeitüberschreitung)
+    grund = getattr(e, "reason", None) or e
+    text = str(grund)
+    t = text.lower()
+    if "certificate" in t or "ssl" in t:
+        hinweis = "Zertifikat/SSL – Virenscanner mit HTTPS-Prüfung?"
+    elif "10013" in t or "zugriff" in t or "forbidden by its access" in t or "access permissions" in t:
+        hinweis = "von Firewall/Virenscanner blockiert"
+    elif "getaddrinfo" in t or "11001" in t or "11002" in t or "name or service" in t:
+        hinweis = "DNS – Adresse nicht gefunden"
+    elif "timed out" in t or "10060" in t or isinstance(grund, TimeoutError):
+        hinweis = "Zeitüberschreitung"
+    elif "10061" in t or "refused" in t or "proxy" in t:
+        hinweis = "Verbindung abgelehnt/Proxy"
+    else:
+        hinweis = type(e).__name__
+    return f"{hinweis}: {text[:120]}"
 
 
 def http_json(url, token=None, daten=None, timeout=25, methode=None, kopf_extra=None):
@@ -507,7 +526,7 @@ class Tracker:
                 self.status["feed"] = f"Fehler {e.status}"
             return
         except Exception as e:
-            self.status["feed"] = f"keine Verbindung ({type(e).__name__})"
+            self.status["feed"] = f"keine Verbindung ({fehler_kurz(e)})"
             return
         self.status["feed"] = "verbunden"
         self.status["feed_ok"] = time.time()
@@ -588,7 +607,7 @@ class Tracker:
                 self.status["index"] = f"Fehler {e.status}"
             return
         except Exception as e:
-            self.status["index"] = f"keine Verbindung ({type(e).__name__})"
+            self.status["index"] = f"keine Verbindung ({fehler_kurz(e)})"
             return
         neu_liste = daten.get("index")
         if not isinstance(neu_liste, list):
@@ -669,7 +688,7 @@ class Tracker:
             self.stoss("update")
             return
         except Exception as e:
-            self.update["status"] = f"Update-Prüfung nicht möglich ({type(e).__name__})"
+            self.update["status"] = f"Update-Prüfung nicht möglich ({fehler_kurz(e)})"
             self.stoss("update")
             return
         neu = d.get("tag_name") or ""
@@ -971,7 +990,7 @@ class Tracker:
             self.stoss("rangliste")
             return
         except Exception as e:
-            self.rangliste_status = f"keine Verbindung ({type(e).__name__})"
+            self.rangliste_status = f"keine Verbindung ({fehler_kurz(e)})"
             self.stoss("rangliste")
             return
         dateien = g.get("files") or {}
@@ -1322,7 +1341,7 @@ class Tracker:
             except urllib.error.HTTPError as e:
                 self._fb_status(verbunden=False, fehler=f"Firebase antwortet mit Fehler {e.code}" + (" – Secret oder Adresse falsch?" if e.code in (401, 403, 404) else ""))
             except Exception as e:
-                self._fb_status(verbunden=False, fehler=f"Verbindung unterbrochen ({type(e).__name__})")
+                self._fb_status(verbunden=False, fehler=f"Verbindung unterbrochen ({fehler_kurz(e)})")
             time.sleep(warten)
             warten = min(60, warten * 2)
 
@@ -1340,7 +1359,7 @@ class Tracker:
                 self._fb_status(fehler=f"Hochladen: Firebase-Fehler {e.code}")
                 time.sleep(5)
             except Exception as e:
-                self._fb_status(fehler=f"Hochladen fehlgeschlagen ({type(e).__name__})")
+                self._fb_status(fehler=f"Hochladen fehlgeschlagen ({fehler_kurz(e)})")
                 time.sleep(5)
 
     # ------------------------------------------------ Egg Battles
@@ -1871,7 +1890,7 @@ class Tracker:
         except ApiFehler as e:
             return {"ok": False, "fehler": "GitHub-Token ungültig oder ohne Recht „gist“" if e.status in (401, 403, 404) else f"Fehler {e.status}"}
         except Exception as e:
-            return {"ok": False, "fehler": f"keine Verbindung ({type(e).__name__})"}
+            return {"ok": False, "fehler": f"keine Verbindung ({fehler_kurz(e)})"}
         with self.lock:
             self.manuell_reset = inhalt
             self.woche = []
@@ -1898,7 +1917,7 @@ class Tracker:
         except ApiFehler as e:
             return {"ok": False, "fehler": "GitHub-Token ungültig oder ohne Recht „gist“" if e.status in (401, 403, 404) else f"Fehler {e.status}"}
         except Exception as e:
-            return {"ok": False, "fehler": f"keine Verbindung ({type(e).__name__})"}
+            return {"ok": False, "fehler": f"keine Verbindung ({fehler_kurz(e)})"}
         with self.lock:
             self.belohnung = inhalt
         speichere_json("belohnung_cache.json", inhalt)
