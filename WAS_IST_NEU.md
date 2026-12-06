@@ -1,13 +1,23 @@
-## 🆕 Was ist neu in 8.0
+## 🆕 Was ist neu in 8.1
 
-**⚔️ Kampf**
-- Alle Türme sind immer zu sehen, auch wenn der erste Spieler das Monster schon besiegt.
-- Der Startspieler wechselt jede Runde, jetzt auch in Räumen, die mit 7.7 eröffnet wurden.
-- Gift, Brand, Blutung, Schock und Frost bleiben auf dem Monster, wenn der Nächste übernimmt.
+**🔋 Ladungen**
+- Items mit Ladungen zeigen oben links, wie viele noch übrig sind (z. B. 4/4).
+- Im Kampf zählt die Anzeige herunter. Leere Items werden grau.
+- Der Ladestab füllt die Anzeige sichtbar wieder auf.
 
-**🔧 Repariert**
-- Items verschmelzen auch, wenn du sie aus dem geteilten Inventar in deinen Turm setzt.
+**✨ Kampf-Animationen**
+- Nachahmerstab & Co.: Ein Strahl trifft das kopierte Item, und die leuchtende Kopie fliegt ins Inventar.
+- Items, die Tränke erschaffen, lassen die Flasche herausploppen („+1 Trank“).
+- Items, die neue Items erschaffen (z. B. Bombenwagen), zeigen das ebenfalls.
 
+**👹 Stärken und Schwächen der Monster**
+- Jedes Monster ist jetzt anfällig für eine Schadensart und widerstandsfähig gegen eine andere (Bosse gegen zwei).
+- Die Werte wirken wirklich: Bei „Blutung +20 %“ macht deine Blutung 20 % mehr Schaden.
+- Betroffen sind Treffer, Gift, Brand, Blutung, Schock und Frost.
+- Familien-Bonus (+50 % / −50 %) steht jetzt mit Namen dabei.
+- Gilt für neu eröffnete Räume.
+
+**8.0:** Alle Türme im Kampf sichtbar, Gift und Co. bleiben beim Spielerwechsel, Verschmelzen aus dem geteilten Inventar.
 **7.9:** Startspieler wechselt jede Runde, Rechtsklick rüstet aus.
 **7.8:** Staffel-Kampf am selben Monster, kein Auto-Verschmelzen im geteilten Inventar.
 **7.7:** Einheitliche Münze, Trank-Animation, Infos im Item-Stil.

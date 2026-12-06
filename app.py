@@ -20,7 +20,7 @@ import urllib.request
 import webbrowser
 from datetime import datetime, timedelta, timezone
 
-VERSION = "8.0"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "8.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
