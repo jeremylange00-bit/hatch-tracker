@@ -1683,6 +1683,22 @@ HTML = r"""<!DOCTYPE html>
   @keyframes mwglimm { to { opacity: .55; filter: brightness(1.6); } }
   @keyframes mwhieb { 0% { transform: rotate(0); } 35% { transform: rotate(38deg); } 65% { transform: rotate(-82deg); } 100% { transform: rotate(0); } }
   @keyframes mwbruell { 40% { transform: translateX(-6px) rotate(-6deg) scale(1.06); } }
+  /* 9.0: Boss-Aura, glühende Augen, Tod */
+  svg.pk-mon .mw-flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: mwflamme .9s ease-in-out infinite alternate; }
+  svg.pk-mon .mw-glut { animation: mwglut 1.3s ease-in-out infinite alternate; }
+  svg.pk-mon .mw-waffenglut { filter: drop-shadow(0 0 6px var(--wg)); }
+  svg.pk-mon.boss { filter: drop-shadow(0 0 18px rgba(0,0,0,.6)); }
+  svg.pk-mon.tot * { animation: none !important; }
+  svg.pk-mon.tot .mw-arm { transform-box: view-box; transform-origin: 66px 112px; transform: rotate(-70deg) translate(-6px, 14px); transition: transform .35s; }
+  svg.pk-mon .mw-kopf.platzt { animation: mwplatzt .35s ease-out forwards !important; }
+  .pk-monster.stirbt .pk-m-icon { animation: mwzittern .12s linear infinite; }
+  .pk-monster.stirbt.tot .pk-m-icon { animation: mwkollaps .9s ease-in forwards; }
+  .pk-monster.stirbt .pk-aura { animation: pktot 1.4s ease-in forwards; }
+  @keyframes mwflamme { from { transform: scaleY(.85) skewX(-4deg); opacity: .25; } to { transform: scaleY(1.12) skewX(4deg); opacity: .5; } }
+  @keyframes mwglut { from { filter: drop-shadow(0 0 2px #fff); } to { filter: drop-shadow(0 0 9px #fff) brightness(1.25); } }
+  @keyframes mwplatzt { 0% { transform: scale(1); } 40% { transform: scale(1.35); filter: brightness(2.5); } 100% { transform: scale(1.8); opacity: 0; } }
+  @keyframes mwzittern { 0% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 100% { transform: translate(-1px, 2px); } }
+  @keyframes mwkollaps { 0% { transform: none; } 30% { transform: translateY(6px) scaleY(.92) rotate(-4deg); } 100% { transform: translateY(60px) scaleY(.15) rotate(12deg); opacity: 0; filter: grayscale(1) brightness(.6); } }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -7017,7 +7033,7 @@ function pkShopZeigen(r, S, neu) {
   }
   const sw = PK_SCHWACH[m.el];
   pkTeil($("pk-naechstes"), `<div class="pk-steckbrief ${m.boss ? "boss" : ""}" style="--mf:${PK_EL[m.el].farbe}"><div class="pk-sb-titel">${m.boss ? "👑 BOSS" : "GESUCHT"} · WELLE ${S.runde}</div>
-    <div class="pk-sb-bild">${pkMonsterSVG(m)}</div><b>${esc(m.name)} ${PK_EL[m.el].icon}</b><small>❤️ ${m.hp.toLocaleString("de-DE")}${m.schild ? ` · 🛡️ ${m.schild.toLocaleString("de-DE")}` : ""} · ⚔️ ${m.dmg} / ${pkZahlText(m.cd)} s</small>${m.schild ? '<small class="pk-sb-hinweis">Schild blockt Treffer – Gift, Brand, Blutung, Schock gehen durch</small>' : ""}
+    <div class="pk-sb-bild">${pkMonsterSVG(m)}</div><b>${esc(m.name)}</b><small>❤️ ${m.hp.toLocaleString("de-DE")}${m.schild ? ` · 🛡️ ${m.schild.toLocaleString("de-DE")}` : ""} · ⚔️ ${m.dmg} / ${pkZahlText(m.cd)} s</small>${m.schild ? '<small class="pk-sb-hinweis">Schild blockt Treffer – Gift, Brand, Blutung, Schock gehen durch</small>' : ""}
     <div class="pk-v-chips">${pkModChips(m)}</div>
     ${m.boss ? `<div class="pk-v-beute">🎁 ${PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, S.runde / 5 - 1)]} 🎟️</div>` : ""}</div>`);
   const kosten = p ? pkSendKosten(p) : 1;
@@ -7301,7 +7317,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   pkTeil($("pk-duelle"), S.duelle.map((d, j) => { const fertig = jetzt >= d.ende, laeuft = jetzt >= d.start && !fertig, is = d.is || [d.i];
     return `<span class="pk-duell ${j === i ? "aktiv" : ""} ${fertig ? (d.sim.sieg ? "sieg" : "nieder") : ""}" style="--pf:${PK_FARBEN[is[0]]}">${is.map(q => pkAva(S.spieler[q].uid)).join("")}${is.length > 1 ? "Team" : esc(pkName(S.spieler[is[0]].uid))} ${fertig ? (d.sim.sieg ? "🏆" : "💔") : laeuft ? "⚔️" : "⏳"}</span>`; }).join('<span class="pk-duell-pfeil">›</span>'));
   const m = S.monster, box = $("pk-monster"), E = PK_EL[m.el];
-  if (box._m !== key) { box._m = key; box.classList.remove("tot", "erscheint"); void box.offsetWidth; if (!(V.staffel && i > 0)) box.classList.add("erscheint");
+  if (box._m !== key) { box._m = key; box.classList.remove("tot", "erscheint", "stirbt"); void box.offsetWidth; if (!(V.staffel && i > 0)) box.classList.add("erscheint");
     $("pk-m-icon").innerHTML = pkMonsterSVG(m); box.classList.toggle("boss", m.boss); $("pk-buehne").style.setProperty("--mf", E.farbe); }
   const t = pkSimT(V.seg, V.kampfStart, jetzt), sim = V.sim;
   let c = sim._lauf; if (!c || c.t > t) c = sim._lauf = {t: -1, i: 0, mh: V.mStart !== undefined ? V.mStart : m.hp, msch: V.msStart !== undefined ? V.msStart : (m.schild || 0), gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, hp: [...sim.max], sch: sim.max.map(() => 0), fall: sim.max.map(() => false), gold: sim.max.map(() => 0), lad: {}, wd: {}};   // nur neue Einträge lesen
@@ -7319,7 +7335,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     if (e.a === "flaeche") e.tr.forEach(q => { hp[q.p] = q.th; sch[q.p] = q.sch; if (q.fall) fall[q.p] = true; }); if (e.fall) fall[pi] = true; }
   Object.assign(c, {t, i: li, mh, msch, gift, brand, frost, blut, schock, hp, sch, fall, gold});
   const a = Math.max(0, mh) / m.hp;
-  pkTeil($("pk-mname"), `${m.boss ? "👑 " : ""}${esc(m.name)} <span style="color:${E.farbe}">${E.icon}</span>${m.team > 1 ? ` <small class="pk-mteam">gegen ${m.team} Türme</small>` : ""}`);
+  pkTeil($("pk-mname"), `${m.boss ? "👑 " : ""}${esc(m.name)}${m.team > 1 ? ` <small class="pk-mteam">gegen ${m.team} Türme</small>` : ""}`);
   $("pk-mhp").style.width = (a * 100) + "%"; $("pk-mhp-spur").style.width = (a * 100) + "%";
   $("pk-mhp-text").textContent = `${pkGross(Math.max(0, mh))} / ${pkGross(m.hp)}${msch > 0 ? `  🛡️ ${pkGross(msch)}` : ""}`;
   let sb = $("pk-mhp-schild"); if (!sb) { sb = document.createElement("i"); sb.id = "pk-mhp-schild"; $("pk-mhp").parentNode.appendChild(sb); } sb.style.width = (m.schild ? Math.min(100, msch / m.hp * 100) : 0) + "%";
@@ -7475,116 +7491,171 @@ function pkAusloesen(S, e) {   // Abklingring im Fenster neu starten
 }
 // ---- 8.9: eigene 2D-Monster (SVG, animiert: Atmen, Blinzeln, Flügel, Schwanz, Waffenhieb beim Angriff)
 const PK_MON_SPEZ = {
-  "Lava-Echse": {o: "stacheln", mu: "schuppen", sw: "dick", w: "keule", mund: "zaehne"}, "Feuerdämon": {o: "hoerner", fl: "fleder", w: "dreizack", sw: "duenn"},
+  "Lava-Echse": {kt: "lang", f: "#d8461e", o: "stacheln", mu: "lava", sw: "dick", w: "keule", schlank: 1}, "Feuerdämon": {kt: "mensch", f: "#c62828", haut: "#e8553a", o: "hoerner", fl: "fleder", w: "dreizack", sw: "duenn", haar: "flamme"},
   "Frostpinguin": {o: "keine", f: "#2b3550", b: "#f4f8ff", schnabel: 1, w: "schwert", rund: 1}, "Polarbär": {f: "#eef4fb", b: "#ffffff", o: "rund", schnauze: 1, w: "axt", rund: 1},
   "Waldhirsch": {f: "#b9783e", o: "geweih", schnauze: 1, w: "stab"}, "Moorkeiler": {f: "#6d4c41", o: "spitz", schnauze: 1, hauer: 1, w: "axt", mu: "streifen"},
   "Donnervogel": {schnabel: 1, fl: "feder", w: "speer", o: "federohr"}, "Blitzhornisse": {f: "#ffcf2e", o: "fuehler", fl: "insekt", mu: "streifen", w: "schwert"},
   "Irrlicht": {k: "geist", w: "stab", o: "keine"}, "Schattenskorpion": {o: "keine", sw: "stachel", schere: 1, w: "sense"},
-  "Blutgraf": {f: "#d9cfe8", o: "spitz", umhang: "#7a0f22", w: "schwert", mund: "vampir"}, "Nachtschwinge": {f: "#4b2a5e", o: "spitz", fl: "fleder", w: "sense", mund: "vampir"},
-  "Mondwolf": {f: "#7b86a6", o: "spitz", schnauze: 1, w: "schwert", sw: "dick"}, "Nachteule": {f: "#8a6a4a", schnabel: 1, fl: "feder", o: "federohr", augen: "gross", w: "stab"},
+  "Blutgraf": {kt: "mensch", f: "#2a1830", haut: "#e9e0ee", o: "elf", umhang: "#7a0f22", w: "schwert", mund: "vampir", haar: "vampir", augen: "rot"}, "Nachtschwinge": {f: "#4b2a5e", o: "spitz", fl: "fleder", w: "sense", mund: "vampir"},
+  "Mondwolf": {f: "#7b86a6", o: "spitz", schnauze: "lang", w: "schwert", sw: "dick", mu: "fell"}, "Nachteule": {f: "#8a6a4a", schnabel: 1, fl: "feder", o: "federohr", augen: "gross", w: "stab"},
   "Lichteinhorn": {f: "#fbf7ff", o: "horn", schnauze: 1, w: "speer"}, "Tempelwächter": {o: "keine", k: "golem", f: "#a59a86", helm: 1, w: "keule", mu: "risse"},
   "Zauberfrosch": {f: "#4caf50", augen: "frosch", o: "keine", w: "stab", mu: "punkte"}, "Irrfalter": {f: "#ce93d8", o: "fuehler", fl: "falter", w: "stab"},
-  "Jungdrache": {o: "hoerner", fl: "fleder", sw: "dick", w: "schwert", mu: "schuppen"}, "Raptor": {o: "stacheln", schnauze: 1, sw: "dick", w: "dolch", mund: "zaehne"},
-  "Goblinhäuptling": {f: "#6fbf4a", o: "goblin", krone: 1, w: "axt"}, "Kanalratte": {f: "#8d8d8d", o: "rund", schnauze: 1, sw: "duenn", w: "dolch"},
+  "Jungdrache": {kt: "lang", o: "hoerner", fl: "fleder", sw: "dick", w: "schwert", mu: "schuppen"}, "Raptor": {kt: "lang", f: "#4f9a6a", b: "#d8e8b0", o: "kamm", sw: "dick", w: "dolch", mu: "streifen", schlank: 1, krallen: 1},
+  "Goblinhäuptling": {kt: "mensch", f: "#5a3a22", haut: "#6fbf4a", o: "goblin", krone: 1, w: "axt", nase: "gross", mund: "zaehne"}, "Kanalratte": {f: "#8d8d8d", o: "rund", ohrInnen: "#f4a6b8", schnauze: "lang", sw: "duenn", w: "dolch", bart: 1, nasenfarbe: "#f4a6b8"},
   "Hexenkater": {f: "#3a3a48", o: "spitz", hut: 1, w: "stab", augen: "gelb"}, "Giftspinne": {f: "#3d2b4f", augen: "spinne", o: "keine", w: "dolch", beine: 8, mu: "punkte"},
   "Runengeist": {k: "geist", w: "stab", mu: "runen", o: "keine"}, "Leerenkrake": {k: "tentakel", f: "#6a4fb3", w: "dreizack", o: "keine"},
-  "Kristallkrabbe": {f: "#4fc3d6", schere: 1, o: "fuehler", w: "schwert", mu: "kristall"}, "Edelsteinschnecke": {f: "#8bc34a", haus: 1, o: "fuehler", w: "stab", k: "geist"},
-  "Drache Ignis": {o: "hoerner", fl: "fleder", sw: "dick", w: "schwert", mu: "schuppen", krone: 1}, "Leviathan": {k: "tentakel", f: "#2f7fb8", o: "stacheln", w: "dreizack", krone: 1},
-  "Knochenkoloss": {f: "#e8e1cf", b: "#cfc5ad", o: "hoerner", mu: "knochen", w: "axt", augen: "leer"}, "Sturmauge": {augen: "zyklop", fl: "fleder", w: "stab", o: "stacheln", krone: 1},
-  "Uralter Ent": {k: "golem", f: "#6d4c2e", o: "geweih", mu: "rinde", w: "keule"}, "Erzhexe": {f: "#8bc48a", hut: 1, umhang: "#3d1f5c", w: "stab", mund: "zaehne"},
-  "Kraken der Leere": {k: "tentakel", f: "#5b3a9e", augen: "zyklop", w: "dreizack", krone: 1},
+  "Kristallkrabbe": {kt: "krabbe", f: "#e0603a", schere: 1, w: "schwert", mu: "kristall"}, "Edelsteinschnecke": {f: "#8bc34a", haus: 1, o: "fuehler", w: "stab", k: "geist"},
+  "Drache Ignis": {kt: "lang", o: "hoerner", fl: "fleder", sw: "dick", w: "schwert", mu: "schuppen", aura: "feuer"}, "Leviathan": {kt: "lang", k: "tentakel", f: "#1f6f9e", o: "flosse", w: "dreizack", mu: "schuppen", aura: "wasser"},
+  "Knochenkoloss": {kt: "schaedel", f: "#e8e1cf", b: "#cfc5ad", o: "hoerner", mu: "knochen", w: "axt", aura: "seelen"}, "Sturmauge": {augen: "zyklop", fl: "fleder", w: "stab", o: "stacheln", aura: "blitz", k: "geist"},
+  "Uralter Ent": {k: "golem", f: "#6d4c2e", o: "geweih", mu: "rinde", w: "keule", aura: "blaetter", moos: 1}, "Erzhexe": {kt: "mensch", f: "#2c1b3d", haut: "#8bc48a", hut: 1, umhang: "#3d1f5c", w: "stab", mund: "zaehne", nase: "hexe", haar: "grau", aura: "gift"},
+  "Kraken der Leere": {k: "tentakel", f: "#4a2c8a", augen: "zyklop", w: "dreizack", aura: "leere", o: "keine"},
 };
 const pkMonCache = new Map();
-function pkMonsterSVG(m) {
-  const key = m.name + "|" + m.el + "|" + (m.boss ? 1 : 0); if (pkMonCache.has(key)) return pkMonCache.get(key);
-  const sp = PK_MON_SPEZ[m.name] || {}, E = PK_EL[m.el] || PK_EL.neutral, h = pkHash(m.name);
-  const f = sp.f || E.farbe, d = pkHell(f, -.38), l = pkHell(f, .3), b = sp.b || pkHell(f, .55), ak = E.farbe, O = "#1e1428";
+function pkMonsterSVG(m, tot) {   // tot: x.x-Augen, Zunge raus (Todesanimation)
+  const key = m.name + "|" + m.el + "|" + (m.boss ? 1 : 0) + "|" + (tot ? 1 : 0); if (pkMonCache.has(key)) return pkMonCache.get(key);
+  const sp = PK_MON_SPEZ[m.name] || {}, E = PK_EL[m.el] || PK_EL.neutral, h = pkHash(m.name), boss = !!m.boss;
+  const f0 = sp.f || E.farbe, f = boss ? pkHell(f0, -.12) : f0, d = pkHell(f, -.38), l = pkHell(f, .3), b = sp.b || pkHell(f, .55), ak = E.farbe, O = "#1e1428";
+  const haut = sp.haut || f, glut = {feuer: "#ffd23a", wasser: "#7ff3ff", seelen: "#7dffcf", blitz: "#fff36a", blaetter: "#b6ff5a", gift: "#b6ff5a", leere: "#ff5af0"}[sp.aura] || "#ff3b3b";
   const U = `stroke="${O}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
-  const art = sp.k || "normal", rx = art === "golem" ? 50 : sp.rund ? 47 : 42;
-  let hinten = "", koerper = "", kopf = "", arm = "", beine = "", neben = "";
-  // Umhang, Flügel, Schwanz, Schneckenhaus (hinter dem Körper)
-  if (sp.umhang) hinten += `<path d="M66 96 Q46 150 56 186 L146 186 Q156 150 134 96 Z" fill="${sp.umhang}" ${U}/><path d="M80 110 Q74 150 78 182" stroke="${pkHell(sp.umhang, -.3)}" stroke-width="3" fill="none"/>`;
-  if (sp.fl) { const fl = sp.fl, fa = fl === "insekt" ? "rgba(220,240,255,.6)" : fl === "falter" ? pkHell(f, .2) : fl === "feder" ? d : pkHell(f, -.2);
-    const w = s => fl === "fleder" ? `<path d="M${100 + s * 24} 100 Q${100 + s * 70} 48 ${100 + s * 94} 66 Q${100 + s * 80} 82 ${100 + s * 86} 98 Q${100 + s * 68} 96 ${100 + s * 70} 114 Q${100 + s * 52} 108 ${100 + s * 40} 124 Z" fill="${fa}" ${U}/>`
+  const art = sp.k || "normal", kt = sp.kt || "rund", rx = art === "golem" ? 50 : sp.rund ? 47 : sp.schlank ? 37 : boss ? 46 : 42;
+  let aura = "", hinten = "", koerper = "", kopf = "", arm = "", beine = "", neben = "", ruestung = "";
+  // --- Boss-Aura (hinter allem)
+  if (boss) { const ac = glut;
+    aura = `<g class="mw-aura">${[[-58, 0], [58, 4], [-30, -30], [32, -26], [0, -44]].map(([x, y], i) => `<path class="mw-flamme" style="animation-delay:${i * .17}s" d="M${100 + x} ${150 + y} q-22 -30 0 -74 q8 26 18 30 q6 -18 -2 -34 q30 26 4 78 Z" fill="${ac}" opacity=".35"/>`).join("")}
+      ${sp.aura === "blitz" ? `<path class="mw-flamme" d="M30 40 l14 22 l-8 2 l14 24 M170 34 l-12 24 l9 1 l-14 26" fill="none" stroke="#fff36a" stroke-width="4" stroke-linecap="round"/>` : ""}</g>`; }
+  // --- Umhang, Flügel, Schwanz, Haus, Rückenstacheln
+  if (sp.umhang) hinten += `<path d="M64 96 Q40 150 52 190 L148 190 Q160 150 136 96 Z" fill="${sp.umhang}" ${U}/><path d="M80 110 Q72 150 76 186 M122 110 Q128 150 124 186" stroke="${pkHell(sp.umhang, -.35)}" stroke-width="3" fill="none"/>${boss ? `<path d="M52 190 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14 l8 -14 l8 14" fill="${sp.umhang}" ${U}/>` : ""}`;
+  if (sp.fl) { const fl = sp.fl, fa = fl === "insekt" ? "rgba(220,240,255,.6)" : fl === "falter" ? pkHell(f, .2) : fl === "feder" ? d : pkHell(f, -.2), gr = boss ? 1.35 : 1;
+    const w = s => fl === "fleder" ? `<path d="M${100 + s * 24} 100 Q${100 + s * 70 * gr} ${48 - (gr - 1) * 60} ${100 + s * 94 * gr} ${66 - (gr - 1) * 40} Q${100 + s * 80 * gr} 82 ${100 + s * 86 * gr} 98 Q${100 + s * 68 * gr} 96 ${100 + s * 70 * gr} 114 Q${100 + s * 52 * gr} 108 ${100 + s * 40} 124 Z" fill="${fa}" ${U}/>${boss ? `<path d="M${100 + s * 30} 100 L${100 + s * 90 * gr} ${70 - (gr - 1) * 40} M${100 + s * 36} 110 L${100 + s * 82 * gr} 100" stroke="${O}" stroke-width="3"/>` : ""}`
       : fl === "feder" ? `<path d="M${100 + s * 26} 100 Q${100 + s * 84} 60 ${100 + s * 90} 104 Q${100 + s * 74} 108 ${100 + s * 78} 122 Q${100 + s * 58} 120 ${100 + s * 56} 132 Q${100 + s * 40} 124 ${100 + s * 34} 128 Z" fill="${fa}" ${U}/>`
       : `<ellipse cx="${100 + s * 58}" cy="88" rx="34" ry="24" transform="rotate(${s * -25} ${100 + s * 58} 88)" fill="${fa}" ${U}/><ellipse cx="${100 + s * 50}" cy="124" rx="22" ry="15" transform="rotate(${s * 20} ${100 + s * 50} 124)" fill="${fa}" ${U}/>${fl === "falter" ? `<circle cx="${100 + s * 62}" cy="86" r="8" fill="${ak}" stroke="${O}" stroke-width="3"/>` : ""}`;
     hinten += `<g class="mw-fl-l">${w(-1)}</g><g class="mw-fl-r">${w(1)}</g>`; }
-  if (sp.sw === "dick") hinten += `<g class="mw-schwanz"><path d="M130 150 Q176 150 186 112 Q178 140 136 168 Z" fill="${f}" ${U}/>${sp.o === "stacheln" || sp.mu === "schuppen" ? `<path d="M168 136 l8 -10 l2 12 M178 122 l9 -7 l-1 12" fill="${ak}" ${U}/>` : ""}</g>`;
-  else if (sp.sw === "duenn") hinten += `<g class="mw-schwanz"><path d="M134 160 Q180 168 176 128 Q172 108 186 100" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M134 160 Q180 168 176 128 Q172 108 186 100" fill="none" stroke="${l}" stroke-width="4" stroke-linecap="round"/>${m.el === "feuer" ? `<path d="M186 100 l-6 -14 l14 4 Z" fill="${ak}" ${U}/>` : ""}</g>`;
+  if (boss && art !== "geist") hinten += [[70, 92], [88, 84], [112, 84], [130, 92]].map(([x, y]) => `<path d="M${x - 8} ${y + 6} L${x} ${y - 22} L${x + 8} ${y + 6} Z" fill="${pkHell(f, -.5)}" ${U}/>`).join("");
+  if (sp.sw === "dick") hinten += `<g class="mw-schwanz"><path d="M130 150 Q176 150 ${boss ? 196 : 186} ${boss ? 100 : 112} Q178 140 136 168 Z" fill="${f}" ${U}/>${sp.o === "stacheln" || sp.mu === "schuppen" || boss ? `<path d="M168 136 l8 -10 l2 12 M178 122 l9 -7 l-1 12" fill="${boss ? glut : ak}" ${U}/>` : ""}</g>`;
+  else if (sp.sw === "duenn") hinten += `<g class="mw-schwanz"><path d="M134 160 Q180 168 176 128 Q172 108 186 100" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M134 160 Q180 168 176 128 Q172 108 186 100" fill="none" stroke="${sp.ohrInnen || l}" stroke-width="4" stroke-linecap="round"/>${m.el === "feuer" ? `<path d="M186 100 l-6 -14 l14 4 Z" fill="${ak}" ${U}/>` : ""}</g>`;
   else if (sp.sw === "stachel") hinten += `<g class="mw-schwanz">${[0, 1, 2, 3, 4].map(i => { const a = -0.3 - i * .55, x = 140 + Math.cos(a) * (30 + i * 10) + i * 4, y = 140 + Math.sin(a) * (34 + i * 12); return `<circle cx="${x}" cy="${y}" r="${13 - i}" fill="${i % 2 ? d : f}" ${U}/>`; }).join("")}<path d="M112 22 l-22 -2 l16 16 Z" fill="${ak}" ${U}/></g>`;
   if (sp.haus) hinten += `<g><circle cx="132" cy="112" r="42" fill="${pkHell(ak, -.1)}" ${U}/><path d="M132 112 m-8 0 a8 8 0 1 1 16 0 a16 16 0 1 1 -32 0 a24 24 0 1 1 48 0 a32 32 0 1 1 -64 2" fill="none" stroke="${O}" stroke-width="3"/><circle cx="118" cy="92" r="5" fill="#fff" opacity=".8"/></g>`;
-  // Beine
-  if (art === "tentakel") beine = `<g class="mw-tentakel">${[-2, -1, 0, 1, 2].map(i => `<path d="M${100 + i * 16} 160 Q${100 + i * 26} 182 ${100 + i * 34 + (i % 2 ? 8 : -8)} 194" fill="none" stroke="${O}" stroke-width="16" stroke-linecap="round"/><path d="M${100 + i * 16} 160 Q${100 + i * 26} 182 ${100 + i * 34 + (i % 2 ? 8 : -8)} 194" fill="none" stroke="${i % 2 ? d : f}" stroke-width="9" stroke-linecap="round"/>`).join("")}</g>`;
+  // --- Beine
+  const fuss = (x) => sp.krallen ? `<path d="M${x - 16} 184 Q${x - 18} 166 ${x} 164 Q${x + 18} 166 ${x + 16} 184 Z" fill="${d}" ${U}/><path d="M${x - 20} 186 l-6 4 M${x - 8} 188 l-4 6 M${x + 4} 188 l-2 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` : `<ellipse cx="${x}" cy="178" rx="${boss ? 20 : 17}" ry="12" fill="${d}" ${U}/>${boss ? `<path d="M${x - 14} 186 l-5 5 M${x} 189 l0 6 M${x + 14} 186 l5 5" stroke="${O}" stroke-width="4" stroke-linecap="round"/>` : ""}`;
+  if (art === "tentakel") beine = `<g class="mw-tentakel">${(boss ? [-3, -2, -1, 0, 1, 2, 3] : [-2, -1, 0, 1, 2]).map(i => `<path d="M${100 + i * 14} 160 Q${100 + i * 24} 182 ${100 + i * 32 + (i % 2 ? 8 : -8)} 196" fill="none" stroke="${O}" stroke-width="16" stroke-linecap="round"/><path d="M${100 + i * 14} 160 Q${100 + i * 24} 182 ${100 + i * 32 + (i % 2 ? 8 : -8)} 196" fill="none" stroke="${i % 2 ? d : f}" stroke-width="9" stroke-linecap="round"/>${boss ? `<circle cx="${100 + i * 24}" cy="182" r="3" fill="${glut}"/>` : ""}`).join("")}</g>`;
   else if (sp.beine === 8) beine = [-3, -2, -1, 1, 2, 3].map(i => `<path d="M${100 + i * 10} 150 Q${100 + i * 30} 128 ${100 + i * 34} 190" fill="none" stroke="${O}" stroke-width="7" stroke-linecap="round"/>`).join("");
-  else if (art !== "geist") beine = `<ellipse cx="80" cy="178" rx="17" ry="12" fill="${d}" ${U}/><ellipse cx="120" cy="178" rx="17" ry="12" fill="${d}" ${U}/>`;
-  // Körper
+  else if (kt === "krabbe") beine = [-2, -1, 1, 2].map(i => `<path d="M${100 + i * 18} 160 L${100 + i * 30} 176 L${100 + i * 36} 194" fill="none" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M${100 + i * 18} 160 L${100 + i * 30} 176 L${100 + i * 36} 194" fill="none" stroke="${d}" stroke-width="5" stroke-linecap="round"/>`).join("");
+  else if (art !== "geist") beine = fuss(80) + fuss(120);
+  // --- Körper
   const kp = art === "geist" ? `M${100 - rx} 128 Q${100 - rx} 82 100 84 Q${100 + rx} 82 ${100 + rx} 128 L${100 + rx} 176 Q${100 + rx * .6} 164 ${100 + rx * .3} 180 Q100 166 ${100 - rx * .3} 180 Q${100 - rx * .6} 164 ${100 - rx} 176 Z`
-    : art === "golem" ? `M${100 - rx} 104 Q100 84 ${100 + rx} 104 L${100 + rx - 4} 164 Q100 180 ${100 - rx + 4} 164 Z` : `M${100 - rx} 128 A${rx} 44 0 1 0 ${100 + rx} 128 A${rx} 44 0 1 0 ${100 - rx} 128 Z`;
-  koerper = `<path d="${kp}" fill="${f}"/><ellipse cx="${100 + rx * .3}" cy="142" rx="${rx * .7}" ry="30" fill="${d}" opacity=".28"/><ellipse cx="96" cy="140" rx="${rx * .55}" ry="27" fill="${b}"/>`;
+    : art === "golem" ? `M${100 - rx} 104 Q100 84 ${100 + rx} 104 L${100 + rx - 4} 164 Q100 180 ${100 - rx + 4} 164 Z`
+    : kt === "krabbe" ? `M42 132 Q44 96 100 94 Q156 96 158 132 Q150 166 100 168 Q50 166 42 132 Z`
+    : `M${100 - rx} 128 A${rx} 44 0 1 0 ${100 + rx} 128 A${rx} 44 0 1 0 ${100 - rx} 128 Z`;
+  koerper = `<path d="${kp}" fill="${f}"/><ellipse cx="${100 + rx * .3}" cy="142" rx="${rx * .7}" ry="30" fill="${d}" opacity=".28"/>${kt === "krabbe" ? "" : `<ellipse cx="96" cy="140" rx="${rx * .55}" ry="27" fill="${b}"/>`}`;
   const mu = sp.mu;
   if (mu === "schuppen") koerper += [[78, 116], [118, 112], [128, 136], [72, 142]].map(([x, y]) => `<path d="M${x - 7} ${y} q7 -9 14 0" fill="none" stroke="${d}" stroke-width="3"/>`).join("");
   else if (mu === "streifen") koerper += `<path d="M${100 - rx + 6} 112 q20 8 ${rx * 2 - 12} 0 M${100 - rx + 2} 132 q22 8 ${rx * 2 - 4} 0 M${100 - rx + 8} 152 q20 8 ${rx * 2 - 16} 0" fill="none" stroke="${d}" stroke-width="6" stroke-linecap="round" opacity=".8"/>`;
   else if (mu === "punkte") koerper += [[74, 114, 6], [124, 120, 8], [118, 152, 5], [80, 156, 4]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${ak}" opacity=".85"/>`).join("");
-  else if (mu === "knochen") koerper += `<path d="M84 122 h32 M82 134 h36 M84 146 h32 M100 116 v40" stroke="${O}" stroke-width="4" stroke-linecap="round"/>`;
-  else if (mu === "risse" || mu === "rinde") koerper += `<path d="M76 112 l8 14 l-6 10 M124 118 l-6 12 l8 12 M100 150 l4 14" fill="none" stroke="${d}" stroke-width="3.5" stroke-linecap="round"/>`;
+  else if (mu === "knochen") koerper += `<path d="M84 122 h32 M80 134 h40 M84 146 h32 M88 158 h24 M100 112 v52" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`;
+  else if (mu === "risse" || mu === "rinde") koerper += `<path d="M76 112 l8 14 l-6 10 M124 118 l-6 12 l8 12 M100 150 l4 14 M88 100 l2 12" fill="none" stroke="${d}" stroke-width="3.5" stroke-linecap="round"/>`;
   else if (mu === "runen") koerper += `<g class="mw-glimm"><path d="M86 122 l8 -8 l8 8 l-8 8 Z M110 136 l6 10 l-12 0 Z M84 146 h12" fill="none" stroke="${ak}" stroke-width="3"/></g>`;
-  else if (mu === "kristall") koerper += `<path d="M78 104 l6 -18 l6 18 Z M112 100 l7 -22 l7 22 Z M128 120 l8 -14 l4 16 Z" fill="${l}" ${U}/>`;
+  else if (mu === "kristall") koerper += `<path d="M64 104 l6 -20 l6 20 Z M96 98 l7 -24 l7 24 Z M128 104 l8 -16 l4 18 Z" fill="#9ff3ff" ${U}/>`;
+  else if (mu === "lava") koerper += `<g class="mw-glimm"><path d="M74 116 l10 8 l-4 10 M120 112 l-8 12 l10 8 M98 150 l6 8" fill="none" stroke="#ffd23a" stroke-width="4" stroke-linecap="round"/></g>`;
+  else if (mu === "fell") koerper += `<path d="M${100 - rx} 120 l6 6 l-2 8 M${100 + rx} 122 l-6 6 l2 8" fill="none" stroke="${O}" stroke-width="3"/>`;
+  if (sp.moos) koerper += `<path d="M${100 - rx} 104 q14 -8 26 2 q10 -10 24 0 q12 -8 26 4" fill="none" stroke="#7cc34a" stroke-width="7" stroke-linecap="round"/>`;
   koerper += `<path d="${kp}" fill="none" ${U}/>`;
-  if (sp.schere) neben = `<g class="mw-schere"><path d="M150 132 Q172 118 176 98 Q162 104 158 112 Q170 96 164 86 Q146 100 146 122 Z" fill="${l}" ${U}/></g>`;
-  else if (art !== "tentakel" || true) neben = `<path d="M138 118 Q156 130 150 150" fill="none" stroke="${O}" stroke-width="16" stroke-linecap="round"/><path d="M138 118 Q156 130 150 150" fill="none" stroke="${f}" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="152" r="8" fill="${l}" ${U}/>`;
-  // Kopf
-  const kx = 96, ky = art === "golem" ? 68 : 70, kr = art === "golem" ? 32 : 36;
-  let ohren = "";
-  const o = sp.o || ["spitz", "rund", "hoerner"][h % 3];
+  if (boss && art !== "geist" && kt !== "krabbe") ruestung = `<path d="M${100 - rx - 8} 108 Q${100 - rx + 4} 88 ${100 - rx + 28} 96 L${100 - rx + 20} 118 Z" fill="#4a4f5c" ${U}/><path d="M${100 + rx + 8} 108 Q${100 + rx - 4} 88 ${100 + rx - 28} 96 L${100 + rx - 20} 118 Z" fill="#4a4f5c" ${U}/>
+    <path d="M${100 - rx - 2} 98 l-10 -12 l14 4 Z M${100 + rx + 2} 98 l10 -12 l-14 4 Z" fill="#cfd6df" ${U}/><path d="M80 150 L120 150 L114 164 L86 164 Z" fill="#3a3f4b" ${U}/><circle cx="100" cy="157" r="5" fill="${glut}" stroke="${O}" stroke-width="2" class="mw-glimm"/>`;
+  if (sp.schere || kt === "krabbe") neben = `<g class="mw-schere"><path d="M150 132 Q176 118 180 94 Q164 100 160 110 Q172 92 166 80 Q146 98 146 122 Z" fill="${l}" ${U}/></g>`;
+  else neben = `<path d="M138 118 Q156 130 150 150" fill="none" stroke="${O}" stroke-width="16" stroke-linecap="round"/><path d="M138 118 Q156 130 150 150" fill="none" stroke="${kt === "mensch" ? f : f}" stroke-width="10" stroke-linecap="round"/><circle cx="150" cy="152" r="8" fill="${kt === "mensch" ? haut : l}" ${U}/>`;
+  // --- Kopf
+  const kx = 96, ky = art === "golem" ? 68 : kt === "krabbe" ? 104 : 70, kr = art === "golem" ? 32 : 36;
+  const o = sp.o || (kt === "krabbe" ? "keine" : ["spitz", "rund", "hoerner"][h % 3]);
+  let ohren = "", augenPos = [[kx - 18, ky - 6], [kx + 8, ky - 6]], augR = 9, mundPos = [kx - 8, ky + 16];
+  const gross = boss ? 1.25 : 1;
   if (o === "spitz") ohren = `<path d="M${kx - 30} ${ky - 14} L${kx - 34} ${ky - 50} L${kx - 8} ${ky - 32} Z M${kx + 30} ${ky - 14} L${kx + 30} ${ky - 50} L${kx + 6} ${ky - 32} Z" fill="${f}" ${U}/><path d="M${kx - 28} ${ky - 22} L${kx - 30} ${ky - 40} L${kx - 16} ${ky - 30} Z M${kx + 26} ${ky - 22} L${kx + 26} ${ky - 40} L${kx + 14} ${ky - 30} Z" fill="${b}"/>`;
-  else if (o === "rund") ohren = `<circle cx="${kx - 26}" cy="${ky - 28}" r="12" fill="${f}" ${U}/><circle cx="${kx + 26}" cy="${ky - 28}" r="12" fill="${f}" ${U}/><circle cx="${kx - 26}" cy="${ky - 28}" r="5" fill="${b}"/><circle cx="${kx + 26}" cy="${ky - 28}" r="5" fill="${b}"/>`;
-  else if (o === "hoerner") ohren = `<path d="M${kx - 20} ${ky - 26} Q${kx - 44} ${ky - 50} ${kx - 30} ${ky - 74} Q${kx - 26} ${ky - 50} ${kx - 6} ${ky - 34} Z M${kx + 20} ${ky - 26} Q${kx + 44} ${ky - 50} ${kx + 32} ${ky - 74} Q${kx + 26} ${ky - 50} ${kx + 6} ${ky - 34} Z" fill="#f3e6c6" ${U}/>`;
-  else if (o === "geweih") ohren = `<path d="M${kx - 14} ${ky - 30} L${kx - 30} ${ky - 66} M${kx - 24} ${ky - 50} L${kx - 46} ${ky - 58} M${kx - 28} ${ky - 62} L${kx - 18} ${ky - 80} M${kx + 14} ${ky - 30} L${kx + 30} ${ky - 66} M${kx + 24} ${ky - 50} L${kx + 46} ${ky - 58} M${kx + 28} ${ky - 62} L${kx + 18} ${ky - 80}" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M${kx - 14} ${ky - 30} L${kx - 30} ${ky - 66} M${kx - 24} ${ky - 50} L${kx - 46} ${ky - 58} M${kx - 28} ${ky - 62} L${kx - 18} ${ky - 80} M${kx + 14} ${ky - 30} L${kx + 30} ${ky - 66} M${kx + 24} ${ky - 50} L${kx + 46} ${ky - 58} M${kx + 28} ${ky - 62} L${kx + 18} ${ky - 80}" stroke="#c9a46a" stroke-width="5" stroke-linecap="round"/>`;
+  else if (o === "rund") ohren = `<circle cx="${kx - 26}" cy="${ky - 28}" r="13" fill="${f}" ${U}/><circle cx="${kx + 26}" cy="${ky - 28}" r="13" fill="${f}" ${U}/><circle cx="${kx - 26}" cy="${ky - 28}" r="6" fill="${sp.ohrInnen || b}"/><circle cx="${kx + 26}" cy="${ky - 28}" r="6" fill="${sp.ohrInnen || b}"/>`;
+  else if (o === "hoerner") ohren = `<path d="M${kx - 20} ${ky - 26} Q${kx - 44 * gross} ${ky - 50 * gross} ${kx - 30 * gross} ${ky - 74 * gross} Q${kx - 26} ${ky - 50} ${kx - 6} ${ky - 34} Z M${kx + 20} ${ky - 26} Q${kx + 44 * gross} ${ky - 50 * gross} ${kx + 32 * gross} ${ky - 74 * gross} Q${kx + 26} ${ky - 50} ${kx + 6} ${ky - 34} Z" fill="${boss ? "#e6d6b4" : "#f3e6c6"}" ${U}/>${boss ? `<path d="M${kx - 30 * gross} ${ky - 74 * gross} l-2 10 M${kx + 32 * gross} ${ky - 74 * gross} l2 10" stroke="${glut}" stroke-width="4" stroke-linecap="round"/>` : ""}`;
+  else if (o === "geweih") ohren = `<path d="M${kx - 14} ${ky - 30} L${kx - 30} ${ky - 66} M${kx - 24} ${ky - 50} L${kx - 46} ${ky - 58} M${kx - 28} ${ky - 62} L${kx - 18} ${ky - 80} M${kx + 14} ${ky - 30} L${kx + 30} ${ky - 66} M${kx + 24} ${ky - 50} L${kx + 46} ${ky - 58} M${kx + 28} ${ky - 62} L${kx + 18} ${ky - 80}" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M${kx - 14} ${ky - 30} L${kx - 30} ${ky - 66} M${kx - 24} ${ky - 50} L${kx - 46} ${ky - 58} M${kx - 28} ${ky - 62} L${kx - 18} ${ky - 80} M${kx + 14} ${ky - 30} L${kx + 30} ${ky - 66} M${kx + 24} ${ky - 50} L${kx + 46} ${ky - 58} M${kx + 28} ${ky - 62} L${kx + 18} ${ky - 80}" stroke="${art === "golem" ? "#7a5232" : "#c9a46a"}" stroke-width="5" stroke-linecap="round"/>${sp.moos ? `<circle cx="${kx - 46}" cy="${ky - 58}" r="7" fill="#7cc34a" ${U}/><circle cx="${kx + 18}" cy="${ky - 80}" r="6" fill="#7cc34a" ${U}/>` : ""}`;
   else if (o === "horn") ohren = `<path d="M${kx - 8} ${ky - 32} L${kx - 2} ${ky - 84} L${kx + 8} ${ky - 32} Z" fill="#ffd36b" ${U}/><path d="M${kx - 6} ${ky - 44} l12 -4 M${kx - 4} ${ky - 58} l9 -3 M${kx - 3} ${ky - 70} l6 -2" stroke="${O}" stroke-width="2.5"/>`;
   else if (o === "fuehler") ohren = `<path d="M${kx - 12} ${ky - 32} Q${kx - 22} ${ky - 60} ${kx - 34} ${ky - 66} M${kx + 12} ${ky - 32} Q${kx + 22} ${ky - 60} ${kx + 34} ${ky - 66}" fill="none" stroke="${O}" stroke-width="4"/><circle cx="${kx - 34}" cy="${ky - 66}" r="6" fill="${ak}" ${U}/><circle cx="${kx + 34}" cy="${ky - 66}" r="6" fill="${ak}" ${U}/>`;
-  else if (o === "goblin") ohren = `<path d="M${kx - 30} ${ky - 4} L${kx - 72} ${ky - 22} L${kx - 32} ${ky + 10} Z M${kx + 30} ${ky - 4} L${kx + 72} ${ky - 22} L${kx + 32} ${ky + 10} Z" fill="${f}" ${U}/>`;
+  else if (o === "goblin") ohren = `<path d="M${kx - 30} ${ky - 4} L${kx - 72} ${ky - 22} L${kx - 32} ${ky + 10} Z M${kx + 30} ${ky - 4} L${kx + 72} ${ky - 22} L${kx + 32} ${ky + 10} Z" fill="${haut}" ${U}/>`;
+  else if (o === "elf") ohren = `<path d="M${kx - 30} ${ky - 2} L${kx - 52} ${ky - 26} L${kx - 30} ${ky + 10} Z M${kx + 30} ${ky - 2} L${kx + 52} ${ky - 26} L${kx + 30} ${ky + 10} Z" fill="${haut}" ${U}/>`;
   else if (o === "federohr") ohren = `<path d="M${kx - 26} ${ky - 26} l-10 -26 l18 14 Z M${kx + 26} ${ky - 26} l10 -26 l-18 14 Z" fill="${d}" ${U}/>`;
-  else if (o === "stacheln") ohren = [-24, -8, 8, 24].map((x, i) => `<path d="M${kx + x - 8} ${ky - 28 + Math.abs(x) * .3} L${kx + x} ${ky - 52 + Math.abs(x) * .4} L${kx + x + 8} ${ky - 28 + Math.abs(x) * .3} Z" fill="${ak}" ${U}/>`).join("");
-  const kopfForm = art === "golem" ? `<rect x="${kx - kr}" y="${ky - kr}" width="${kr * 2}" height="${kr * 2}" rx="12" fill="${f}" ${U}/>` : `<circle cx="${kx}" cy="${ky}" r="${kr}" fill="${f}" ${U}/>`;
-  kopf = ohren + kopfForm + `<circle cx="${kx + 10}" cy="${ky + 8}" r="${kr * .78}" fill="${d}" opacity=".22"/>`;
-  if (sp.schnauze) kopf += `<ellipse cx="${kx - 26}" cy="${ky + 12}" rx="20" ry="14" fill="${b}" ${U}/><ellipse cx="${kx - 38}" cy="${ky + 6}" rx="6" ry="4.5" fill="${O}"/>`;
-  // Augen (schauen nach links zu den Türmen)
+  else if (o === "stacheln") ohren = [-24, -8, 8, 24].map((x) => `<path d="M${kx + x - 8} ${ky - 28 + Math.abs(x) * .3} L${kx + x} ${ky - 52 * gross + Math.abs(x) * .4} L${kx + x + 8} ${ky - 28 + Math.abs(x) * .3} Z" fill="${boss ? "#e6d6b4" : ak}" ${U}/>`).join("");
+  else if (o === "kamm") ohren = [-6, 8, 22].map((x, i) => `<path d="M${kx + x - 7} ${ky - 22} L${kx + x + 2} ${ky - 40 + i * 4} L${kx + x + 9} ${ky - 20} Z" fill="#e24a3b" ${U}/>`).join("");
+  else if (o === "flosse") ohren = `<path d="M${kx + 4} ${ky - 26} Q${kx + 30} ${ky - 70} ${kx + 54} ${ky - 40} Q${kx + 40} ${ky - 30} ${kx + 28} ${ky - 18} Z" fill="${l}" ${U}/><path d="M${kx + 14} ${ky - 30} l12 -20 M${kx + 26} ${ky - 26} l14 -16" stroke="${O}" stroke-width="2.5"/>`;
+  let kopfForm;
+  if (kt === "lang") {   // Echse / Dino / Drache: langer Kopf nach links
+    kopfForm = `<path d="M${kx + 30} ${ky - 6} Q${kx + 26} ${ky - 34} ${kx - 4} ${ky - 30} Q${kx - 40} ${ky - 26} ${kx - 62} ${ky - 6} Q${kx - 70} ${ky + 6} ${kx - 58} ${ky + 16} Q${kx - 20} ${ky + 30} ${kx + 18} ${ky + 26} Q${kx + 34} ${ky + 18} ${kx + 30} ${ky - 6} Z" fill="${f}" ${U}/>
+      <path d="M${kx - 58} ${ky + 12} Q${kx - 20} ${ky + 18} ${kx + 10} ${ky + 12}" fill="none" stroke="${O}" stroke-width="3.5" stroke-linecap="round"/><path d="M${kx - 52} ${ky + 12} l3 7 l4 -6 l3 7 l4 -6 l3 7 l4 -6 l3 6 l4 -6" fill="#fff" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="${kx - 56}" cy="${ky - 6}" r="3" fill="${O}"/>`;
+    augenPos = [[kx - 6, ky - 12], [kx + 14, ky - 12]]; augR = 8; mundPos = null;
+  } else if (kt === "mensch") {   // Vampir, Goblin, Hexe, Dämon
+    kopfForm = `<circle cx="${kx}" cy="${ky}" r="${kr - 2}" fill="${haut}" ${U}/>`;
+    if (sp.haar === "vampir") kopfForm += `<path d="M${kx - 34} ${ky - 2} Q${kx - 38} ${ky - 40} ${kx} ${ky - 38} Q${kx + 38} ${ky - 40} ${kx + 34} ${ky - 2} Q${kx + 24} ${ky - 22} ${kx + 6} ${ky - 18} L${kx} ${ky - 6} L${kx - 6} ${ky - 18} Q${kx - 24} ${ky - 22} ${kx - 34} ${ky - 2} Z" fill="${f}" ${U}/>`;
+    else if (sp.haar === "grau") kopfForm += `<path d="M${kx - 34} ${ky + 20} Q${kx - 44} ${ky - 30} ${kx} ${ky - 34} Q${kx + 44} ${ky - 30} ${kx + 34} ${ky + 26} Q${kx + 28} ${ky - 8} ${kx + 12} ${ky - 20} Q${kx - 16} ${ky - 18} ${kx - 26} ${ky - 2} Z" fill="#c9c4cf" ${U}/>`;
+    else if (sp.haar === "flamme") kopfForm += `<path class="mw-flamme" d="M${kx - 26} ${ky - 22} q-4 -24 10 -38 q2 14 10 16 q4 -18 16 -26 q0 20 10 26 q8 -8 6 -22 q14 16 4 44 Z" fill="#ffb02e" ${U}/>`;
+    if (sp.nase === "gross") kopfForm += `<path d="M${kx - 8} ${ky + 2} Q${kx - 30} ${ky + 10} ${kx - 12} ${ky + 18} Z" fill="${pkHell(haut, -.15)}" ${U}/>`;
+    else if (sp.nase === "hexe") kopfForm += `<path d="M${kx - 6} ${ky - 2} Q${kx - 30} ${ky + 18} ${kx - 40} ${ky + 26} Q${kx - 20} ${ky + 22} ${kx - 4} ${ky + 12} Z" fill="${pkHell(haut, -.12)}" ${U}/><circle cx="${kx - 28}" cy="${ky + 16}" r="3" fill="${pkHell(haut, -.4)}"/>`;
+    else kopfForm += `<path d="M${kx - 8} ${ky + 2} l-6 9 l7 1" fill="none" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    augenPos = [[kx - 16, ky - 6], [kx + 8, ky - 6]]; augR = 7.5; mundPos = [kx - 6, ky + 20];
+  } else if (kt === "schaedel") {
+    kopfForm = `<path d="M${kx - 34} ${ky + 4} Q${kx - 38} ${ky - 38} ${kx} ${ky - 38} Q${kx + 38} ${ky - 38} ${kx + 34} ${ky + 4} Q${kx + 30} ${ky + 18} ${kx + 18} ${ky + 20} L${kx + 18} ${ky + 34} L${kx - 18} ${ky + 34} L${kx - 18} ${ky + 20} Q${kx - 30} ${ky + 18} ${kx - 34} ${ky + 4} Z" fill="${f}" ${U}/>
+      <path d="M${kx - 12} ${ky + 22} v12 M${kx - 4} ${ky + 22} v12 M${kx + 4} ${ky + 22} v12 M${kx + 12} ${ky + 22} v12" stroke="${O}" stroke-width="3"/><path d="M${kx - 3} ${ky + 8} l-5 9 h10 Z" fill="${O}"/>
+      <path d="M${kx + 16} ${ky - 30} l-6 12 l8 6" fill="none" stroke="${O}" stroke-width="2.5"/>`;
+    augenPos = [[kx - 15, ky - 6], [kx + 13, ky - 6]]; augR = 11; mundPos = null;
+  } else if (kt === "krabbe") {
+    kopfForm = `<path d="M${kx - 14} ${ky - 6} L${kx - 18} ${ky - 34} M${kx + 14} ${ky - 6} L${kx + 18} ${ky - 34}" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M${kx - 14} ${ky - 6} L${kx - 18} ${ky - 34} M${kx + 14} ${ky - 6} L${kx + 18} ${ky - 34}" stroke="${f}" stroke-width="3" stroke-linecap="round"/>`;
+    augenPos = [[kx - 18, ky - 38], [kx + 18, ky - 38]]; augR = 9; mundPos = [kx - 2, ky + 8];
+  } else kopfForm = art === "golem" ? `<rect x="${kx - kr}" y="${ky - kr}" width="${kr * 2}" height="${kr * 2}" rx="12" fill="${f}" ${U}/>` : `<circle cx="${kx}" cy="${ky}" r="${kr}" fill="${f}" ${U}/>`;
+  kopf = ohren + kopfForm + (kt === "rund" ? `<circle cx="${kx + 10}" cy="${ky + 8}" r="${kr * .78}" fill="${d}" opacity=".22"/>` : "");
+  if (sp.schnauze && kt === "rund") { const lang = sp.schnauze === "lang", sx = lang ? kx - 34 : kx - 26;
+    kopf += lang ? `<path d="M${kx - 14} ${ky - 2} Q${kx - 56} ${ky - 2} ${kx - 62} ${ky + 10} Q${kx - 56} ${ky + 24} ${kx - 14} ${ky + 24} Z" fill="${b}" ${U}/><ellipse cx="${kx - 60}" cy="${ky + 6}" rx="6" ry="5" fill="${sp.nasenfarbe || O}" stroke="${O}" stroke-width="2"/>`
+      : `<ellipse cx="${sx}" cy="${ky + 12}" rx="20" ry="14" fill="${b}" ${U}/><ellipse cx="${sx - 12}" cy="${ky + 6}" rx="6" ry="4.5" fill="${sp.nasenfarbe || O}"/>`;
+    if (sp.bart) kopf += `<path d="M${kx - 50} ${ky + 10} l-18 -6 M${kx - 50} ${ky + 14} l-20 2 M${kx - 48} ${ky + 18} l-16 10" stroke="${O}" stroke-width="1.8"/>`;
+    mundPos = lang ? [kx - 38, ky + 20] : [kx - 30, ky + 20]; }
+  // --- Augen
   const auge = (x, y, r, farbe) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${farbe || "#fff"}" stroke="${O}" stroke-width="3"/><circle cx="${x - r * .3}" cy="${y + r * .05}" r="${r * .5}" fill="${O}"/><circle cx="${x - r * .45}" cy="${y - r * .25}" r="${r * .18}" fill="#fff"/>`;
+  const bossAuge = (x, y, r) => `<path d="M${x - r * 1.2} ${y - r * .1} L${x + r * 1.1} ${y - r * .7} L${x + r * .9} ${y + r * .5} Q${x} ${y + r * .8} ${x - r * 1.2} ${y - r * .1} Z" fill="${glut}" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M${x - r * .1} ${y - r * .5} L${x - r * .2} ${y + r * .55}" stroke="${O}" stroke-width="${r * .35}" stroke-linecap="round"/>`;
+  const xAuge = (x, y, r) => `<path d="M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}" stroke="${O}" stroke-width="${Math.max(6, r * .75)}" stroke-linecap="round"/><path d="M${x - r} ${y - r} L${x + r} ${y + r} M${x + r} ${y - r} L${x - r} ${y + r}" stroke="#fff" stroke-width="${Math.max(2.5, r * .3)}" stroke-linecap="round"/>`;
   const au = sp.augen; let augen = "";
-  if (au === "zyklop") augen = auge(kx - 4, ky - 6, 15);
+  if (tot) augen = au === "zyklop" ? xAuge(kx - 4, ky - 6, 14) : augenPos.map(([x, y]) => xAuge(x, y, augR * .9)).join("");
+  else if (au === "zyklop") augen = boss ? `<circle cx="${kx - 4}" cy="${ky - 6}" r="18" fill="${glut}" stroke="${O}" stroke-width="4"/><ellipse cx="${kx - 8}" cy="${ky - 6}" rx="4" ry="13" fill="${O}"/><circle cx="${kx - 12}" cy="${ky - 14}" r="3" fill="#fff"/>` : auge(kx - 4, ky - 6, 15);
+  else if (boss) augen = augenPos.map(([x, y]) => bossAuge(x, y, augR * 1.05)).join("");
   else if (au === "gross") augen = auge(kx - 18, ky - 6, 12) + auge(kx + 10, ky - 6, 12);
   else if (au === "frosch") augen = auge(kx - 18, ky - 32, 10) + auge(kx + 12, ky - 32, 10);
   else if (au === "spinne") augen = auge(kx - 16, ky - 8, 8, "#ff5a5a") + auge(kx + 8, ky - 8, 8, "#ff5a5a") + `<circle cx="${kx - 22}" cy="${ky - 22}" r="4" fill="#ff5a5a" stroke="${O}" stroke-width="2"/><circle cx="${kx + 12}" cy="${ky - 22}" r="4" fill="#ff5a5a" stroke="${O}" stroke-width="2"/>`;
-  else if (au === "leer") augen = `<ellipse cx="${kx - 16}" cy="${ky - 4}" rx="9" ry="10" fill="${O}"/><ellipse cx="${kx + 12}" cy="${ky - 4}" rx="9" ry="10" fill="${O}"/><circle cx="${kx - 17}" cy="${ky - 4}" r="3" fill="${ak}"/><circle cx="${kx + 11}" cy="${ky - 4}" r="3" fill="${ak}"/>`;
-  else augen = auge(kx - 18, ky - 6, 9, au === "gelb" ? "#ffe066" : "#fff") + auge(kx + 8, ky - 6, 9, au === "gelb" ? "#ffe066" : "#fff");
-  const brauen = au === "frosch" || au === "leer" ? "" : `<path d="M${kx - 30} ${ky - 22} L${kx - 10} ${ky - 15} M${kx + 18} ${ky - 22} L${kx} ${ky - 15}" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`;
-  kopf += `<g class="mw-blinzel">${augen}</g>${brauen}`;
-  // Mund / Schnabel
-  if (sp.schnabel) kopf += `<path d="M${kx - 22} ${ky + 6} L${kx - 50} ${ky + 14} L${kx - 22} ${ky + 22} Z" fill="#ffb02e" ${U}/><path d="M${kx - 22} ${ky + 14} L${kx - 48} ${ky + 14}" stroke="${O}" stroke-width="2.5"/>`;
-  else { const mx = sp.schnauze ? kx - 30 : kx - 8, my = sp.schnauze ? ky + 20 : ky + 16;
-    kopf += `<path d="M${mx - 16} ${my} Q${mx} ${my + 16} ${mx + 16} ${my} Q${mx} ${my + 6} ${mx - 16} ${my} Z" fill="#3a0d18" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
-    if (sp.mund === "vampir") kopf += `<path d="M${mx - 9} ${my + 3} l3 9 l3 -8 M${mx + 3} ${my + 3} l3 9 l3 -8" fill="#fff" stroke="${O}" stroke-width="1.5"/>`;
-    else kopf += `<path d="M${mx - 12} ${my + 1} l3 6 l3 -5 M${mx + 6} ${my + 1} l3 6 l3 -5" fill="#fff" stroke="${O}" stroke-width="1.5"/>`;
+  else augen = augenPos.map(([x, y]) => auge(x, y, augR, au === "gelb" ? "#ffe066" : au === "rot" ? "#ffb3b3" : "#fff")).join("");
+  const [a1, a2] = augenPos, brauen = tot || au === "frosch" || au === "zyklop" || kt === "krabbe" || kt === "schaedel" ? "" : `<path d="M${a1[0] - 12} ${a1[1] - 15} L${a1[0] + 8} ${a1[1] - 8} M${a2[0] + 12} ${a2[1] - 15} L${a2[0] - 8} ${a2[1] - 8}" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`;
+  kopf += `<g class="${tot ? "" : boss ? "mw-glut" : "mw-blinzel"}">${augen}</g>${brauen}`;
+  if (boss && !tot && kt !== "schaedel") kopf += `<path d="M${a2[0] + 6} ${a2[1] - 16} L${a2[0] - 6} ${a2[1] + 14}" stroke="#ffffff" stroke-width="2.5" opacity=".7" stroke-linecap="round"/>`;   // Narbe
+  // --- Mund / Schnabel
+  if (sp.schnabel) kopf += `<path d="M${kx - 22} ${ky + 6} L${kx - 50} ${ky + 14} L${kx - 22} ${ky + 22} Z" fill="#ffb02e" ${U}/><path d="M${kx - 22} ${ky + 14} L${kx - 48} ${ky + 14}" stroke="${O}" stroke-width="2.5"/>${tot ? `<path d="M${kx - 34} ${ky + 18} q2 12 8 10 q4 -4 0 -10" fill="#ff6b8a" stroke="${O}" stroke-width="2"/>` : ""}`;
+  else if (mundPos) { const [mx, my] = mundPos, br = boss ? 20 : 16;
+    if (tot) kopf += `<path d="M${mx - br} ${my + 4} Q${mx} ${my - 6} ${mx + br} ${my + 4}" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/><path d="M${mx - 6} ${my + 1} q0 16 7 15 q7 -1 5 -16" fill="#ff6b8a" stroke="${O}" stroke-width="2.5"/>`;
+    else { kopf += `<path d="M${mx - br} ${my} Q${mx} ${my + (boss ? 22 : 16)} ${mx + br} ${my} Q${mx} ${my + 6} ${mx - br} ${my} Z" fill="#3a0d18" stroke="${O}" stroke-width="3" stroke-linejoin="round"/>`;
+      if (boss) kopf += `<path d="M${mx - br + 3} ${my + 1} l3 6 l3 -5 l3 7 l3 -6 l3 7 l3 -6 l3 7 l3 -6 l3 6 l3 -6 l3 5" fill="#fff" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`;
+      else if (sp.mund === "vampir") kopf += `<path d="M${mx - 9} ${my + 3} l3 9 l3 -8 M${mx + 3} ${my + 3} l3 9 l3 -8" fill="#fff" stroke="${O}" stroke-width="1.5"/>`;
+      else kopf += `<path d="M${mx - 12} ${my + 1} l3 6 l3 -5 M${mx + 6} ${my + 1} l3 6 l3 -5" fill="#fff" stroke="${O}" stroke-width="1.5"/>`; }
     if (sp.hauer) kopf += `<path d="M${mx - 14} ${my + 2} Q${mx - 22} ${my - 6} ${mx - 18} ${my - 16} M${mx + 14} ${my + 2} Q${mx + 22} ${my - 6} ${mx + 18} ${my - 16}" fill="none" stroke="#fff8e0" stroke-width="6" stroke-linecap="round"/>`; }
-  // Kopfschmuck
-  if (sp.hut) kopf += `<path d="M${kx - 44} ${ky - 26} Q${kx} ${ky - 40} ${kx + 44} ${ky - 26} Q${kx} ${ky - 16} ${kx - 44} ${ky - 26} Z" fill="#3b2457" ${U}/><path d="M${kx - 22} ${ky - 30} L${kx + 6} ${ky - 96} L${kx + 22} ${ky - 30} Z" fill="#4a2c6e" ${U}/><path d="M${kx - 18} ${ky - 40} h36" stroke="${ak}" stroke-width="6"/>`;
+  else if (tot && kt === "lang") kopf += `<path d="M${kx - 40} ${ky + 18} q-2 16 6 16 q8 -2 4 -16" fill="#ff6b8a" stroke="${O}" stroke-width="2.5"/>`;
+  // --- Kopfschmuck
+  if (sp.hut) kopf += `<path d="M${kx - 44} ${ky - 26} Q${kx} ${ky - 40} ${kx + 44} ${ky - 26} Q${kx} ${ky - 16} ${kx - 44} ${ky - 26} Z" fill="#3b2457" ${U}/><path d="M${kx - 22} ${ky - 30} L${kx + 6} ${ky - 96} L${kx + 22} ${ky - 30} Z" fill="#4a2c6e" ${U}/><path d="M${kx - 18} ${ky - 40} h36" stroke="${ak}" stroke-width="6"/>${boss ? `<circle cx="${kx + 2}" cy="${ky - 40}" r="6" fill="${glut}" stroke="${O}" stroke-width="2" class="mw-glimm"/>` : ""}`;
   if (sp.helm) kopf += `<path d="M${kx - kr - 2} ${ky - 4} Q${kx - kr} ${ky - kr - 10} ${kx} ${ky - kr - 10} Q${kx + kr} ${ky - kr - 10} ${kx + kr + 2} ${ky - 4} Z" fill="#9aa3b0" ${U}/><path d="M${kx - 4} ${ky - 6} v22" stroke="${O}" stroke-width="7" stroke-linecap="round"/>`;
-  if (sp.krone || (m.boss && !sp.hut)) kopf += `<path d="M${kx - 24} ${ky - 30} L${kx - 28} ${ky - 58} L${kx - 12} ${ky - 44} L${kx} ${ky - 64} L${kx + 12} ${ky - 44} L${kx + 28} ${ky - 58} L${kx + 24} ${ky - 30} Z" fill="#ffd23a" ${U}/><circle cx="${kx}" cy="${ky - 40}" r="5" fill="#ff4b5c" stroke="${O}" stroke-width="2"/>`;
-  // Waffe (in der linken Hand, schwingt beim Angriff)
-  const W = sp.w || ["schwert", "axt", "keule"][h % 3], holz = "#8d5a33", stahl = "#e3e9f2", st2 = "#9aa9bd";
+  if (sp.krone && !boss) kopf += `<path d="M${kx - 24} ${ky - 30} L${kx - 28} ${ky - 58} L${kx - 12} ${ky - 44} L${kx} ${ky - 64} L${kx + 12} ${ky - 44} L${kx + 28} ${ky - 58} L${kx + 24} ${ky - 30} Z" fill="#ffd23a" ${U}/><circle cx="${kx}" cy="${ky - 40}" r="5" fill="#ff4b5c" stroke="${O}" stroke-width="2"/>`;
+  if (boss && !sp.hut && kt !== "lang") kopf += `<path d="M${kx - 26} ${ky - 32} L${kx - 32} ${ky - 66} L${kx - 16} ${ky - 48} L${kx - 6} ${ky - 76} L${kx + 4} ${ky - 50} L${kx + 16} ${ky - 72} L${kx + 22} ${ky - 46} L${kx + 34} ${ky - 62} L${kx + 28} ${ky - 32} Z" fill="#6b7280" ${U}/><path d="M${kx - 6} ${ky - 46} l6 -8 l6 8 l-6 8 Z" fill="${glut}" stroke="${O}" stroke-width="2" class="mw-glimm"/>`;   // dunkle Stachelkrone
+  // --- Waffe
+  const W = sp.w || ["schwert", "axt", "keule"][h % 3], holz = "#8d5a33", stahl = boss ? "#c9d2df" : "#e3e9f2", st2 = boss ? "#6f7d92" : "#9aa9bd";
   const waffen = {
-    schwert: `<rect x="-4" y="0" width="8" height="24" rx="3" fill="${holz}" ${U}/><rect x="-17" y="-8" width="34" height="9" rx="3" fill="#ffcf3a" ${U}/><path d="M-8 -8 L-8 -92 L0 -110 L8 -92 L8 -8 Z" fill="${stahl}"/><path d="M0 -8 L0 -108 L8 -92 L8 -8 Z" fill="${st2}"/><path d="M-8 -8 L-8 -92 L0 -110 L8 -92 L8 -8 Z" fill="none" ${U}/><path d="M-3 -20 L-3 -84" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>`,
+    schwert: `<rect x="-4" y="0" width="8" height="24" rx="3" fill="${holz}" ${U}/><rect x="-17" y="-8" width="34" height="9" rx="3" fill="${boss ? "#3a3f4b" : "#ffcf3a"}" ${U}/><path d="M-8 -8 L-8 -92 L0 -110 L8 -92 L8 -8 Z" fill="${stahl}"/><path d="M0 -8 L0 -108 L8 -92 L8 -8 Z" fill="${st2}"/><path d="M-8 -8 L-8 -92 L0 -110 L8 -92 L8 -8 Z" fill="none" ${U}/><path d="M-3 -20 L-3 -84" stroke="${boss ? glut : "#fff"}" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>${boss ? `<path d="M-8 -40 l-6 -4 l6 -4 M-8 -64 l-6 -4 l6 -4 M8 -50 l6 -4 l-6 -4" fill="${stahl}" ${U}/>` : ""}`,
     dolch: `<rect x="-4" y="0" width="8" height="18" rx="3" fill="${holz}" ${U}/><rect x="-12" y="-6" width="24" height="7" rx="3" fill="#ffcf3a" ${U}/><path d="M-7 -6 L-6 -50 L0 -62 L6 -50 L7 -6 Z" fill="${stahl}" ${U}/>`,
-    axt: `<path d="M0 26 L0 -96" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M0 26 L0 -96" stroke="${holz}" stroke-width="6" stroke-linecap="round"/><path d="M2 -92 Q-46 -104 -44 -58 Q-24 -66 2 -60 Z" fill="${stahl}" ${U}/><path d="M-40 -88 Q-44 -74 -42 -62" stroke="#fff" stroke-width="3" fill="none"/>`,
+    axt: `<path d="M0 26 L0 -96" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M0 26 L0 -96" stroke="${holz}" stroke-width="6" stroke-linecap="round"/><path d="M2 -92 Q-46 -104 -44 -58 Q-24 -66 2 -60 Z" fill="${stahl}" ${U}/>${boss ? `<path d="M2 -92 Q40 -100 38 -66 Q22 -70 2 -66 Z" fill="${stahl}" ${U}/>` : ""}<path d="M-40 -88 Q-44 -74 -42 -62" stroke="${boss ? glut : "#fff"}" stroke-width="3" fill="none"/>`,
     keule: `<path d="M0 26 L0 -60" stroke="${O}" stroke-width="13" stroke-linecap="round"/><path d="M0 26 L0 -60" stroke="${holz}" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="-78" rx="20" ry="28" fill="#7a4a28" ${U}/>${[[-18, -86], [18, -78], [-14, -60], [12, -100], [0, -106]].map(([x, y]) => `<path d="M${x} ${y} l${x < 0 ? -9 : 9} -3 l${x < 0 ? 6 : -6} 8 Z" fill="#cfd6df" stroke="${O}" stroke-width="2.5"/>`).join("")}`,
-    dreizack: `<path d="M0 30 L0 -98" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M0 30 L0 -98" stroke="#d8b24a" stroke-width="5" stroke-linecap="round"/><path d="M-20 -86 L-20 -114 M0 -96 L0 -126 M20 -86 L20 -114 M-20 -86 Q0 -78 20 -86" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M-20 -86 L-20 -114 M0 -96 L0 -126 M20 -86 L20 -114 M-20 -86 Q0 -78 20 -86" fill="none" stroke="#ffd36b" stroke-width="4" stroke-linecap="round"/>`,
+    dreizack: `<path d="M0 30 L0 -98" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M0 30 L0 -98" stroke="#d8b24a" stroke-width="5" stroke-linecap="round"/><path d="M-20 -86 L-20 -114 M0 -96 L0 -126 M20 -86 L20 -114 M-20 -86 Q0 -78 20 -86" fill="none" stroke="${O}" stroke-width="9" stroke-linecap="round"/><path d="M-20 -86 L-20 -114 M0 -96 L0 -126 M20 -86 L20 -114 M-20 -86 Q0 -78 20 -86" fill="none" stroke="${boss ? glut : "#ffd36b"}" stroke-width="4" stroke-linecap="round"/>`,
     speer: `<path d="M0 30 L0 -100" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M0 30 L0 -100" stroke="${holz}" stroke-width="5" stroke-linecap="round"/><path d="M0 -132 Q12 -112 0 -96 Q-12 -112 0 -132 Z" fill="${stahl}" ${U}/>`,
     sense: `<path d="M0 30 L0 -100" stroke="${O}" stroke-width="10" stroke-linecap="round"/><path d="M0 30 L0 -100" stroke="#4a3b52" stroke-width="5" stroke-linecap="round"/><path d="M2 -100 Q-60 -116 -72 -66 Q-46 -96 2 -88 Z" fill="${stahl}" ${U}/>`,
-    stab: `<path d="M0 30 L0 -86" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M0 30 L0 -86" stroke="${holz}" stroke-width="6" stroke-linecap="round"/><path d="M-12 -84 Q0 -70 12 -84" fill="none" stroke="${O}" stroke-width="5"/><g class="mw-glimm"><circle cx="0" cy="-98" r="15" fill="${ak}" ${U}/><circle cx="-5" cy="-103" r="5" fill="#fff" opacity=".85"/></g>`,
+    stab: `<path d="M0 30 L0 -86" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M0 30 L0 -86" stroke="${holz}" stroke-width="6" stroke-linecap="round"/><path d="M-12 -84 Q0 -70 12 -84" fill="none" stroke="${O}" stroke-width="5"/><g class="mw-glimm"><circle cx="0" cy="-98" r="${boss ? 19 : 15}" fill="${boss ? glut : ak}" ${U}/><circle cx="-5" cy="-103" r="5" fill="#fff" opacity=".85"/></g>`,
   };
+  const hand = kt === "mensch" ? haut : l;
   arm = `<path d="M66 112 Q48 124 40 140" fill="none" stroke="${O}" stroke-width="18" stroke-linecap="round"/><path d="M66 112 Q48 124 40 140" fill="none" stroke="${f}" stroke-width="11" stroke-linecap="round"/>
-    <g transform="translate(40 140) rotate(-18)">${waffen[W] || waffen.schwert}</g><circle cx="40" cy="140" r="10" fill="${l}" ${U}/>`;
-  const svg = `<svg class="pk-mon ${m.boss ? "boss" : ""}" viewBox="-20 -60 240 260" xmlns="http://www.w3.org/2000/svg">${hinten}<g class="mw-atem">${beine}${koerper}${neben}<g class="mw-kopf">${kopf}</g></g><g class="mw-arm">${arm}</g></svg>`;
+    <g transform="translate(40 140) rotate(-18)${boss ? " scale(1.25)" : ""}"${boss ? ` class="mw-waffenglut" style="--wg:${glut}"` : ""}>${waffen[W] || waffen.schwert}</g><circle cx="40" cy="140" r="10" fill="${hand}" ${U}/>`;
+  const svg = `<svg class="pk-mon ${boss ? "boss" : ""} ${tot ? "tot" : ""}" viewBox="-20 -60 240 260" xmlns="http://www.w3.org/2000/svg">${aura}${hinten}<g class="mw-atem">${beine}${koerper}${ruestung}${neben}<g class="mw-kopf">${kopf}</g></g><g class="mw-arm">${arm}</g></svg>`;
   pkMonCache.set(key, svg); return svg;
 }
 function pkModChips(m) {   // 8.1: Stärken/Schwächen klar beschriftet (grün = gut für dich, rot = schlecht für dich)
@@ -7682,6 +7753,17 @@ function pkEintragAbspielen(e, S) {
       pkKlasse(turm, "getroffen", 420); pkFunken(tx, ty, "#ff5252", 18, 1.5); if (q.d) pkZahl(tx, ty - 30, "−" + q.d, "aua"); if (q.weg) pkZahl(tx + 40, ty - 50, "🛡️−" + q.weg, "schildz"); }); }, 450);
   }
 }
+function pkMonsterStirbt(m, mx, my, mw) {   // 9.0: x.x-Augen, Kopf platzt, dann sackt das Monster zusammen
+  const box = $("pk-monster"), ic = $("pk-m-icon"); ic.innerHTML = pkMonsterSVG(m, true); box.classList.add("stirbt"); pkWackeln(m.boss ? 14 : 8);
+  const svg = ic.querySelector("svg"), kb = svg && svg.querySelector(".mw-kopf"), [kx, ky] = kb ? pkPos(kb) : [mx, my - mw * .3], farbe = (PK_EL[m.el] || PK_EL.neutral).farbe;
+  const platzen = (x, y, staerke) => { pkPartikel({x, y, r: mw * .55 * staerke, leben: 420, farbe: "rgba(255,245,220,.95)", form: "blitz"}); pkPartikel({x, y, r: mw * .5 * staerke, leben: 600, farbe, form: "ring", breite: 10, wachs: 2});
+    for (let i = 0; i < 14 * staerke; i++) { const a = Math.random() * 7, v = 3 + Math.random() * 6 * staerke; pkPartikel({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, g: .35, reib: .97, r: 4 + Math.random() * 6, leben: 900 + Math.random() * 400, farbe: Math.random() < .5 ? farbe : pkHell(farbe, -.35), form: "brocken", drehung: a}); }
+    pkFunken(x, y, "#fff3c4", 24 * staerke, 2.2 * staerke); };
+  setTimeout(() => { if (kb) kb.classList.add("platzt"); platzen(kx, ky, m.boss ? 1.4 : 1); pkWackeln(m.boss ? 26 : 16);
+    pkPartikel({x: kx, y: ky, vy: -1.6, r: 38, leben: 1400, farbe: "#fff", form: "text", text: "💀"}); }, m.boss ? 650 : 480);
+  if (m.boss) { setTimeout(() => platzen(mx - mw * .25, my + mw * .1, 1.1), 900); setTimeout(() => { platzen(mx + mw * .25, my, 1.2); pkWackeln(30); }, 1150); }
+  setTimeout(() => { box.classList.add("tot"); pkFunken(mx, my, "#ffd36b", 50, 2.4, 1.3); pkFunken(mx, my, farbe, 30, 1.8); }, m.boss ? 1400 : 900);
+}
 function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen das Monster)
   const jetzt = jetztS(), key = r.id + "|" + S.runde + "|" + S.nr, t = pkSimT(S.seg, S.kampfStart, jetzt);
   if (pkAnim.kampf !== key) {   // neuer Kampf (oder mitten hinein gesprungen)
@@ -7700,7 +7782,7 @@ function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen 
     pkAnim.ende = true;
     const [mx, my, mw] = pkPos($("pk-m-icon"));
     if (S.sim.sieg) {
-      $("pk-monster").classList.add("tot"); pkWackeln(18);
+      pkMonsterStirbt(S.monster, mx, my, mw);
       pkPartikel({x: mx, y: my, r: mw * 1.4, leben: 700, farbe: "rgba(255,200,80,.9)", form: "blitz"}); pkFunken(mx, my, "#ffd36b", 60, 2.4, 1.3); pkFunken(mx, my, PK_EL[S.monster.el].farbe, 30, 1.8);
       S.spieler.forEach((p, i) => { const turm = $("pk-turm-" + i); if (!turm) return; const [tx, ty] = pkPos(turm.querySelector(".pk-mauer"));
         for (let j = 0; j < 8; j++) pkPartikel({x: mx, y: my, vx: (tx - mx) / 38 + (Math.random() - .5) * 3, vy: (ty - my) / 38 - 4 + Math.random() * 2, g: .2, r: 20, leben: 1000, t0: performance.now() + j * 40, farbe: "#ffd36b", form: "text", text: "🪙"}); });

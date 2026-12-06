@@ -1,14 +1,22 @@
-## 🆕 Was ist neu in 8.9
+## 🆕 Was ist neu in 9.0
 
-**👹 Neue Monster**
-- Alle Monster und Bosse haben eigene, gezeichnete 2D-Grafiken statt Emojis, z. B. Drache Ignis mit Krone und Schwert, Frostpinguin, Blutgraf mit Umhang oder Leerenkrake mit Dreizack.
-- Sie sind animiert: Sie atmen, blinzeln, schlagen mit den Flügeln und wedeln mit dem Schwanz.
-- Beim Angriff holen sie mit ihrer Waffe aus und schlagen zu. Im Wutmodus hauen sie doppelt.
-- Auch der Steckbrief im Shop zeigt die neue Grafik.
+**👹 Monster passen jetzt zum Namen**
+- Echsen, Raptor und Drachen haben lange Echsenköpfe mit Zahnreihe.
+- Blutgraf, Goblinhäuptling, Erzhexe und Feuerdämon haben Gesichter mit Frisur, Nase und spitzen Ohren.
+- Die Kristallkrabbe ist eine echte Krabbe mit Stielaugen und Schere. Ratte und Wolf haben lange Schnauzen.
+- Das Emoji hinter dem Monsternamen ist weg.
 
-**🌀 Wandeltrank & Chaostrank**
-- Bevor ein Item verwandelt wird, fragt der Tracker jetzt nach („Verwandeln“ / „Abbrechen“). Das gilt bei Rechtsklick, Mehrfachauswahl und Ziehen. Enter bestätigt, Esc bricht ab.
+**👑 Krassere Bosse**
+- Alle Bosse haben glühende Augen, Narbe, Stachelkrone, Schulterpanzer und Rückenstacheln.
+- Sie sind von einer flackernden Aura umgeben (Feuer, Wasser, Seelen, Blitze, Blätter, Gift oder Leere) und tragen größere, leuchtende Waffen.
+- Knochenkoloss mit echtem Schädel, Leviathan als Seeschlange, Kraken der Leere mit 7 Tentakeln.
 
+**💀 Todesanimation**
+- Besiegte Monster bekommen x.x-Augen und strecken die Zunge raus.
+- Dann platzt der Kopf mit Brocken, Blitz und aufsteigendem 💀, und das Monster sackt zusammen.
+- Bosse explodieren gleich dreimal.
+
+**8.9:** Animierte 2D-Monster mit Waffen, Bestätigung für Wandeltränke.
 **8.8:** Tempo sofort, Waffen-Animationen, Verkaufspreis beim Ziehen, teurere Rerolls, Kampfbeute-Anzeige, Fix für doppelte Tränke.
 **8.7:** 2× Tempo, Live-Schaden, Bereit zurücknehmen, Monster-Eigenschaften über dem Kopf, kurze Zahlen.
 **8.6:** Tränke per Rechtsklick und Mehrfachauswahl, Krit ohne Obergrenze.
