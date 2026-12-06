@@ -1,0 +1,61 @@
+# Baut HatchTracker.exe auf einem Windows-Server und veröffentlicht sie als Release.
+# Läuft automatisch, sobald app.py mit einer neuen VERSION hochgeladen wird,
+# oder von Hand: Actions -> "Release bauen" -> "Run workflow".
+name: Release bauen
+
+on:
+  push:
+    branches: [main, master]
+    paths: ["app.py", "ui.py", "WAS_IST_NEU.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bauen:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Version aus app.py lesen
+        id: v
+        shell: bash
+        run: |
+          V=$(grep -m1 -E '^VERSION = "' app.py | sed -E 's/^VERSION = "([^"]+)".*/\1/')
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Version: $V"
+
+      - name: Gibt es das Release schon?
+        id: da
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "schon=1" >> "$GITHUB_OUTPUT"; echo "Release v${{ steps.v.outputs.version }} gibt es schon - nichts zu tun."
+          else
+            echo "schon=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-python@v5
+        if: steps.da.outputs.schon == '0'
+        with:
+          python-version: "3.12"
+
+      - name: exe bauen
+        if: steps.da.outputs.schon == '0'
+        shell: cmd
+        run: |
+          python -m pip install --upgrade pywebview plyer pyinstaller
+          python -m PyInstaller --noconfirm --onefile --windowed --name HatchTracker --icon icon.ico --add-data "icon.ico;." --hidden-import plyer.platforms.win.notification app.py
+
+      - name: Release veröffentlichen
+        if: steps.da.outputs.schon == '0'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ steps.v.outputs.version }}"
+          if [ -f WAS_IST_NEU.md ]; then NOTES=(--notes-file WAS_IST_NEU.md); else NOTES=(--notes "Version $V"); fi
+          gh release create "v$V" dist/HatchTracker.exe --title "$V" "${NOTES[@]}"
