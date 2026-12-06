@@ -1,8 +1,9 @@
-## 🆕 Was ist neu in 8.3
+## 🆕 Was ist neu in 8.4
 
-**🔧 Verbindungsprobleme**
-- Wenn keine Verbindung möglich ist, steht jetzt der genaue Grund dabei, z. B. Firewall, Virenscanner oder Zertifikat. Bisher stand dort nur „URLError“.
+**🔧 Verbindung repariert**
+- Auf manchen PCs scheiterten Update-Prüfung und Rangliste mit „certificate verify failed“. Der Tracker bringt jetzt eine eigene Zertifikatsliste mit und nutzt sie zusätzlich zu der von Windows.
 
+**8.3:** Bei Verbindungsfehlern steht der genaue Grund dabei.
 **8.2:** Verbindungsfehler nach einem Auto-Update behoben.
 **8.1:** Ladungsanzeige an Items, Animationen für Kopien und Tränke im Kampf, Monster mit Stärken und Schwächen je Schadensart.
 **8.0:** Alle Türme im Kampf sichtbar, Gift und Co. bleiben beim Spielerwechsel, Verschmelzen aus dem geteilten Inventar.

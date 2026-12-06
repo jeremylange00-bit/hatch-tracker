@@ -33,7 +33,25 @@ def _zertifikate_reparieren():
         os.environ["SSL_CERT_FILE"] = eigen
 _zertifikate_reparieren()
 
-VERSION = "8.3"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+
+# 8.4: Manchen Windows-PCs fehlen Stammzertifikate im Windows-Speicher (Browser laden sie bei Bedarf nach, Python nicht)
+# -> "unable to get issuer certificate". Darum: Windows-Zertifikate UND die mitgelieferte certifi-Liste zusammen verwenden.
+import ssl
+
+
+def _https_kontext(*args, **kwargs):
+    kontext = ssl.create_default_context(*args, **kwargs)   # Windows-Speicher (inkl. Virenscanner-Zertifikate)
+    try:
+        import certifi
+        kontext.load_verify_locations(certifi.where())
+    except Exception:
+        pass
+    return kontext
+
+
+ssl._create_default_https_context = _https_kontext
+
+VERSION = "8.4"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.

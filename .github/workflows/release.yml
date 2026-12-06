@@ -47,8 +47,8 @@ jobs:
         if: steps.da.outputs.schon == '0'
         shell: cmd
         run: |
-          python -m pip install --upgrade pywebview plyer pyinstaller
-          python -m PyInstaller --noconfirm --onefile --windowed --name HatchTracker --icon icon.ico --add-data "icon.ico;." --hidden-import plyer.platforms.win.notification app.py
+          python -m pip install --upgrade pywebview plyer pyinstaller certifi
+          python -m PyInstaller --noconfirm --onefile --windowed --name HatchTracker --icon icon.ico --add-data "icon.ico;." --hidden-import plyer.platforms.win.notification --hidden-import certifi app.py
 
       - name: Release veröffentlichen
         if: steps.da.outputs.schon == '0'
