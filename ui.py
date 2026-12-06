@@ -1629,6 +1629,15 @@ HTML = r"""<!DOCTYPE html>
   .pk-fenster.pk-zaubert .pk-item { animation: pkzaubert .9s ease-out; } @keyframes pkzaubert { 20% { filter: brightness(1.8) drop-shadow(0 0 16px #c58cff); transform: scale(1.12) rotate(-4deg); } 100% { filter: none; transform: none; } }
   .pk-fenster.pk-kopiert .pk-item { animation: pkkopiert .9s ease-out; } @keyframes pkkopiert { 15% { filter: brightness(2.2) drop-shadow(0 0 18px #e3c2ff); transform: scale(1.1); } 100% { filter: none; transform: none; } }
   .pk-fenster.pk-braut .pk-item { animation: pkbraut .8s ease-out; } @keyframes pkbraut { 20% { filter: brightness(1.7) drop-shadow(0 0 14px #7dffb5); transform: scale(1.12) translateY(-4px); } 100% { filter: none; transform: none; } }
+  .pk-invitem.pk-sel .pk-item { box-shadow: 0 0 0 3px #7dffb5, 0 0 18px rgba(125,255,181,.8) !important; }
+  .pk-invitem.pk-sel { z-index: 998 !important; }
+  .pk-trankziel > .pk-item { box-shadow: 0 0 0 2px #7dffb5, 0 0 16px rgba(125,255,181,.65); }
+  .pk-trankziel > .pk-item::after { content: "🧪"; position: absolute; right: -6px; bottom: -6px; font-size: 16px; z-index: 7; filter: drop-shadow(0 0 4px #7dffb5); }
+  .pk-rahmen { position: fixed; z-index: 9650; pointer-events: none; border: 2px dashed #7dffb5; background: rgba(125,255,181,.12); border-radius: 4px; }
+  body.pk-rahmt { user-select: none; } body.pk-rahmt .pk-invitem { transition: none; }
+  .pk-geist-zahl { position: absolute; right: -8px; top: -8px; z-index: 9; padding: 2px 7px; border-radius: 10px; background: #1e8f4e; border: 2px solid #b9ffc9; color: #fff; font-size: 14px; font-weight: 900; font-style: normal; }
+  .pk-plopp.warn { color: #ffd6d6; background: rgba(60,18,18,.85); border-color: #ff7a7a; font-size: 15px; }
+  #pk-lager { touch-action: none; }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -2240,7 +2249,7 @@ HTML = r"""<!DOCTYPE html>
             </div>
             <div class="pk-shop-unten">
               <div class="pk-geldbox" id="pk-geldbox"></div>
-              <div class="pk-inventar"><div class="pk-inv-kopf"><b>Inventar</b><small id="pk-inv-zahl"></small><span class="pk-inv-tipp">Rechtsklick = in den Turm / zurück · Ziehen: Laden = verkaufen · Item = Trank benutzen · Mitspieler = schicken</span><button class="knopf grau klein" id="pk-verkaufen" disabled style="display:none">💰 Verkaufen</button><button class="knopf klein" id="pk-sortieren">⇅ Sortieren</button></div>
+              <div class="pk-inventar"><div class="pk-inv-kopf"><b>Inventar</b><small id="pk-inv-zahl"></small><span class="pk-inv-tipp">Rechtsklick = in den Turm / zurück · Trank: einmal auf ein Item ziehen, danach Rechtsklick · Rahmen ziehen = mehrere Tränke · Ziehen: Laden = verkaufen · Mitspieler = schicken</span><button class="knopf grau klein" id="pk-verkaufen" disabled style="display:none">💰 Verkaufen</button><button class="knopf klein" id="pk-sortieren">⇅ Sortieren</button></div>
                 <div class="pk-inv-flaeche" id="pk-lager" data-drop="l"><div class="pk-inv-inhalt" id="pk-lager-inhalt"></div></div></div>
             </div>
           </div>
@@ -5314,7 +5323,7 @@ const PK_MOD_ARTEN = {d: ["d", "⚔️", "Trefferschaden", "Treffer"], gift: ["g
 function pkMonsterMods(x, r, boss) {   // 8.1: jedes Monster ist anfällig für eine Schadensart und widerstandsfähig gegen eine (Boss: zwei)
   const z = zufall(x.seed + "|mod|" + r), l = Object.keys(PK_MOD_ARTEN); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   const st = () => [.2, .25, .3, .4][Math.floor(z() * 4)], mod = {}; mod[l[0]] = st(); mod[l[1]] = -st(); if (boss) mod[l[2]] = -st(); return mod; }
-function pkMonster(x, r, n) { const m = pkMonster0(x, r, n); if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); return m; }
+function pkMonster(x, r, n) { const m = pkMonster0(x, r, n); if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; return m; }   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n) {
   const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
   if (r % 5 === 0) { const [icon, name, el] = PK_BOSSE[(r / 5 - 1) % PK_BOSSE.length];
@@ -5522,9 +5531,13 @@ function pkShopAktion(p, d) {
       if (p.idPre) pkVerschmelzen(p); }   // 7.10: geteiltes Inventar – beim Einsetzen in den Turm verschmelzen
     else if (nach === "l") { if (f.wo === "t") { p.turm[f.i] = null; pkInsLager(p, f.it, d.x, d.y); }
       else { const q = p.lager.splice(f.i, 1)[0]; q.x = Math.max(0, Math.round(+d.x || 0)); q.y = Math.max(0, Math.round(+d.y || 0)); p.lager.push(q); } } }
-  else if (d.a === "trank") { const f = pkFinde(p, d.von); if (!f || !pkIstTrank(f.it.k)) return; const T = PK_TRAENKE[f.it.k];
-    let ziel = null; if (T.ziel) { const g = pkFinde(p, d.auf); if (!g || pkIstTrank(g.it.k)) return; if (T.e.stern && (g.it.st || 1) !== 1) return; if (T.e.stern2 && (g.it.st || 1) !== 3) return; ziel = g.it; }
-    pkEntfernen(p, f); pkTrankWirken(p, T, ziel); if (T.e.kopie || T.e.stern || T.e.stern2 || T.e.morph) pkVerschmelzen(p); }
+  else if (d.a === "trank") { const auf = d.auf, zielId = auf && (pkFinde(p, auf) || {}).it ? pkFinde(p, auf).it.id : null;
+    (Array.isArray(d.von) ? d.von.slice(0, 400) : [d.von]).forEach(von => {   // 8.6: mehrere Tränke auf einmal (Mehrfachauswahl / Rechtsklick)
+      const f = pkFinde(p, von); if (!f || !pkIstTrank(f.it.k)) return; const T = PK_TRAENKE[f.it.k];
+      let ziel = null; if (T.ziel) { let g = pkFinde(p, auf);
+        if ((!g || g.it.id !== zielId) && zielId) { const i = p.turm.findIndex(q => q && q.id === zielId); g = i >= 0 ? pkFinde(p, "t" + i) : pkFinde(p, "l:" + zielId); }   // Ziel nach Verschmelzen wiederfinden
+        if (!g || pkIstTrank(g.it.k)) return; if (T.e.stern && (g.it.st || 1) !== 1) return; if (T.e.stern2 && (g.it.st || 1) !== 3) return; ziel = g.it; }
+      pkEntfernen(p, f); pkTrankWirken(p, T, ziel); if (T.e.kopie || T.e.stern || T.e.stern2 || T.e.morph) pkVerschmelzen(p); }); }
   else if (d.a === "beg") { const B = p._beg, o = B && B.o[+d.w]; if (!o || p.beg[p._r]) return;
     let it = null; if (o.ziel) { const g = pkFinde(p, d.auf); if (!g || pkIstTrank(g.it.k) || (typeof o.ziel === "function" && !o.ziel(g.it))) return; it = g.it; }
     p.beg[p._r] = +d.w + 1; o.f(p, it, pkZ(p)); pkVerschmelzen(p); }
@@ -5554,7 +5567,7 @@ function pkKampf(spieler, m, seed) {
   const lg = e => { if (BILD[e.a] && ++proSchritt > LOG_MAX) { gesammelt = true; return; } log.push(e); };   // sehr starke Builds: Anzeige bündeln, Rechnung bleibt exakt
   const bmax = () => arbeit > 500000 ? 25 : arbeit > 200000 ? 150 : arbeit > 60000 ? 1000 : 5000;
   const M = {hp: m.hp, schild: m.schild || 0, gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, stun: 0, verw: 0, brandAcc: 0, ...(m.deb || {})};
-  const MF = k => 1 + ((m.mod && m.mod[k]) || 0);   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
+  const MF = k => 1 + ((m.mod && m.mod[k]) || 0), KM = m.uk ? 1e9 : 1;   // 8.6: KM = Krit-Obergrenze (neue Räume: keine)   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
   const T = spieler.map((p, pi) => {
     const alle = p.turm.map((it, s) => { if (!it || !PK_ITEMS[it.k]) return null; const D = PK_ITEMS[it.k], st = it.st || 1, f = PK_STERN[st - 1], pp = it.p || {}, sl = p.slots && p.slots[s];
       const o = {s, k: it.k, D, st, f, pp, bon: {}, neu: {}, n: 0, lad: 0, kz: {}, el: pkElemente(it), gs: 0};
@@ -5569,7 +5582,7 @@ function pkKampf(spieler, m, seed) {
   const cdVon = o => Math.max(.2, (o.D.cd - (o.pp.cd || 0) - (o.bon.cd || 0)) / (1 + (o.bon.tempo || 0)));
   const hatD = o => (o.D.d || 0) + (o.pp.d || 0) + (o.bon.d || 0) > 0;
   const anzahl = (P, f, q) => {
-    if (f === "level") return P.p.level; if (f === "krit50") return Math.floor(Math.min(1, wert(q, "krit")) / .5); if (f === "debuffs") return Object.keys(PK_DEBUFF).filter(k => wert(q, k) > 0).length;
+    if (f === "level") return P.p.level; if (f === "krit50") return Math.floor(Math.min(KM, wert(q, "krit")) / .5); if (f === "debuffs") return Object.keys(PK_DEBUFF).filter(k => wert(q, k) > 0).length;
     if (f.startsWith("unikat:")) return new Set(P.items.filter(o => o.D.typ === f.slice(7)).map(o => o.k)).size;
     if (f.startsWith("nbrar:")) return pkNachbarn(q.s).filter(i => P.alle[i] && P.alle[i].D.r === f.slice(6)).length;
     return P.items.filter(o => pkFilter(f, o, q)).length; };
@@ -5623,7 +5636,7 @@ function pkKampf(spieler, m, seed) {
       else if (e === "giftJetzt") { for (let i = 0; i < v && M.gift > 0; i++) { const d = Math.round(M.gift * MF("gift")); M.hp -= d; P.dmg += d; lg({t, a: "dot", art: "gift", d, mh: M.hp}); ereignis(P, "giftTick", 1, null, tiefe); } }
       else if (e === "schockJetzt") { for (let i = 0; i < v && M.schock > 0; i++) schockTick(P, tiefe); }
       else if (e === "schaden") treffe(P, q, v, {});
-      else if (e === "schadenAusKrit") treffe(P, q, v * Math.min(1, wert(q, "krit")) * 100 * .45, {});
+      else if (e === "schadenAusKrit") treffe(P, q, v * Math.min(KM, wert(q, "krit")) * 100 * .45, {});
       else if (e === "ruestung") { const weg = Math.round(M.schild * Math.min(1, v / 100)); if (weg) { M.schild -= weg; lg({t, a: "status", p: P.pi, s: q.s, art: "schildbruch", n: weg, ges: M.schild, ms: M.schild}); } }
       else if (e === "startNochmal") { for (let i = 0; i < v && budget <= bmax(); i++) startEffekte(P, tiefe + 1); }
       return;
@@ -5648,8 +5661,8 @@ function pkKampf(spieler, m, seed) {
       else if (e === "cdSetzen") { const c = cdVon(o); if (c > v) plus(o, "cd", (c - v) * (1 + (o.bon.tempo || 0))); }
       else if (e === "dGleichM") plus(o, "d", v * wert(o, "m"));
       else if (e === "schildGleichM") plus(o, "schild", v * wert(o, "m") * .4);
-      else if (e === "dAusKrit") { if (hatD(o)) plus(o, "d", v * Math.min(1, wert(o, "krit")) * 45); }
-      else if (e === "kritGeben") { const n = Math.min(1, wert(q, "krit")) * v; plus(o, "krit", n); if (q.st < 4) { const basis = (q.D.krit || 0) + .05 * (q.st - 1) + (q.pp.krit || 0) + (q.neu.krit || 0); q.neu.krit = (q.neu.krit || 0) - basis; q.bon.krit = (q.bon.krit || 0) - wert(q, "krit"); } }
+      else if (e === "dAusKrit") { if (hatD(o)) plus(o, "d", v * Math.min(KM, wert(o, "krit")) * 45); }
+      else if (e === "kritGeben") { const n = Math.min(KM, wert(q, "krit")) * v; plus(o, "krit", n); if (q.st < 4) { const basis = (q.D.krit || 0) + .05 * (q.st - 1) + (q.pp.krit || 0) + (q.neu.krit || 0); q.neu.krit = (q.neu.krit || 0) - basis; q.bon.krit = (q.bon.krit || 0) - wert(q, "krit"); } }
       else if (e === "typBuff") { if (PK_WAFFEN.includes(o.D.typ) || hatD(o)) plus(o, "d", v * .9); else if (o.D.typ === "schild" || o.D.schild) plus(o, "schild", v * .8); else plus(o, "heil", v * .8); }
       else plus(o, e, v);
       anz = anz || [];
@@ -5667,8 +5680,9 @@ function pkKampf(spieler, m, seed) {
     for (let w = 0; w < runden; w++) {
       o.n++; arbeit++; if (w && budget > bmax()) break;
       const d0 = wert(o, "d"), dbx = 1 + (o.bon.dbx || 0) + (o.pp.dbx || 0);
-      if (d0 > 0) { const krit = z() < wert(o, "krit"); let d = d0 * bf * pkElFaktor(o.el, m) * (krit ? P.kx : 1);
-        const extra = {krit, m: mal > 1 ? Math.round((w + 1) * bf) : 0, kette: kette ? 1 : 0}; const ls = o.D.ls || 0;
+      if (d0 > 0) { const kw = wert(o, "krit"), kr = z(), kn = m.uk ? Math.floor(kw) + (kr < kw % 1 ? 1 : 0) : (kr < kw ? 1 : 0), krit = kn > 0;   // über 100 %: jede volle 100 % = ein Krit-Bonus mehr
+        let d = d0 * bf * pkElFaktor(o.el, m) * (krit ? 1 + (P.kx - 1) * kn : 1);
+        const extra = {krit, kn: kn > 1 ? kn : 0, m: mal > 1 ? Math.round((w + 1) * bf) : 0, kette: kette ? 1 : 0}; const ls = o.D.ls || 0;
         treffe(P, o, d, extra);
         if (ls) { const h = Math.round(d * ls * (1 + (o.bon.lsx || 0))); P.hp = Math.min(P.max, P.hp + h); o.letzteHeilung = h; lg({t, a: "heil", p: P.pi, s: o.s, n: h, th: P.hp, ls: 1});
           if (P.lsHp) { const n = Math.round(h * P.lsHp); if (n) { P.max += n; P.hpNeu += n; } } ereignis(P, "ls", h, o, tiefe); ereignis(P, "heil", h, o, tiefe); }
@@ -6726,7 +6740,7 @@ function pkTipInhalt(t) {
         live = `<div class="tt-live">Im Kampf: ${n} Treffer · ${sum.toLocaleString("de-DE")} Schaden</div>`; } }
   }
   const W = pkKartenWerte(it, ef), pp = it.p || {}, cd = Math.max(.2, (D.cd - (pp.cd || 0)) / (1 + ((ef && ef.tempo) || 0)));
-  const kr = Math.min(1, (D.krit || 0) + .05 * (stufe - 1) + (pp.krit || 0) + ((ef && ef.krit) || 0));
+  const kr = ((D.krit || 0) + .05 * (stufe - 1) + (pp.krit || 0) + ((ef && ef.krit) || 0));
   const chips = [...W.neben.map(x => `<span style="--nc:${x.c}" title="${x.n}">${pkUi(x.k, x.i)} ${pkZahlKurz(x.v)}</span>`), W.m ? `<span style="--nc:#6fd3ff" title="Multicast: löst ${W.m + 1}× pro Auslösung aus">${pkUi("m", "🔁")} +${W.m}</span>` : "",
     kr > 0 && W.d > 0 ? `<span style="--nc:#ff9ad5" title="Krit">${pkUi("krit", "🎯")} ${Math.round(kr * 100)}%</span>` : "",
     D.ls ? `<span style="--nc:#e0304e" title="Lebensraub">${pkUi("ls", "🧛")} ${Math.round(D.ls * 100)}%</span>` : "", (D.lad || pp.lad) ? `<span style="--nc:#9be15d" title="Ladungen">${pkUi("lad", "🔋")} ${(D.lad || 0) + (pp.lad || 0)}</span>` : ""].filter(Boolean).join("");
@@ -6823,7 +6837,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 9});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 10});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -6957,7 +6971,7 @@ function pkShopZeigen(r, S, neu) {
     if (pkTeil(el, it ? pkItemKarte(it, "", pkPfeile(V.turm, i), pkEffekt(V.turm, i, V.slots)) : "") && it && it.neu && !fremd) pkKlasse(el, "verschmolzen", 900);
     if (it) { el.dataset.tip = `${it.k}|${it.st || 1}|t:${V.uid}|${i}`; if (fremd) delete el.dataset.drag; else el.dataset.drag = "t" + i; } else { delete el.dataset.tip; delete el.dataset.drag; }
     if (fremd) delete el.dataset.drop; else el.dataset.drop = "t" + i;
-    el.classList.toggle("voll", !!it); el.classList.toggle("gewaehlt", pkGewaehlt === "t" + i); el.classList.toggle("bekommt", pkEffekt(V.turm, i, V.slots).von.length > 0);
+    el.classList.toggle("voll", !!it); el.classList.toggle("gewaehlt", pkGewaehlt === "t" + i); el.classList.toggle("pk-trankziel", !fremd && !!it && !!pkTrankZielId && it.id === pkTrankZielId); el.classList.toggle("bekommt", pkEffekt(V.turm, i, V.slots).von.length > 0);
     const sl = V.slots[i]; el.dataset.platz = sl ? PK_PLATZ[sl][0] : ""; el.title = sl ? "Verstärkter Platz: " + PK_PLATZ[sl][1] : ""; });
   // Inventar: freie Positionen, überlappend, unendlich groß
   const inh = $("pk-lager-inhalt"), da = new Set();
@@ -6965,7 +6979,8 @@ function pkShopZeigen(r, S, neu) {
     let el = pkInvEls.get(it.id); if (!el || !inh.contains(el)) { el = document.createElement("div"); el.className = "pk-invitem"; inh.appendChild(el); pkInvEls.set(it.id, el); el.onclick = () => pkKlick("l:" + el.dataset.id); }
     el.dataset.id = it.id; el.style.left = it.x + "px"; el.style.top = it.y + "px"; el.style.zIndex = z + 1;
     if (pkTeil(el, pkItemKarte(it)) && it.neu) pkKlasse(el, "verschmolzen", 900);
-    el.dataset.tip = `${it.k}|${it.st || 1}|l:${p.uid}|${it.id}`; el.dataset.drag = "l:" + it.id; el.dataset.drop = "l:" + it.id; el.classList.toggle("gewaehlt", pkGewaehlt === "l:" + it.id); });
+    el.dataset.tip = `${it.k}|${it.st || 1}|l:${p.uid}|${it.id}`; el.dataset.drag = "l:" + it.id; el.dataset.drop = "l:" + it.id; el.classList.toggle("gewaehlt", pkGewaehlt === "l:" + it.id); el.classList.toggle("pk-sel", pkAuswahl.has("l:" + it.id)); el.classList.toggle("pk-trankziel", !!pkTrankZielId && pkTrankZielId === it.id); });
+  pkAuswahl.forEach(r => { if (!da.has(r.slice(2))) pkAuswahl.delete(r); });
   pkInvEls.forEach((el, id) => { if (!da.has(id)) { el.remove(); pkInvEls.delete(id); } });
   inh.style.width = Math.max(0, ...p.lager.map(q => q.x + PK_INV_B + 40)) + "px"; inh.style.height = Math.max(0, ...p.lager.map(q => q.y + PK_INV_B + 10)) + "px";
   pkTeil($("pk-inv-zahl"), p.lager.length ? `${p.lager.length} Items` : "leer – zieh Items hierher");
@@ -7031,14 +7046,36 @@ function pkTrankPlopp(ziel, trankRef) {
       document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }); };
 }
 // ---- 7.9: Rechtsklick: Shop-Item kaufen + in den Turm, Inventar-Item in den Turm, Turm-Item zurück ins Inventar
-document.addEventListener("contextmenu", e => { const t = e.target.closest && e.target.closest("#pk-arena [data-drag]"); if (!t) return; e.preventDefault();
+let pkTrankZielId = null, pkAuswahl = new Set(), pkRkZeit = 0;   // 8.6: zuletzt mit einem Trank bedachtes Item · ausgewählte Tränke
+function pkRefVonId(p, id) { if (!id) return null; const i = p.turm.findIndex(q => q && q.id === id); if (i >= 0) return "t" + i; return p.lager.some(q => q.id === id) ? "l:" + id : null; }
+function pkAuswahlLeeren() { pkAuswahl.clear(); document.querySelectorAll(".pk-sel").forEach(x => x.classList.remove("pk-sel")); }
+function pkHinweis(el, text) { try { const b = el.getBoundingClientRect(), d = document.createElement("div"); d.className = "pk-plopp warn"; d.textContent = text;
+  d.style.left = (b.left + b.width / 2) + "px"; d.style.top = (b.top + b.height * .2) + "px"; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); } catch (e) {} }
+function pkTraenkeAnwenden(refs, auf) {   // mehrere Tränke auf ein Item (Tränke ohne Ziel wirken einfach)
+  const M = pkMich(); if (!M) return false; const p = M.p, g = auf && pkFinde(p, auf); if (!g || pkIstTrank(g.it.k)) return false;
+  const tr = refs.map(r => [r, pkFinde(p, r)]).filter(([, f]) => f && pkIstTrank(f.it.k)), mit = tr.filter(([, f]) => PK_TRAENKE[f.it.k].ziel).map(([r]) => r), ohne = tr.filter(([, f]) => !PK_TRAENKE[f.it.k].ziel).map(([r]) => r);
+  if (!mit.length && !ohne.length) return false;
+  pkTrankZielId = g.it.id; const r = pkRaeume().find(x => x.id === pkAnsicht), stapel = r && (r.v || 0) >= 10;
+  const nach = mit.length ? pkTrankPlopp(auf, mit[0]) : null; let pr;
+  if (mit.length) { if (stapel && mit.length > 1) pr = pkAktion({a: "trank", von: mit, auf}); else mit.forEach(v => { pr = pkAktion({a: "trank", von: v, auf}); }); }
+  ohne.forEach(v => { pr = pkAktion({a: "trank", von: v}); });
+  if (nach && pr) pr.then(() => setTimeout(nach, 60)); pkAuswahlLeeren(); setTimeout(pkJetzt, 0); return true;
+}
+document.addEventListener("pointerup", e => { if (e.button !== 2) return; const t = e.target.closest && e.target.closest("#pk-arena [data-drag]"); if (!t) return; pkRkZeit = Date.now(); pkRechtsklick(t); });   // WebView2: nicht allein auf "contextmenu" verlassen
+document.addEventListener("contextmenu", e => { if (!(e.target.closest && e.target.closest("#pk-arena"))) return; e.preventDefault(); const t = e.target.closest("#pk-arena [data-drag]"); if (!t || Date.now() - pkRkZeit < 400) return; pkRechtsklick(t); });
+function pkRechtsklick(t) {
   const M = pkMich(); if (!M) return; const ref = t.dataset.drag, p = M.p, frei = p.turm.indexOf(null);
+  if (ref.startsWith("l:")) { const f = pkFinde(p, ref); if (f && pkIstTrank(f.it.k)) {   // Trank: auf das zuletzt gewählte Item (ausgewählte Tränke alle zusammen)
+      const refs = pkAuswahl.has(ref) ? [...pkAuswahl] : [ref], T = PK_TRAENKE[f.it.k], auf = pkRefVonId(p, pkTrankZielId);
+      if (auf && pkTraenkeAnwenden(refs, auf)) return;
+      if (!T.ziel && refs.length === 1) { pkAktion({a: "trank", von: ref}); return; }
+      pkKlasse(t, "pk-nein", 500); pkHinweis(t, "Zieh einen Trank zuerst auf ein Item – danach reicht Rechtsklick"); return; } }
   if (ref[0] === "s") { const k = p.angebot[+ref.slice(1)]; if (!k) return; if (p.muenzen < pkKaufpreis(k)) { pkKlasse(t, "pk-nein", 500); return; }
     pkKlasse(t, "gekauft", 500); pkAktion({a: "kauf", i: +ref.slice(1)}); return; }
   if (ref.startsWith("l:")) { const f = pkFinde(p, ref); if (!f || pkIstTrank(f.it.k)) { pkKlasse(t, "pk-nein", 500); return; }
     if (frei < 0) { pkKlasse(t, "pk-nein", 500); return; } pkAktion({a: "zug", von: ref, nach: "t" + frei}); return; }
   if (/^t\d$/.test(ref) && p.turm[+ref.slice(1)]) pkAktion({a: "zug", von: ref, nach: "l"});
-});
+}
 function pkAktion(d) {   // nacheinander senden, damit die Reihenfolge stimmt
   const r = pkRaeume().find(x => x.id === pkAnsicht); if (!r || !r.spiel || r.spiel.phase !== "shop") return;
   const runde = r.spiel.runde;
@@ -7066,6 +7103,20 @@ function pkKaufKlick(i, w, nach) {
   pkMuenzflug($("pk-geldbox"), w); pkKlasse(w, "gekauft", 500);
   pkAktion({a: "kauf", i, ...(nach || {})});
 }
+// 8.6: Rahmen ziehen (Maustaste gedrückt auf freier Inventarfläche) wählt alle Tränke darin aus
+let pkRahmen = null;
+document.addEventListener("pointerdown", e => { if (e.button !== 0) return; const fl = e.target.closest && e.target.closest("#pk-lager"); if (!fl || e.target.closest("[data-drag]") || !pkMich()) return;
+  pkRahmen = {x0: e.clientX, y0: e.clientY, el: null, vorher: e.ctrlKey || e.shiftKey ? new Set(pkAuswahl) : new Set()}; });
+document.addEventListener("pointermove", e => { const R = pkRahmen; if (!R) return;
+  if (!R.el) { if (Math.hypot(e.clientX - R.x0, e.clientY - R.y0) < 6) return; R.el = document.createElement("div"); R.el.className = "pk-rahmen"; document.body.appendChild(R.el); document.body.classList.add("pk-rahmt"); }
+  const l = Math.min(R.x0, e.clientX), o = Math.min(R.y0, e.clientY), r = Math.max(R.x0, e.clientX), u = Math.max(R.y0, e.clientY);
+  Object.assign(R.el.style, {left: l + "px", top: o + "px", width: (r - l) + "px", height: (u - o) + "px"});
+  const M = pkMich(); if (!M) return; pkAuswahl = new Set(R.vorher);
+  document.querySelectorAll("#pk-lager .pk-invitem").forEach(el => { const b = el.getBoundingClientRect(), ref = el.dataset.drag, f = ref && pkFinde(M.p, ref);
+    const drin = b.right > l && b.left < r && b.bottom > o && b.top < u && f && pkIstTrank(f.it.k); if (drin) pkAuswahl.add(ref); el.classList.toggle("pk-sel", pkAuswahl.has(ref)); }); });
+document.addEventListener("pointerup", e => { const R = pkRahmen; if (!R) return; pkRahmen = null; document.body.classList.remove("pk-rahmt");
+  if (R.el) { R.el.remove(); pkKlickSperre = true; setTimeout(() => pkKlickSperre = false, 60); } else pkAuswahlLeeren(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && pkAuswahl.size) pkAuswahlLeeren(); });
 // Ziehen & Ablegen (Shop -> Turm/Inventar = kaufen, Turm <-> Inventar = verschieben, eigenes Item -> Laden = verkaufen)
 let pkDrag = null;
 document.addEventListener("pointerdown", e => {
@@ -7078,6 +7129,7 @@ document.addEventListener("pointermove", e => {
     d.an = true; const it = d.q.querySelector(".pk-item"), b = (it || d.q).getBoundingClientRect();
     d.dx = e.clientX - b.left; d.dy = e.clientY - b.top;
     d.geist = (it || d.q).cloneNode(true); d.geist.className += " pk-geist"; d.geist.style.cssText = `position:fixed;left:0;top:0;width:${b.width}px;height:${b.height}px;margin:0;inset:auto;z-index:9700;pointer-events:none`;
+    if (pkAuswahl.size > 1 && pkAuswahl.has(d.quelle)) { const z = document.createElement("b"); z.className = "pk-geist-zahl"; z.textContent = "×" + pkAuswahl.size; d.geist.appendChild(z); } else if (!pkAuswahl.has(d.quelle)) pkAuswahlLeeren();
     document.body.appendChild(d.geist); d.q.classList.add("zieht"); document.body.classList.add(d.quelle[0] === "s" ? "pk-zieht-kauf" : "pk-zieht-eigen");
     if (pkTipEl) pkTipEl.style.display = "none"; pkTipZiel = null; }
   d.geist.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px) rotate(-4deg) scale(1.06)`;
@@ -7099,7 +7151,8 @@ document.addEventListener("pointerup", e => {
   if (z === "laden") { const M = pkMich(); const f = M && pkFinde(M.p, d.quelle); if (f) { pkMuenzflug(d.q, $("pk-geldbox")); pkAktion({a: "verkauf", w: d.quelle}); } return; }
   { const M = pkMich(), f = M && pkFinde(M.p, d.quelle);   // Trank auf ein Item gezogen
     if (f && pkIstTrank(f.it.k)) { const T = PK_TRAENKE[f.it.k], aufItem = z.startsWith("l:") ? z : /^t\d$/.test(z) && M.p.turm[+z.slice(1)] ? z : null;
-      if (aufItem && T.ziel) { const nach = pkTrankPlopp(aufItem, d.quelle); const pr = pkAktion({a: "trank", von: d.quelle, auf: aufItem}); if (nach && pr) pr.then(() => setTimeout(nach, 60)); return; } if (!T.ziel && (z[0] === "t" || z === "turm")) { pkAktion({a: "trank", von: d.quelle}); return; } if (T.ziel && z[0] !== "l") return; } }
+      const refs = pkAuswahl.size > 1 && pkAuswahl.has(d.quelle) ? [...pkAuswahl] : [d.quelle];
+      if (aufItem && (T.ziel || refs.length > 1)) { if (!pkTraenkeAnwenden(refs, aufItem)) pkKlasse(d.q, "pk-nein", 500); return; } if (!T.ziel && (z[0] === "t" || z === "turm")) { pkAktion({a: "trank", von: d.quelle}); return; } if (T.ziel && z[0] !== "l") return; } }
   if (z.startsWith("senden:")) { const M = pkMich(); if (M && pkFinde(M.p, d.quelle)) { pkKlasse(drop, "gekauft", 500); pkAktion({a: "senden", von: d.quelle, an: z.slice(7)}); } return; }
   if (z.startsWith("l:")) { const fl = $("pk-lager"), b = fl.getBoundingClientRect(), zf = fl.offsetWidth ? b.width / fl.offsetWidth : 1;
     pos.x = Math.max(0, Math.round((e.clientX - d.dx - b.left) / zf + fl.scrollLeft)); pos.y = Math.max(0, Math.round((e.clientY - d.dy - b.top) / zf + fl.scrollTop)); }
@@ -7317,7 +7370,7 @@ function pkEintragAbspielen(e, S) {
       const [hell, dunkel] = PK_FX_FARBE[e.el] || PK_FX_FARBE.neutral; pkFunken(ziel[0], ziel[1], hell, e.krit ? 18 : 8, e.krit ? 1.6 : 1); pkFunken(ziel[0], ziel[1], dunkel, 4, .8);
       pkKlasse(mon, "treffer", 160);
       const f = pkElFaktor(e.el, S.monster);
-      pkZahl(ziel[0], ziel[1] - 20, (e.krit ? "💥" : "") + (e.kette ? "⛓" : "") + e.d, (e.krit ? "krit " : "") + (f > 1 ? "effektiv" : f < 1 ? "schwach" : ""));
+      pkZahl(ziel[0], ziel[1] - 20, (e.krit ? "💥" + (e.kn > 1 ? "×" + e.kn : "") : "") + (e.kette ? "⛓" : "") + e.d, (e.krit ? "krit " : "") + (f > 1 ? "effektiv" : f < 1 ? "schwach" : ""));
       if (e.heal) { const t = $("pk-turm-" + e.p); if (t) { const [tx, ty] = pkPos(t.querySelector(".pk-thp")); pkZahl(tx, ty - 26, "🩸+" + e.heal, "heil"); } }
     };
     setTimeout(() => { if (e.el === "sturm") { pkBlitz(fx, fy, ziel[0], ziel[1]); setTimeout(treffer, 60); } else pkKugel(fx, fy, ziel[0], ziel[1], e.el, treffer); }, (e.m ? (e.m - 1) * 90 : 0));

@@ -1,9 +1,16 @@
-## 🆕 Was ist neu in 8.5
+## 🆕 Was ist neu in 8.6
 
-**🔧 Auto-Update repariert**
-- In 8.3 und 8.4 schloss sich der Tracker beim Klick auf „Update“, ohne die neue Version zu starten. Das passiert nicht mehr.
-- Das Update schreibt jetzt ein Protokoll (`hatchtracker_update.log` im Temp-Ordner), falls doch einmal etwas schiefgeht.
+**🧪 Tränke schneller benutzen**
+- Zieh einen Trank einmal auf ein Item. Danach reicht ein Rechtsklick auf weitere Tränke, und sie landen auf demselben Item. Das Item ist grün markiert.
+- Mehrfachauswahl: Halte die Maustaste auf einer freien Stelle im Inventar gedrückt und zieh einen Rahmen. Alle Tränke darin sind ausgewählt.
+- Die Auswahl ziehst du auf ein Item, oder du klickst sie mit Rechtsklick an. Dann werden alle auf einmal benutzt. Strg/Shift beim Rahmen ergänzt die Auswahl, Esc hebt sie auf.
+- Rechtsklick funktioniert jetzt zuverlässiger.
 
+**🎯 Krit ohne Grenze**
+- Krit-Chance stapelt jetzt unendlich (in neuen Räumen). Je volle 100 % gibt es einen zusätzlichen Krit-Bonus, z. B. „💥×2“.
+- Kriegshorn & Co. rechnen auch mit Krit über 100 % weiter.
+
+**8.5:** Auto-Update repariert.
 **8.4:** Verbindung repariert („certificate verify failed“), eigene Zertifikatsliste.
 **8.3:** Bei Verbindungsfehlern steht der genaue Grund dabei.
 **8.2:** Verbindungsfehler nach einem Auto-Update behoben.
