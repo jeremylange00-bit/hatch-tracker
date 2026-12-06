@@ -5805,6 +5805,7 @@ function pkKampf(spieler, m, seed) {
     if (m.boss) { aoeTimer -= PK_DT; if (aoeTimer <= 0 && lebt()) { aoeTimer += 8000; const tr = []; T.forEach((P, pi) => { if (P.lebt) tr.push({p: pi, ...triff(pi, .6)}); }); lg({t, a: "flaeche", tr, mh: M.hp}); } }
     if (!lebt()) break;
   }
+  log.push({t, a: "sammel", mh: M.hp, ms: M.schild, th: T[0].hp, sch: T[0].schild, gold: Math.round(T[0].gold * 10) / 10, thA: T.map(P => P.hp), schA: T.map(P => P.schild), goldA: T.map(P => Math.round(P.gold * 10) / 10)});   // 9.1: Endstand
   const erg = {log, dauer: t, sieg: M.hp <= 0, mhp: M.hp, msch: M.schild, mdeb: {gift: M.gift, brand: M.brand, frost: M.frost, blut: M.blut, schock: M.schock, verw: M.verw}, max: T.map(P => P.max), schaden: T.map(P => P.dmg),
     dauerhaft: T.map(P => ({items: P.alle.map(o => o && Object.keys(o.neu).length ? o.neu : null), hp: P.hpNeu, schock: P.schockNeu, gold: P.gold, einkommen: P.einkommen, frei: P.frei, traenke: P.traenke, neu: P.neuItems, platz: P.platz}))};
   pkKampfCache.set(schluessel, erg); if (pkKampfCache.size > 300) pkKampfCache.delete(pkKampfCache.keys().next().value);
@@ -6886,7 +6887,8 @@ function zeichnePK() {
   const g = radGuthaben(); $("pk-guthaben").textContent = g == null ? "–" : g.toLocaleString("de-DE");
   try { pywebview.api.battle_ping(); } catch (e) {}
   const ich = pkIch(), raeume = pkRaeume();
-  if (!pkAnsicht) { const mein = raeume.find(r => r.status === "laeuft" && r.spieler.includes(ich) && !pkVerlassen.has(r.id)); if (mein) pkAnsicht = mein.id; }
+  if (!pkAnsicht) { const j = jetztS(), aktiv = r => (r.t0 && j - r.t0 < 5 * 60e3) || (r.ev || []).some(e => e.uid === ich && j - e.t < 5 * 60e3);   // 9.1: alte Räume nicht mehr automatisch öffnen
+    const mein = raeume.find(r => r.status === "laeuft" && r.spieler.includes(ich) && !pkVerlassen.has(r.id) && aktiv(r)); if (mein) pkAnsicht = mein.id; }
   const r = pkAnsicht && raeume.find(x => x.id === pkAnsicht);
   if (r && (r.status === "laeuft" || r.status === "ende")) { $("pk-lobby").style.display = "none"; $("pk-arena").style.display = ""; pkVollbild(true); pkArena(r); pkSchleifeStart(); return; }
   pkAnsicht = null; pkVollbild(false); $("pk-lobby").style.display = ""; $("pk-arena").style.display = "none";
@@ -7333,6 +7335,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     if (e.a === "sammel" && e.thA) { e.thA.forEach((v, k) => { hp[k] = v; }); (e.schA || []).forEach((v, k) => { sch[k] = v; }); }
     else { if (e.th !== undefined) hp[pi] = e.th; if (e.sch !== undefined) sch[pi] = e.sch; }
     if (e.a === "flaeche") e.tr.forEach(q => { hp[q.p] = q.th; sch[q.p] = q.sch; if (q.fall) fall[q.p] = true; }); if (e.fall) fall[pi] = true; }
+  if (t >= sim.dauer && sim.mhp !== undefined) { mh = sim.mhp; msch = sim.msch || 0; }   // 9.1: am Kampfende immer den echten Stand zeigen
   Object.assign(c, {t, i: li, mh, msch, gift, brand, frost, blut, schock, hp, sch, fall, gold});
   const a = Math.max(0, mh) / m.hp;
   pkTeil($("pk-mname"), `${m.boss ? "👑 " : ""}${esc(m.name)}${m.team > 1 ? ` <small class="pk-mteam">gegen ${m.team} Türme</small>` : ""}`);
@@ -7456,6 +7459,12 @@ function pkFxMalen() {
       c.globalAlpha = 1 - a; c.fillStyle = g; c.beginPath(); c.arc(t.x, t.y, t.r * (1 + a), 0, 7); c.fill(); }
     else if (t.form === "blatt") { t.drehung += .15; c.save(); c.translate(t.x, t.y); c.rotate(t.drehung); c.fillStyle = t.farbe; c.beginPath(); c.ellipse(0, 0, t.r * 1.6, t.r * .7, 0, 0, 7); c.fill(); c.restore(); }
     else if (t.form === "blase") { c.strokeStyle = t.farbe; c.lineWidth = 1; c.beginPath(); c.arc(t.x, t.y, t.r, 0, 7); c.stroke(); }
+    else if (t.form === "tropfen") { if (t.boden && t.y > t.boden) { t.y = t.boden; t.vy = 0; t.vx *= .5; t.g = 0; t.flach = 1; }
+      c.save(); c.translate(t.x, t.y); c.fillStyle = t.farbe; c.globalAlpha = Math.max(0, 1 - a * a);
+      if (t.flach) { c.beginPath(); c.ellipse(0, 0, t.r * 1.6, t.r * .45, 0, 0, 7); c.fill(); }
+      else { c.rotate(Math.atan2(t.vy, t.vx)); const l = t.r * (1 + Math.min(2.5, Math.hypot(t.vx, t.vy) * .25)); c.beginPath(); c.ellipse(0, 0, l, t.r * .75, 0, 0, 7); c.fill(); }
+      c.restore(); }
+    else if (t.form === "fleck") { c.save(); c.globalAlpha = .75 * (1 - a * a); c.fillStyle = t.farbe; c.beginPath(); c.ellipse(t.x, t.y, t.r * Math.min(1, a * 6 + .3) * 1.8, t.r * .4, 0, 0, 7); c.fill(); c.restore(); }
     else if (t.form === "schnitt") { c.save(); c.translate(t.x, t.y); c.rotate(t.winkel || 0); const sw = Math.PI * (.35 + a * .9), r = t.r * (1 + a * .25);
       c.lineCap = "round"; c.shadowColor = t.rand || t.farbe; c.shadowBlur = 18; c.strokeStyle = t.rand || t.farbe; c.lineWidth = (t.breite || 10) * (1 - a) + 2; c.beginPath(); c.arc(0, 0, r, -sw, sw * .2); c.stroke();
       c.strokeStyle = "#fff"; c.lineWidth = Math.max(1, (t.breite || 10) * .35 * (1 - a)); c.beginPath(); c.arc(0, 0, r, -sw, sw * .2); c.stroke(); c.restore(); }
@@ -7756,13 +7765,16 @@ function pkEintragAbspielen(e, S) {
 function pkMonsterStirbt(m, mx, my, mw) {   // 9.0: x.x-Augen, Kopf platzt, dann sackt das Monster zusammen
   const box = $("pk-monster"), ic = $("pk-m-icon"); ic.innerHTML = pkMonsterSVG(m, true); box.classList.add("stirbt"); pkWackeln(m.boss ? 14 : 8);
   const svg = ic.querySelector("svg"), kb = svg && svg.querySelector(".mw-kopf"), [kx, ky] = kb ? pkPos(kb) : [mx, my - mw * .3], farbe = (PK_EL[m.el] || PK_EL.neutral).farbe;
-  const platzen = (x, y, staerke) => { pkPartikel({x, y, r: mw * .55 * staerke, leben: 420, farbe: "rgba(255,245,220,.95)", form: "blitz"}); pkPartikel({x, y, r: mw * .5 * staerke, leben: 600, farbe, form: "ring", breite: 10, wachs: 2});
-    for (let i = 0; i < 14 * staerke; i++) { const a = Math.random() * 7, v = 3 + Math.random() * 6 * staerke; pkPartikel({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, g: .35, reib: .97, r: 4 + Math.random() * 6, leben: 900 + Math.random() * 400, farbe: Math.random() < .5 ? farbe : pkHell(farbe, -.35), form: "brocken", drehung: a}); }
-    pkFunken(x, y, "#fff3c4", 24 * staerke, 2.2 * staerke); };
+  const sp = PK_MON_SPEZ[m.name] || {}, blut = sp.k === "geist" || sp.kt === "schaedel" ? ["#9ff7d8", "#3fb58e"] : ["#d1102a", "#6e0010"];   // 9.1: Blut statt Konfetti (Geister/Skelette: Ektoplasma)
+  const sv = svg ? pkPos(svg) : null, boden = sv ? sv[1] + sv[3] * .42 : my + mw * .9;
+  const platzen = (x, y, staerke) => { pkPartikel({x, y, r: mw * .45 * staerke, leben: 380, farbe: "rgba(200,0,20,.85)", form: "blitz"}); pkPartikel({x, y, r: mw * .5 * staerke, leben: 520, farbe: blut[1], form: "ring", breite: 12, wachs: 1.6});
+    for (let i = 0; i < 46 * staerke; i++) { const a = -Math.PI / 2 + (Math.random() - .5) * 3.4, v = 2 + Math.random() * 8 * staerke; pkPartikel({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, g: .38, reib: .985, r: 3 + Math.random() * 6, leben: 1300 + Math.random() * 700, farbe: Math.random() < .6 ? blut[0] : blut[1], form: "tropfen", boden}); }
+    for (let i = 0; i < 6 * staerke; i++) { const a = Math.random() * 7, v = 3 + Math.random() * 4; pkPartikel({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 4, g: .4, reib: .97, r: 4 + Math.random() * 4, leben: 1000, farbe: pkHell(farbe, -.2), form: "brocken", drehung: a}); }
+    for (let i = 0; i < 5 * staerke; i++) pkPartikel({x: x + (Math.random() - .5) * mw * 1.2, y: boden + Math.random() * 8, r: 8 + Math.random() * 14, leben: 2600, t0: performance.now() + 250 + Math.random() * 300, farbe: blut[1], form: "fleck"}); };
   setTimeout(() => { if (kb) kb.classList.add("platzt"); platzen(kx, ky, m.boss ? 1.4 : 1); pkWackeln(m.boss ? 26 : 16);
     pkPartikel({x: kx, y: ky, vy: -1.6, r: 38, leben: 1400, farbe: "#fff", form: "text", text: "💀"}); }, m.boss ? 650 : 480);
   if (m.boss) { setTimeout(() => platzen(mx - mw * .25, my + mw * .1, 1.1), 900); setTimeout(() => { platzen(mx + mw * .25, my, 1.2); pkWackeln(30); }, 1150); }
-  setTimeout(() => { box.classList.add("tot"); pkFunken(mx, my, "#ffd36b", 50, 2.4, 1.3); pkFunken(mx, my, farbe, 30, 1.8); }, m.boss ? 1400 : 900);
+  setTimeout(() => { box.classList.add("tot"); }, m.boss ? 1400 : 900);
 }
 function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen das Monster)
   const jetzt = jetztS(), key = r.id + "|" + S.runde + "|" + S.nr, t = pkSimT(S.seg, S.kampfStart, jetzt);
@@ -7788,7 +7800,7 @@ function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen 
         for (let j = 0; j < 8; j++) pkPartikel({x: mx, y: my, vx: (tx - mx) / 38 + (Math.random() - .5) * 3, vy: (ty - my) / 38 - 4 + Math.random() * 2, g: .2, r: 20, leben: 1000, t0: performance.now() + j * 40, farbe: "#ffd36b", form: "text", text: "🪙"}); });
       const tk = S.monster.boss ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, S.runde / 5 - 1)] : 0;
       pkBanner(S.monster.boss ? "👑 BOSS BESIEGT!" : "💥 BESIEGT!", `${S.team || S.staffel ? "Team" : esc(pkName(S.uid))}${tk ? ` · +${tk} 🎟️` : ""}`, S.monster.boss ? "boss" : "sieg");
-      if (S.monster.boss) try { radKonfetti($("pk-monster"), 200); } catch (e) {}
+
     } else if (S.weiter) { pkBanner(`💔 ${esc(pkName(S.uid))} fällt`, "Der Nächste macht weiter!", "rot"); pkKlasse($("pk-monster"), "wut", 900); }
     else { const h = S.runde < 5 ? 1 : S.runde < 10 ? 2 : 3; pkBanner("💔 NIEDERLAGE", `${S.team || S.staffel ? "Alle" : esc(pkName(S.uid))} · −${h} ❤️`, "rot"); pkKlasse($("pk-monster"), "wut", 900); }
   }

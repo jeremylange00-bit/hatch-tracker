@@ -1,21 +1,14 @@
-## 🆕 Was ist neu in 9.0
+## 🆕 Was ist neu in 9.1
 
-**👹 Monster passen jetzt zum Namen**
-- Echsen, Raptor und Drachen haben lange Echsenköpfe mit Zahnreihe.
-- Blutgraf, Goblinhäuptling, Erzhexe und Feuerdämon haben Gesichter mit Frisur, Nase und spitzen Ohren.
-- Die Kristallkrabbe ist eine echte Krabbe mit Stielaugen und Schere. Ratte und Wolf haben lange Schnauzen.
-- Das Emoji hinter dem Monsternamen ist weg.
+**🔧 Repariert**
+- Bei sehr starken Builds blieb die Lebensleiste des Monsters manchmal stehen (z. B. 250 / 360), obwohl es schon tot war. Jetzt zeigt sie am Ende immer den echten Stand.
+- Nach einem Update oder Neustart springt Pet-Kampf nicht mehr automatisch in alte Räume. Automatisch geöffnet wird nur ein Raum, in dem du in den letzten 5 Minuten aktiv warst. Alte Räume kannst du weiter selbst anklicken.
 
-**👑 Krassere Bosse**
-- Alle Bosse haben glühende Augen, Narbe, Stachelkrone, Schulterpanzer und Rückenstacheln.
-- Sie sind von einer flackernden Aura umgeben (Feuer, Wasser, Seelen, Blitze, Blätter, Gift oder Leere) und tragen größere, leuchtende Waffen.
-- Knochenkoloss mit echtem Schädel, Leviathan als Seeschlange, Kraken der Leere mit 7 Tentakeln.
+**🩸 Todesanimation**
+- Wenn der Kopf platzt, spritzt jetzt Blut statt Konfetti. Die Tropfen fliegen, landen auf dem Boden und bilden Pfützen.
+- Geister und Skelette verspritzen grünes Ektoplasma.
 
-**💀 Todesanimation**
-- Besiegte Monster bekommen x.x-Augen und strecken die Zunge raus.
-- Dann platzt der Kopf mit Brocken, Blitz und aufsteigendem 💀, und das Monster sackt zusammen.
-- Bosse explodieren gleich dreimal.
-
+**9.0:** Monster passend zum Namen, krassere Bosse, Todesanimation.
 **8.9:** Animierte 2D-Monster mit Waffen, Bestätigung für Wandeltränke.
 **8.8:** Tempo sofort, Waffen-Animationen, Verkaufspreis beim Ziehen, teurere Rerolls, Kampfbeute-Anzeige, Fix für doppelte Tränke.
 **8.7:** 2× Tempo, Live-Schaden, Bereit zurücknehmen, Monster-Eigenschaften über dem Kopf, kurze Zahlen.
