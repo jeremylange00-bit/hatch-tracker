@@ -1699,6 +1699,30 @@ HTML = r"""<!DOCTYPE html>
   @keyframes mwplatzt { 0% { transform: scale(1); } 40% { transform: scale(1.35); filter: brightness(2.5); } 100% { transform: scale(1.8); opacity: 0; } }
   @keyframes mwzittern { 0% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 100% { transform: translate(-1px, 2px); } }
   @keyframes mwkollaps { 0% { transform: none; } 30% { transform: translateY(6px) scaleY(.92) rotate(-4deg); } 100% { transform: translateY(60px) scaleY(.15) rotate(12deg); opacity: 0; filter: grayscale(1) brightness(.6); } }
+  /* 9.2: Auslöse-Animationen je Itemart */
+  .pk-fenster.pk-a-hieb .pk-item .ic { animation: pkahieb .5s cubic-bezier(.3,1.4,.5,1); }
+  .pk-fenster.pk-a-stich .pk-item .ic { animation: pkastich .45s ease-out; }
+  .pk-fenster.pk-a-wucht .pk-item .ic { animation: pkawucht .5s cubic-bezier(.5,0,.3,1.5); }
+  .pk-fenster.pk-a-rueckstoss .pk-item .ic { animation: pkarueck .45s ease-out; }
+  .pk-fenster.pk-a-spannen .pk-item .ic { animation: pkaspannen .5s ease-out; }
+  .pk-fenster.pk-a-zauber .pk-item { animation: pkazauber .52s ease-out; } .pk-fenster.pk-a-zauber .pk-item .ic { animation: pkazauberic .52s ease-out; }
+  .pk-fenster.pk-a-karte .pk-item .ic { animation: pkakarte .5s ease-out; }
+  .pk-fenster.pk-a-schild .pk-item { animation: pkaschild .5s ease-out; }
+  .pk-fenster.pk-a-artefakt .pk-item .ic { animation: pkaartefakt .52s ease-out; }
+  .pk-fenster.pk-a-flasche .pk-item .ic { animation: pkaflasche .5s ease-out; }
+  .pk-fenster.pk-a-gold .pk-item { animation: pkagold .5s ease-out; }
+  @keyframes pkahieb { 0% { transform: rotate(0); } 30% { transform: rotate(28deg) translateX(4px); } 60% { transform: rotate(-38deg) translateX(-8px) scale(1.12); } 100% { transform: none; } }
+  @keyframes pkastich { 35% { transform: translateX(10px) scale(.95); } 55% { transform: translateX(-16px) scale(1.12); } 100% { transform: none; } }
+  @keyframes pkawucht { 35% { transform: translateY(-12px) rotate(-14deg) scale(1.05); } 60% { transform: translateY(6px) rotate(10deg) scale(1.18, .88); } 100% { transform: none; } }
+  @keyframes pkarueck { 20% { transform: translateX(12px) scale(1.08); } 45% { transform: translateX(-4px); } 70% { transform: translateX(3px); } 100% { transform: none; } }
+  @keyframes pkaspannen { 40% { transform: scaleX(.82) translateX(6px); } 55% { transform: scaleX(1.12) translateX(-6px); } 100% { transform: none; } }
+  @keyframes pkazauber { 30% { box-shadow: 0 0 0 3px var(--rf, #c58cff), 0 0 26px var(--rf, #c58cff); } 100% { box-shadow: none; } }
+  @keyframes pkazauberic { 30% { transform: scale(1.18) rotate(-10deg); filter: brightness(1.8) drop-shadow(0 0 12px #c58cff); } 100% { transform: none; } }
+  @keyframes pkakarte { 40% { transform: rotateY(180deg) scale(1.1); } 100% { transform: rotateY(360deg); } }
+  @keyframes pkaschild { 30% { transform: scale(1.1); box-shadow: 0 0 0 3px #7fd8ff, 0 0 24px #7fd8ff; } 100% { transform: none; } }
+  @keyframes pkaartefakt { 30% { transform: translateY(-10px) scale(1.12); filter: brightness(1.7) drop-shadow(0 0 10px #ffd36b); } 100% { transform: none; } }
+  @keyframes pkaflasche { 25% { transform: rotate(-18deg) translateY(-6px); } 50% { transform: rotate(14deg); } 75% { transform: rotate(-6deg); } 100% { transform: none; } }
+  @keyframes pkagold { 30% { box-shadow: 0 0 0 3px #ffd36b, 0 0 22px #ffd36b; transform: scale(1.06); } 100% { box-shadow: none; transform: none; } }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -7321,10 +7345,10 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   const m = S.monster, box = $("pk-monster"), E = PK_EL[m.el];
   if (box._m !== key) { box._m = key; box.classList.remove("tot", "erscheint", "stirbt"); void box.offsetWidth; if (!(V.staffel && i > 0)) box.classList.add("erscheint");
     $("pk-m-icon").innerHTML = pkMonsterSVG(m); box.classList.toggle("boss", m.boss); $("pk-buehne").style.setProperty("--mf", E.farbe); }
-  const t = pkSimT(V.seg, V.kampfStart, jetzt), sim = V.sim;
-  let c = sim._lauf; if (!c || c.t > t) c = sim._lauf = {t: -1, i: 0, mh: V.mStart !== undefined ? V.mStart : m.hp, msch: V.msStart !== undefined ? V.msStart : (m.schild || 0), gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, hp: [...sim.max], sch: sim.max.map(() => 0), fall: sim.max.map(() => false), gold: sim.max.map(() => 0), lad: {}, wd: {}};   // nur neue Einträge lesen
+  const t = pkSimT(V.seg, V.kampfStart, jetzt), sim = V.sim, tS = t - 420 * pkRateBei(V.seg, jetzt);   // 9.2: Leisten folgen den Geschossen (Flugzeit)
+  let c = sim._lauf; if (!c || c.t > tS) c = sim._lauf = {t: -1, i: 0, mh: V.mStart !== undefined ? V.mStart : m.hp, msch: V.msStart !== undefined ? V.msStart : (m.schild || 0), gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, hp: [...sim.max], sch: sim.max.map(() => 0), fall: sim.max.map(() => false), gold: sim.max.map(() => 0), lad: {}, wd: {}};   // nur neue Einträge lesen
   let {mh, msch, gift, brand, frost, blut, schock} = c, hp = [...c.hp], sch = [...c.sch], fall = [...c.fall], gold = [...c.gold], li = c.i;
-  for (; li < sim.log.length; li++) { const e = sim.log[li]; if (e.t > t) break; const pi = e.p || 0;
+  for (; li < sim.log.length; li++) { const e = sim.log[li]; if (e.t > tS) break; const pi = e.p || 0;
     if (e.a === "lad") { c.lad[pi + "|" + e.s] = [e.r, e.m]; continue; }
     if (e.a === "wert") { c.wd[pi + "|" + e.s] = e.d; continue; }
     if (e.a === "gold" && e.ges !== undefined) gold[pi] = e.ges;
@@ -7335,8 +7359,8 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     if (e.a === "sammel" && e.thA) { e.thA.forEach((v, k) => { hp[k] = v; }); (e.schA || []).forEach((v, k) => { sch[k] = v; }); }
     else { if (e.th !== undefined) hp[pi] = e.th; if (e.sch !== undefined) sch[pi] = e.sch; }
     if (e.a === "flaeche") e.tr.forEach(q => { hp[q.p] = q.th; sch[q.p] = q.sch; if (q.fall) fall[q.p] = true; }); if (e.fall) fall[pi] = true; }
-  if (t >= sim.dauer && sim.mhp !== undefined) { mh = sim.mhp; msch = sim.msch || 0; }   // 9.1: am Kampfende immer den echten Stand zeigen
-  Object.assign(c, {t, i: li, mh, msch, gift, brand, frost, blut, schock, hp, sch, fall, gold});
+  if (tS >= sim.dauer && sim.mhp !== undefined) { mh = sim.mhp; msch = sim.msch || 0; }   // 9.1: am Kampfende immer den echten Stand zeigen
+  Object.assign(c, {t: tS, i: li, mh, msch, gift, brand, frost, blut, schock, hp, sch, fall, gold});
   const a = Math.max(0, mh) / m.hp;
   pkTeil($("pk-mname"), `${m.boss ? "👑 " : ""}${esc(m.name)}${m.team > 1 ? ` <small class="pk-mteam">gegen ${m.team} Türme</small>` : ""}`);
   $("pk-mhp").style.width = (a * 100) + "%"; $("pk-mhp-spur").style.width = (a * 100) + "%";
@@ -7416,7 +7440,7 @@ function pkBlitz(x0, y0, x1, y1, farbe) {
   const pts = [[x0, y0]], n = 9; for (let i = 1; i < n; i++) { const p = i / n; pts.push([x0 + (x1 - x0) * p + (Math.random() - .5) * 30, y0 + (y1 - y0) * p + (Math.random() - .5) * 30]); } pts.push([x1, y1]);
   pkFxSys().blitze.push({pts, t0: performance.now(), leben: 220, farbe: farbe || "#fff6a0"});
 }
-const PK_FX_FARBE = {neutral: ["#ffffff", "#9aa0ad"], feuer: ["#ffb347", "#ff5722"], frost: ["#e6fbff", "#4fc3f7"], gift: ["#d4ff9c", "#4caf50"], sturm: ["#fffbe0", "#ffd60a"],
+const PK_FX_FARBE = {blut: ["#ff6b7d", "#a3001b"], heil: ["#c8ffd8", "#2fbf6a"], neutral: ["#ffffff", "#9aa0ad"], feuer: ["#ffb347", "#ff5722"], frost: ["#e6fbff", "#4fc3f7"], gift: ["#d4ff9c", "#4caf50"], sturm: ["#fffbe0", "#ffd60a"],
   schatten: ["#e1c8ff", "#7c4dff"], natur: ["#b9ff9c", "#2e7d32"], monster: ["#ff8a8a", "#8e0000"]};
 function pkFxMalen() {
   const F = pkFxSys(true), c = F.ctx, jetzt = performance.now(); if (!c) return;
@@ -7427,6 +7451,9 @@ function pkFxMalen() {
     const p = Math.min(1, (jetzt - k.t0) / k.dauer), b = 4 * p * (1 - p), x = k.x0 + (k.x1 - k.x0) * p, y = k.y0 + (k.y1 - k.y0) * p - k.bogen * b;
     const [hell, dunkel] = PK_FX_FARBE[k.art] || (PK_EL[k.art] ? [pkHell(PK_EL[k.art].farbe, .5), PK_EL[k.art].farbe] : PK_FX_FARBE.feuer);
     // Spur
+    if (k.art === "feuer" && k.form !== "pfeil" && k.form !== "speer") { for (let q = 0; q < 2; q++) pkPartikel({x: x + (Math.random() - .5) * 8, y: y + (Math.random() - .5) * 8, vx: (Math.random() - .5) * .8, vy: -.6 - Math.random(), r: 4 + Math.random() * 5, leben: 380, farbe: Math.random() < .5 ? "#ffb347" : "#ff5722", form: "glut"}); }
+    else if (k.art === "blut") pkPartikel({x, y, vx: (Math.random() - .5), vy: .5 + Math.random(), g: .15, r: 2 + Math.random() * 2.5, leben: 500, farbe: "#b3001e", form: "tropfen"});
+    else if (k.art === "heil") pkPartikel({x, y, vy: -.6, r: 7, leben: 450, farbe: "#7dffb5", form: "plus"});
     if (k.art === "natur" || k.art === "gift") pkPartikel({x, y, vx: (Math.random() - .5), vy: (Math.random() - .5), r: 3, leben: 500, farbe: k.art === "gift" ? (Math.random() < .5 ? "#b2ff59" : "#33691e") : Math.random() < .5 ? "#7ed957" : "#2e7d32", form: k.art === "gift" ? "blase" : "blatt", drehung: Math.random() * 7});
     else if (k.art === "frost") pkPartikel({x: x + (Math.random() - .5) * 6, y: y + (Math.random() - .5) * 6, vy: -.2, r: 1.5 + Math.random() * 2, leben: 400, farbe: "#e6fbff"});
     else pkPartikel({x: x + (Math.random() - .5) * 4, y: y + (Math.random() - .5) * 4, r: k.art === "monster" ? 7 : 5, leben: 260, farbe: hell, form: "glut"});
@@ -7435,6 +7462,15 @@ function pkFxMalen() {
       c.strokeStyle = hell; c.lineWidth = k.form === "speer" ? 4 : 2.5; c.lineCap = "round"; c.beginPath(); c.moveTo(-l, 0); c.lineTo(l * .55, 0); c.stroke();
       c.fillStyle = "#fff"; c.beginPath(); c.moveTo(l * .55 + 9, 0); c.lineTo(l * .55, -5); c.lineTo(l * .55, 5); c.closePath(); c.fill();
       c.globalAlpha = .35; c.strokeStyle = dunkel; c.lineWidth = 6; c.beginPath(); c.moveTo(-l * 2.2, 0); c.lineTo(-l, 0); c.stroke(); }
+    else if (k.form === "blut") { k.dreh += .5; c.rotate(k.dreh); c.shadowColor = "#ff1744"; c.shadowBlur = 16; c.fillStyle = "#c4001f"; c.strokeStyle = "#ff8a9a"; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, 13, -1.2, 1.9); c.arc(-4, 0, 9, 1.9, -1.2, true); c.closePath(); c.fill(); c.stroke(); }
+    else if (k.form === "frost") { k.dreh += .25; c.rotate(Math.atan2(k.y1 - k.y0, k.x1 - k.x0)); c.shadowColor = "#4fc3f7"; c.shadowBlur = 16; c.fillStyle = "#e6fbff"; c.strokeStyle = "#4fc3f7"; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(18, 0); c.lineTo(-2, -7); c.lineTo(-12, 0); c.lineTo(-2, 7); c.closePath(); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-4, -10); c.lineTo(4, 10); c.moveTo(-4, 10); c.lineTo(4, -10); c.stroke(); }
+    else if (k.form === "feuer") { const r = 11 + Math.sin(jetzt / 40) * 2; c.shadowColor = "#ff5722"; c.shadowBlur = 28; const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, "#fff8e1"); g.addColorStop(.35, "#ffd54f"); g.addColorStop(.75, "#ff7043"); g.addColorStop(1, "rgba(255,60,0,0)");
+      c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * 1.4, 0, 7); c.fill(); }
+    else if (k.form === "heil") { c.shadowColor = "#2fbf6a"; c.shadowBlur = 18; c.fillStyle = "#7dffb5"; c.strokeStyle = "#1e6b3c"; c.lineWidth = 2; c.beginPath(); c.rect(-4, -11, 8, 22); c.rect(-11, -4, 22, 8); c.fill(); c.stroke(); }
+    else if (k.form === "gift") { const r = 10; c.shadowColor = "#4caf50"; c.shadowBlur = 18; const g = c.createRadialGradient(-3, -3, 0, 0, 0, r); g.addColorStop(0, "#efffd6"); g.addColorStop(.5, "#9be15d"); g.addColorStop(1, "#2e7d32");
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, -r * 1.3); c.quadraticCurveTo(r, 0, 0, r); c.quadraticCurveTo(-r, 0, 0, -r * 1.3); c.fill(); }
     else if (k.form === "klinge") { k.dreh += .55; c.rotate(k.dreh); c.shadowColor = dunkel; c.shadowBlur = 16; c.strokeStyle = hell; c.lineWidth = 4; c.lineCap = "round";
       c.beginPath(); c.arc(0, 0, 13, 0, Math.PI * 1.2); c.stroke(); c.strokeStyle = "#fff"; c.lineWidth = 1.5; c.stroke(); }
     else if (k.art === "frost" || k.art === "neutral") { k.dreh += .35; c.rotate(Math.atan2(k.y1 - k.y0, k.x1 - k.x0)); c.shadowColor = dunkel; c.shadowBlur = 14; c.fillStyle = hell; c.strokeStyle = dunkel; c.lineWidth = 2;
@@ -7464,6 +7500,10 @@ function pkFxMalen() {
       if (t.flach) { c.beginPath(); c.ellipse(0, 0, t.r * 1.6, t.r * .45, 0, 0, 7); c.fill(); }
       else { c.rotate(Math.atan2(t.vy, t.vx)); const l = t.r * (1 + Math.min(2.5, Math.hypot(t.vx, t.vy) * .25)); c.beginPath(); c.ellipse(0, 0, l, t.r * .75, 0, 0, 7); c.fill(); }
       c.restore(); }
+    else if (t.form === "plus") { c.save(); c.translate(t.x, t.y); c.fillStyle = t.farbe; c.shadowColor = t.farbe; c.shadowBlur = 8; const r = t.r * (1 - a * .3); c.fillRect(-r * .3, -r, r * .6, r * 2); c.fillRect(-r, -r * .3, r * 2, r * .6); c.restore(); }
+    else if (t.form === "hexschild") { c.save(); c.translate(t.x, t.y); const r = t.r * (.85 + a * .25); c.strokeStyle = t.farbe; c.lineWidth = 5 * (1 - a) + 1; c.shadowColor = t.farbe; c.shadowBlur = 16; c.fillStyle = "rgba(127,216,255," + (.18 * (1 - a)) + ")";
+      c.beginPath(); for (let i = 0; i < 6; i++) { const w = i / 6 * Math.PI * 2 + Math.PI / 6; c.lineTo(Math.cos(w) * r, Math.sin(w) * r * 1.15); } c.closePath(); c.fill(); c.stroke(); c.restore(); }
+    else if (t.form === "pfeilhoch") { c.save(); c.translate(t.x, t.y); c.fillStyle = t.farbe; c.shadowColor = t.farbe; c.shadowBlur = 10; c.beginPath(); c.moveTo(0, -t.r); c.lineTo(t.r * .8, 0); c.lineTo(t.r * .3, 0); c.lineTo(t.r * .3, t.r); c.lineTo(-t.r * .3, t.r); c.lineTo(-t.r * .3, 0); c.lineTo(-t.r * .8, 0); c.closePath(); c.fill(); c.restore(); }
     else if (t.form === "fleck") { c.save(); c.globalAlpha = .75 * (1 - a * a); c.fillStyle = t.farbe; c.beginPath(); c.ellipse(t.x, t.y, t.r * Math.min(1, a * 6 + .3) * 1.8, t.r * .4, 0, 0, 7); c.fill(); c.restore(); }
     else if (t.form === "schnitt") { c.save(); c.translate(t.x, t.y); c.rotate(t.winkel || 0); const sw = Math.PI * (.35 + a * .9), r = t.r * (1 + a * .25);
       c.lineCap = "round"; c.shadowColor = t.rand || t.farbe; c.shadowBlur = 18; c.strokeStyle = t.rand || t.farbe; c.lineWidth = (t.breite || 10) * (1 - a) + 2; c.beginPath(); c.arc(0, 0, r, -sw, sw * .2); c.stroke();
@@ -7492,8 +7532,11 @@ function pkBanner(gross, klein, art) {
   void b.offsetWidth; b.classList.add("zeigen");
 }
 function pkFenster(p, s) { const turm = $("pk-turm-" + p); return turm && turm.querySelectorAll(".pk-fenster")[s]; }
+const PK_ANIM_GRUPPE = {schwert: "hieb", axt: "hieb", dolch: "stich", keule: "wucht", kriegsgeraet: "rueckstoss", bogen: "spannen", speer: "stich", magie: "zauber", zauber: "zauber", kugel: "zauber", karte: "karte",
+  schild: "schild", artefakt: "artefakt", relikt: "artefakt", amulett: "artefakt", ring: "artefakt", flasche: "flasche"};
 function pkAusloesen(S, e) {   // Abklingring im Fenster neu starten
   if (e.s < 0) return; const f = pkFenster(e.p, e.s); if (!f) return; pkKlasse(f, "feuert", 300);
+  { const it0 = S.spieler[e.p] && S.spieler[e.p].turm[e.s], g = it0 && PK_ITEMS[it0.k] && PK_ANIM_GRUPPE[PK_ITEMS[it0.k].typ]; if (g) pkKlasse(f, "pk-a-" + g, 520); }   // 9.2: jede Itemart bewegt sich anders
   const it = S.spieler[e.p].turm[e.s], cd = f.querySelector(".pk-cd"); if (!it || !cd) return;
   const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots).tempo) * pkRateBei(S.seg, jetztS()), dauer = Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
   try { if (cd._a) cd._a.cancel(); cd._a = cd.animate([{transform: "scaleY(0)"}, {transform: "scaleY(1)"}], {duration: dauer * 1000, easing: "linear", fill: "forwards"}); } catch (e) {}   // läuft auf der Grafikkarte
@@ -7700,7 +7743,10 @@ function pkEintragAbspielen(e, S) {
       if (e.heal) { const t = $("pk-turm-" + e.p); if (t) { const [tx, ty] = pkPos(t.querySelector(".pk-thp")); pkZahl(tx, ty - 26, "🩸+" + e.heal, "heil"); } }
     };
     const form = typ === "bogen" ? "pfeil" : typ === "speer" ? "speer" : ["schwert", "dolch", "axt", "keule", "schild", "kriegsgeraet"].includes(typ) ? "klinge" : "";
-    setTimeout(() => { if (e.el === "sturm") { pkBlitz(fx, fy, ziel[0], ziel[1]); setTimeout(treffer, 60); } else pkKugel(fx, fy, ziel[0], ziel[1], e.el, treffer, form); }, (e.m ? (e.m - 1) * 90 : 0));
+    const ID = itm && PK_ITEMS[itm.k], ip = (itm && itm.p) || {}, st = ID ? ((ID.schock || ip.schock) ? "schock" : (ID.brand || ip.brand) ? "feuer" : (ID.gift || ip.gift) ? "gift" : (ID.frost || ip.frost) ? "frost" : (ID.blut || ip.blut) ? "blut" : (ID.heil || ID.ls) ? "heil" : "") : "";   // 9.2
+    const art = st && st !== "schock" ? st : e.el, form2 = st && !form ? st : form;
+    setTimeout(() => { if (e.el === "sturm" || st === "schock") { pkBlitz(fx, fy, ziel[0], ziel[1], "#fff36a"); setTimeout(() => pkBlitz(fx, fy, ziel[0], ziel[1], "#ffffff"), 40); setTimeout(treffer, 60); } else pkKugel(fx, fy, ziel[0], ziel[1], art, treffer, form2); }, (e.m ? (e.m - 1) * 90 : 0));
+    if (e.m > 1 && e.m <= 3) setTimeout(() => pkPartikel({x: fx, y: fy, r: 34, leben: 300, farbe: "#7fd8ff", form: "ring", breite: 4}), (e.m - 1) * 90);   // Multicast: Echo am Item
   } else if (e.a === "status") {
     const farbe = {gift: "#9be15d", brand: "#ff9800", frost: "#7fd8ff", seuche: "#9be15d", blut: "#ff4d6d", schock: "#ffd60a", stun: "#e6fbff"}[e.art], icon = {gift: "☠️", brand: "🔥", frost: "❄️", seuche: "🦠", blut: "🩸", schock: "⚡", stun: "💫"}[e.art];
     if (e.art === "schildbruch") { pkZahl(mx, my - mw * .7, "🛡️💥 −" + e.n, "faeh"); pkFunken(mx, my, "#9fb4d6", 16, 1.2); return; }
@@ -7716,11 +7762,18 @@ function pkEintragAbspielen(e, S) {
     pkZahl(mx + (e.art === "brand" ? 1 : -1) * mw * .45, my + mw * .1, (e.art === "brand" ? "🔥" : "☠️") + pkGross(e.d), e.art === "brand" ? "brand" : "giftdmg");
   } else if (e.a === "schild" || e.a === "heil") {
     const t = $("pk-turm-" + e.p); if (!t) return; const [tx, ty] = pkPos(t.querySelector(".pk-mauer"));
-    if (e.a === "schild") { pkKlasse(t, "schildauf", 500); pkZahl(tx, ty - 40, "🛡️+" + e.n, "schildz"); pkPartikel({x: tx, y: ty, r: 70, leben: 500, farbe: "#7fd8ff", form: "ring", breite: 5}); }
-    else { pkZahl(tx, ty - 40, "+" + e.n, "heil"); pkFunken(tx, ty, "#7dffb5", 10, .8); }
+    const q = e.s >= 0 ? pkFenster(e.p, e.s) : null, [qx, qy] = q ? pkPos(q) : [tx, ty];
+    if (e.a === "schild") { pkKlasse(t, "schildauf", 500); pkZahl(tx, ty - 40, "🛡️+" + pkGross(e.n), "schildz"); pkPartikel({x: tx, y: ty, r: 80, leben: 650, farbe: "#7fd8ff", form: "hexschild"});   // 9.2: Wabenschild
+      if (q) for (let i = 0; i < 6; i++) { const w = Math.random() * 7; pkPartikel({x: qx, y: qy, vx: (tx - qx) / 22 + Math.cos(w), vy: (ty - qy) / 22 + Math.sin(w), r: 3, leben: 420, farbe: "#bfe9ff", form: "glut"}); } }
+    else { pkZahl(tx, ty - 40, "+" + pkGross(e.n), "heil"); for (let i = 0; i < 7; i++) pkPartikel({x: tx + (Math.random() - .5) * 90, y: ty + 20 + Math.random() * 30, vy: -1 - Math.random() * 1.4, r: 6 + Math.random() * 5, leben: 900, t0: performance.now() + i * 50, farbe: Math.random() < .6 ? "#7dffb5" : "#c8ffd8", form: "plus"});
+      if (e.ls && q) pkKugel(qx + 60, qy, qx, qy, "heil", null, "heil"); }
+  } else if (e.a === "gold") {   // 9.2: Münzen springen aus dem Item
+    const q = pkFenster(e.p, e.s); if (!q) return; const [qx, qy] = pkPos(q); pkKlasse(q, "pk-a-gold", 500);
+    for (let i = 0; i < Math.min(5, 1 + Math.floor(e.n)); i++) pkPartikel({x: qx, y: qy - 10, vx: (Math.random() - .5) * 4, vy: -4 - Math.random() * 3, g: .28, r: 18, leben: 800, t0: performance.now() + i * 60, farbe: "#ffd36b", form: "text", text: "🪙"});
   } else if (e.a === "buff") {
     const farbe = {d: "#ffd36b", krit: "#ff7ad9", m: "#7fd8ff", tempo: "#9be15d"}[e.art] || "#ffd36b", icon = {d: "⚔️", krit: "🎯", m: "🔁", tempo: "⏩"}[e.art] || "✨";
     const q = pkFenster(e.p, e.s), [qx, qy] = q ? pkPos(q) : [0, 0];
+    (e.ziele || []).forEach((i, n) => { const f = pkFenster(e.p, i); if (!f || n > 5) return; const [x, y] = pkPos(f); setTimeout(() => pkPartikel({x, y: y + 16, vy: -1.6, r: 10, leben: 550, farbe, form: "pfeilhoch"}), 280); });   // 9.2: Pfeil nach oben am verstärkten Item
     (e.ziele || []).forEach(i => { const f = pkFenster(e.p, i); if (!f) return; const [x, y] = pkPos(f); if (i !== e.s && q) pkPartikel({x: qx, y: qy, vx: (x - qx) / 18, vy: (y - qy) / 18, r: 5, leben: 300, farbe});
       setTimeout(() => { pkFunken(x, y, farbe, 8, .7); pkKlasse(f, "gebufft", 600); if (e.perm) pkKlasse(f, "dauer", 600); }, i !== e.s ? 280 : 0); });
     if (q) pkZahl(qx, qy - 30, `${icon} +${e.n}${e.perm ? " ∞" : ""}`, "buffz");

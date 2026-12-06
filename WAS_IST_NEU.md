@@ -1,13 +1,16 @@
-## 🆕 Was ist neu in 9.1
+## 🆕 Was ist neu in 9.2
 
-**🔧 Repariert**
-- Bei sehr starken Builds blieb die Lebensleiste des Monsters manchmal stehen (z. B. 250 / 360), obwohl es schon tot war. Jetzt zeigt sie am Ende immer den echten Stand.
-- Nach einem Update oder Neustart springt Pet-Kampf nicht mehr automatisch in alte Räume. Automatisch geöffnet wird nur ein Raum, in dem du in den letzten 5 Minuten aktiv warst. Alte Räume kannst du weiter selbst anklicken.
+**⚔️ Treffer und Lebensleiste**
+- Die Lebensleiste von Monster und Türmen sinkt erst, wenn der Schuss wirklich einschlägt, nicht schon beim Abfeuern.
 
-**🩸 Todesanimation**
-- Wenn der Kopf platzt, spritzt jetzt Blut statt Konfetti. Die Tropfen fliegen, landen auf dem Boden und bilden Pfützen.
-- Geister und Skelette verspritzen grünes Ektoplasma.
+**✨ Mehr Item-Animationen**
+- Jede Itemart bewegt sich beim Auslösen im Turm anders: Schwerter und Äxte holen aus, Dolche und Speere stechen, Keulen schlagen, Bögen spannen, Kriegsgerät hat Rückstoß, Magie leuchtet auf, Karten drehen sich, Schilde pulsieren, Artefakte schweben, Flaschen wackeln.
+- Die Geschosse passen zum Effekt des Items: Feuerbälle mit Flammenspur, grüne Giftklumpen, Eissplitter, rote Blutsicheln mit Tropfen und doppelte Blitze für Schock.
+- Schild baut einen Wabenschild um den Turm auf, Heilung lässt grüne Kreuze aufsteigen.
+- Gold-Items lassen Münzen herausspringen.
+- Verstärkte Items zeigen einen leuchtenden Pfeil nach oben, Multicast blitzt am Item auf.
 
+**9.1:** Lebensleiste am Kampfende korrekt, keine alten Räume automatisch, Blut statt Konfetti.
 **9.0:** Monster passend zum Namen, krassere Bosse, Todesanimation.
 **8.9:** Animierte 2D-Monster mit Waffen, Bestätigung für Wandeltränke.
 **8.8:** Tempo sofort, Waffen-Animationen, Verkaufspreis beim Ziehen, teurere Rerolls, Kampfbeute-Anzeige, Fix für doppelte Tränke.
