@@ -1,8 +1,10 @@
-## 🆕 Was ist neu in 8.4
+## 🆕 Was ist neu in 8.5
 
-**🔧 Verbindung repariert**
-- Auf manchen PCs scheiterten Update-Prüfung und Rangliste mit „certificate verify failed“. Der Tracker bringt jetzt eine eigene Zertifikatsliste mit und nutzt sie zusätzlich zu der von Windows.
+**🔧 Auto-Update repariert**
+- In 8.3 und 8.4 schloss sich der Tracker beim Klick auf „Update“, ohne die neue Version zu starten. Das passiert nicht mehr.
+- Das Update schreibt jetzt ein Protokoll (`hatchtracker_update.log` im Temp-Ordner), falls doch einmal etwas schiefgeht.
 
+**8.4:** Verbindung repariert („certificate verify failed“), eigene Zertifikatsliste.
 **8.3:** Bei Verbindungsfehlern steht der genaue Grund dabei.
 **8.2:** Verbindungsfehler nach einem Auto-Update behoben.
 **8.1:** Ladungsanzeige an Items, Animationen für Kopien und Tränke im Kampf, Monster mit Stärken und Schwächen je Schadensart.

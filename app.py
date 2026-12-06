@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "8.4"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "8.5"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -769,6 +769,7 @@ class Tracker:
         # Klappt das Kopieren nicht (z.B. Virenscanner hält die alte exe noch fest), wird es 15x wiederholt;
         # danach wird einmal mit Admin-Rechten kopiert (Windows fragt nach).
         skript = os.path.join(temp, "hatchtracker_update.bat")
+        log = os.path.join(temp, "hatchtracker_update.log")
         admin = os.path.join(temp, "hatchtracker_update_admin.bat")
         pid = os.getpid()
         # Die exe besteht aus zwei Prozessen: dem PyInstaller-Startprogramm (Eltern) und Python (wir).
@@ -780,27 +781,33 @@ class Tracker:
             f.write(
                 "@echo off\r\n"
                 "chcp 65001 >nul\r\n"
+                'set "S=%SystemRoot%\\System32"\r\n'
+                f'set "LOG={log}"\r\n'
+                'echo Update gestartet %date% %time% > "%LOG%"\r\n'
                 "set warten=0\r\n"
                 ":warte\r\n"
-                f'tasklist /FI "PID eq {pid}" /NH | find " {pid} " >nul\r\n'
+                f'"%S%\\tasklist.exe" /FI "PID eq {pid}" /NH | "%S%\\find.exe" " {pid} " >nul\r\n'
                 "if not errorlevel 1 goto noch_da\r\n"
-                f'tasklist /FI "PID eq {eltern}" /NH | find /I "HatchTracker" >nul\r\n'
+                f'"%S%\\tasklist.exe" /FI "PID eq {eltern}" /NH | "%S%\\find.exe" /I "HatchTracker" >nul\r\n'
                 "if errorlevel 1 goto tauschen_start\r\n"
                 ":noch_da\r\n"
                 "set /a warten+=1\r\n"
-                f'if %warten% geq 20 taskkill /F /PID {pid} /PID {eltern} >nul 2>&1\r\n'
-                "ping -n 2 127.0.0.1 >nul\r\n"
+                f'if %warten% geq 20 "%S%\\taskkill.exe" /F /PID {pid} /PID {eltern} >nul 2>&1\r\n'
+                '"%S%\\ping.exe" -n 2 127.0.0.1 >nul\r\n'
                 "goto warte\r\n"
                 ":tauschen_start\r\n"
-                "ping -n 3 127.0.0.1 >nul\r\n"
+                'echo alte exe beendet >> "%LOG%"\r\n'
+                '"%S%\\ping.exe" -n 3 127.0.0.1 >nul\r\n'
                 "set versuche=0\r\n"
                 ":tauschen\r\n"
                 f'copy /y "{neu}" "{alt}" >nul 2>&1\r\n'
                 "if not errorlevel 1 goto fertig\r\n"
+                'echo Kopieren fehlgeschlagen >> "%LOG%"\r\n'
                 "set /a versuche+=1\r\n"
-                "if %versuche% lss 15 (ping -n 2 127.0.0.1 >nul & goto tauschen)\r\n"
-                f"powershell -NoProfile -Command \"Start-Process -FilePath '{admin}' -Verb RunAs -Wait\"\r\n"
+                'if %versuche% lss 15 ("%S%\\ping.exe" -n 2 127.0.0.1 >nul & goto tauschen)\r\n'
+                f"\"%S%\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Start-Process -FilePath '{admin}' -Verb RunAs -Wait\"\r\n"
                 ":fertig\r\n"
+                f'if exist "{neu}" (copy /y "{neu}" "{alt}" >nul 2>&1 && echo kopiert >> "%LOG%")\r\n'
                 f'del "{neu}" >nul 2>&1\r\n'
                 f'del "{admin}" >nul 2>&1\r\n'
                 f'start "" "{alt}"\r\n'
@@ -813,8 +820,20 @@ class Tracker:
         flags = 0x08000000 | 0x00000200  # CREATE_NO_WINDOW | CREATE_NEW_PROCESS_GROUP
         # Saubere Umgebung: Ohne das erbt die neue exe die PyInstaller-Variablen der alten und sucht deren
         # (dann schon gelöschten) Temp-Ordner -> "Failed to load Python DLL ... _MEI...\python3xx.dll"
-        umgebung = {k: v for k, v in os.environ.items() if not k.upper().startswith(("_PYI", "_MEI")) and "_MEI" not in v
-                    and k.upper() not in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE")}
+        # 8.5: PATH nicht komplett verwerfen (enthält evtl. den _MEI-Ordner) – sonst findet das Skript tasklist/ping nicht
+        umgebung = {}
+        for k, v in os.environ.items():
+            ku = k.upper()
+            if ku.startswith(("_PYI", "_MEI")) or ku in ("SSL_CERT_FILE", "SSL_CERT_DIR", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
+                continue
+            if ku == "PATH":
+                v = os.pathsep.join(p for p in v.split(os.pathsep) if "_MEI" not in p)
+            elif "_MEI" in v:
+                continue
+            umgebung[k] = v
+        sysdir = os.path.join(os.environ.get("SystemRoot") or r"C:\Windows", "System32")
+        umgebung["PATH"] = os.pathsep.join([sysdir, os.path.join(sysdir, "WindowsPowerShell", "v1.0"), umgebung.get("PATH", "")])
+        umgebung.setdefault("SystemRoot", os.path.dirname(sysdir))
         umgebung["PYINSTALLER_RESET_ENVIRONMENT"] = "1"
         subprocess.Popen(["cmd", "/c", skript], creationflags=flags, close_fds=True, env=umgebung,
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
