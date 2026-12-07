@@ -1,15 +1,19 @@
-## 🆕 Was ist neu in 9.2
+## 🆕 Was ist neu in 9.3
 
-**⚔️ Treffer und Lebensleiste**
-- Die Lebensleiste von Monster und Türmen sinkt erst, wenn der Schuss wirklich einschlägt, nicht schon beim Abfeuern.
+**🍀 Glücksladen**
+- Jeder Reroll hat 5 % Chance auf einen goldenen Glücksladen.
+- Darin gibt es legendäre und epische Items sowie drei große Tränke.
+- Nur hier findet man Phantomgebräu (+1 Multicast) und Kronenschmiede-Bräu (★★ → ★★★) wirklich zuverlässig. Dazu kommen Sternenlicht, Ladungskrug, Spiegelelixier, Flüssiges Wissen, Dschungelblut und Regenbogentrank.
 
-**✨ Mehr Item-Animationen**
-- Jede Itemart bewegt sich beim Auslösen im Turm anders: Schwerter und Äxte holen aus, Dolche und Speere stechen, Keulen schlagen, Bögen spannen, Kriegsgerät hat Rückstoß, Magie leuchtet auf, Karten drehen sich, Schilde pulsieren, Artefakte schweben, Flaschen wackeln.
-- Die Geschosse passen zum Effekt des Items: Feuerbälle mit Flammenspur, grüne Giftklumpen, Eissplitter, rote Blutsicheln mit Tropfen und doppelte Blitze für Schock.
-- Schild baut einen Wabenschild um den Turm auf, Heilung lässt grüne Kreuze aufsteigen.
-- Gold-Items lassen Münzen herausspringen.
-- Verstärkte Items zeigen einen leuchtenden Pfeil nach oben, Multicast blitzt am Item auf.
+**⚖️ Balancing der Tränke (wie im Original)**
+- Tränke sind jetzt in Stufen eingeteilt: klein → Phiole → Trank → groß.
+- Tränke aus Items (Gebräu des Tages, Hirtenstab usw.) kommen zu 50 % als Phiolen, zu 30 % als Tränke, zu 15 % als kleine Tränke oder Essenzen und nur zu 4,9 % als große Tränke. Kronenschmiede-Bräu gibt es dort nur zu 0,1 %.
+- Im normalen Laden sind große Tränke selten (2 %).
+- Große Tränke kosten mehr: 14 Münzen, Phantomgebräu 25, Kronenschmiede-Bräu 40.
 
+*Glücksladen und neue Trank-Verteilung gelten in neu eröffneten Räumen.*
+
+**9.2:** Lebensleiste beim Einschlag, viele neue Item-Animationen.
 **9.1:** Lebensleiste am Kampfende korrekt, keine alten Räume automatisch, Blut statt Konfetti.
 **9.0:** Monster passend zum Namen, krassere Bosse, Todesanimation.
 **8.9:** Animierte 2D-Monster mit Waffen, Bestätigung für Wandeltränke.

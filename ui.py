@@ -1723,6 +1723,11 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkaartefakt { 30% { transform: translateY(-10px) scale(1.12); filter: brightness(1.7) drop-shadow(0 0 10px #ffd36b); } 100% { transform: none; } }
   @keyframes pkaflasche { 25% { transform: rotate(-18deg) translateY(-6px); } 50% { transform: rotate(14deg); } 75% { transform: rotate(-6deg); } 100% { transform: none; } }
   @keyframes pkagold { 30% { box-shadow: 0 0 0 3px #ffd36b, 0 0 22px #ffd36b; transform: scale(1.06); } 100% { box-shadow: none; transform: none; } }
+  #pk-shop.glueck .pk-ware .pk-w-ding { filter: drop-shadow(0 0 14px rgba(255,214,90,.75)); }
+  #pk-shop.glueck::after { content: "🍀 GLÜCKSLADEN"; position: absolute; left: 50%; top: 6px; transform: translateX(-50%); z-index: 20; padding: 4px 16px; border-radius: 12px; font-weight: 900; letter-spacing: .08em; color: #3a2400;
+    background: linear-gradient(180deg, #fff2b0, #ffc531); border: 2px solid #7a4d00; box-shadow: 0 0 18px rgba(255,200,60,.8); pointer-events: none; animation: pkglueck 1.6s ease-in-out infinite alternate; }
+  #pk-shop.glueck { box-shadow: inset 0 0 60px rgba(255,200,60,.35); }
+  @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -5372,6 +5377,14 @@ const PK_TRAENKE = {
 };
 PK_WAEHLBAR.forEach(el => PK_TRAENKE["t_ess_" + el] = {n: PK_EL[el].name + "-Essenz", i: PK_EL[el].icon, r: "s", ziel: 1, e: {el}, ess: el, t: `Item bekommt zusätzlich die Familie ${PK_EL[el].name}`});
 const pkIstTrank = k => !!PK_TRAENKE[k];
+const PK_GROSS = ["t_krone", "t_ladung", "t_dschungel", "t_wissen", "t_spiegel", "t_phantom", "t_gluecksklee", "t_stern", "t_tresor"];   // 9.3: große Tränke (selten)
+const pkTrankStufe = k => k === "t_krone" ? "krone" : PK_GROSS.includes(k) ? "gross" : k.startsWith("t_l") || k.startsWith("t_ess_") ? "klein" : PK_TRAENKE[k].r === "g" || k === "t_morph" ? "phiole" : "trank";
+const pkNeuTraenke = p => p && p._x && (p._x.v || 0) >= 13;
+function pkTrankGewichtet(z, p, gew) {   // erst Stufe würfeln, dann gleichmäßig innerhalb der Stufe
+  const st = pkWurf(gew, z()), l = Object.keys(PK_TRAENKE).filter(k => k !== "t_wunder" && pkTrankStufe(k) === st && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)));
+  return l.length ? l[Math.floor(z() * l.length)] : null; }
+const PK_TRANK_ZUFALL = [["klein", .15], ["phiole", .50], ["trank", .30], ["gross", .049], ["krone", .001]];   // wie "Random Potion" im Original
+const PK_TRANK_LADEN = [["klein", .38], ["phiole", .40], ["trank", .20], ["gross", .02]];   // normaler Laden: große Tränke selten
 const pkKaufpreis = k => PK_TRAENKE[k] ? pkPreisVon({k}) : PK_RAR[PK_ITEMS[k].r].preis;
 const pkDef = k => PK_ITEMS[k] || PK_TRAENKE[k];
 const PK_PLATZ = {d: ["⚔️", "+3 Schaden", 3], krit: ["🎯", "+15 % Krit", .15], brand: ["🔥", "+2 Brand", 2], gift: ["☠️", "+2 Gift", 2], schild: ["🛡️", "+5 Schild", 5], heil: ["💚", "+5 Heilung", 5],
@@ -5400,7 +5413,7 @@ const PK_FARBEN = ["#5865f2", "#ed4245", "#2ecc71"];
 const pkWurf = (tab, x) => { let s = 0; for (const [w, p] of tab) { s += p; if (x < s) return w; } return tab[tab.length - 1][0]; };
 const pkNachbarn = i => [i % 2 === 1 ? i - 1 : -1, i % 2 === 0 ? i + 1 : -1, i >= 2 ? i - 2 : -1, i < 4 ? i + 2 : -1].filter(x => x >= 0);   // Turm 2 breit × 3 hoch
 const pkRichtung = (von, zu) => zu === von - 1 ? "links" : zu === von + 1 ? "rechts" : zu < von ? "oben" : "unten";
-const pkPreisVon = it => pkIstTrank(it.k) ? PK_TRAENKE[it.k].preis || {g: 2, s: 4, e: 7, l: 10}[PK_TRAENKE[it.k].r] : PK_RAR[PK_ITEMS[it.k].r].preis * Math.pow(3, (it.st || 1) - 1);
+const pkPreisVon = it => pkIstTrank(it.k) ? PK_TRAENKE[it.k].preis || ({t_krone: 40, t_phantom: 25}[it.k]) || (PK_GROSS.includes(it.k) ? 14 : 0) || {g: 2, s: 4, e: 7, l: 10}[PK_TRAENKE[it.k].r] : PK_RAR[PK_ITEMS[it.k].r].preis * Math.pow(3, (it.st || 1) - 1);
 const pkVerkauf = it => Math.max(1, Math.floor((Math.floor(pkPreisVon(it) / 2) + ((it.p && it.p.wert) || 0)) * ((it.p && it.p.wertMal) || 1)));
 const pkMaxHp = (level, p) => 100 + 30 * (level - 1) + Math.round((p && p.bonusHp) || 0);
 const pkElemente = it => { const D = PK_ITEMS[it.k]; if (!D) return []; if (it.p && it.p.alleFam) return ["neutral", ...PK_WAEHLBAR]; return [...new Set([D.el, ...(D.el2 || []), ...((it.p && it.p.el) || [])])]; };
@@ -5424,7 +5437,7 @@ function pkElFaktor(itemEl, m) { if (m && m.of) return 1; const l = Array.isArra
 const pkImPool = (k, p) => pkElemente({k}).some(e => e === "neutral" || p.elemente.includes(e));
 const pkZufallsItem = (z, p, rar, typen, filter) => { let l = Object.keys(PK_ITEMS).filter(k => (!rar || PK_ITEMS[k].r === rar) && (rar === "f" || PK_ITEMS[k].r !== "f") && (filter || pkImPool(k, p)) && (!typen || typen.includes(PK_ITEMS[k].typ)) && (!filter || pkFilter(filter, {k, D: PK_ITEMS[k], el: pkElemente({k}), pp: {}})));
   if (!l.length) l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r === (rar || "g")); return l[Math.floor(z() * l.length)]; };
-const pkZufallsTrank = (z, p) => { const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
+const pkZufallsTrank = (z, p) => { if (pkNeuTraenke(p)) { const k = pkTrankGewichtet(z, p, PK_TRANK_ZUFALL); if (k) return k; } const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
 const pkPlusP = (it, e) => { it.p = it.p || {}; Object.entries(e).forEach(([k, v]) => { if (k === "el") { it.p.el = [...new Set([...(it.p.el || []), ...(Array.isArray(v) ? v : [v])])].filter(x => x !== PK_ITEMS[it.k].el); } else it.p[k] = Math.round(((it.p[k] || 0) + v) * 1000) / 1000; }); };
 const PK_BEGEGNUNGEN = [
   {id: "priester", i: "🧙‍♂️", n: "Priesterin", ab: 3, o: [
@@ -5495,11 +5508,17 @@ const pkPerkAngebot = (x, uid) => { const z = zufall(x.seed + "|perk|" + uid), l
 // ---- Shop-Angebote (gleich bei allen Trackern)
 function pkAngebote(x, p, r) {
   const z = zufall(`${x.seed}|shop|${p.uid}|${r}|${p.rerolls}`), ch = pkLevelChance(p.level);
+  if ((x.v || 0) >= 13) { const neu = !p.gefroren; if (neu) p.glueck = p.rerolls > 0 && zufall(`${x.seed}|glueck|${p.uid}|${r}|${p.rerolls}`)() < .05;   // 9.3: 5 % pro Reroll: Glücksladen
+    if (p.glueck && neu) { const zg = zufall(`${x.seed}|glueckw|${p.uid}|${r}|${p.rerolls}`), pool = Object.keys(PK_ITEMS).filter(k => pkImPool(k, p));
+      const it = rar => { const l = pool.filter(k => PK_ITEMS[k].r === rar); return l.length ? l[Math.floor(zg() * l.length)] : null; };
+      const gross = () => pkWurf([["t_phantom", .3], ["t_krone", .15], ["t_stern", .15], ["t_ladung", .1], ["t_spiegel", .1], ["t_wissen", .1], ["t_dschungel", .05], ["t_gluecksklee", .05]], zg());
+      return [it(zg() < .35 ? "v" : "l") || it("l"), it("l") || it("e"), it("e"), gross(), gross(), gross()]; } }
   const pool = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r !== "f" && pkImPool(k, p));
   return Array.from({length: PK_ANGEBOTE}, (_, i) => {
     if (p.gefroren && p.angebot[i]) return p.angebot[i];   // eingefroren: bleibt
     let rar = pkWurf([["l", ch.l], ["e", ch.e], ["s", ch.s], ["g", ch.g]], z());
-    if (z() < PK_TRANK_CHANCE + (p.trankPlus || 0)) { const tl = Object.keys(PK_TRAENKE).filter(k => PK_TRAENKE[k].r === (rar === "l" && z() < .6 ? "e" : rar) && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)) && k !== "t_wunder");
+    if ((x.v || 0) >= 13 && z() < PK_TRANK_CHANCE + (p.trankPlus || 0)) { const k = pkTrankGewichtet(z, p, PK_TRANK_LADEN); if (k) return k; }
+    else if ((x.v || 0) < 13 && z() < PK_TRANK_CHANCE + (p.trankPlus || 0)) { const tl = Object.keys(PK_TRAENKE).filter(k => PK_TRAENKE[k].r === (rar === "l" && z() < .6 ? "e" : rar) && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)) && k !== "t_wunder");
       if (tl.length) return tl[Math.floor(z() * tl.length)]; }
     if (rar === "l" && z() < .25) rar = "v";
     let liste = pool.filter(k => PK_ITEMS[k].r === rar); if (!liste.length) liste = pool.filter(k => PK_ITEMS[k].r === "l"); if (!liste.length) liste = pool;
@@ -6950,7 +6969,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 12});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 13});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7043,7 +7062,7 @@ function pkPerkRollen(raum, w) {
   const zu = () => { o.classList.add("weg"); setTimeout(() => o.remove(), 300); };
   o.querySelector("#pk-roll-ok").onclick = zu; setTimeout(() => { if (document.body.contains(o)) zu(); }, 9000);
 }
-let pkBeuteGezeigt = "";
+let pkBeuteGezeigt = "", pkGlueckGezeigt = "";
 function pkBeuteZeigen(l) {   // 8.8: "Aus dem Kampf: ..." – damit man sieht, was Nachahmerstab & Co. gebracht haben
   const n = {}; l.forEach(k => { n[k] = (n[k] || 0) + 1; });
   const d = document.createElement("div"); d.className = "pk-beutezettel";
@@ -7118,7 +7137,8 @@ function pkShopZeigen(r, S, neu) {
     if (pkTeil(w, html) && k) pkKlasse(w, "rein", 600);
     w.classList.toggle("weg", !k); w.classList.toggle("aus", !!k && p.muenzen < pkKaufpreis(k));
     if (k) { w.dataset.tip = `${k}|1`; w.dataset.drag = "s" + i; } else { delete w.dataset.tip; delete w.dataset.drag; } });
-  $("pk-shop").classList.toggle("gefroren", !!p.gefroren);
+  $("pk-shop").classList.toggle("gefroren", !!p.gefroren); $("pk-shop").classList.toggle("glueck", !!p.glueck);   // 9.3
+  { const gk = r.id + "|" + S.runde + "|" + p.rerolls; if (p.glueck && pkGlueckGezeigt !== gk) { pkGlueckGezeigt = gk; pkBanner("🍀 GLÜCKSLADEN!", "Seltene Items und große Tränke", "boss"); } }
   { const bt = p.beute, key = r.id + "|" + S.runde; if (bt && bt.r === S.runde - 1 && bt.l.length && pkBeuteGezeigt !== key) { pkBeuteGezeigt = key; pkBeuteZeigen(bt.l); } }
   const B = S.begegnung, gew = B && p.beg[S.runde];
   pkTeil($("pk-begegnung"), B ? `<div class="pk-beg ${gew ? "fertig" : ""}"><div class="pk-beg-kopf">${PK_BEG_BILD[B.id] ? `<img class="pk-beg-bild" src="data:image/webp;base64,${PK_BEG_BILD[B.id]}" alt="">` : `<span>${B.i}</span>`}<div><small>BESUCH</small><b>${B.n}</b></div></div>
