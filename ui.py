@@ -368,7 +368,7 @@ HTML = r"""<!DOCTYPE html>
                                letter-spacing: .06em; text-align: left; }
 
   /* Rangliste */
-  #seite-rangliste { background: radial-gradient(ellipse at 50% 0%, #2c2614 0%, var(--bg) 55%); }
+  #seite-rangliste { background: radial-gradient(ellipse at 50% 0%, rgba(44,38,20,.75) 0%, transparent 55%); }
   .rang-kopf { display: flex; align-items: flex-end; gap: 14px; margin-bottom: 6px; }
   .rang-titel { font-size: 34px; font-weight: 900; letter-spacing: .06em; line-height: 1;
                 background: linear-gradient(180deg, #fff6c8, #f1c40f 55%, #b8860b); -webkit-background-clip: text; color: transparent; }
@@ -475,7 +475,7 @@ HTML = r"""<!DOCTYPE html>
   details.regeln table { margin-top: 10px; }
 
   /* Spiele */
-  #seite-spiele { background: radial-gradient(ellipse at 50% 0%, #1c2430 0%, var(--bg) 55%); }
+  #seite-spiele { background: radial-gradient(ellipse at 50% 0%, rgba(28,36,48,.75) 0%, transparent 55%); }
   .spiele-nav { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
   .spiele-nav button { background: var(--panel); border: 1px solid var(--rand); color: var(--text); font-weight: 800; font-size: 14px;
     padding: 9px 16px; border-radius: 999px; cursor: pointer; font-family: inherit; }
@@ -556,7 +556,7 @@ HTML = r"""<!DOCTYPE html>
   .kopf-tickets .tl { font-size: 11px; color: #d6c8ff; letter-spacing: .06em; text-transform: uppercase; }
   .kopf-tickets.plus { animation: ticketplus .7s cubic-bezier(.2,1.6,.4,1); }
   @keyframes ticketplus { 0% { transform: scale(1); } 40% { transform: scale(1.18); box-shadow: 0 0 30px rgba(167,139,250,.8); } 100% { transform: scale(1); } }
-  #seite-tickets { background: radial-gradient(ellipse at 50% 0%, #241a3d 0%, var(--bg) 55%); }
+  #seite-tickets { background: radial-gradient(ellipse at 50% 0%, rgba(36,26,61,.75) 0%, transparent 55%); }
   .tickets-titel { font-size: 34px; font-weight: 900; letter-spacing: .06em; line-height: 1;
     background: linear-gradient(180deg, #f1ebff, #a78bfa 55%, #6d4fd1); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .ckarte .cteile { color: var(--grau); font-size: 12px; font-weight: 700; margin-top: 2px; }
@@ -1958,7 +1958,7 @@ HTML = r"""<!DOCTYPE html>
   .tuer.spezial .klappe::before { content: "⭐"; position: absolute; top: 6px; left: 8px; font-size: 16px; }
 
   /* Admin-Panel */
-  #seite-admin { background: radial-gradient(ellipse at 50% 0%, #1a2a3d 0%, var(--bg) 55%); }
+  #seite-admin { background: radial-gradient(ellipse at 50% 0%, rgba(26,42,61,.75) 0%, transparent 55%); }
   .admin-innen { max-width: 900px; margin: 0 auto; }
   .admin-titel { font-size: 34px; font-weight: 900; letter-spacing: .06em; line-height: 1;
     background: linear-gradient(180deg, #e0f2ff, #5dade2 55%, #2e6da4); -webkit-background-clip: text; background-clip: text; color: transparent; }

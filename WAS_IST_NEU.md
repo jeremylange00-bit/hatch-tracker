@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.6.4
+## 🆕 Was ist neu in 10.6.5
+
+**❄️ Schnee überall**
+- Auch auf Rangliste, Spiele, Tickets und Admin fällt jetzt der Schnee im Hintergrund. Vorher hat der farbige Seitenhintergrund ihn verdeckt.
+
+## Was war neu in 10.6.4
 
 **🐛 Behoben**
 - Neben dem Mauszeiger tauchte im Pet-Kampf manchmal ein kleiner leerer Kasten auf. Das war eine leere Info-Blase, sie erscheint jetzt nicht mehr.
