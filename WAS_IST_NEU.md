@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.3
+## 🆕 Was ist neu in 10.4
+
+**💰 Neue Währung im Pet-Kampf**
+- Statt der Münze gibt es jetzt überall einen Geldsack.
+- Preise und dein Geld stehen jetzt als „25G“ da: gelb mit schwarzem Rand, in einer runden, dicken Schrift. Das gilt für die Angebote im Shop, Neu würfeln, Level-up und deinen Kontostand. Große Beträge werden abgekürzt (z. B. 1,2MG).
+
+## Was war neu in 10.3
 
 **🛡️ Admin: Historie zurücksetzen**
 - Im Admin-Panel gibt es jetzt „Historie zurücksetzen“ für Glücksrad, Blackjack, Egg Battles, Crash, Schiffe versenken und Pet-Kampf (oder alle auf einmal). Zur Sicherheit musst du zweimal klicken.
