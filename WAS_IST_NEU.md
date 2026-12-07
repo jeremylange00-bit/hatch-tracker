@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.5.6
+## 🆕 Was ist neu in 10.5.7
+
+**🗺️ Adventure Mode (neue Räume)**
+- Das gelbe Leuchten ist ganz weg. Beim Auswürfeln springt jetzt ein roter Stiftkreis zwischen den gewählten Feldern hin und her und bleibt beim Ziel stehen.
+- Danach läuft der Abenteurer auf dem Weg zum gewählten Feld.
+- Der Abenteurer steht jetzt neben dem Feld statt darauf. So bleibt das Feld sichtbar, und auch das gerade besiegte Monster bekommt seinen roten Strich (mit Stift-Animation).
+- Die kleine Karte im Laden zoomt auf deine Position, damit du siehst, wo du gerade bist.
+- Die Besucher aus dem Laden (Piratin, Priesterin, Alchemist, Ältester …) kommen im Adventure Mode nicht mehr in den Laden. Stattdessen erscheinen sie in den ?-Räumen, groß in der Höhle, mit ihren zwei Angeboten zur Auswahl.
+- Das Banner im Kampf zeigt jetzt „MINI-BOSS“, „GROSSER BOSS“, „ZWEI MONSTER!“ oder „GEGNER“ statt „Boss-Welle“.
+
+## Was war neu in 10.5.6
 
 **🗺️ Adventure-Karte**
 - Die kleine Karte im Laden lässt sich ein- und ausklappen: Klick auf „AKT 1 · SCHRITT …“. Der Tracker merkt sich, ob sie offen oder zu ist. Eingeklappt sieht man das Item dahinter wieder.
