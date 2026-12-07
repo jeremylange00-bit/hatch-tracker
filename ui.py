@@ -2197,8 +2197,9 @@ HTML = r"""<!DOCTYPE html>
   .pk-b-funke { animation: pkbfunke 4.2s linear infinite; opacity: 0; } @keyframes pkbfunke { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-160px); opacity: 0; } }
   .pk-b-name { position: absolute; left: 3%; bottom: 4%; color: #f2f6ff; z-index: 3; } .pk-b-name b { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 36px; letter-spacing: .04em; text-shadow: 0 3px 10px #000; line-height: 1; }
   .pk-b-name small { font-family: Georgia, serif; font-style: italic; font-size: 14px; color: #b9c6dc; }
-  .pk-b-dialog { position: absolute; left: 58%; bottom: 3%; transform: translateX(-50%); width: min(700px, 58%); z-index: 3; display: flex; flex-direction: column; gap: 8px;
+  .pk-b-dialog { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); width: min(700px, 52%); z-index: 3; display: flex; flex-direction: column; gap: 8px;
     animation: pkbdialog .6s .4s cubic-bezier(.2,1,.3,1) backwards; } @keyframes pkbdialog { from { transform: translate(-50%, 30px); opacity: 0; } }
+  .pk-b-name { max-width: 22%; } .pk-b-portrait, .pk-b-dialog, .pk-b-name { z-index: 2; }
   .pk-b-sprecher { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-radius: 12px; background: rgba(10,24,44,.92); border: 2px solid color-mix(in srgb, var(--bf) 60%, #9fd8ff); color: #e8f2ff; font-family: Georgia, serif; font-size: 17px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
   .pk-b-sprecher span { font-size: 22px; } .pk-b-sprecher i { font-style: italic; }
   .pk-b-wahl { display: flex; flex-direction: column; gap: 6px; }
@@ -2213,6 +2214,19 @@ HTML = r"""<!DOCTYPE html>
   .pk-b-wer { display: flex; gap: 4px; } .pk-b-wer span { width: 28px; height: 28px; border-radius: 50%; overflow: hidden; border: 2px solid var(--pf); animation: pkkstimme .4s cubic-bezier(.3,1.7,.5,1); background: #222; }
   .pk-b-wer img { width: 100%; height: 100%; object-fit: cover; }
   .pk-b-info { text-align: center; color: #cfe2ff; font-weight: 700; font-size: 13px; text-shadow: 0 2px 4px #000; }
+
+  /* 10.5.8: Szenen */
+  .pk-szene { position: absolute; inset: 0; z-index: 0; pointer-events: none; } .pk-szene:empty { display: none; }
+  .pk-szene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pk-buehne.adv-szene .pk-berge, .pk-buehne.adv-szene .pk-boden { opacity: 0; } .pk-buehne.adv-szene { background: #05040a; }
+  .pk-buehne.adv-szene .pk-szene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(180deg, transparent, rgba(0,0,0,.55)); }
+  .sz-funke { animation: szfunke 6s linear infinite; opacity: 0; } @keyframes szfunke { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-220px); opacity: 0; } }
+  .sz-fall { animation: szfall 1.4s linear infinite; } @keyframes szfall { 50% { opacity: .7; } }
+  .pk-b-szene .pk-szene { z-index: 0; } .pk-b-szene .pk-szene::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 75% at 50% 45%, transparent 50%, rgba(0,0,0,.65)); }
+  .pk-b-ziel { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; border-radius: 10px; background: rgba(10,24,44,.92); border: 2px solid #ffd21f; color: #fff; } .pk-b-ziel:empty { display: none; }
+  .pk-b-zl { display: flex; flex-wrap: wrap; gap: 6px; max-height: 130px; overflow: auto; }
+  .pk-b-zi { width: 54px; height: 54px; border-radius: 8px; border: 2px solid #5a7ab0; background: rgba(255,255,255,.06); cursor: pointer; position: relative; padding: 4px; display: grid; place-items: center; }
+  .pk-b-zi:hover { border-color: #ffd21f; transform: translateY(-2px); } .pk-b-zi svg, .pk-b-zi img { max-width: 42px; max-height: 42px; } .pk-b-zi i { position: absolute; bottom: 0; left: 0; right: 0; font-size: 9px; color: #ffd21f; font-style: normal; }
 </style>
 </head>
 <body>
@@ -2629,7 +2643,7 @@ HTML = r"""<!DOCTYPE html>
           </div>
           <div class="pk-karte" id="pk-karte" style="display:none"></div>
           <div class="pk-buehne" id="pk-buehne" style="display:none">
-            <div class="pk-berge"></div><div class="pk-boden"></div>
+            <div class="pk-szene" id="pk-szene"></div><div class="pk-berge"></div><div class="pk-boden"></div>
             <div class="pk-duelle" id="pk-duelle"></div>
             <div class="pk-duell-feld">
               <div class="pk-tuerme" id="pk-tuerme"></div>
@@ -6339,13 +6353,17 @@ function pkSpiel(x, jetzt) {
       else if (knoten.typ === "frage") { const zf = zufall(x.seed + "|frage|" + ak.akt + "|" + gew);
         const gut = zf() < .5;
         if (gut && (x.v || 0) >= 24) {   // 10.5.7: die Besucher aus dem Laden kommen jetzt in die ?-Räume
-          const zb = zufall(x.seed + "|besuch|" + ak.akt + "|" + gew), bl = PK_BEGEGNUNGEN.filter(b => b.ab <= Math.max(3, r) && b.o.every(o => !o.ziel)), BG = bl[Math.floor(zb() * bl.length)], bEnde0 = kampfAb + PK_SHOP, wahl = {};
-          ev.filter(e => e.typ === "kauf" && e.d && e.d.a === "besuch" && +e.d.r === r && e.t <= Math.min(jetzt, bEnde0)).forEach(e => { const w = Math.floor(+e.d.w); if (L.some(p => p.uid === e.uid) && w >= 0 && w < BG.o.length) wahl[e.uid] = {w, t: e.t}; });
+          const zb = zufall(x.seed + "|besuch|" + ak.akt + "|" + gew), bl = PK_BEGEGNUNGEN.filter(b => b.ab <= Math.max(3, r) && ((x.v || 0) >= 25 || b.o.every(o => !o.ziel))), BG = bl[Math.floor(zb() * bl.length)], bEnde0 = kampfAb + PK_SHOP, wahl = {};
+          ev.filter(e => e.typ === "kauf" && e.d && e.d.a === "besuch" && +e.d.r === r && e.t <= Math.min(jetzt, bEnde0)).forEach(e => { const w = Math.floor(+e.d.w), p = L.find(q => q.uid === e.uid); if (!p || !(w >= 0 && w < BG.o.length)) return;
+            if (BG.o[w].ziel) { const g = pkFinde(p, e.d.auf); if (!g || pkIstTrank(g.it.k) || (typeof BG.o[w].ziel === "function" && !BG.o[w].ziel(g.it))) return; wahl[e.uid] = {w, t: e.t, auf: e.d.auf}; } else wahl[e.uid] = {w, t: e.t}; });
           const alle = L.every(p => wahl[p.uid]), bEnde = alle ? Math.max(kampfAb + 800, ...Object.values(wahl).map(v => v.t)) + 900 : bEnde0;
           const besuch = {beg: BG.id, satz: Math.floor(zb() * 3), angebot: BG.o.map((_, i) => i), wahl};
           if (jetzt < bEnde) return {...out, phase: "besuch", start: kampfAb, ende: bEnde0, bis: bEnde, spieler: S, monster, karte: K, besuch, knoten};
-          L.forEach(p => { const w = wahl[p.uid] ? wahl[p.uid].w : Math.floor(zufall(x.seed + "|besuchzu|" + gew + "|" + p.uid)() * BG.o.length); wahl[p.uid] = {w, t: bEnde};
-            BG.o[w].f(p, null, zufall(x.seed + "|gabe|" + gew + "|" + p.uid)); });
+          L.forEach(p => { const zz = zufall(x.seed + "|besuchzu|" + gew + "|" + p.uid), passt = o => [...p.turm, ...p.lager].filter(it => it && !pkIstTrank(it.k) && (typeof o.ziel !== "function" || o.ziel(it)));
+            let w = wahl[p.uid] ? wahl[p.uid].w : Math.floor(zz() * BG.o.length), it = null;
+            if (BG.o[w].ziel) { const g = wahl[p.uid] && wahl[p.uid].auf ? pkFinde(p, wahl[p.uid].auf) : null; it = g ? g.it : null;
+              if (!it) { const l = passt(BG.o[w]); if (l.length) it = l[Math.floor(zz() * l.length)]; else w = BG.o.findIndex(o => !o.ziel); } }
+            wahl[p.uid] = {w, t: bEnde}; if (w >= 0) BG.o[w].f(p, it, zufall(x.seed + "|gabe|" + gew + "|" + p.uid)); });
           L.forEach(p => { p.letzteBeute = 8 + p.level + Math.floor(p.einkommen); p.letzterSieg = true; p.muenzen += p.letzteBeute; pkVerschmelzen(p); });
           ak.erg[gew] = "ereignis"; out.verlauf.push({r, ereignis: "besuch", siege: 0, von: 0});
           if (jetzt < bEnde + 3800) return {...out, phase: "besuch", start: kampfAb, ende: bEnde + 3800, bis: bEnde + 3800, spieler: S, monster, karte: K, besuch: {...besuch, fertig: true}, knoten};
@@ -7393,7 +7411,8 @@ document.addEventListener("wheel", e => {
 }, {passive: false});
 function pkTipZeigen() {
   if (!pkTipZiel || !document.body.contains(pkTipZiel) || !pkTipZiel.dataset.tip) { if (pkTipEl) pkTipEl.style.display = "none"; pkTipZiel = null; return; }
-  pkTeil(pkTipEl, pkTipInhalt(pkTipZiel)); pkTipEl.style.display = "block";
+  const tipH = pkTipInhalt(pkTipZiel); if (!tipH || !String(tipH).trim()) { pkTipEl.style.display = "none"; return; }   // 10.5.8: kein leerer Kasten
+  pkTeil(pkTipEl, tipH); pkTipEl.style.display = "block";
   const b = (pkTipZiel.querySelector(".pk-item") || pkTipZiel).getBoundingClientRect(), w = pkTipEl.offsetWidth;
   pkTipEl.style.left = (b.right + 8 + w > innerWidth ? b.left - w - 8 : b.right + 8) + "px"; pkTipEl.style.top = Math.max(8, Math.min(innerHeight - pkTipEl.offsetHeight - 8, b.top - 10)) + "px";
 }
@@ -7470,7 +7489,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 24, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 25, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7504,6 +7523,7 @@ function pkArena(r) {
   else if (S.phase === "shop") pkShopZeigen(r, S, neu);
   else if (["karte", "ereignis", "relikte", "besuch"].includes(S.phase)) pkKarteZeigen(r, S, neu);
   else { pkBuehne(r, S, neu); if (S.phase === "ende") pkEndeZeigen(r, S); else if (pkTeil($("pk-overlay"), "")) $("pk-overlay").className = "pk-overlay"; }
+  { const art = S.phase === "kampf" && S.knoten ? pkSzeneArt(S.knoten) : ""; if ($("pk-szene")._art !== art) { $("pk-szene")._art = art; $("pk-szene").innerHTML = art ? pkSzeneSVG(art) : ""; } $("pk-buehne").classList.toggle("adv-szene", !!art); }
 }
 // ===== 10.5: Adventure Mode – Karte in der Hand
 const PK_K_TINTE = "#1b120b";
@@ -7540,8 +7560,7 @@ function pkKarteSVG(K, ak, o) {
       ${st.length ? `<g class="pk-k-stimmen" transform="translate(${-(st.length - 1) * 13} ${k.typ === "boss" ? 0 : 36})">${st.map((v, i) => `<g transform="translate(${i * 26} 0)"><g class="pk-k-stimme"><circle r="12.5" fill="${v.farbe}" stroke="${PK_K_TINTE}" stroke-width="2.5"/>${v.bild ? `<image href="${v.bild}" x="-10.5" y="-10.5" width="21" height="21" clip-path="circle(10.5px)"/>` : `<text y="4.5" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">${esc(v.name[0] || "?")}</text>`}</g></g>`).join("")}</g>` : ""}</g>`; }).join("");
   // Spielfigur: Porträt im goldenen Rahmen, hüpft vom letzten Feld herüber
   const da = pos || start, [px0, py0] = P(da), px = px0 + (pos ? FX : 0), py = py0 + (pos ? FY : 0), vor = null, vx = px, vy = py;
-  const figur = o.klein ? `<g transform="translate(${px} ${py - 30})"><path d="M-12-12h24L0 6z" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="3"/></g>`
-    : `<g class="pk-k-figur" id="pk-k-figur" transform="translate(${px} ${py})" data-x="${px}" data-y="${py}"><g class="pk-k-figur-in">
+  const figur = `<g class="pk-k-figur" ${o.klein ? "" : 'id="pk-k-figur"'} transform="translate(${px} ${py})" data-x="${px}" data-y="${py}"><g class="pk-k-figur-in">
       ${o.frisch && vor ? `<animateMotion path="M${vx - px} ${vy - py}L0 0" begin="0s" dur="2.2s" fill="freeze" calcMode="linear" keyPoints="0;0;1" keyTimes="0;.41;1"/>` : ""}
       <ellipse cy="16" rx="11" ry="3.5" fill="rgba(40,25,10,.35)"/>
       <g class="pk-k-beine"><path class="b1" d="M-3.5 5v10" stroke="${PK_K_TINTE}" stroke-width="4.5" stroke-linecap="round"/><path class="b2" d="M3.5 5v10" stroke="${PK_K_TINTE}" stroke-width="4.5" stroke-linecap="round"/></g>
@@ -7591,6 +7610,7 @@ function pkKarteZeigen(r, S, neu) {
     while (t < dauer) { schritte.push(t); t += d; d *= 1.13; } const off = (ziel - (schritte.length - 1) % kand.length + kand.length * 50) % kand.length;
     const tick = () => { const e = jetztS() - S.drehStart; let i = schritte.findIndex(x => x > e); i = i < 0 ? schritte.length - 1 : Math.max(0, i - 1);
       const an = e >= dauer ? S.gewaehlt : kand[(i + off) % kand.length];
+      if (!$("pk-k-papier")) return;
       $("pk-k-papier").querySelectorAll(".pk-k-knoten").forEach(g => { g.classList.toggle("dreh-an", g.dataset.k === an); g.classList.toggle("ziel", e >= dauer && g.dataset.k === S.gewaehlt); });
       const fig = $("pk-k-figur"), zk = S.karte.knoten[S.gewaehlt];
       if (fig && zk && lauf && e >= dauer + 150) { const f = Math.min(1, (e - dauer - 150) / (lauf - 300)), ez = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
@@ -7599,6 +7619,54 @@ function pkKarteZeigen(r, S, neu) {
       if (e < S.dreh + 200 && $("pk-karte").style.display !== "none") pkKarteDreh.raf = requestAnimationFrame(tick); };
     tick(); }
 }
+// 10.5.8: Hintergründe für Kämpfe und Besuche im Adventure Mode
+function pkSzeneSVG(art) {
+  const sn = (i, a) => Math.sin(i * 12.9898 + a) * .5 + .5, B = (inhalt, defs) => `<svg class="pk-szene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>${defs}</defs>${inhalt}</svg>`;
+  const funken = (n, farbe, y0, y1) => Array.from({length: n}, (_, i) => `<circle class="sz-funke" cx="${(sn(i, 1) * 1600).toFixed(0)}" cy="${(y0 + sn(i, 2) * (y1 - y0)).toFixed(0)}" r="${(2 + sn(i, 3) * 3).toFixed(1)}" fill="${farbe}" style="animation-delay:${(-sn(i, 4) * 6).toFixed(2)}s;animation-duration:${(4 + sn(i, 5) * 4).toFixed(2)}s"/>`).join("");
+  if (art === "wald") { const baum = (x, y, h, f) => `<path d="M${x} ${y}l${-h * .28} 0 ${h * .2} ${-h * .3} ${-h * .14} 0 ${h * .17} ${-h * .3} ${-h * .1} 0 ${h * .15} ${-h * .4} ${h * .15} ${h * .4} ${-h * .1} 0 ${h * .17} ${h * .3} ${-h * .14} 0 ${h * .2} ${h * .3}z" fill="${f}"/>`;
+    return B(`<rect width="1600" height="900" fill="url(#szW)"/><circle cx="1180" cy="180" r="110" fill="url(#szMond)"/>
+      ${Array.from({length: 34}, (_, i) => baum(i * 50 - 20, 560, 230 + sn(i, 7) * 140, "#1d4a3c")).join("")}
+      ${Array.from({length: 18}, (_, i) => baum(i * 96 - 40, 660, 330 + sn(i, 8) * 160, "#123428")).join("")}
+      <rect y="540" width="1600" height="160" fill="url(#szNebel)"/><rect y="640" width="1600" height="260" fill="#0b1d16"/>
+      ${Array.from({length: 7}, (_, i) => baum(i * 260 + 40, 920, 560 + sn(i, 9) * 140, "#06110c")).join("")}${funken(26, "#d9ff8a", 300, 800)}`,
+      `<linearGradient id="szW" x2="0" y2="1"><stop offset="0" stop-color="#0d2b2e"/><stop offset=".6" stop-color="#1a4236"/><stop offset="1" stop-color="#0a1a14"/></linearGradient>
+       <radialGradient id="szMond"><stop offset="0" stop-color="#f6f1d0"/><stop offset=".35" stop-color="rgba(246,241,208,.6)"/><stop offset="1" stop-color="rgba(246,241,208,0)"/></radialGradient>
+       <linearGradient id="szNebel" x2="0" y2="1"><stop offset="0" stop-color="rgba(200,240,230,0)"/><stop offset=".5" stop-color="rgba(200,240,230,.14)"/><stop offset="1" stop-color="rgba(200,240,230,0)"/></linearGradient>`); }
+  if (art === "schatz") { const haufen = (x, y, w, h) => `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="url(#szGold)"/><ellipse cx="${x - w * .2}" cy="${y - h * .45}" rx="${w * .35}" ry="${h * .25}" fill="rgba(255,250,200,.35)"/>`;
+    const saeule = x => `<rect x="${x}" y="120" width="70" height="560" fill="#3a2410"/><rect x="${x - 14}" y="100" width="98" height="34" rx="6" fill="#4a3016"/><rect x="${x - 14}" y="666" width="98" height="30" rx="6" fill="#4a3016"/><rect x="${x + 10}" y="140" width="10" height="520" fill="rgba(255,220,150,.08)"/>`;
+    const truhe = (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k})"><rect x="-60" y="-40" width="120" height="70" rx="6" fill="#6b3a14" stroke="#2a1606" stroke-width="5"/><path d="M-60-40c0-34 120-34 120 0z" fill="#7d4618" stroke="#2a1606" stroke-width="5"/><rect x="-10" y="-30" width="20" height="26" fill="#f5c542" stroke="#2a1606" stroke-width="3"/><path d="M-60-12h120" stroke="#f5c542" stroke-width="6"/></g>`;
+    return B(`<rect width="1600" height="900" fill="url(#szS)"/>${[0, 1, 2, 3, 4].map(i => `<polygon points="${520 + i * 140},0 ${600 + i * 140},0 ${760 + i * 200},900 ${560 + i * 200},900" fill="rgba(255,214,120,.05)"/>`).join("")}
+      ${saeule(120)}${saeule(420)}${saeule(1110)}${saeule(1410)}<rect y="690" width="1600" height="210" fill="#24160a"/>
+      ${haufen(300, 760, 300, 90)}${haufen(1300, 770, 330, 95)}${haufen(820, 800, 420, 80)}${truhe(560, 700, 1.1)}${truhe(1080, 690, .9)}
+      ${Array.from({length: 40}, (_, i) => `<circle cx="${(sn(i, 11) * 1600).toFixed(0)}" cy="${(730 + sn(i, 12) * 140).toFixed(0)}" r="${(6 + sn(i, 13) * 6).toFixed(1)}" fill="#f2c14e" stroke="#9a6a12" stroke-width="2"/>`).join("")}${funken(30, "#fff3b0", 150, 780)}`,
+      `<linearGradient id="szS" x2="0" y2="1"><stop offset="0" stop-color="#1c1006"/><stop offset=".55" stop-color="#4a2c0c"/><stop offset="1" stop-color="#1a0f05"/></linearGradient>
+       <radialGradient id="szGold" cy=".3"><stop offset="0" stop-color="#ffe07a"/><stop offset=".6" stop-color="#e0a82e"/><stop offset="1" stop-color="#8a5a10"/></radialGradient>`); }
+  if (art === "ruine") { const s2 = (x, h, b) => `<path d="M${x} 720V${720 - h}l18-14 14 10 20-18 18 12V720z" fill="#120a1c"/><rect x="${x - 10}" y="700" width="${b}" height="24" fill="#120a1c"/>`;
+    return B(`<rect width="1600" height="900" fill="url(#szR)"/><circle cx="420" cy="230" r="150" fill="url(#szRM)"/><circle cx="420" cy="230" r="70" fill="#f4e3c4" opacity=".9"/>
+      <path d="M0 640c200-60 400-30 600-80s400 10 600-40 300 20 400 10V900H0z" fill="#241433"/>
+      ${s2(160, 340, 90)}${s2(330, 220, 90)}${s2(1180, 380, 90)}${s2(1380, 260, 90)}
+      <path d="M640 720V420a160 160 0 0 1 320 0v300h-60V430a100 100 0 0 0-200 0v290z" fill="#170d24"/>
+      <rect y="720" width="1600" height="180" fill="#0d0716"/>${funken(22, "#c9a6ff", 200, 760)}`,
+      `<linearGradient id="szR" x2="0" y2="1"><stop offset="0" stop-color="#140a26"/><stop offset=".6" stop-color="#3b1d4a"/><stop offset="1" stop-color="#140a1c"/></linearGradient>
+       <radialGradient id="szRM"><stop offset="0" stop-color="rgba(244,227,196,.5)"/><stop offset="1" stop-color="rgba(244,227,196,0)"/></radialGradient>`); }
+  if (art === "thron") {
+    return B(`<rect width="1600" height="900" fill="url(#szT)"/><rect y="620" width="1600" height="280" fill="url(#szLava)"/>
+      ${Array.from({length: 16}, (_, i) => `<path d="M${i * 105 - 20} 720l${30 + sn(i, 14) * 30} ${-(180 + sn(i, 15) * 220)} ${30 + sn(i, 16) * 30} ${180 + sn(i, 15) * 220}z" fill="#1a0606"/>`).join("")}
+      <path d="M620 700V300l60-90 60 70 60-110 60 110 60-70 60 90v400z" fill="#120404" stroke="#4a1010" stroke-width="6"/><path d="M700 700V420h200v280" fill="#250808"/>
+      <path d="M0 760c180-30 360 20 540-10s380 30 560 0 380 20 500-10V900H0z" fill="#1a0505"/><path d="M0 800c240-20 480 20 720 0s560 20 880-10" stroke="#ff7a1a" stroke-width="5" fill="none" opacity=".7"/>
+      ${funken(40, "#ffb04a", 300, 860)}`,
+      `<linearGradient id="szT" x2="0" y2="1"><stop offset="0" stop-color="#0d0202"/><stop offset=".6" stop-color="#3a0a0a"/><stop offset="1" stop-color="#5a1405"/></linearGradient>
+       <linearGradient id="szLava" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,110,20,0)"/><stop offset=".6" stop-color="rgba(255,110,20,.35)"/><stop offset="1" stop-color="rgba(255,160,40,.6)"/></linearGradient>`); }
+  // Höhle
+  return B(`<rect width="1600" height="900" fill="url(#szH)"/>${Array.from({length: 22}, (_, i) => `<path d="M${i * 76 - 10} 0l${20 + sn(i, 17) * 20} ${90 + sn(i, 18) * 160} ${20 + sn(i, 19) * 20} ${-(90 + sn(i, 18) * 160)}z" fill="#06101e"/>`).join("")}
+    <rect class="sz-fall" x="300" y="0" width="90" height="900" fill="url(#szF)"/><rect class="sz-fall" x="1210" y="0" width="90" height="900" fill="url(#szF)"/>
+    <path d="M0 720c200-40 420 10 640-20s500 30 960-10V900H0z" fill="#061224"/>${funken(20, "#9fe8ff", 200, 760)}`,
+    `<linearGradient id="szH" x2="0" y2="1"><stop offset="0" stop-color="#050b16"/><stop offset=".5" stop-color="#123a6a"/><stop offset="1" stop-color="#06101e"/></linearGradient>
+     <linearGradient id="szF" x2="0" y2="1"><stop offset="0" stop-color="rgba(170,235,255,.15)"/><stop offset=".5" stop-color="rgba(170,235,255,.45)"/><stop offset="1" stop-color="rgba(170,235,255,.1)"/></linearGradient>`);
+}
+function pkSzeneArt(knoten, besuch) { if (!knoten) return ""; const h = [...knoten.id].reduce((a, c) => a + c.charCodeAt(0), 0);
+  if (besuch) return ["hoehle", "wald", "schatz", "ruine"][h % 4];
+  return knoten.typ === "boss" ? "thron" : knoten.typ === "mini" ? (h % 2 ? "ruine" : "schatz") : knoten.typ === "frage" ? "hoehle" : (h % 3 ? "wald" : "ruine"); }
 function pkBesucherSVG(farbe) {   // eigene Figur: großer verhüllter Wanderer mit Laterne
   return `<svg viewBox="0 0 400 300" class="pk-b-figur"><defs><linearGradient id="pkbMantel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb, ${farbe} 70%, #fff)"/><stop offset="1" stop-color="color-mix(in srgb, ${farbe} 60%, #050a14)"/></linearGradient>
     <radialGradient id="pkbAuge"><stop offset="0" stop-color="#fffbe0"/><stop offset=".45" stop-color="#ffe86b"/><stop offset="1" stop-color="rgba(255,232,107,0)"/></radialGradient>
@@ -7616,22 +7684,29 @@ function pkBesucherSVG(farbe) {   // eigene Figur: großer verhüllter Wanderer 
     </g>
     ${[0, 1, 2, 3, 4, 5].map(i => `<circle class="pk-b-funke" cx="${80 + i * 50}" cy="${260 - (i % 3) * 30}" r="${2 + (i % 2)}" fill="#fff3c4" style="animation-delay:${-i * .7}s"/>`).join("")}</svg>`;
 }
+let pkBesuchZiel = null;
 function pkBesuchZeigen(r, S, neu) {
   const el = $("pk-karte"), ich = pkIch(), p = S.spieler.find(q => q.uid === ich), B = S.besuch, BG = B.beg && PK_BEGEGNUNGEN.find(b => b.id === B.beg), mein = B.wahl[ich];
   const V = BG ? {n: BG.n.toUpperCase(), u: "Ein Besuch auf eurem Weg", farbe: "#3a7fd5", saetze: ["Ah, Reisende! Ich habe etwas für euch.", "Nicht viele kommen diesen Weg entlang …", "Wählt – aber wählt mit Bedacht."]} : PK_BESUCHER[B.b];
-  const gabe = i => BG ? {i: "", n: BG.o[i].n, t: BG.o[i].t} : PK_GABEN[B.angebot[i]];
+  const gabe = i => BG ? {i: "", n: BG.o[i].n, t: BG.o[i].t + (BG.o[i].ziel ? " · 🎯 Item wählen" : "")} : PK_GABEN[B.angebot[i]];
   if (neu || !el.querySelector(".pk-b-szene")) { el.className = "pk-karte besuch"; el.style.setProperty("--bf", V.farbe);
-    el.innerHTML = `<div class="pk-b-szene"><div class="pk-b-hoehle"></div><div class="pk-b-wasser l"></div><div class="pk-b-wasser r"></div>${BG ? `<div class="pk-b-portrait">${PK_BEG_BILD[BG.id] ? `<img src="data:image/webp;base64,${PK_BEG_BILD[BG.id]}" alt="">` : `<span>${BG.i}</span>`}</div>` : pkBesucherSVG(V.farbe)}
+    el.innerHTML = `<div class="pk-b-szene"><div class="pk-szene">${pkSzeneSVG(pkSzeneArt(S.knoten, true))}</div>${BG ? `<div class="pk-b-portrait">${PK_BEG_BILD[BG.id] ? `<img src="data:image/webp;base64,${PK_BEG_BILD[BG.id]}" alt="">` : `<span>${BG.i}</span>`}</div>` : pkBesucherSVG(V.farbe)}
       <div class="pk-b-name"><b>${esc(V.n)}</b><small>${esc(V.u)}</small></div>
-      <div class="pk-b-dialog"><div class="pk-b-sprecher"><span>💬</span><i>${esc(V.saetze[B.satz % V.saetze.length])}</i></div><div class="pk-b-wahl" id="pk-b-wahl"></div><div class="pk-b-info" id="pk-b-info"></div></div></div>`; }
+      <div class="pk-b-dialog"><div class="pk-b-sprecher"><span>💬</span><i>${esc(V.saetze[B.satz % V.saetze.length])}</i></div><div class="pk-b-wahl" id="pk-b-wahl"></div><div class="pk-b-ziel" id="pk-b-ziel"></div><div class="pk-b-info" id="pk-b-info"></div></div></div>`; }
   pkTeil($("pk-b-wahl"), B.angebot.map((g, i) => { const G = gabe(i), wer = Object.entries(B.wahl).filter(([, v]) => v.w === i).map(([u]) => u);
     return `<div class="pk-b-option ${mein && mein.w === i ? "an" : ""} ${B.fertig ? "fertig" : ""}" data-gabe="${i}" style="--d:${.15 + i * .12}s">${G.i ? `<span class="pk-b-oi">${G.i}</span>` : ""}<div><b>${esc(G.n)}</b><small class="${G.rot ? "rot" : ""}">${esc(G.t)}</small></div>
       <div class="pk-b-wer">${wer.map(u => `<span title="${esc(pkName(u))}" style="--pf:${PK_FARBEN[S.spieler.findIndex(q => q.uid === u)]}">${pkAva(u)}</span>`).join("")}</div></div>`; }).join(""));
   const fehlt = S.spieler.filter(q => q.lebt && !B.wahl[q.uid]);
   pkTeil($("pk-b-info"), B.fertig ? (mein ? `✔ Du bekommst: ${gabe(mein.w).i} ${esc(gabe(mein.w).n)}` : "Die Gaben wurden verteilt.") :
     !p || !p.lebt ? "👀 Die Spieler wählen ihre Gabe" : mein ? (fehlt.length ? `Warte auf ${fehlt.map(q => esc(pkName(q.uid))).join(", ")} … (du kannst noch umwählen)` : "…") : "Wähle eine Gabe – jeder bekommt seine eigene.");
-  $("pk-b-wahl").querySelectorAll("[data-gabe]").forEach(b => b.onclick = async () => { if (B.fertig || !p || !p.lebt || (mein && mein.w === +b.dataset.gabe)) return;
-    pkKlasse(b, "klick", 400); await pkEreignis(r.id, "kauf", {r: S.runde, a: "besuch", w: +b.dataset.gabe}); pkJetzt(); zeichnePK(); });
+  const zielW = pkBesuchZiel && pkBesuchZiel.k === r.id + "|" + S.runde ? pkBesuchZiel.w : null, zo = BG && zielW != null && BG.o[zielW] && BG.o[zielW].ziel ? BG.o[zielW] : null;
+  const zl = zo && p ? [...p.turm, ...p.lager].filter(it => it && !pkIstTrank(it.k) && (typeof zo.ziel !== "function" || zo.ziel(it))) : [];
+  pkTeil($("pk-b-ziel"), zo && !B.fertig ? `<b>🎯 ${esc(zo.n)}: Wähle ein Item</b><div class="pk-b-zl">${zl.length ? zl.map(it => `<button class="pk-b-zi" data-auf="${it.id}" title="${esc(pkDef(it.k).n)}">${pkIconSVG(it.k)}<i>${"★".repeat(Math.max(0, (it.st || 1) - 1))}</i></button>`).join("") : '<span class="hinweis">Du hast kein passendes Item.</span>'}</div>` : "");
+  $("pk-b-ziel").querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { await pkEreignis(r.id, "kauf", {r: S.runde, a: "besuch", w: zielW, auf: b.dataset.auf}); pkBesuchZiel = null; pkJetzt(); zeichnePK(); });
+  $("pk-b-wahl").querySelectorAll("[data-gabe]").forEach(b => b.onclick = async () => { if (B.fertig || !p || !p.lebt || (mein && mein.w === +b.dataset.gabe && !(BG && BG.o[+b.dataset.gabe].ziel))) return;
+    pkKlasse(b, "klick", 400); const w = +b.dataset.gabe;
+    if (BG && BG.o[w].ziel) { pkBesuchZiel = {k: r.id + "|" + S.runde, w}; zeichnePK(); return; }
+    pkBesuchZiel = null; await pkEreignis(r.id, "kauf", {r: S.runde, a: "besuch", w}); pkJetzt(); zeichnePK(); });
 }
 function pkRelikteZeigen(r, S, neu) {
   const el = $("pk-karte"), ich = pkIch(), p = S.spieler.find(q => q.uid === ich), R = S.relikte, lebend = S.spieler.filter(q => q.lebt), mein = R.wahl[ich];

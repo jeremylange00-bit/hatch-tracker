@@ -1,4 +1,19 @@
-## 🆕 Was ist neu in 10.5.7
+## 🆕 Was ist neu in 10.5.8
+
+**🗺️ Adventure Mode**
+- Neue Hintergründe für Kämpfe:
+  - Gegner: nächtlicher Wald mit Mond, Nebel und Glühwürmchen, oder Ruinen
+  - Mini-Bosse: Ruinen im Mondlicht oder eine Schatzkammer voller Gold
+  - Großer Boss: Lava-Thronsaal mit Funkenregen
+- Besucher in ?-Räumen stehen jetzt mittig und erscheinen in wechselnden Szenen: Höhle mit Wasserfällen, Wald, Schatzkammer oder Ruinen.
+- Auch Besucher, bei denen man ein Item auswählt (Schmiedin, Zeitmagier, Verzauberer, Sternenfee), kommen jetzt in den ?-Räumen vor. Nach der Wahl erscheinen deine passenden Items zum Anklicken (neue Räume).
+- Auf der kleinen Karte im Laden sieht man jetzt auch deinen Abenteurer.
+- Der rote Strich erscheint auf allen geschafften Feldern, also auch bei Mini-Bossen und ?-Räumen.
+
+**🐛 Behoben**
+- Über dem Inventar wurde manchmal ein kleiner leerer Kasten angezeigt. Der ist weg.
+
+## Was war neu in 10.5.7
 
 **🗺️ Adventure Mode (neue Räume)**
 - Das gelbe Leuchten ist ganz weg. Beim Auswürfeln springt jetzt ein roter Stiftkreis zwischen den gewählten Feldern hin und her und bleibt beim Ziel stehen.
