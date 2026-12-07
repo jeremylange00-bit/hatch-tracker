@@ -1,18 +1,20 @@
-## 🆕 Was ist neu in 9.3
+## 🆕 Was ist neu in 9.4
 
-**🍀 Glücksladen**
-- Jeder Reroll hat 5 % Chance auf einen goldenen Glücksladen.
-- Darin gibt es legendäre und epische Items sowie drei große Tränke.
-- Nur hier findet man Phantomgebräu (+1 Multicast) und Kronenschmiede-Bräu (★★ → ★★★) wirklich zuverlässig. Dazu kommen Sternenlicht, Ladungskrug, Spiegelelixier, Flüssiges Wissen, Dschungelblut und Regenbogentrank.
+**👹 Monster wehren sich gegen riesigen Multicast**
+1000× Multicast bleibt erlaubt, aber ab Welle 6 können Monster Fähigkeiten haben, die genau solche Builds kontern:
+- 🌵 **Dornen**: Jeder Treffer am Monster verletzt deinen Turm ein wenig. Bei 1000 Treffern wird das gefährlich, also brauchst du Schild, Heilung oder Lebensraub.
+- 🧠 **Anpassung**: Mit jedem Treffer eines Items wird das Monster gegen genau dieses Item um 1 % widerstandsfähiger. Das baut sich jede Sekunde wieder ab, verschiedene Waffen lohnen sich also.
+- 🪨 **Panzer**: Jeder einzelne Treffer macht ein paar Punkte weniger Schaden. Viele schwache Treffer leiden darunter, wenige starke kaum.
+- 😤 **Raserei**: Alle 60 Treffer greift das Monster 8 % schneller an, bis +240 %.
 
-**⚖️ Balancing der Tränke (wie im Original)**
-- Tränke sind jetzt in Stufen eingeteilt: klein → Phiole → Trank → groß.
-- Tränke aus Items (Gebräu des Tages, Hirtenstab usw.) kommen zu 50 % als Phiolen, zu 30 % als Tränke, zu 15 % als kleine Tränke oder Essenzen und nur zu 4,9 % als große Tränke. Kronenschmiede-Bräu gibt es dort nur zu 0,1 %.
-- Im normalen Laden sind große Tränke selten (2 %).
-- Große Tränke kosten mehr: 14 Münzen, Phantomgebräu 25, Kronenschmiede-Bräu 40.
+**Wann kommen die Fähigkeiten?**
+- Ab Welle 6 hat ein normales Monster zu 40 % eine Fähigkeit, ab Welle 15 immer.
+- Bosse haben immer eine, ab Welle 15 zwei.
+- Die Fähigkeiten stehen rot über dem Kopf und auf dem Steckbrief. Beim Drüberfahren wird erklärt, was sie tun.
 
-*Glücksladen und neue Trank-Verteilung gelten in neu eröffneten Räumen.*
+*Gilt in neu eröffneten Räumen.*
 
+**9.3:** Glücksladen, Trank-Stufen und Gewichtung wie im Original.
 **9.2:** Lebensleiste beim Einschlag, viele neue Item-Animationen.
 **9.1:** Lebensleiste am Kampfende korrekt, keine alten Räume automatisch, Blut statt Konfetti.
 **9.0:** Monster passend zum Namen, krassere Bosse, Todesanimation.

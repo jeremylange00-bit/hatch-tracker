@@ -1728,6 +1728,7 @@ HTML = r"""<!DOCTYPE html>
     background: linear-gradient(180deg, #fff2b0, #ffc531); border: 2px solid #7a4d00; box-shadow: 0 0 18px rgba(255,200,60,.8); pointer-events: none; animation: pkglueck 1.6s ease-in-out infinite alternate; }
   #pk-shop.glueck { box-shadow: inset 0 0 60px rgba(255,200,60,.35); }
   @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
+  .pk-chip.pk-faehig { background: rgba(70,10,10,.85); border-color: #ff6b6b; color: #ffd0d0; font-weight: 900; }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -5423,7 +5424,15 @@ function pkMonsterMods(x, r, boss) {   // 8.1: jedes Monster ist anfällig für 
   const st = () => [.2, .25, .3, .4][Math.floor(z() * 4)], mod = {};
   if ((x.v || 0) >= 11) { if (boss) { mod[l[0]] = st(); mod[l[1]] = -st(); } else if (z() < .5) mod[l[0]] = st(); else mod[l[0]] = -st(); return mod; }   // 8.7
   mod[l[0]] = st(); mod[l[1]] = -st(); if (boss) mod[l[2]] = -st(); return mod; }
-function pkMonster(x, r, n) { const m = pkMonster0(x, r, n); if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
+const PK_FAEHIG = {   // 9.4: Konter gegen riesigen Multicast
+  dornen: ["🌵", "Dornen", (m, v) => `Jeder Treffer an ihm verletzt deinen Turm um ${v} (erst Schild, dann Leben)`],
+  panzer: ["🪨", "Panzer", (m, v) => `Jeder einzelne Treffer macht ${v} weniger Schaden (mindestens 1)`],
+  anpassung: ["🧠", "Anpassung", (m, v) => `Jeder Treffer eines Items macht ihn gegen genau dieses Item 1 % widerstandsfähiger – baut sich jede Sekunde wieder ab`],
+  raserei: ["😤", "Raserei", (m, v) => `Alle ${v} Treffer greift er 8 % schneller an (bis +240 %)`]};
+function pkMonsterFaehig(x, r, m) { const z = zufall(x.seed + "|faehig|" + r), l = Object.keys(PK_FAEHIG); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+  const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
+  l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
+function pkMonster(x, r, n) { const m0 = pkMonster0(x, r, n); if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, r, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n) {
   const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
   if (r % 5 === 0) { const [icon, name, el] = PK_BOSSE[(r / 5 - 1) % PK_BOSSE.length];
@@ -5669,11 +5678,12 @@ function pkKampf(spieler, m, seed) {
   if (pkKampfCache.has(schluessel)) return pkKampfCache.get(schluessel);
   const z = zufall(seed), log = [];
   let t = 0, budget = 0, arbeit = 0, proSchritt = 0, gesammelt = false;
-  const LOG_MAX = 36, BILD = {hit: 1, buff: 1, heil: 1, schild: 1, status: 1, gold: 1, maxhp: 1, kopie: 1, trank: 1, beute: 1};
+  const LOG_MAX = 36, BILD = {hit: 1, buff: 1, heil: 1, schild: 1, status: 1, gold: 1, maxhp: 1, kopie: 1, trank: 1, beute: 1, dornen: 1};
   const lg = e => { if (BILD[e.a] && ++proSchritt > LOG_MAX) { gesammelt = true; return; } log.push(e); };   // sehr starke Builds: Anzeige bündeln, Rechnung bleibt exakt
   const bmax = () => arbeit > 500000 ? 25 : arbeit > 200000 ? 150 : arbeit > 60000 ? 1000 : 5000;
   const M = {hp: m.hp, schild: m.schild || 0, gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, stun: 0, verw: 0, brandAcc: 0, ...(m.deb || {})};
-  const MF = k => 1 + ((m.mod && m.mod[k]) || 0), KM = m.uk ? 1e9 : 1;
+  const MF = k => 1 + ((m.mod && m.mod[k]) || 0), KM = m.uk ? 1e9 : 1, FA = m.fa || {};   // FA: Monster-Fähigkeiten (9.4)
+  let rasTreffer = 0;
   const geaendert = new Set(), werteMelden = () => { for (const o of geaendert) log.push({t, a: "wert", p: o.pi, s: o.s, d: Math.round(wert(o, "d") * 10) / 10}); geaendert.clear(); };   // 8.7: Schaden der Items live im Kampf   // 8.6: KM = Krit-Obergrenze (neue Räume: keine)   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
   const T = spieler.map((p, pi) => {
     const alle = p.turm.map((it, s) => { if (!it || !PK_ITEMS[it.k]) return null; const D = PK_ITEMS[it.k], st = it.st || 1, f = PK_STERN[st - 1], pp = it.p || {}, sl = p.slots && p.slots[s];
@@ -5705,7 +5715,13 @@ function pkKampf(spieler, m, seed) {
       : zz === "nb" ? pkNachbarn(q.s).flatMap(at) : zz === "alle" ? P.items : P.items.filter(o => pkFilter(zz, o, q));
     if (fx.zf) l = l.filter(o => pkFilter(fx.zf, o, q)); if (fx.ohne || fx.e === "ausl" || fx.e === "auslZufall") l = l.filter(o => o !== q || fx.z === "selbst");
     return l; };
-  const treffe = (P, o, d, extra) => { d = Math.max(1, Math.round(d * (1 + M.verw) * MF("d"))); const weg = Math.min(M.schild, d); M.schild -= weg; M.hp -= d - weg; P.dmg += d;
+  const treffe = (P, o, d, extra, bf) => { bf = bf || 1;
+    if (o && FA.anpassung) { d = d / (1 + (o.gw || 0) * FA.anpassung); o.gw = (o.gw || 0) + bf; }   // 9.4: gewöhnt sich an das Item
+    if (o && FA.panzer) d = Math.max(bf, d - FA.panzer * bf);   // 9.4: Panzer pro Einzeltreffer
+    if (FA.raserei) rasTreffer += bf;
+    if (o && FA.dornen && P.lebt) { let r = Math.round(FA.dornen * bf); const weg = Math.min(P.schild, r); P.schild -= weg; r -= weg; P.hp = Math.max(0, P.hp - r); if (P.hp <= 0) P.lebt = false;   // 9.4: Dornen
+      lg({t, a: "dornen", p: P.pi, s: o.s, d: r, weg, th: P.hp, sch: P.schild, fall: !P.lebt}); }
+    d = Math.max(1, Math.round(d * (1 + M.verw) * MF("d"))); const weg = Math.min(M.schild, d); M.schild -= weg; M.hp -= d - weg; P.dmg += d;
     lg({t, a: "hit", p: P.pi, s: o ? o.s : -1, d, weg, el: o ? o.D.el : "neutral", mh: M.hp, ms: M.schild, ...extra}); };
   const OHNE_SELBST = ["ausl", "brandAuf", "giftAuf", "blutAuf", "schockAuf", "gold", "schildJetzt", "schildProz", "schaden"];
   const ereignis = (P, art, menge, quelle, tiefe) => { if (!menge || tiefe > 6 || budget > bmax()) return;
@@ -5781,7 +5797,7 @@ function pkKampf(spieler, m, seed) {
   }
   function schockTick(P, tiefe) { const d = Math.round(P.schockDmg * P.schockMal * MF("schock")); M.hp -= d; P.dmg += d; M.schock = Math.max(0, M.schock - 1); lg({t, a: "dot", art: "schock", d, mh: M.hp}); ereignis(P, "schockTick", 1, null, tiefe || 0); }
   function ausloesen(P, o, tiefe, kette) {
-    if (tiefe > 7 || budget > bmax() || M.hp <= 0) return; budget++; arbeit++;
+    if (tiefe > 7 || budget > bmax() || M.hp <= 0 || !P.lebt) return; budget++; arbeit++;
     const ladMax = (o.D.lad || 0) + (o.pp.lad || 0) + (o.bon.lad || 0); if (ladMax && o.lad >= ladMax) return; o.lad++; if (ladMax && (ladMax <= 99 || o.lad === 1)) log.push({t, a: "lad", p: P.pi, s: o.s, r: ladMax - o.lad, m: ladMax, x: 1});
     const mal = 1 + Math.max(0, Math.round(wert(o, "m"))), runden = Math.min(mal, 16), bf = mal / runden;   // riesiger Multicast: max. 16 Durchläufe, jeder zählt anteilig mehr
     for (let w = 0; w < runden; w++) {
@@ -5790,7 +5806,7 @@ function pkKampf(spieler, m, seed) {
       if (d0 > 0) { const kw = wert(o, "krit"), kr = z(), kn = m.uk ? Math.floor(kw) + (kr < kw % 1 ? 1 : 0) : (kr < kw ? 1 : 0), krit = kn > 0;   // über 100 %: jede volle 100 % = ein Krit-Bonus mehr
         let d = d0 * bf * pkElFaktor(o.el, m) * (krit ? 1 + (P.kx - 1) * kn : 1);
         const extra = {krit, kn: kn > 1 ? kn : 0, m: mal > 1 ? Math.round((w + 1) * bf) : 0, kette: kette ? 1 : 0}; const ls = o.D.ls || 0;
-        treffe(P, o, d, extra);
+        treffe(P, o, d, extra, bf);
         if (ls) { const h = Math.round(d * ls * (1 + (o.bon.lsx || 0))); P.hp = Math.min(P.max, P.hp + h); o.letzteHeilung = h; lg({t, a: "heil", p: P.pi, s: o.s, n: h, th: P.hp, ls: 1});
           if (P.lsHp) { const n = Math.round(h * P.lsHp); if (n) { P.max += n; P.hpNeu += n; } } ereignis(P, "ls", h, o, tiefe); ereignis(P, "heil", h, o, tiefe); }
         if (krit) { (o.D.fx || []).forEach((fx, fi) => { if (fx.w === "krit") wirken(P, o, fx, tiefe, null, fi); }); ereignis(P, "kritAlle", 1, null, tiefe); } }
@@ -5823,6 +5839,7 @@ function pkKampf(spieler, m, seed) {
     M.brandAcc += PK_DT * (1 + T[0].brandTempo);
     while (M.brandAcc >= 1000) { M.brandAcc -= 1000; if (M.brand > 0) { const d = Math.round(M.brand * 2 * MF("brand")); M.hp -= d; T[0].dmg += d; lg({t, a: "dot", art: "brand", d, mh: M.hp}); M.brand = Math.max(0, M.brand - 1); } }
     if (t % 1000 === 0) {
+      if (FA.anpassung) for (const P of T) for (const o of P.items) if (o.gw) o.gw *= .6;   // Anpassung baut sich ab
       if (M.gift > 0) { const d = Math.round(M.gift * MF("gift")); M.hp -= d; T[0].dmg += d; lg({t, a: "dot", art: "gift", d, mh: M.hp}); ereignis(T[0], "giftTick", 1, null, 0); }
       if (M.blut > 0) { const d = Math.max(1, Math.round(M.blut * .5 * MF("blut"))); M.hp -= d; T[0].dmg += d; lg({t, a: "dot", art: "blut", d, mh: M.hp}); }
       if (M.schock > 0) schockTick(T[0], 0);
@@ -5843,7 +5860,7 @@ function pkKampf(spieler, m, seed) {
     const wut = t > 60000 ? 1 + (t - 60000) / 1000 * .05 : 1, langsam = 1 + Math.min(.8, M.frost * .04 * MF("frost"));
     const triff = (pi, faktor) => { const P = T[pi]; let d = Math.max(1, Math.round(m.dmg * faktor * wut)); const weg = Math.min(P.schild, d); P.schild -= weg; d -= weg;
       P.hp = Math.max(0, P.hp - d); if (P.hp <= 0) P.lebt = false; return {d, weg, th: P.hp, sch: P.schild, fall: !P.lebt}; };
-    if (M.stun > 0) M.stun -= PK_DT; else mTimer -= PK_DT / langsam;
+    if (M.stun > 0) M.stun -= PK_DT; else mTimer -= PK_DT / langsam * (FA.raserei ? 1 + Math.min(30, Math.floor(rasTreffer / FA.raserei)) * .08 : 1);
     if (mTimer <= 0 && lebt()) { mTimer += m.cd * 1000; do { ziel = (ziel + 1) % T.length; } while (!T[ziel].lebt); lg({t, a: "monster", p: ziel, ...triff(ziel, 1), mh: M.hp}); }
     if (m.boss) { aoeTimer -= PK_DT; if (aoeTimer <= 0 && lebt()) { aoeTimer += 8000; const tr = []; T.forEach((P, pi) => { if (P.lebt) tr.push({p: pi, ...triff(pi, .6)}); }); lg({t, a: "flaeche", tr, mh: M.hp}); } }
     if (!lebt()) break;
@@ -6969,7 +6986,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 13});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 14});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7735,6 +7752,7 @@ function pkModChips(m) {   // 8.1: Stärken/Schwächen klar beschriftet (grün =
   let h = m.of ? "" : (W ? `<span class="pk-chip gut" title="Nimmt 50 % mehr Schaden von Items der Familie ${esc(W.name || sw)}">${W.icon} ${esc(W.name)} +50 %</span>` : "") + (E ? `<span class="pk-chip schlecht" title="Nimmt 50 % weniger Schaden von Items der Familie ${esc(E.name || m.el)}">${E.icon} ${esc(E.name)} −50 %</span>` : "");
   Object.entries(m.mod || {}).sort((a, b) => b[1] - a[1]).forEach(([k, v]) => { const A = PK_MOD_ARTEN[k]; if (!A) return; const p = Math.round(Math.abs(v) * 100);
     h += `<span class="pk-chip ${v > 0 ? "gut" : "schlecht"} pk-modchip" title="${v > 0 ? `Nimmt ${p} % mehr ${A[2]}` : `Nimmt ${p} % weniger ${A[2]}`}">${pkUi(A[0], A[1])} ${A[3]} ${v > 0 ? "+" : "−"}${p} %</span>`; });
+  Object.entries(m.fa || {}).forEach(([k, v]) => { const F = PK_FAEHIG[k]; if (F) h += `<span class="pk-chip schlecht pk-faehig" title="${esc(F[2](m, v))}">${F[0]} ${F[1]}${k === "panzer" ? " " + v : k === "dornen" ? " " + v : ""}</span>`; });   // 9.4
   return h;
 }
 function pkFlugItem(x0, y0, x1, y1, inhalt, text, art, verz) {   // 8.1: Item-Grafik springt aus dem Turm und fliegt weg (Kopie / Trank / Beute)
@@ -7800,6 +7818,10 @@ function pkEintragAbspielen(e, S) {
   } else if (e.a === "lad") {   // 8.7: Items mit Ladungen: Abklingbalken wie bei allen anderen, leer = aus
     const f = pkFenster(e.p, e.s); if (!f) return; if (e.r > 0) { pkAusloesen(S, e); return; }
     const cd = f.querySelector(".pk-cd"); if (cd) { try { if (cd._a) cd._a.cancel(); } catch (x) {} cd.style.transform = "scaleY(0)"; }
+  } else if (e.a === "dornen") {   // 9.4: Dornen schlagen zurück
+    const turm = $("pk-turm-" + e.p); if (!turm) return; const [tx, ty] = pkPos(turm.querySelector(".pk-mauer"));
+    for (let i = 0; i < 3; i++) pkPartikel({x: mx, y: my, vx: (tx - mx) / 26 + (Math.random() - .5) * 2, vy: (ty - my) / 26 + (Math.random() - .5) * 2, r: 5, leben: 520, farbe: "#7cc34a", form: "stich", winkel: Math.atan2(ty - my, tx - mx), breite: 3});
+    setTimeout(() => { pkKlasse(turm, "getroffen", 260); if (e.d || e.weg) pkZahl(tx + (Math.random() - .5) * 60, ty - 20, "🌵−" + pkGross(e.d + e.weg), "aua"); if (e.fall) { pkWackeln(20); pkBanner("🏚️ TURM GEFALLEN", "Dornen!", "rot"); } }, 380);
   } else if (e.a === "kopie") {   // Nachahmerstab & Co.: Strahl zum Ziel, dort entsteht eine leuchtende Kopie, die ins Inventar fliegt
     const q = pkFenster(e.p, e.s); if (!q) return; const [qx, qy] = pkPos(q); pkKlasse(q, "pk-zaubert", 900);
     const ende = pkTurmZiel(e.p) || [qx, qy - 160];
