@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.5.4
+## 🆕 Was ist neu in 10.5.5
+
+**⚖️ Adventure: Gold neu ausbalanciert (neue Räume)**
+- Die Belohnungen sind jetzt auf die Shop-Preise abgestimmt. Ein normaler Sieg bringt etwa 12–17 Gold. Zum Vergleich: Items kosten 3, 6, 10 oder 15, Neu würfeln 1, 2, 3 … und Level-up 6, 8, 10 …
+- Sack voll Gold: +18 statt +60, also etwa eine Runde Einkommen.
+- Blutpakt: +40 statt +150 Gold (−15 % Leben).
+- Trankbeutel: 2 statt 3 Tränke.
+- Mini-Boss: +6 Bonus statt +25, großer Boss: +20 statt +50.
+- Relikt Goldene Waage: +2 statt +4 Einkommen. Krone des Händlers: Level-ups 2 statt 3 billiger.
+
+## Was war neu in 10.5.4
 
 **✨ Besucher in ?-Räumen (neue Adventure-Räume)**
 - Habt ihr in einem ?-Raum Glück, erscheint ein Besucher in einer Höhle mit Wasserfällen: der Wanderer, Madame Mirra oder der Krämer Grumbel. Es ist ein großer verhüllter Wanderer mit leuchtenden Augen und einer Laterne, und er hat ein paar Worte für euch.

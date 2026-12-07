@@ -6208,11 +6208,11 @@ const PK_RELIKTE = {
   uhrwerk: {i: "⏱️", n: "Uhrwerk-Herz", t: "Alle Items lösen 15 % schneller aus", f: () => {}},
   baum: {i: "🌱", n: "Samen des Lebensbaums", t: "Zu jedem Rundenbeginn +2 % max. Leben (dauerhaft)", f: () => {}},
   banner: {i: "🚩", n: "Kriegsbanner", t: "+10 % Krit für alle Items", f: () => {}},
-  waage: {i: "⚖️", n: "Goldene Waage", t: "+4 Einkommen", f: p => { p.einkommen += 4; }},
+  waage: {i: "⚖️", n: "Goldene Waage", t: "+2 Einkommen pro Runde", f: p => { p.einkommen += (p._x && (p._x.v || 0) >= 23) ? 2 : 4; }},
   aegis: {i: "🛡️", n: "Aegis", t: "Jeder Kampf startet mit 25 % Schild", f: p => { p.startSchild = (p.startSchild || 0) + .25; }},
   donner: {i: "⚡", n: "Donnerkern", t: "+6 Schockschaden", f: p => { p.schockPlus += 6; }},
   klee: {i: "🍀", n: "Vierblättriges Kleeblatt", t: "+1 freies Neu-Würfeln pro Runde", f: p => { p.freiProRunde += 1; }},
-  krone: {i: "👑", n: "Krone des Händlers", t: "+1 Level sofort und Level-ups 3 billiger", f: p => { p.level = Math.min(PK_MAXLEVEL, p.level + 1); p.levelRabatt += 3; }},
+  krone: {i: "👑", n: "Krone des Händlers", t: "+1 Level sofort und Level-ups 2 billiger", f: p => { p.level = Math.min(PK_MAXLEVEL, p.level + 1); p.levelRabatt += (p._x && (p._x.v || 0) >= 23) ? 2 : 3; }},
 };
 const pkKartenCache = new Map();
 function pkKarte21(x, akt) {   // 10.5.2: Wege wie bei Slay the Spire – mehrere Läufe durch ein Raster, nur Nachbarzeilen, keine Kreuzungen
@@ -6254,13 +6254,13 @@ const pkWaehlbar = (K, ak) => !ak.pos ? Object.values(K.knoten).filter(k => k.c 
 function pkReliktAngebot(x, akt, n) { const z = zufall(x.seed + "|relikte|" + akt), l = Object.keys(PK_RELIKTE);
   for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l.slice(0, Math.max(1, Math.min(3, n))); }
 const PK_GABEN = {   // 10.5.4: Gaben der Besucher in ?-Räumen
-  gold: {i: "💰", n: "Sack voll Gold", t: "+60 Gold", f: p => { p.muenzen += 60; }},
+  gold: {i: "💰", n: "Sack voll Gold", t: "+18 Gold", f: p => { p.muenzen += (p._x && (p._x.v || 0) >= 23) ? 18 : 60; }},
   elixier: {i: "❤️", n: "Lebenselixier", t: "+12 % max. Leben (dauerhaft)", f: p => { p.bonusHp += Math.max(10, Math.round(pkMaxHp(p.level, p) * .12)); }},
-  traenke: {i: "🧪", n: "Trankbeutel", t: "3 zufällige Tränke", f: (p, z) => { for (let i = 0; i < 3; i++) pkInsLager(p, pkNeuesItem(p, pkZufallsTrank(z, p), 1)); }},
+  traenke: {i: "🧪", n: "Trankbeutel", t: "2 zufällige Tränke", f: (p, z) => { for (let i = 0; i < ((p._x && (p._x.v || 0) >= 23) ? 2 : 3); i++) pkInsLager(p, pkNeuesItem(p, pkZufallsTrank(z, p), 1)); }},
   episch: {i: "🎁", n: "Verzierte Truhe", t: "Ein zufälliges episches Item", f: (p, z) => { pkInsLager(p, pkNeuesItem(p, pkZufallsItem(z, p, "e"), 1)); }},
   muenze: {i: "🍀", n: "Glücksmünze", t: "Dein nächster Laden ist ein Glücksladen", f: p => { p.glueckNext = true; }},
   buch: {i: "📖", n: "Uraltes Lehrbuch", t: "+1 Level sofort", f: p => { p.level = Math.min(PK_MAXLEVEL, p.level + 1); }},
-  pakt: {i: "🩸", n: "Blutpakt", t: "+150 Gold, aber −15 % max. Leben", rot: true, f: p => { p.muenzen += 150; p.bonusHp -= Math.round(pkMaxHp(p.level, p) * .15); }},
+  pakt: {i: "🩸", n: "Blutpakt", t: "+40 Gold, aber −15 % max. Leben", rot: true, f: p => { p.muenzen += (p._x && (p._x.v || 0) >= 23) ? 40 : 150; p.bonusHp -= Math.round(pkMaxHp(p.level, p) * .15); }},
   brief: {i: "📜", n: "Händlerbrief", t: "Level-ups kosten dauerhaft 2 weniger", f: p => { p.levelRabatt += 2; }},
 };
 const PK_BESUCHER = {
@@ -6393,7 +6393,7 @@ function pkSpiel(x, jetzt) {
       dh.neu.forEach(k => { const kk = pkBeuteItem(p, k, zt); if (kk) { pkInsLager(p, pkNeuesItem(p, kk, 1)); p.beute.l.push(kk); } });
       if (sieg) { p.kills++; if (monster.boss) { p.bosse++; p.tickets += A ? (monster.gross ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, out.ak.akt)] : PK_BOSS_TICKETS[0]) : PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
       else { p.herzen -= r < 5 ? 1 : r < 10 ? 2 : 3; if (p.herzen <= 0) { p.herzen = 0; p.lebt = false; } }
-      p.letzteBeute = 8 + p.level + Math.floor(p.einkommen) + (sieg ? 3 : 0) + (sieg && monster.boss ? 10 : 0) + (A && sieg && monster.mini ? 15 : 0) + (A && sieg && monster.gross ? 40 : 0) + Math.round(dh.gold); p.letzterSieg = sieg; if (p.lebt) { p.muenzen += p.letzteBeute; pkVerschmelzen(p); } }));
+      p.letzteBeute = 8 + p.level + Math.floor(p.einkommen) + (sieg ? 3 : 0) + (sieg && monster.boss ? 10 : 0) + (A && sieg && monster.mini ? ((x.v || 0) >= 23 ? -4 : 15) : 0) + (A && sieg && monster.gross ? ((x.v || 0) >= 23 ? 10 : 40) : 0) + Math.round(dh.gold); p.letzterSieg = sieg; if (p.lebt) { p.muenzen += p.letzteBeute; pkVerschmelzen(p); } }));
     out.verlauf.push({r, monster, siege: duelle.reduce((n, d) => n + (d.sim.sieg ? d.is.length : 0), 0), von: duelle.reduce((n, d) => n + d.is.length, 0)});
     if (!S.some(p => p.lebt)) return {...out, phase: "ende", start: kampfEnde + PK_NACH, spieler: S, monster, erreicht: r};
     T = kampfEnde + PK_NACH + 300;
@@ -7450,7 +7450,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 22, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 23, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
