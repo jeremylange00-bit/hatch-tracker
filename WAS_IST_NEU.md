@@ -1,4 +1,15 @@
-## 🆕 Was ist neu in 10.5
+## 🆕 Was ist neu in 10.5.1
+
+**🗺️ Neue Karte im Adventure Mode**
+- Die Karte ist komplett neu gezeichnet: altes, zerfleddertes Papier mit Gebietsnamen (z. B. „-SCHATTENWALD- AKT.1“), einer blassen Burg-Zeichnung im Hintergrund und gestrichelten Wegen, die sich durchs Bild schlängeln.
+- Neue Symbole in Tinte: Gegner, Mini-Boss mit Hörnern, Fragezeichen, Glückshändler als Geldsack mit Flügeln. Die Legende steht oben links.
+- Eure Spielfigur steht als Porträt in einem goldenen Rahmen auf dem aktuellen Feld, mit gelbem Pfeil darüber. Nach jedem Schritt hüpft sie zum nächsten Feld.
+- Erledigte Felder werden mit einem roten Stift durchgestrichen. Man sieht den Stift dabei über das Feld fahren.
+- Der große Boss wird als lila Porträt-Bild angezeigt. Darunter stehen sein Name und seine Stärken und Schwächen, damit ihr euch vorbereiten könnt.
+- Die blauen Hände halten die Karte unten fest.
+- Oben links steht jetzt der Akt und der Schritt statt der Welle.
+
+## Was war neu in 10.5
 
 **🗺️ Adventure Mode (neuer Spielmodus im Pet-Kampf)**
 - In der Lobby gibt es den neuen Knopf „🗺️ ADVENTURE MODE“. Der Spielleiter wählt den Modus beim Eröffnen aus. In der Raumliste steht dann „🗺️ Adventure“.
