@@ -1751,6 +1751,7 @@ HTML = r"""<!DOCTYPE html>
   #pk-fps { position: fixed; left: 10px; bottom: 10px; z-index: 9900; padding: 4px 10px; border-radius: 8px; background: rgba(10,8,16,.8); border: 1px solid #3a3150; color: #ddd; font: 700 13px/1.3 system-ui, sans-serif; pointer-events: none; }
   #pk-fps b { font-size: 16px; } #pk-fps small { opacity: .75; font-weight: 600; }
   #pk-fps-knopf.an { background: #2f5d7d !important; color: #fff; }
+  .admin-reset { display: flex; flex-wrap: wrap; gap: 8px; }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -2448,6 +2449,10 @@ HTML = r"""<!DOCTYPE html>
           <button class="knopf" id="admin-vergeben" style="margin-top:12px;width:100%;font-size:16px;padding:12px">Tickets vergeben</button>
           <div class="meldung" id="admin-meldung"></div>
         </div>
+        <div class="karte" style="margin-top:16px"><div class="label">Historie zurücksetzen</div>
+          <div class="hinweis" style="margin:2px 0 12px">Blendet bei allen Rekorde, Bestenlisten, letzte Spiele und Einsätze des Spiels aus. Bereits gewonnene oder verlorene Tickets bleiben erhalten.</div>
+          <div class="admin-reset" id="admin-reset"><button class="knopf grau" data-reset="rad">🎡 Glücksrad</button><button class="knopf grau" data-reset="blackjack">🃏 Blackjack</button><button class="knopf grau" data-reset="battle">🥚 Egg Battles</button><button class="knopf grau" data-reset="crash">🚀 Crash</button><button class="knopf grau" data-reset="schiffe">⚓ Schiffe versenken</button><button class="knopf grau" data-reset="turm">⚔️ Pet-Kampf</button><button class="knopf rot" data-reset="alle">Alle zurücksetzen</button></div>
+          <div class="meldung" id="admin-reset-meldung"></div></div>
         <div class="label" style="margin:20px 0 8px">Bisher vergeben</div>
         <div id="admin-verlauf"></div>
       </div>
@@ -3386,7 +3391,7 @@ function zeichneRad() {
   // Feed: letzte Drehungen von allen
   const alle = [];
   Object.entries((D.spiele || {}).rad || {}).forEach(([uid, d]) => Object.entries(d).forEach(([id, [rad, einsatz, gewinn, zeit, frei]]) => {
-    if (!radVersteckt.has(id)) alle.push({uid, rad, einsatz, gewinn, zeit, frei: !!frei, diff: frei ? gewinn : gewinn - einsatz});
+    if (!radVersteckt.has(id) && nachReset("rad", zeit)) alle.push({uid, rad, einsatz, gewinn, zeit, frei: !!frei, diff: frei ? gewinn : gewinn - einsatz});
   }));
   const zeile = (x, rang) => {
     const k = D.konten.find(k => String(k.id) === x.uid) || {name: x.uid};
@@ -3556,7 +3561,7 @@ function bjKnoepfe() {
   if (!bjBeschaeftigt) $("bj-guthaben").textContent = g == null ? "–" : g.toLocaleString("de-DE") + " 🎟️";
 }
 function zeichneBJListen() {
-  const alle = bjHaende();
+  const alle = bjHaende().filter(x => nachReset("blackjack", x.zeit));
   const zeile = (x, rang) => {
     const k = D.konten.find(k => String(k.id) === x.uid) || {name: x.uid};
     return `<div class="rad-f">${rang ? `<span class="rang">${rang <= 3 ? ["🥇", "🥈", "🥉"][rang - 1] : rang}</span>` : ""}
@@ -3615,7 +3620,12 @@ const EB_SHINY = .05;
 const EB_PUNKTE = {secret: [1, 2, 3, 4], divine: [5, 10, 15, 20], supreme: [25, 50, 100, 200], mysterious: [100, 200, 300, 500], ultimate: [500, 1000, 1500, 2000]};
 const EB_FARBE = {secret: "#e74c3c", divine: "#f1c40f", supreme: "#e67e22", mysterious: "#9b59b6", ultimate: "#ffffff"};
 const EB_ABLAUF = 15 * 60e3;   // offene Räume verfallen nach 15 Minuten
-const EB_ADMINS = ["3207312200"];   // darf jeden offenen Raum schließen
+const EB_ADMINS = ["3207312200"];
+// 10.3: Admin kann die Historie eines Spiels zurücksetzen (nur Anzeige: Rekorde/Letzte Spiele – Tickets bleiben erhalten)
+let resetCache = {ref: null, t: {}};
+function resetZeit(teil) { const a = (D.spiele || {}).admin || {}; if (resetCache.ref !== a) { const t = {}; Object.values(a).forEach(d => { if (Array.isArray(d) && String(d[0]).startsWith("reset:")) { const k = String(d[0]).slice(6); t[k] = Math.max(t[k] || 0, Date.parse(d[3]) || 0); } }); resetCache = {ref: a, t}; } return resetCache.t[teil] || 0; }
+const nachReset = (teil, z) => (typeof z === "number" ? z : Date.parse(z) || 0) >= resetZeit(teil);
+const istAdmin = () => EB_ADMINS.includes(String((D.config || {}).user_id));   // darf jeden offenen Raum schließen
 let ebOptionen = {format: "1v1", eier: 3, modus: "normal"};
 const EB_FORMATE = {"1v1": {plaetze: 2, teams: 0, name: "1v1"}, ffa3: {plaetze: 3, teams: 0, name: "1v1v1"}, ffa4: {plaetze: 4, teams: 0, name: "1v1v1v1"},
   "2v2": {plaetze: 4, teams: 2, name: "2v2"}, "3v3": {plaetze: 6, teams: 2, name: "3v3"}};
@@ -3772,8 +3782,8 @@ function zeichneBattle() {
   document.querySelectorAll("[data-beitritt]").forEach(b => b.onclick = () => ebAktion(b.dataset.beitritt, "beitritt", b.dataset.team !== undefined ? {team: +b.dataset.team} : {}));
   document.querySelectorAll("[data-bot]").forEach(b => b.onclick = () => { b.disabled = true; ebAktion(b.dataset.bot, "bot", b.dataset.team !== undefined ? {team: +b.dataset.team} : {}); });
   document.querySelectorAll("[data-abbruch]").forEach(b => b.onclick = () => ebAktion(b.dataset.abbruch, "abbruch"));
-  const live = raeume.filter(r => r.status === "fertig" && jetztS() < ebEndzeit(r));
-  const fertig = raeume.filter(r => r.status === "fertig" && jetztS() >= ebEndzeit(r)).slice(0, 20);
+  const live = raeume.filter(r => r.status === "fertig" && jetztS() < ebEndzeit(r) && nachReset("battle", r.erstellt));
+  const fertig = raeume.filter(r => r.status === "fertig" && jetztS() >= ebEndzeit(r) && nachReset("battle", r.erstellt)).slice(0, 20);
   $("eb-letzte").innerHTML = fertig.map(r => {
     const mein = r.netto[ich];
     return `<div class="rad-f" style="cursor:pointer" data-ansehen="${r.id}">${ebAva(r.gewinner[0])}<div><b>${ebGewinnerText(r)} ${r.teams ? (r.siegerTeams.length > 1 ? "" : "gewinnt") : r.gewinner.length > 1 ? "teilen" : "gewinnt"}</b>
@@ -3813,7 +3823,7 @@ $("eb-eroeffnen").onclick = async () => {
 function ebStatistik() {
   const s = {};
   D.konten.forEach(k => s[String(k.id)] = {k, spiele: 0, w: 0, l: 0, u: 0, bilanz: 0, gewonnen: 0, best: 0});
-  ebRaeume().filter(r => r.status === "fertig" && jetztS() >= ebEndzeit(r)).forEach(r => Object.entries(r.netto).forEach(([uid, n]) => {
+  ebRaeume().filter(r => r.status === "fertig" && jetztS() >= ebEndzeit(r) && nachReset("battle", r.erstellt)).forEach(r => Object.entries(r.netto).forEach(([uid, n]) => {
     const x = s[uid]; if (!x) return;
     x.spiele++; x.bilanz += n;
     if (n > 0) { x.w++; x.gewonnen += n; x.best = Math.max(x.best, n); } else if (n < 0) x.l++; else x.u++;
@@ -4334,13 +4344,14 @@ function crPanel(z, t, wechsel) {
   }).join("") : '<div class="hinweis">Noch niemand dabei – die Runde läuft trotzdem.</div>');
   if (!wechsel) return;
   // Verlauf
-  const v = crVerlauf(t, 40), kl = c => c < 2 ? "k1" : c < 10 ? "k2" : c < 50 ? "k3" : c < 100 ? "k4" : "k5";
+  const v = crVerlauf(t, 40).filter(x => nachReset("crash", x.crash)), kl = c => c < 2 ? "k1" : c < 10 ? "k2" : c < 50 ? "k3" : c < 100 ? "k4" : "k5";
   const neu = z.phase === "crash";
   $("cr-verlauf").innerHTML = '<span class="l">Letzte</span>' + v.map((x, i) => `<span class="cr-chip ${kl(x.c)} ${i === 0 && neu ? "neu" : ""}" title="Runde ${x.n} · ${new Date(x.crash).toLocaleTimeString("de-DE")}">${crText(x.c)}</span>`).join("");
   // Bilanz + Bestenliste
   let runden_n = 0, gewonnen = 0, bilanz = 0, best = 0; const top = [];
   Object.values(runden).forEach(RR => Object.values(RR.wetten).forEach(w => {
     if (!(w.m ? (w.hand || t >= w.bekannt) : t >= w.bekannt)) return;   // läuft noch
+    if (!nachReset("crash", w.zeit)) return;
     if (w.m) top.push({...w, runde: RR.id});
     if (w.uid !== ich) return;
     runden_n++; bilanz += w.auszahlung - w.e; if (w.m) { gewonnen++; best = Math.max(best, w.m); }
@@ -4722,7 +4733,7 @@ function zeichneSchiffe() {
   document.querySelectorAll("[data-svab]").forEach(b => b.onclick = () => svAktion(b.dataset.svab, "abbruch", {}));
   // W/L
   const st = {};
-  raeume.filter(x => x.status === "fertig").forEach(x => x.spieler.forEach(u => {
+  raeume.filter(x => x.status === "fertig" && nachReset("schiffe", x.erstellt)).forEach(x => x.spieler.forEach(u => {
     const s = st[u] = st[u] || {uid: u, w: 0, l: 0, bilanz: 0, gewonnen: 0}; const n = x.netto[u] || 0;
     if (n > 0) { s.w++; s.gewonnen += n; } else s.l++; s.bilanz += n; }));
   const zeilen = Object.values(st).sort((a, b) => b.bilanz - a.bilanz);
@@ -4734,10 +4745,10 @@ function zeichneSchiffe() {
     : '<div class="hinweis">Noch keine Seeschlacht geschlagen.</div>';
   // Letzte + laufende Spiele
   const grundText = {versenkt: "alle Schiffe versenkt", aufgabe: "Gegner hat aufgegeben", zeit: "Gegner hat zu lange gebraucht"};
-  $("sv-letzte").innerHTML = raeume.filter(x => x.status === "platzieren" || x.status === "kampf").map(x => `<div class="rad-f" style="cursor:pointer;border-color:#48c9e8" data-svsehen="${x.id}">
+  $("sv-letzte").innerHTML = raeume.filter(x => (x.status === "platzieren" || x.status === "kampf") && nachReset("schiffe", x.erstellt)).map(x => `<div class="rad-f" style="cursor:pointer;border-color:#48c9e8" data-svsehen="${x.id}">
       <span style="color:#48c9e8;font-weight:900">● LIVE</span><div><b>${esc(svName(x.spieler[0]))} vs ${esc(svName(x.spieler[1]))}</b>
       <small>${x.status === "platzieren" ? "Flotten werden platziert" : `${x.zuege.length} Züge`} · Topf ${x.einsatz * 2} 🎟️ · ▶ zuschauen</small></div></div>`).join("") +
-    raeume.filter(x => x.status === "fertig").slice(0, 25).map(x => { const n = x.netto[ich], verl = x.spieler.find(u => u !== x.gewinner);
+    raeume.filter(x => x.status === "fertig" && nachReset("schiffe", x.erstellt)).slice(0, 25).map(x => { const n = x.netto[ich], verl = x.spieler.find(u => u !== x.gewinner);
       return `<div class="rad-f" style="cursor:pointer" data-svsehen="${x.id}">${svAva(x.gewinner)}<div><b>${esc(svName(x.gewinner))} besiegt ${esc(svName(verl))}</b>
         <small>${grundText[x.grund] || ""} · ${x.zuege.length} Züge · ${vorZeit(new Date(x.ende).toISOString())} · ▶ ansehen</small></div>
         ${n !== undefined ? `<span class="d" style="color:${n > 0 ? "#2ecc71" : "#ed4245"}">${vz(n)} 🎟️</span>` : `<span class="d">${x.einsatz * 2} 🎟️</span>`}</div>`; }).join("")
@@ -6763,7 +6774,8 @@ function pkRaeume() {
           if (e.typ === "beitritt" && !x.spieler.includes(e.uid) && x.spieler.length < PK_PLAETZE && e.t - x.t_erstellt < PK_ABLAUF) x.spieler.push(e.uid);
           else if (e.typ === "abbruch" && (e.uid === x.ersteller || EB_ADMINS.includes(e.uid))) x.status = "abgebrochen";
           else if (e.typ === "start" && e.uid === x.ersteller) { x.status = "laeuft"; x.t0 = e.t; }
-        } else if (x.status === "laeuft" && ["wahl", "kauf", "bereit"].includes(e.typ) && x.spieler.includes(e.uid)) x.ev.push(e);
+        } else if (x.status === "laeuft" && e.typ === "abbruch" && EB_ADMINS.includes(e.uid)) { x.status = "geschlossen"; x.zu = e.t; }   // 10.3: Admin schließt laufende Räume
+        else if (x.status === "laeuft" && ["wahl", "kauf", "bereit"].includes(e.typ) && x.spieler.includes(e.uid)) x.ev.push(e);
       });
     pkCache = {ver: TE.ver, raeume: Object.values(r).filter(x => x.v >= 5), alt: Object.values(r).filter(x => x.v === 3 || x.v === 4)};   // ältere Räume (5.9 Pets, 6.0) laufen über ihre alte Logik
   }
@@ -6776,6 +6788,7 @@ function pkRaeume() {
       if (!fertig && alt && alt.k === sk && jetzt >= alt.ab && jetzt < alt.bis) y.spiel = alt.s;
       else { y.spiel = fertig || pkSpiel(y, jetzt); if (!fertig && y.spiel.bis) { let bis = y.spiel.bis; for (const e of y.ev) if (e.t > jetzt && e.t < bis) bis = e.t; pkSpielCache.set(y.id, {k: sk, s: y.spiel, ab: jetzt, bis}); } }
       if (y.spiel.phase === "ende") { y.status = "ende"; if (!fertig) pkEndCache.set(ek, {s: y.spiel, t: jetzt}); } }
+    if (y.status === "geschlossen") { const ek = "z|" + y.id; let c = pkEndCache.get(ek); if (!c) { try { c = {s: pkSpiel(y, y.zu)}; } catch (e) { c = {s: null}; } pkEndCache.set(ek, c); } if (c.s) y.spiel = c.s; }   // 10.3: vom Admin geschlossen – Tickets bis dahin bleiben
     return y;
   }).sort((a, b) => b.t_erstellt - a.t_erstellt);
 }
@@ -7003,22 +7016,33 @@ function zeichnePK() {
   document.querySelectorAll("[data-pkstart]").forEach(b => b.onclick = async () => { b.disabled = true; await pkEreignis(b.dataset.pkstart, "start"); pkAnsicht = b.dataset.pkstart; zeichnePK(); });
   document.querySelectorAll("[data-pkab]").forEach(b => b.onclick = async () => { b.disabled = true; await pkEreignis(b.dataset.pkab, "abbruch"); zeichnePK(); });
   const st = {};
-  raeume.filter(x => x.spiel && x.spiel.phase !== "elemente").forEach(x => x.spiel.spieler.forEach(p => {
+  raeume.filter(x => x.spiel && x.spiel.phase !== "elemente" && nachReset("turm", x.t_erstellt || x.t0 || 0)).forEach(x => x.spiel.spieler.forEach(p => {
     const s = st[p.uid] = st[p.uid] || {uid: p.uid, best: 0, bosse: 0, kills: 0, tickets: 0, spiele: 0, lv: 0};
     s.spiele++; s.best = Math.max(s.best, x.spiel.erreicht || x.spiel.runde); s.bosse += p.bosse; s.kills += p.kills; s.tickets += p.tickets; s.lv = Math.max(s.lv, p.level); }));
   const zeilen = Object.values(st).sort((a, b) => b.best - a.best || b.tickets - a.tickets);
   pkTeil($("pk-rekorde"), zeilen.length ? `<table class="eb-wl"><tr><th style="text-align:left">Spieler</th><th>Beste Welle</th><th>Spiele</th><th>Siege</th><th>Bosse</th><th>Höchstes Lv</th><th>Tickets</th></tr>
     ${zeilen.map((s, i) => `<tr class="${s.uid === ich ? "ich" : ""}"><td><div class="wer">${["🥇", "🥈", "🥉"][i] || ""}${pkAva(s.uid)}${esc(pkName(s.uid))}</div></td><td style="color:#ffd36b;font-size:18px">${s.best}</td>
       <td>${s.spiele}</td><td>${s.kills}</td><td>${s.bosse}</td><td>${s.lv}</td><td style="color:#2ecc71">+${s.tickets} 🎟️</td></tr>`).join("")}</table>` : '<div class="hinweis">Noch keine Schlacht geschlagen.</div>');
-  pkTeil($("pk-letzte"), raeume.filter(x => x.status === "laeuft").map(x => `<div class="rad-f" style="cursor:pointer;border-color:#f5b041" data-pksehen="${x.id}">
-      <span style="color:#f5b041;font-weight:900">● LIVE</span><div><b>${x.spieler.map(pkName).map(esc).join(", ")}</b><small>Welle ${x.spiel.runde || 1} · ▶ zuschauen</small></div></div>`).join("") +
-    raeume.filter(x => x.status === "ende").slice(0, 20).map(x => { const p = x.spiel.spieler.find(q => q.uid === ich);
+  pkTeil($("pk-letzte"), raeume.filter(x => x.status === "laeuft" && nachReset("turm", x.t_erstellt || x.t0 || 0)).map(x => `<div class="rad-f" style="cursor:pointer;border-color:#f5b041" data-pksehen="${x.id}">
+      <span style="color:#f5b041;font-weight:900">● LIVE</span><div><b>${x.spieler.map(pkName).map(esc).join(", ")}</b><small>Welle ${x.spiel.runde || 1} · ▶ zuschauen</small></div>${istAdmin() ? `<button class="knopf rot klein" data-pkadminab="${x.id}" title="Raum als Admin schließen" style="margin-left:auto">✕ Schließen</button>` : ""}</div>`).join("") +
+    raeume.filter(x => x.status === "ende" && nachReset("turm", x.t_erstellt || x.t0 || 0)).slice(0, 20).map(x => { const p = x.spiel.spieler.find(q => q.uid === ich);
       return `<div class="rad-f" style="cursor:pointer" data-pksehen="${x.id}"><span class="pk-welle-chip">${x.spiel.erreicht}</span>
       <div><b>${x.spieler.map(pkName).map(esc).join(", ")}</b><small>Welle ${x.spiel.erreicht} erreicht · ${x.spiel.spieler.reduce((a, q) => a + q.bosse, 0)} Bosse · ${vorZeit(new Date(x.t0).toISOString())}</small></div>
       ${p && p.tickets ? `<span class="d" style="color:#2ecc71">+${p.tickets} 🎟️</span>` : ""}</div>`; }).join("") || '<div class="hinweis">Noch keine Spiele.</div>');
   document.querySelectorAll("[data-pksehen]").forEach(el => el.onclick = () => { pkAnsicht = el.dataset.pksehen; pkAufbau = ""; zeichnePK(); });
+  document.querySelectorAll("[data-pkadminab]").forEach(b => b.onclick = async ev => { ev.stopPropagation(); b.disabled = true; await pkEreignis(b.dataset.pkadminab, "abbruch"); zeichnePK(); });
 }
 function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pkVoll); $("pk-arena").classList.toggle("voll", an && pkVoll); pkSkalieren(); }
+document.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => {
+  const k = b.dataset.reset, teile = k === "alle" ? ["rad", "blackjack", "battle", "crash", "schiffe", "turm"] : [k], m = $("admin-reset-meldung");
+  if (b.dataset.sicher !== "1") { b.dataset.sicher = "1"; const t = b.textContent; b.textContent = "Wirklich? Nochmal klicken"; setTimeout(() => { b.dataset.sicher = ""; b.textContent = t; }, 4000); return; }
+  b.dataset.sicher = ""; b.disabled = true;
+  let fehler = "";
+  for (const t of teile) { const r = await pywebview.api.admin_reset(t); if (!r || !r.ok) fehler = (r && r.fehler) || "Fehler"; }
+  b.disabled = false;
+  if (!fehler) { const zeit = new Date().toISOString(); D.spiele = D.spiele || {}; D.spiele.admin = D.spiele.admin || {}; D.spiele.admin = {...D.spiele.admin}; teile.forEach((t, i) => D.spiele.admin["lokal-r" + Date.now() + i] = ["reset:" + t, 1, "Historie zurückgesetzt", zeit, "Admin"]); }
+  m.className = "meldung " + (fehler ? "fehler" : "ok"); m.textContent = fehler || "Historie zurückgesetzt – Tickets bleiben erhalten.";
+});
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
@@ -8622,7 +8646,7 @@ $("admin-raeume-alle").onclick = async () => {
   m.className = "meldung ok"; m.textContent = `✓ ${offen.length} Raum/Räume geschlossen`;
 };
 function adminVergaben() {
-  return Object.entries((D.spiele || {}).admin || {}).map(([id, [uid, betrag, grund, zeit, von]]) => ({id, uid, betrag, grund, zeit, von}))
+  return Object.entries((D.spiele || {}).admin || {}).filter(([, d]) => !String(d[0]).startsWith("reset:")).map(([id, [uid, betrag, grund, zeit, von]]) => ({id, uid, betrag, grund, zeit, von}))
     .sort((a, b) => b.zeit.localeCompare(a.zeit));
 }
 function zeichneAdminTickets() {
@@ -8691,7 +8715,7 @@ function ticketStand() {
   }));
   // Vom Admin vergeben, pro Woche
   const adminWoche = {};
-  Object.entries((D.spiele || {}).admin || {}).forEach(([, [uid, betrag, , zeit]]) => {
+  Object.entries((D.spiele || {}).admin || {}).forEach(([, [uid, betrag, , zeit]]) => { if (String(uid).startsWith("reset:")) return;
     const w = wocheAb(new Date(zeit)).toISOString().slice(0, 10);
     ((adminWoche[w] = adminWoche[w] || {})[uid] = (adminWoche[w][uid] || 0) + (+betrag || 0));
   });

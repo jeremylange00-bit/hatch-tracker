@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.3"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -1226,6 +1226,22 @@ class Tracker:
         self.sync_jetzt.set()
         return {"ok": True, "anzahl": len(uids)}
 
+    def admin_reset(self, teil):
+        """10.3: Nur Admin: Historie/Rekorde eines Spiels ausblenden (Tickets bleiben). Als Eintrag im Admin-Teil verteilt."""
+        import secrets
+        if self.config.get("user_id") not in BELOHNUNG_ERLAUBT:
+            return {"ok": False, "fehler": "Nur der Admin darf zurücksetzen."}
+        teil = str(teil or "")
+        if teil not in ("rad", "blackjack", "battle", "crash", "schiffe", "turm"):
+            return {"ok": False, "fehler": "Unbekanntes Spiel."}
+        zeit = datetime.now(timezone.utc).isoformat()
+        with self.lock:
+            self.spiele_stand["admin"][secrets.token_hex(6)] = ["reset:" + teil, 1, "Historie zurückgesetzt", zeit, str(self.config.get("name") or "Admin")[:40]]
+            speichere_json("spiele_stand.json", self.spiele_stand)
+        self.stoss("spiele")
+        self.sync_jetzt.set()
+        return {"ok": True}
+
     # ------------------------------------------------ Firebase (live)
     # Pfad /spiele/<teil>/... spiegelt spiele_stand. Empfangen: offene Verbindung (Server-Sent Events).
     # Senden: nur was Firebase noch nicht hat, als ein gesammeltes Update.
@@ -2164,6 +2180,9 @@ class Api:
 
     def admin_tickets(self, uids, betrag, grund):
         return self._t.admin_tickets(uids, betrag, grund)
+
+    def admin_reset(self, teil):
+        return self._t.admin_reset(teil)
 
     def bj_start(self, einsatz, guthaben):
         return self._t.bj_start(einsatz, guthaben)

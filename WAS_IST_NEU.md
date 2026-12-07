@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.2
+## 🆕 Was ist neu in 10.3
+
+**🛡️ Admin: Historie zurücksetzen**
+- Im Admin-Panel gibt es jetzt „Historie zurücksetzen“ für Glücksrad, Blackjack, Egg Battles, Crash, Schiffe versenken und Pet-Kampf (oder alle auf einmal). Zur Sicherheit musst du zweimal klicken.
+- Danach sind bei allen Rekorde, Bestenlisten, W/L-Listen, letzte Spiele und letzte Einsätze des Spiels leer. Bereits gewonnene oder verlorene Tickets bleiben erhalten.
+
+**⚔️ Admin: Alte LIVE-Räume schließen**
+- Bei Pet-Kampf hat jeder LIVE-Eintrag unter „Letzte Schlachten“ für den Admin einen Knopf „✕ Schließen“. Der Raum verschwindet dann bei allen. Tickets, die bis dahin verdient wurden, bleiben erhalten.
+
+## Was war neu in 10.2
 
 **📈 FPS-Anzeige**
 - Mit dem Knopf 📈 oben rechts im Pet-Kampf blendest du unten links eine Anzeige ein: aktuelle FPS, die Hz deines Monitors und wie viel Prozent der Effekte gerade gezeigt werden. Grün heißt volle Bildrate, gelb und rot heißt es ruckelt.
