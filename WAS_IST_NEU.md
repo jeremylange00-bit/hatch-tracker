@@ -1,4 +1,11 @@
-## 🆕 Was ist neu in 10.5.2
+## 🆕 Was ist neu in 10.5.3
+
+**🚶 Kleines Männchen auf der Karte**
+- Statt dem großen Bilderrahmen steht jetzt ein kleines Männchen auf der Karte. Es hat deinen Avatar als Kopf, einen kleinen Körper und Beine, und darüber schwebt ein gelber Pfeil.
+- Nach jedem Schritt streicht der Stift zuerst das alte Feld durch. Danach läuft das Männchen auf dem Weg zum nächsten Feld, mit wippendem Körper und laufenden Beinen.
+- Beim Boss werden die Stärken und Schwächen nicht mehr abgeschnitten. Die Chips sind etwas kompakter.
+
+## Was war neu in 10.5.2
 
 **🗺️ Adventure-Karte überarbeitet (neue Räume)**
 - Die Wege werden jetzt wie bei Slay the Spire erzeugt: Mehrere Läufe ziehen durch ein Raster mit 5 Reihen, verzweigen sich, laufen wieder zusammen und kreuzen sich nie. Jede Karte sieht dadurch anders aus, und die Wege sind schön verteilt statt zusammengequetscht.

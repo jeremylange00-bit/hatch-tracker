@@ -2123,14 +2123,16 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkkkreis { to { stroke-dashoffset: 0; } }
   .pk-k-strich { fill: none; stroke: #c22a22; stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 100; } .pk-k-strich2 { fill: none; stroke: #e0473e; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 100; opacity: .8; }
   .pk-k-strich.neu, .pk-k-strich2.neu { stroke-dashoffset: 100; animation: pkkkreis .55s .25s ease-in-out forwards; } .pk-k-strich.grau { stroke: #4a3a2a; stroke-width: 2.4; }
-  .pk-k-figur-in { animation: pkkfigur 1.6s ease-in-out infinite; } @keyframes pkkfigur { 50% { transform: translateY(-3px); } }
+  .pk-k-figur-in { } @keyframes pkkfigur { 50% { transform: translateY(-3px); } }
   .pk-k-figur .pk-k-pfeil { animation: pkkpfeil .9s ease-in-out infinite; } @keyframes pkkpfeil { 50% { transform: translateY(-5px); } }
-  .pk-k-figur.hopst .pk-k-figur-in { animation: pkkhopp .7s 1s cubic-bezier(.4,0,.4,1) backwards; }
-  @keyframes pkkhopp { 0% { transform: translate(var(--dx), var(--dy)); } 50% { transform: translate(calc(var(--dx) / 2), calc(var(--dy) / 2 - 34px)); } 100% { transform: none; } }
+  .pk-k-beine path { transform-box: fill-box; transform-origin: 50% 0; }
+  .pk-k-figur.laeuft .b1 { animation: pkkbein .26s .9s 5 alternate ease-in-out; } .pk-k-figur.laeuft .b2 { animation: pkkbein .26s .9s 5 alternate-reverse ease-in-out; }
+  .pk-k-figur.laeuft .pk-k-koerper { animation: pkkwipp .26s .9s 5 alternate ease-in-out; }
+  @keyframes pkkbein { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } } @keyframes pkkwipp { to { transform: translateY(-2.5px) rotate(3deg); } }
   .pk-k-bosstext { font-family: "PkRund", system-ui; font-size: 15px; fill: #3a2410; letter-spacing: .2em; }
   .pk-k-bossbild { width: 72px; height: 72px; display: grid; place-items: center; } .pk-k-bossbild svg { width: 66px; height: 66px; }
   .pk-k-bossinfo { display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; } .pk-k-bossinfo b { font-family: "PkRund", system-ui; font-weight: 400; font-size: 13px; color: #3a2410; letter-spacing: .04em; }
-  .pk-k-bossinfo > div { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; } .pk-k-bossinfo .pk-chip { font-size: 10px; padding: 1px 6px; }
+  .pk-k-bossinfo > div { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; } .pk-k-bossinfo .pk-chip { font-size: 10px; padding: 1px 6px; white-space: nowrap; } .pk-k-bossinfo .pk-chip img, .pk-k-bossinfo .pk-chip svg { width: 12px !important; height: 12px !important; }
   .pk-k-knoten.boss.waehlbar:hover .ki { transform: scale(1.08); }
   .pk-k-stimme { animation: pkkstimme .45s cubic-bezier(.3,1.7,.5,1); } @keyframes pkkstimme { from { transform: scale(0); } }
   .pk-k-glueck { animation: pkkflug 1.6s ease-in-out infinite; } @keyframes pkkflug { 50% { transform: translateY(-4px); } }
@@ -7441,7 +7443,7 @@ function pkKarteSVG(K, ak, o) {
     if (k.typ === "boss") { const m = o.boss; inhalt = `<g class="ki"><rect x="-40" y="-40" width="80" height="80" rx="12" fill="url(#pkkBossGr)" stroke="${PK_K_TINTE}" stroke-width="4"/><rect x="-34" y="-34" width="68" height="68" rx="8" fill="none" stroke="#e9dcff" stroke-width="2" opacity=".7"/>
         ${m ? `<foreignObject x="-36" y="-36" width="72" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="pk-k-bossbild">${pkMonsterSVG(m)}</div></foreignObject>` : ""}</g>
         <text y="-52" text-anchor="middle" class="pk-k-bosstext">BOSS</text>
-        ${m && !o.klein ? `<foreignObject x="-80" y="48" width="${K21 ? 160 : 190}" height="90"><div xmlns="http://www.w3.org/1999/xhtml" class="pk-k-bossinfo"><b>${esc(m.name)}</b><div>${pkModChips(m)}</div></div></foreignObject>` : ""}`; }
+        ${m && !o.klein ? `<foreignObject x="-80" y="48" width="${K21 ? 160 : 190}" height="150"><div xmlns="http://www.w3.org/1999/xhtml" class="pk-k-bossinfo"><b>${esc(m.name)}</b><div>${pkModChips(m)}</div></div></foreignObject>` : ""}`; }
     else if (hier && !o.klein) inhalt = "";
     else inhalt = PK_K_ICON[k.typ];
     const durch = e && e !== "nieder" && !hier && k.typ !== "boss", neu = neuDurch === k.id;
@@ -7454,10 +7456,14 @@ function pkKarteSVG(K, ak, o) {
   // Spielfigur: Porträt im goldenen Rahmen, hüpft vom letzten Feld herüber
   const da = pos || start, [px, py] = P(da), vor = weg.length >= 2 ? K.knoten[weg[weg.length - 2]] : weg.length === 1 ? start : null, [vx, vy] = vor ? P(vor) : [px, py];
   const figur = o.klein ? `<g transform="translate(${px} ${py - 30})"><path d="M-12-12h24L0 6z" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="3"/></g>`
-    : `<g class="pk-k-figur ${o.frisch && vor ? "hopst" : ""}" transform="translate(${px} ${py})" style="--dx:${vx - px}px;--dy:${vy - py}px">
-      <g class="pk-k-figur-in"><rect x="-27" y="-27" width="54" height="54" rx="9" fill="#5a3a1e" stroke="#f5c542" stroke-width="4"/><rect x="-27" y="-27" width="54" height="54" rx="9" fill="none" stroke="${PK_K_TINTE}" stroke-width="1.5"/>
-      ${o.figur ? `<image href="${o.figur}" x="-23" y="-23" width="46" height="46" clip-path="inset(0 round 6px)"/>` : `<text y="10" text-anchor="middle" font-size="28">🛡️</text>`}
-      <path class="pk-k-pfeil" d="M-9-44h18L0-32z" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="2.5" stroke-linejoin="round"/></g></g>`;
+    : `<g class="pk-k-figur ${o.frisch && vor ? "laeuft" : ""}" transform="translate(${px} ${py})"><g class="pk-k-figur-in">
+      ${o.frisch && vor ? `<animateMotion path="M${vx - px} ${vy - py}L0 0" begin="0s" dur="2.2s" fill="freeze" calcMode="linear" keyPoints="0;0;1" keyTimes="0;.41;1"/>` : ""}
+      <ellipse cy="16" rx="11" ry="3.5" fill="rgba(40,25,10,.35)"/>
+      <g class="pk-k-beine"><path class="b1" d="M-3 4v11" stroke="${PK_K_TINTE}" stroke-width="4" stroke-linecap="round"/><path class="b2" d="M3 4v11" stroke="${PK_K_TINTE}" stroke-width="4" stroke-linecap="round"/></g>
+      <g class="pk-k-koerper"><path d="M-8 6c0-9 3-13 8-13s8 4 8 13z" fill="#3b6fd1" stroke="${PK_K_TINTE}" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cy="-16" r="11.5" fill="#f5c542" stroke="${PK_K_TINTE}" stroke-width="2.2"/>
+      ${o.figur ? `<image href="${o.figur}" x="-10" y="-26" width="20" height="20" clip-path="circle(10px)"/>` : `<text y="-11" text-anchor="middle" font-size="13">🙂</text>`}</g>
+      <path class="pk-k-pfeil" d="M-6-40h12L0-32z" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="2" stroke-linejoin="round"/></g></g>`;
   const legende = o.klein ? "" : `<g class="pk-k-legende" transform="translate(52 34)">${[["gegner", "GEGNER"], ["mini", "MINI-BOSS"], ["frage", "EREIGNIS"], ["glueck", "GLÜCKSHÄNDLER"]].map(([t, n], i) => `<g transform="translate(0 ${i * 30})"><g transform="scale(.6)">${PK_K_ICON[t]}</g><text class="lt" x="22" y="5">${n}</text></g>`).join("")}</g>`;
   const titel = o.klein ? "" : `<text x="500" y="62" text-anchor="middle" class="pk-k-titel">-${PK_K_GEBIETE[(K.akt - 1) % PK_K_GEBIETE.length]}-</text><text x="500" y="96" text-anchor="middle" class="pk-k-akt">AKT.${K.akt}</text>`;
   const kulisse = o.klein ? "" : `<g class="pk-k-kulisse" fill="none" stroke="#6b4a26" stroke-width="3">${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${330 + i * 50} 330v-120a25 25 0 0 1 50 0v120"/>`).join("")}<path d="M300 330h400M310 205h380M290 180c60-40 360-40 420 0"/><path d="M420 175v-40l25-18 25 18v40M530 175v-40l25-18 25 18v40"/></g>`;
