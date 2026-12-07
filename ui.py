@@ -1730,7 +1730,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
   .pk-chip.pk-faehig { background: rgba(70,10,10,.85); border-color: #ff6b6b; color: #ffd0d0; font-weight: 900; }
   /* 9.6: Inventar als breite Spalte rechts */
-  #pk-shop.seitlich { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 25vw, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
+  #pk-shop.seitlich { display: grid; grid-template-columns: fit-content(1180px) minmax(360px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
   #pk-shop.seitlich > .pk-uhrbalken { grid-column: 1 / -1; grid-row: 1; }
   #pk-shop.seitlich > .pk-shop-oben { grid-column: 1; grid-row: 2; min-width: 0; }
   #pk-shop.seitlich > .pk-shop-unten { display: contents; }
@@ -1741,10 +1741,12 @@ HTML = r"""<!DOCTYPE html>
   #pk-shop.seitlich .pk-inv-tipp { order: 9; flex-basis: 100%; font-size: 11px; line-height: 1.3; opacity: .75; white-space: normal; }
   #pk-shop.seitlich.bereit .pk-inventar, #pk-shop.seitlich.bereit .pk-geldbox { filter: saturate(.5) brightness(.75); pointer-events: none; }
   #pk-shop.seitlich.zuschauer .pk-inventar, #pk-shop.seitlich.zuschauer .pk-geldbox { visibility: hidden; }
-  #pk-shop.seitlich .pk-shop-oben.mit1 { grid-template-columns: 330px 250px minmax(0, 1fr) !important; }
+  #pk-shop.seitlich .pk-shop-oben { grid-template-columns: 330px minmax(560px, 1fr) !important; }
+  #pk-shop.seitlich .pk-shop-oben.mit1 { grid-template-columns: 300px 240px minmax(540px, 1fr) !important; }
   #pk-shop.seitlich .pk-shop-oben.mit1 #pk-mit-rechts { order: 2; } #pk-shop.seitlich .pk-shop-oben.mit1 .pk-laden { order: 3; }
   .pk-mitwahl { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 2px; } .pk-mitwahl small { font-weight: 900; color: #e8d3b0; }
   .pk-stapelzahl { position: absolute; right: -6px; bottom: -6px; z-index: 8; padding: 1px 7px; border-radius: 10px; background: #2b1d10; border: 2px solid #ffd36b; color: #ffe9a8; font-size: 14px; font-weight: 900; font-style: normal; pointer-events: none; }
+  #pk-elemente.ohne-uhr .pk-uhrbalken { display: none; }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -2326,7 +2328,7 @@ HTML = r"""<!DOCTYPE html>
             <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
           <div class="pk-elemente" id="pk-elemente" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-el-uhr"></i></div>
-            <div class="pk-el-titel">WÄHLE 3 ELEMENTE<small>Ihre Waffen tauchen bei deinem Händler auf. Neutrale Waffen ⚔️ gibt es immer.</small></div>
+            <div class="pk-el-titel"><span id="pk-el-titeltext">WÄHLE DEINE FAMILIEN</span><small>Ihre Waffen tauchen bei deinem Händler auf. Neutrale Waffen ⚔️ gibt es immer.</small></div>
             <div class="pk-el-karten" id="pk-el-karten"></div><div class="pk-perks" id="pk-perks"></div>
             <div class="pk-el-unten"><div class="pk-wer" id="pk-el-status"></div><button class="rad-dreh pk-start" id="pk-el-ok" disabled>✓ Diese 3 nehmen</button></div>
           </div>
@@ -5448,7 +5450,9 @@ const PK_FAEHIG = {   // 9.4: Konter gegen riesigen Multicast
 function pkMonsterFaehig(x, r, m) { const z = zufall(x.seed + "|faehig|" + r), l = Object.keys(PK_FAEHIG); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
-function pkMonster(x, r, n) { const m0 = pkMonster0(x, r, n); if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, r, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1; return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
+function pkMonster(x, r, n) { const m0 = pkMonster0(x, r, n); if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, r, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
+  if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
+  return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n) {
   const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
   if (r % 5 === 0) { const [icon, name, el] = PK_BOSSE[(r / 5 - 1) % PK_BOSSE.length];
@@ -5769,9 +5773,9 @@ function pkKampf(spieler, m, seed) {
       else if (e === "frei") P.frei += v;
       else if (e === "schockdmg") { P.schockDmg += v; if (perm) P.schockNeu += v; lg({t, a: "buff", p: P.pi, s: q.s, n: "⚡+" + Math.round(v * 10) / 10, art: "schockdmg", ziele: [], perm: !!perm}); }
       else if (e === "kx") P.kx += v;
-      else if (e === "trank") { P.traenke += v; lg({t, a: "trank", p: P.pi, s: q.s, n: v}); }
+      else if (e === "trank") { if (m.v17) v = Math.max(0, Math.min(v, 25 - P.traenke)); if (!v) return; P.traenke += v; lg({t, a: "trank", p: P.pi, s: q.s, n: v}); }
       else if (e === "eisen") { q.neu.eisen = (q.neu.eisen || 0) + v; let ges = (q.pp.eisen || 0) + q.neu.eisen; while (ges >= 20) { ges -= 20; q.neu.eisen -= 20; P.neuItems.push("@f"); lg({t, a: "beute", p: P.pi, s: q.s}); } }
-      else if (e.startsWith("neu:")) { for (let i = 0; i < v; i++) P.neuItems.push(e.slice(4)); lg({t, a: "beute", p: P.pi, s: q.s, k: e.slice(4), n: v}); }
+      else if (e.startsWith("neu:")) { if (m.v17 && P.neuItems.length >= 30) return; for (let i = 0; i < v; i++) P.neuItems.push(e.slice(4)); lg({t, a: "beute", p: P.pi, s: q.s, k: e.slice(4), n: v}); }
       else if (e === "schildJetzt") schildPlus(P, q, v, tiefe);
       else if (e === "schildProz") schildPlus(P, q, P.max * v, tiefe);
       else if (e === "betaeuben") { M.stun = Math.max(M.stun, v * 1000); lg({t, a: "status", p: P.pi, s: q.s, art: "stun", n: v, ges: 0}); }
@@ -5788,7 +5792,7 @@ function pkKampf(spieler, m, seed) {
     if (e === "ausl") { zl.forEach(o => { for (let i = 0; i < v && budget <= bmax(); i++) ausloesen(P, o, tiefe + 1, true); }); return; }
     if (e === "auslZufall") { const l = [...zl]; for (let i = 0; i < Math.min(v, l.length); i++) { const j = Math.floor(z() * l.length); ausloesen(P, l.splice(j, 1)[0], tiefe + 1, true); } return; }
     if (e === "cdJetzt") { zl.forEach(o => { o.timer -= v * 1000; }); return; }
-    if (e === "kopie") { zl.forEach(o => { for (let i = 0; i < v; i++) P.neuItems.push(o.k); }); lg({t, a: "kopie", p: P.pi, s: q.s, z: zl.map(o => o.s), k: zl.map(o => o.k), n: v}); return; }
+    if (e === "kopie") { zl.forEach(o => { for (let i = 0; i < v; i++) { if (m.v17 && ((q.kopien = (q.kopien || 0) + 1) > 2 * (fx.v[3] || v) || P.neuItems.length >= 30)) break; P.neuItems.push(o.k); } }); lg({t, a: "kopie", p: P.pi, s: q.s, z: zl.map(o => o.s), k: zl.map(o => o.k), n: v}); return; }
     if (e === "platz") { P.platz.push([q.s, Math.floor(z() * 1e6)]); return; }
     if (e === "verwandeln") { zl.forEach(o => { o.neu.verwandeln = Math.max(o.neu.verwandeln || 0, v); o.neu.vz = Math.floor(z() * 1e6); }); return; }
     if (e === "zufallsFamilie") { zl.forEach(o => { for (let i = 0; i < v; i++) { const l = PK_WAEHLBAR.filter(f => !o.el.includes(f)); if (!l.length) break; const f = l[Math.floor(z() * l.length)]; o.el.push(f); if (perm) o.neu.el = [...(o.neu.el || []), f]; } }); return; }
@@ -5819,7 +5823,7 @@ function pkKampf(spieler, m, seed) {
   function ausloesen(P, o, tiefe, kette) {
     if (tiefe > 7 || budget > bmax() || M.hp <= 0 || !P.lebt) return; budget++; arbeit++;
     const ladMax = (o.D.lad || !m.ladFix) ? (o.D.lad || 0) + (o.pp.lad || 0) + (o.bon.lad || 0) : 0; if (ladMax && o.lad >= ladMax) return; o.lad++; if (ladMax && (ladMax <= 99 || o.lad === 1)) log.push({t, a: "lad", p: P.pi, s: o.s, r: ladMax - o.lad, m: ladMax, x: 1});
-    const mal = 1 + Math.max(0, Math.round(wert(o, "m"))), runden = Math.min(mal, 16), bf = mal / runden;   // riesiger Multicast: max. 16 Durchläufe, jeder zählt anteilig mehr
+    const mRoh = Math.max(0, Math.round(wert(o, "m"))), mal = 1 + (m.v17 && mRoh > 1000 ? Math.round(1000 * (1 + Math.log(mRoh / 1000))) : mRoh), runden = Math.min(mal, 16), bf = mal / runden;   // riesiger Multicast: max. 16 Durchläufe, jeder zählt anteilig mehr
     for (let w = 0; w < runden; w++) {
       o.n++; arbeit++; if (w && budget > bmax()) break;
       const d0 = wert(o, "d"), dbx = 1 + (o.bon.dbx || 0) + (o.pp.dbx || 0);
@@ -5914,22 +5918,23 @@ const pkEvZahl = (ev, R) => { let n = 0; for (const e of ev) if (e.typ === "wahl
 const pkRerollKosten = p => p._x && (p._x.v || 0) >= 12 ? 1 + (p.rerollsBez || 0) : 1;   // 8.8: jeder bezahlte Reroll +1 Münze, jede Runde wieder ab 1
 function pkSimT(seg, start, jetzt) { if (!seg || !seg.length) return jetzt - start; let a = seg[0]; for (const q of seg) { if (q[0] <= jetzt) a = q; else break; } return a[1] + (jetzt - a[0]) * a[2]; }   // Echtzeit -> Kampfzeit
 function pkRateBei(seg, jetzt) { if (!seg || !seg.length) return 1; let a = seg[0]; for (const q of seg) { if (q[0] <= jetzt) a = q; else break; } return a[2]; }
+const pkFamAnzahl = x => (x && (x.v || 0) >= 17) ? 5 : 3;
 function pkTempoVon(ev, bis) { let w = 1; for (const e of ev) if (e.typ === "kauf" && e.d && e.d.a === "tempo" && e.t <= bis) w = e.d.w === 2 ? 2 : 1; return w; }
 function pkSpiel(x, jetzt) {
   const ev = x.ev, out = {runde: 0, verlauf: []}; let S = x.spieler.map(pkNeuerSpieler);
   const geteilt = (x.v || 0) >= 6, teilen = () => { if (geteilt) { const lg = S[0].lager; S.forEach((p, i) => { p.lager = lg; p.idPre = "abc"[i]; }); } };   // 7.6: gemeinsames Inventar
   teilen();
-  const elEnde0 = x.t0 + 1500 + PK_ELWAHL, elw = {};
-  ev.filter(e => e.typ === "wahl" && e.t <= elEnde0).forEach(e => { if (elw[e.uid]) return; const l = [...new Set((e.d.e || []).filter(k => PK_WAEHLBAR.includes(k)))].slice(0, 3);
+  const famN = pkFamAnzahl(x), elEnde0 = x.t0 + 1500 + ((x.v || 0) >= 17 ? 6 * 3600e3 : PK_ELWAHL), elw = {};   // 9.8: 5 Familien, kein Zeitlimit
+  ev.filter(e => e.typ === "wahl" && e.t <= elEnde0).forEach(e => { if (elw[e.uid]) return; const l = [...new Set((e.d.e || []).filter(k => PK_WAEHLBAR.includes(k)))].slice(0, famN);
     let perk; const pool = Array.isArray(e.d.pp) ? [...new Set(e.d.pp)].filter(id => PK_PERKS.some(q => q.id === id)) : null;
     if (pool && pool.length) { const zp = zufall(x.seed + "|perkpool|" + e.uid); perk = pool[Math.floor(zp() * pool.length)]; }   // 7.3: zufälliger Perk aus dem gewählten Pool
     else { const pa = pkPerkAngebot(x, e.uid); perk = pa.includes(e.d.p) ? e.d.p : pa[0]; }
-    if (l.length === 3) elw[e.uid] = {l, t: e.t, p: perk, zufall: !!(pool && pool.length), pool: pool || []}; });
+    if (l.length === famN) elw[e.uid] = {l, t: e.t, p: perk, zufall: !!(pool && pool.length), pool: pool || []}; });
   out.elw = elw;
   const alleEl = S.every(p => elw[p.uid]), elEnde = alleEl ? Math.max(x.t0 + 2500, ...Object.values(elw).map(w => w.t)) + 600 : elEnde0;
   if (jetzt < elEnde) return {...out, phase: "elemente", start: x.t0, ende: elEnde0, spieler: S, elw};
   S.forEach(p => { if (elw[p.uid]) { p.elemente = elw[p.uid].l; p.perk = elw[p.uid].p; }
-    else { const z = zufall(x.seed + "|el|" + p.uid), l = [...PK_WAEHLBAR]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } p.elemente = l.slice(0, 3); p.perk = pkPerkAngebot(x, p.uid)[0]; }
+    else { const z = zufall(x.seed + "|el|" + p.uid), l = [...PK_WAEHLBAR]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } p.elemente = l.slice(0, famN); p.perk = pkPerkAngebot(x, p.uid)[0]; }
     const P = PK_PERKS.find(q => q.id === p.perk), z = zufall(x.seed + "|perkz|" + p.uid);
     if (P) { P.f(p, z); if (p.lagerStart) { pkInsLager(p, pkNeuesItem(p, p.lagerStart, 1)); delete p.lagerStart; }
       for (let i = 0; i < (p.trankStart || 0); i++) pkInsLager(p, pkNeuesItem(p, pkZufallsTrank(z, p), 1)); delete p.trankStart; } });
@@ -7007,7 +7012,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 16});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 17});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7030,7 +7035,7 @@ function pkArena(r) {
   const jetzt = jetztS(), rest = Math.max(0, (S.ende || 0) - jetzt);
   { const tb = $("pk-tempo"), neu = (r.v || 0) >= 11 && !!p && S.phase !== "elemente", w = neu ? pkTempoVon(r.ev, jetzt) : 1, laeuft = w;   // 8.7: Kampf-Tempo
     tb.style.display = neu ? "" : "none"; pkTeil(tb, `⏩ ${w}×${laeuft !== w ? "<small> ab nächstem Kampf</small>" : ""}`); tb.classList.toggle("an", w === 2); }
-  pkTeil($("pk-phase"), S.phase === "elemente" ? `🎨 Elemente wählen <span class="pk-uhr ${rest < 10e3 ? "knapp" : ""}">⏱ ${Math.ceil(rest / 1000)} s</span>`
+  pkTeil($("pk-phase"), S.phase === "elemente" ? ((r.v || 0) >= 17 ? "🎨 Familien & Perks wählen" : `🎨 Elemente wählen <span class="pk-uhr ${rest < 10e3 ? "knapp" : ""}">⏱ ${Math.ceil(rest / 1000)} s</span>`)
     : S.phase === "shop" ? `🏪 Händler <span class="pk-uhr">alle klicken „Bereit“</span>`
     : S.phase === "kampf" ? "⚔️ Duelle" : "🏁 Spiel vorbei");
   const neu = pkAufbau !== phaseKey;
@@ -7045,31 +7050,33 @@ let pkPerkPool = (() => { try { const l = JSON.parse(localStorage.getItem("pkPer
 const pkPoolListe = () => (pkPerkPool || PK_PERKS.map(q => q.id)).filter(id => PK_PERKS.some(q => q.id === id));
 function pkPoolSpeichern() { try { localStorage.setItem("pkPerkPool", JSON.stringify(pkPerkPool)); } catch (e) {} }
 function pkElementeZeigen(r, S, neu) {   // Oaken-Stil: Familien-Schilder oben, Perk-Pool unten (beim Start gibt es einen zufälligen Perk daraus)
-  const ich = pkIch(), p = S.spieler.find(q => q.uid === ich), fertig = p && S.elw[ich];
+  const ich = pkIch(), p = S.spieler.find(q => q.uid === ich), fertig = p && S.elw[ich], FN = pkFamAnzahl(r), PMIN = (r.v || 0) >= 17 ? 5 : 1;
   const neuZeichnen = () => { const S2 = pkRaeume().find(x => x.id === r.id).spiel; pkElementeZeigen(r, S2, false); };
   if (neu) { pkElAuswahl = []; pkPerkWahl = null;
     $("pk-el-karten").innerHTML = PK_WAEHLBAR.map(e => `<button class="pk-elk" data-el="${e}" title="${esc(PK_EL[e].text)}" style="--ef:${PK_EL[e].farbe}"><b>${PK_EL[e].icon} ${PK_EL[e].name}</b><small>${PK_EL[e].text}</small>
       <div class="pk-elk-items">${Object.entries(PK_ITEMS).filter(([k, D]) => D.r !== "f" && pkElemente({k}).includes(e)).slice(0, 8).map(([k, D]) => `<i data-tip="${k}|1">${pkIconSVG(k)}</i>`).join("")}</div></button>`).join("")
       + `<div class="pk-el-seite"><div class="pk-el-zahl" id="pk-el-zahl"></div><button class="pk-holz" id="pk-el-zufall">🎲 Zufall</button><button class="pk-holz klein" id="pk-el-leer">Entfernen</button></div>`;
     $("pk-el-karten").querySelectorAll(".pk-elk").forEach(b => b.onclick = () => { const S2 = pkRaeume().find(x => x.id === r.id).spiel; if (!p || S2.elw[ich]) return; const e = b.dataset.el;
-      if (pkElAuswahl.includes(e)) pkElAuswahl = pkElAuswahl.filter(x => x !== e); else if (pkElAuswahl.length < 3) pkElAuswahl.push(e); neuZeichnen(); });
-    $("pk-el-zufall").onclick = () => { if (!p || fertig) return; const l = [...PK_WAEHLBAR].sort(() => Math.random() - .5); pkElAuswahl = l.slice(0, 3); neuZeichnen(); };
+      if (pkElAuswahl.includes(e)) pkElAuswahl = pkElAuswahl.filter(x => x !== e); else if (pkElAuswahl.length < FN) pkElAuswahl.push(e); neuZeichnen(); });
+    $("pk-el-zufall").onclick = () => { if (!p || fertig) return; const l = [...PK_WAEHLBAR].sort(() => Math.random() - .5); pkElAuswahl = l.slice(0, FN); neuZeichnen(); };
     $("pk-el-leer").onclick = () => { if (!p || fertig) return; pkElAuswahl = []; neuZeichnen(); };
     $("pk-perks").innerHTML = p ? `<div class="pk-perk-kopf"><span class="pk-perk-titel">Perk-Pool</span><span id="pk-pool-zahl"></span><button class="pk-holz klein" id="pk-pool-alle">Alle</button><button class="pk-holz klein" id="pk-pool-leer">Entfernen</button>
       <small>Beim Start bekommst du einen zufälligen Perk aus deiner Auswahl.</small></div><div class="pk-perk-reihe">${PK_PERKS.map(P => `<button class="pk-perk" data-perk="${P.id}" title="${esc(P.n + ": " + P.t)}"><span>${pkPerkIcon(P)}</span><b>${P.n}</b></button>`).join("")}</div>` : "";
     $("pk-perks").querySelectorAll(".pk-perk").forEach(b => b.onclick = () => { if (!p || pkRaeume().find(x => x.id === r.id).spiel.elw[ich]) return; const id = b.dataset.perk, l = pkPoolListe();
       pkPerkPool = l.includes(id) ? l.filter(x => x !== id) : [...l, id]; pkPoolSpeichern(); neuZeichnen(); });
     if (p) { $("pk-pool-alle").onclick = () => { pkPerkPool = null; pkPoolSpeichern(); neuZeichnen(); }; $("pk-pool-leer").onclick = () => { pkPerkPool = []; pkPoolSpeichern(); neuZeichnen(); }; }
-    $("pk-el-ok").onclick = async () => { if (pkElAuswahl.length !== 3) return; const pool = pkPoolListe(); $("pk-el-ok").disabled = true;
+    $("pk-el-ok").onclick = async () => { if (pkElAuswahl.length !== FN) return; const pool = pkPoolListe(); if ((pool.length || PK_PERKS.length) < PMIN) return; $("pk-el-ok").disabled = true;
       await pkEreignis(r.id, "wahl", {e: pkElAuswahl, pp: pool.length ? pool : PK_PERKS.map(q => q.id)}); zeichnePK(); };
   }
   const meine = fertig ? S.elw[ich].l : pkElAuswahl, pool = pkPoolListe();
   $("pk-el-karten").querySelectorAll(".pk-elk").forEach(b => { b.classList.toggle("an", meine.includes(b.dataset.el)); b.disabled = !p || !!fertig; });
-  if ($("pk-el-zahl")) pkTeil($("pk-el-zahl"), `Familien: <b>${meine.length}/3</b>`);
+  if ($("pk-el-zahl")) pkTeil($("pk-el-zahl"), `Familien: <b>${meine.length}/${FN}</b>`);
   $("pk-perks").querySelectorAll(".pk-perk").forEach(b => { const id = b.dataset.perk; b.classList.toggle("an", fertig ? S.elw[ich].p === id : pool.includes(id)); b.classList.toggle("gezogen", !!fertig && S.elw[ich].p === id); b.disabled = !p || !!fertig; });
-  if ($("pk-pool-zahl")) pkTeil($("pk-pool-zahl"), fertig ? `🎲 Gezogen: <b>${(PK_PERKS.find(q => q.id === S.elw[ich].p) || {}).n || "?"}</b>` : `Perks: <b>${pool.length || PK_PERKS.length}/${PK_PERKS.length}</b>`);
-  $("pk-el-ok").disabled = !p || !!fertig || pkElAuswahl.length !== 3;
-  pkTeil($("pk-el-ok"), !p ? "Du schaust zu" : fertig ? "✓ Gewählt – warte auf die anderen" : `✓ Los (${pkElAuswahl.length}/3)`);
+  if ($("pk-pool-zahl")) pkTeil($("pk-pool-zahl"), fertig ? `🎲 Gezogen: <b>${(PK_PERKS.find(q => q.id === S.elw[ich].p) || {}).n || "?"}</b>` : `Perks: <b>${pool.length || PK_PERKS.length}/${PK_PERKS.length}</b>${(pool.length || PK_PERKS.length) < PMIN ? ` <span style="color:#ff8a8a">mind. ${PMIN} wählen</span>` : ""}`);
+  const zuWenig = (pool.length || PK_PERKS.length) < PMIN;
+  $("pk-el-ok").disabled = !p || !!fertig || pkElAuswahl.length !== FN || zuWenig;
+  pkTeil($("pk-el-ok"), !p ? "Du schaust zu" : fertig ? "✓ Gewählt – warte auf die anderen" : zuWenig ? `Mind. ${PMIN} Perks wählen` : `✓ Los (${pkElAuswahl.length}/${FN})`);
+  $("pk-elemente").classList.toggle("ohne-uhr", (r.v || 0) >= 17);
   pkTeil($("pk-el-status"), S.spieler.map((q, i) => { const w = S.elw[q.uid], P = w && PK_PERKS.find(x => x.id === w.p);
     return `<span class="${w ? "ok" : ""}" style="--pf:${PK_FARBEN[i]}">${pkAva(q.uid)}${esc(pkName(q.uid))} ${w ? w.l.map(e => PK_EL[e].icon).join("") + (P ? " · " + P.i : "") : "…"}</span>`; }).join(""));
   if (neu) $("pk-el-uhr").style.animationDuration = Math.max(0, S.ende - jetztS()) + "ms";

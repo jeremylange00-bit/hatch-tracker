@@ -1,8 +1,22 @@
-## 🆕 Was ist neu in 9.7
+## 🆕 Was ist neu in 9.8
 
-**🔧 Repariert**
-- Seit 9.6 war der Laden auch beim Elemente-Wählen und im Kampf zu sehen und hat sich mit den anderen Ansichten überlagert. Das ist behoben.
+**🎨 Familien & Perks**
+- Du wählst jetzt **5 Familien** statt 3.
+- Im Perk-Pool müssen **mindestens 5 Perks** ausgewählt sein, sonst geht es nicht los.
+- Kein Zeitlimit mehr beim Wählen. Es geht weiter, sobald alle fertig sind.
 
+**⚖️ Balancing**
+- **Nachahmerstab & Speerbeschwörung**: Kopien pro Kampf sind begrenzt (Nachahmerstab höchstens 8). Multicast erzeugt keine endlosen Items mehr.
+- Insgesamt höchstens 30 neue Items und 25 Tränke pro Kampf aus Items.
+- **Multicast über 1000** wirkt nur noch abgeschwächt (logarithmisch): 1000× bleibt 1000×, 1 Million wirkt wie ~7900×, 5 Millionen wie ~9500×.
+- **Ab Welle 25** werden Monster deutlich zäher (+15 % Leben pro Welle, Bosse zusätzlich ×1,5) und schlagen härter.
+
+**🎒 Breitbild**
+- Das Inventar füllt jetzt den ganzen Platz rechts vom Laden.
+
+*Gilt in neu eröffneten Räumen (außer dem Layout).*
+
+**9.7:** Laden überlagert nicht mehr Kampf und Elementwahl.
 **9.6:** Inventar als Spalte rechts, Stapeln, Mitspieler umschalten, Ladungskrug nur für Items mit Ladungen.
 **9.5:** Live-Werte für alle Effekte, geteiltes Inventar verschmilzt wieder.
 **9.4:** Monster-Fähigkeiten gegen riesigen Multicast (Dornen, Anpassung, Panzer, Raserei).
