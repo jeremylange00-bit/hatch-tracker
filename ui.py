@@ -1730,7 +1730,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
   .pk-chip.pk-faehig { background: rgba(70,10,10,.85); border-color: #ff6b6b; color: #ffd0d0; font-weight: 900; }
   /* 9.6: Inventar als breite Spalte rechts */
-  #pk-shop.seitlich { display: grid; grid-template-columns: fit-content(1180px) minmax(360px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
+  #pk-shop.seitlich { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 25vw, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
   #pk-shop.seitlich > .pk-uhrbalken { grid-column: 1 / -1; grid-row: 1; }
   #pk-shop.seitlich > .pk-shop-oben { grid-column: 1; grid-row: 2; min-width: 0; }
   #pk-shop.seitlich > .pk-shop-unten { display: contents; }
@@ -1747,6 +1747,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-mitwahl { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 2px; } .pk-mitwahl small { font-weight: 900; color: #e8d3b0; }
   .pk-stapelzahl { position: absolute; right: -6px; bottom: -6px; z-index: 8; padding: 1px 7px; border-radius: 10px; background: #2b1d10; border: 2px solid #ffd36b; color: #ffe9a8; font-size: 14px; font-weight: 900; font-style: normal; pointer-events: none; }
   #pk-elemente.ohne-uhr .pk-uhrbalken { display: none; }
+  @media (min-aspect-ratio: 3/1) { #pk-shop.seitlich { grid-template-columns: fit-content(1180px) minmax(360px, 1fr); } }   /* 9.9: breites Inventar nur auf 32:9 */
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -7280,10 +7281,15 @@ document.addEventListener("pointerup", e => { if (e.button !== 2) return; const 
 document.addEventListener("contextmenu", e => { if (!(e.target.closest && e.target.closest("#pk-arena"))) return; e.preventDefault(); const t = e.target.closest("#pk-arena [data-drag]"); if (!t || Date.now() - pkRkZeit < 400) return; pkRechtsklick(t); });
 function pkRechtsklick(t) {
   const M = pkMich(); if (!M) return; const ref = t.dataset.drag, p = M.p, frei = p.turm.indexOf(null);
-  if (ref.startsWith("l:")) { const f = pkFinde(p, ref); if (f && pkIstTrank(f.it.k)) {   // Trank: auf das zuletzt gewählte Item (ausgewählte Tränke alle zusammen)
-      const refs = pkAuswahl.has(ref) ? [...pkAuswahl] : [ref], T = PK_TRAENKE[f.it.k], auf = pkRefVonId(p, pkTrankZielId);
+  const stapelRefs = f0 => { if (!pkStapeln || !f0) return null; const key = f0.it.k + "|" + (f0.it.st || 1) + "|" + JSON.stringify(f0.it.p || {});   // 9.9: Rechtsklick auf einen Stapel nimmt den ganzen Stapel
+    const l = p.lager.filter(q => q.k + "|" + (q.st || 1) + "|" + JSON.stringify(q.p || {}) === key).map(q => "l:" + q.id); return l.length > 1 ? l : null; };
+  if (ref.startsWith("l:")) { const f = pkFinde(p, ref), st = stapelRefs(f);
+    if (f && st && !pkIstTrank(f.it.k)) { const frei = p.turm.map((it, i) => it ? -1 : i).filter(i => i >= 0); if (!frei.length) { pkKlasse(t, "pk-nein", 500); return; }
+      st.slice(0, frei.length).forEach((r, i) => pkAktion({a: "zug", von: r, nach: "t" + frei[i]})); return; }
+    if (f && pkIstTrank(f.it.k)) {   // Trank: auf das zuletzt gewählte Item (ausgewählte Tränke alle zusammen)
+      const refs = pkAuswahl.has(ref) ? [...pkAuswahl] : st || [ref], T = PK_TRAENKE[f.it.k], auf = pkRefVonId(p, pkTrankZielId);
       if (auf && pkTraenkeAnwenden(refs, auf)) return;
-      if (!T.ziel && refs.length === 1) { pkAktion({a: "trank", von: ref}); return; }
+      if (!T.ziel) { refs.filter(r => { const g = pkFinde(p, r); return g && pkIstTrank(g.it.k) && !PK_TRAENKE[g.it.k].ziel; }).forEach(r => pkAktion({a: "trank", von: r})); pkAuswahlLeeren(); return; }
       pkKlasse(t, "pk-nein", 500); pkHinweis(t, "Zieh einen Trank zuerst auf ein Item – danach reicht Rechtsklick"); return; } }
   if (ref[0] === "s") { const k = p.angebot[+ref.slice(1)]; if (!k) return; if (p.muenzen < pkKaufpreis(k)) { pkKlasse(t, "pk-nein", 500); return; }
     pkKlasse(t, "gekauft", 500); pkAktion({a: "kauf", i: +ref.slice(1)}); return; }
