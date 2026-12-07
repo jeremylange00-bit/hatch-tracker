@@ -1,11 +1,14 @@
-## 🆕 Was ist neu in 9.9
+## 🆕 Was ist neu in 10.0
 
-**🗂️ Stapel**
-- Rechtsklick auf einen Stapel benutzt jetzt den ganzen Stapel. Tränke landen alle auf dem zuletzt gewählten Item. Items wandern in die freien Turmplätze, so viele hineinpassen.
+**🧪 Tränke & Beute**
+- Aus einem Kampf kann es jetzt bis zu **1000 Tränke** geben (vorher 25).
+- Neue Items aus einem Kampf (Kopien, Bomben usw.) sind auf **20** begrenzt.
+- **Einfache Flüche ★★★**: Die Tränke aus dem Buch sind jetzt zu **25 % große Tränke** (vorher 4,9 %), Kronenschmiede-Bräu zu 1 %.
+- **Kronenschmiede-Bräu** aus Items allgemein: **1 %** statt 0,1 %.
 
-**🖥️ Layout**
-- Das extra breite Inventar gibt es nur noch auf 32:9-Monitoren. Auf 16:9 und 21:9 ist es wieder schmaler, und der Laden ist größer.
+*Gilt in neu eröffneten Räumen.*
 
+**9.9:** Rechtsklick nutzt den ganzen Stapel, breites Inventar nur auf 32:9.
 **9.8:** 5 Familien, mind. 5 Perks, kein Wahl-Timer, Nachahmerstab und Multicast über 1000 abgeschwächt, zähere Monster ab Welle 25.
 **9.7:** Laden überlagert nicht mehr Kampf und Elementwahl.
 **9.6:** Inventar als Spalte rechts, Stapeln, Mitspieler umschalten, Ladungskrug nur für Items mit Ladungen.

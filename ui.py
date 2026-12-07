@@ -5404,6 +5404,8 @@ function pkTrankGewichtet(z, p, gew) {   // erst Stufe würfeln, dann gleichmä�
   const st = pkWurf(gew, z()), l = Object.keys(PK_TRAENKE).filter(k => k !== "t_wunder" && pkTrankStufe(k) === st && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)));
   return l.length ? l[Math.floor(z() * l.length)] : null; }
 const PK_TRANK_ZUFALL = [["klein", .15], ["phiole", .50], ["trank", .30], ["gross", .049], ["krone", .001]];   // wie "Random Potion" im Original
+const PK_TRANK_ZUFALL2 = [["klein", .15], ["phiole", .49], ["trank", .30], ["gross", .05], ["krone", .01]];   // 10.0: Kronenschmiede 1 %
+const PK_TRANK_BUCH = [["klein", .10], ["phiole", .30], ["trank", .34], ["gross", .25], ["krone", .01]];   // 10.0: Einfache Flüche ★★★: viel öfter große Tränke
 const PK_TRANK_LADEN = [["klein", .38], ["phiole", .40], ["trank", .20], ["gross", .02]];   // normaler Laden: große Tränke selten
 const pkKaufpreis = k => PK_TRAENKE[k] ? pkPreisVon({k}) : PK_RAR[PK_ITEMS[k].r].preis;
 const pkDef = k => PK_ITEMS[k] || PK_TRAENKE[k];
@@ -5452,7 +5454,7 @@ function pkMonsterFaehig(x, r, m) { const z = zufall(x.seed + "|faehig|" + r), l
   const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
 function pkMonster(x, r, n) { const m0 = pkMonster0(x, r, n); if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, r, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
-  if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
+  if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
   return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n) {
   const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
@@ -5467,7 +5469,7 @@ function pkElFaktor(itemEl, m) { if (m && m.of) return 1; const l = Array.isArra
 const pkImPool = (k, p) => pkElemente({k}).some(e => e === "neutral" || p.elemente.includes(e));
 const pkZufallsItem = (z, p, rar, typen, filter) => { let l = Object.keys(PK_ITEMS).filter(k => (!rar || PK_ITEMS[k].r === rar) && (rar === "f" || PK_ITEMS[k].r !== "f") && (filter || pkImPool(k, p)) && (!typen || typen.includes(PK_ITEMS[k].typ)) && (!filter || pkFilter(filter, {k, D: PK_ITEMS[k], el: pkElemente({k}), pp: {}})));
   if (!l.length) l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r === (rar || "g")); return l[Math.floor(z() * l.length)]; };
-const pkZufallsTrank = (z, p) => { if (pkNeuTraenke(p)) { const k = pkTrankGewichtet(z, p, PK_TRANK_ZUFALL); if (k) return k; } const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
+const pkZufallsTrank = (z, p) => { if (pkNeuTraenke(p)) { const k = pkTrankGewichtet(z, p, (p._x.v || 0) >= 18 ? PK_TRANK_ZUFALL2 : PK_TRANK_ZUFALL); if (k) return k; } const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
 const pkPlusP = (it, e) => { it.p = it.p || {}; Object.entries(e).forEach(([k, v]) => { if (k === "el") { it.p.el = [...new Set([...(it.p.el || []), ...(Array.isArray(v) ? v : [v])])].filter(x => x !== PK_ITEMS[it.k].el); } else it.p[k] = Math.round(((it.p[k] || 0) + v) * 1000) / 1000; }); };
 const PK_BEGEGNUNGEN = [
   {id: "priester", i: "🧙‍♂️", n: "Priesterin", ab: 3, o: [
@@ -5718,7 +5720,7 @@ function pkKampf(spieler, m, seed) {
       return o; });
     const max = pkMaxHp(p.level, p);
     return {pi, p, hp: max, max, schild: Math.round(max * (p.startSchild || 0)), lebt: true, alle, items: alle.filter(Boolean), kx: 2, schockDmg: 4 + (p.schockPlus || 0),
-      gold: 0, hpNeu: 0, schockNeu: 0, einkommen: 0, frei: 0, traenke: 0, neuItems: [], platz: [], dmg: 0, lsHp: 0, brandTempo: 0, schockMal: 1, startMal: 0};
+      gold: 0, hpNeu: 0, schockNeu: 0, einkommen: 0, frei: 0, traenke: 0, traenkeG: 0, neuItems: [], platz: [], dmg: 0, lsHp: 0, brandTempo: 0, schockMal: 1, startMal: 0};
   });
   const wert = (o, k) => (PK_WERT.includes(k) ? (o.D[k] || 0) * o.f : (o.D[k] || 0) + (k === "krit" ? .05 * (o.st - 1) : 0)) + (o.pp[k] || 0) + (o.bon[k] || 0);
   const cdVon = o => Math.max(.2, (o.D.cd - (o.pp.cd || 0) - (o.bon.cd || 0)) / (1 + (o.bon.tempo || 0)));
@@ -5774,9 +5776,9 @@ function pkKampf(spieler, m, seed) {
       else if (e === "frei") P.frei += v;
       else if (e === "schockdmg") { P.schockDmg += v; if (perm) P.schockNeu += v; lg({t, a: "buff", p: P.pi, s: q.s, n: "⚡+" + Math.round(v * 10) / 10, art: "schockdmg", ziele: [], perm: !!perm}); }
       else if (e === "kx") P.kx += v;
-      else if (e === "trank") { if (m.v17) v = Math.max(0, Math.min(v, 25 - P.traenke)); if (!v) return; P.traenke += v; lg({t, a: "trank", p: P.pi, s: q.s, n: v}); }
+      else if (e === "trank") { if (m.v17) v = Math.max(0, Math.min(v, (m.v18 ? 1000 : 25) - P.traenke - P.traenkeG)); if (!v) return; if (m.v18 && q.k === "simple_curses" && q.st >= 4) P.traenkeG += v; else P.traenke += v; lg({t, a: "trank", p: P.pi, s: q.s, n: v}); }
       else if (e === "eisen") { q.neu.eisen = (q.neu.eisen || 0) + v; let ges = (q.pp.eisen || 0) + q.neu.eisen; while (ges >= 20) { ges -= 20; q.neu.eisen -= 20; P.neuItems.push("@f"); lg({t, a: "beute", p: P.pi, s: q.s}); } }
-      else if (e.startsWith("neu:")) { if (m.v17 && P.neuItems.length >= 30) return; for (let i = 0; i < v; i++) P.neuItems.push(e.slice(4)); lg({t, a: "beute", p: P.pi, s: q.s, k: e.slice(4), n: v}); }
+      else if (e.startsWith("neu:")) { if (m.v17 && P.neuItems.length >= (m.v18 ? 20 : 30)) return; for (let i = 0; i < v; i++) P.neuItems.push(e.slice(4)); lg({t, a: "beute", p: P.pi, s: q.s, k: e.slice(4), n: v}); }
       else if (e === "schildJetzt") schildPlus(P, q, v, tiefe);
       else if (e === "schildProz") schildPlus(P, q, P.max * v, tiefe);
       else if (e === "betaeuben") { M.stun = Math.max(M.stun, v * 1000); lg({t, a: "status", p: P.pi, s: q.s, art: "stun", n: v, ges: 0}); }
@@ -5793,7 +5795,7 @@ function pkKampf(spieler, m, seed) {
     if (e === "ausl") { zl.forEach(o => { for (let i = 0; i < v && budget <= bmax(); i++) ausloesen(P, o, tiefe + 1, true); }); return; }
     if (e === "auslZufall") { const l = [...zl]; for (let i = 0; i < Math.min(v, l.length); i++) { const j = Math.floor(z() * l.length); ausloesen(P, l.splice(j, 1)[0], tiefe + 1, true); } return; }
     if (e === "cdJetzt") { zl.forEach(o => { o.timer -= v * 1000; }); return; }
-    if (e === "kopie") { zl.forEach(o => { for (let i = 0; i < v; i++) { if (m.v17 && ((q.kopien = (q.kopien || 0) + 1) > 2 * (fx.v[3] || v) || P.neuItems.length >= 30)) break; P.neuItems.push(o.k); } }); lg({t, a: "kopie", p: P.pi, s: q.s, z: zl.map(o => o.s), k: zl.map(o => o.k), n: v}); return; }
+    if (e === "kopie") { zl.forEach(o => { for (let i = 0; i < v; i++) { if (m.v17 && ((q.kopien = (q.kopien || 0) + 1) > 2 * (fx.v[3] || v) || P.neuItems.length >= (m.v18 ? 20 : 30))) break; P.neuItems.push(o.k); } }); lg({t, a: "kopie", p: P.pi, s: q.s, z: zl.map(o => o.s), k: zl.map(o => o.k), n: v}); return; }
     if (e === "platz") { P.platz.push([q.s, Math.floor(z() * 1e6)]); return; }
     if (e === "verwandeln") { zl.forEach(o => { o.neu.verwandeln = Math.max(o.neu.verwandeln || 0, v); o.neu.vz = Math.floor(z() * 1e6); }); return; }
     if (e === "zufallsFamilie") { zl.forEach(o => { for (let i = 0; i < v; i++) { const l = PK_WAEHLBAR.filter(f => !o.el.includes(f)); if (!l.length) break; const f = l[Math.floor(z() * l.length)]; o.el.push(f); if (perm) o.neu.el = [...(o.neu.el || []), f]; } }); return; }
@@ -5892,7 +5894,7 @@ function pkKampf(spieler, m, seed) {
   }
   log.push({t, a: "sammel", mh: M.hp, ms: M.schild, th: T[0].hp, sch: T[0].schild, gold: Math.round(T[0].gold * 10) / 10, thA: T.map(P => P.hp), schA: T.map(P => P.schild), goldA: T.map(P => Math.round(P.gold * 10) / 10)});   // 9.1: Endstand
   const erg = {log, dauer: t, sieg: M.hp <= 0, mhp: M.hp, msch: M.schild, mdeb: {gift: M.gift, brand: M.brand, frost: M.frost, blut: M.blut, schock: M.schock, verw: M.verw}, max: T.map(P => P.max), schaden: T.map(P => P.dmg),
-    dauerhaft: T.map(P => ({items: P.alle.map(o => o && Object.keys(o.neu).length ? o.neu : null), hp: P.hpNeu, schock: P.schockNeu, gold: P.gold, einkommen: P.einkommen, frei: P.frei, traenke: P.traenke, neu: P.neuItems, platz: P.platz}))};
+    dauerhaft: T.map(P => ({items: P.alle.map(o => o && Object.keys(o.neu).length ? o.neu : null), hp: P.hpNeu, schock: P.schockNeu, gold: P.gold, einkommen: P.einkommen, frei: P.frei, traenke: P.traenke, traenkeG: P.traenkeG, neu: P.neuItems, platz: P.platz}))};
   pkKampfCache.set(schluessel, erg); if (pkKampfCache.size > 300) pkKampfCache.delete(pkKampfCache.keys().next().value);
   return erg;
 }
@@ -5991,6 +5993,7 @@ function pkSpiel(x, jetzt) {
       p.bonusHp += dh.hp; p.schockPlus += dh.schock; p.einkommen += dh.einkommen; p.freiRerolls += dh.frei;
       dh.platz.forEach(([s, w]) => { const ks = Object.keys(PK_PLATZ); p.slots[s] = ks[w % ks.length]; });
       if (!p.beute || p.beute.r !== r) p.beute = {r, l: []};   // 8.8: was aus dem Kampf kam (Anzeige im Shop)
+      for (let i = 0; i < (dh.traenkeG || 0); i++) { const tk = pkTrankGewichtet(zt, p, PK_TRANK_BUCH) || pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }   // 10.0: Einfache Flüche ★★★
       for (let i = 0; i < dh.traenke; i++) { const tk = pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }
       dh.neu.forEach(k => { const kk = pkBeuteItem(p, k, zt); if (kk) { pkInsLager(p, pkNeuesItem(p, kk, 1)); p.beute.l.push(kk); } });
       if (sieg) { p.kills++; if (monster.boss) { p.bosse++; p.tickets += PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
@@ -7013,7 +7016,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 17});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 18});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
