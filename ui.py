@@ -2227,6 +2227,15 @@ HTML = r"""<!DOCTYPE html>
   .pk-b-zl { display: flex; flex-wrap: wrap; gap: 6px; max-height: 130px; overflow: auto; }
   .pk-b-zi { width: 54px; height: 54px; border-radius: 8px; border: 2px solid #5a7ab0; background: rgba(255,255,255,.06); cursor: pointer; position: relative; padding: 4px; display: grid; place-items: center; }
   .pk-b-zi:hover { border-color: #ffd21f; transform: translateY(-2px); } .pk-b-zi svg, .pk-b-zi img { max-width: 42px; max-height: 42px; } .pk-b-zi i { position: absolute; bottom: 0; left: 0; right: 0; font-size: 9px; color: #ffd21f; font-style: normal; }
+
+  /* 10.5.9 */
+  .pk-relikt-leiste { display: flex; gap: 6px; align-items: center; margin-left: 10px; } .pk-relikt-leiste:empty { display: none; }
+  .pk-rl { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: radial-gradient(circle, rgba(255,214,90,.25), rgba(20,10,30,.8)); border: 2px solid #f5c542;
+    box-shadow: 0 0 12px rgba(245,197,66,.45); animation: pkrlein .6s cubic-bezier(.3,1.6,.5,1); cursor: help; font-size: 22px; } .pk-rl svg { width: 32px; height: 32px; }
+  @keyframes pkrlein { from { transform: scale(0) rotate(-30deg); } }
+  .pk-rel-svg .rel-glanz { animation: pkrelglanz 2.4s ease-in-out infinite; transform-origin: 14px 15px; } @keyframes pkrelglanz { 0%, 60%, 100% { opacity: 0; transform: scale(.3); } 75% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+  .pk-r-icon svg { width: 96px; height: 96px; } .pk-r-reihe.still .pk-r-relikt { animation: none; }
+  .pk-b-option.da { animation-fill-mode: backwards; }
 </style>
 </head>
 <body>
@@ -2605,7 +2614,7 @@ HTML = r"""<!DOCTYPE html>
             <b>Herzen</b>: Ein verlorenes Duell kostet 1 ❤️ (ab Welle 5: 2, ab 10: 3). Bosse (Welle 5, 10, 15 ...) bringen 5 · 12 · 25 · 40 · 60 🎟️ für jeden, der sie besiegt. Kauft in einer Runde niemand etwas, endet das Spiel.</div>
         </div>
         <div id="pk-arena" style="display:none"><div id="pk-skala">
-          <div class="pk-kopf"><div class="pk-welle" id="pk-welle"></div><div id="pk-info"></div><div class="pk-herzen" id="pk-herzen"></div><div class="pk-phase" id="pk-phase"></div>
+          <div class="pk-kopf"><div class="pk-welle" id="pk-welle"></div><div id="pk-info"></div><div class="pk-herzen" id="pk-herzen"></div><div class="pk-relikt-leiste" id="pk-relikt-leiste"></div><div class="pk-phase" id="pk-phase"></div>
             <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-admin-knopf" id="pk-admin-knopf" title="Admin-Testmenü" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 23 21.5H1z" fill="#e8261b" stroke="#1c0606" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.5" fill="#fff"/></svg></button><button class="knopf grau klein" id="pk-fps-knopf" title="Bildrate (FPS) anzeigen">📈</button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
           <div class="pk-elemente" id="pk-elemente" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-el-uhr"></i></div>
@@ -5762,8 +5771,9 @@ function pkMonster0(x, r, n, art, akt) {
 }
 function pkElFaktor(itemEl, m) { if (m && m.of) return 1; const l = Array.isArray(itemEl) ? itemEl : [itemEl]; return l.includes(PK_SCHWACH[m.el]) ? 1.5 : l.includes(m.el) ? .5 : 1; }
 // ---- Begegnungen (alle 3 Wellen besucht dich jemand im Laden) und Perks (Startbonus)
-const pkImPool = (k, p) => pkElemente({k}).some(e => e === "neutral" || p.elemente.includes(e));
-const pkZufallsItem = (z, p, rar, typen, filter) => { let l = Object.keys(PK_ITEMS).filter(k => (!rar || PK_ITEMS[k].r === rar) && (rar === "f" || PK_ITEMS[k].r !== "f") && (filter || pkImPool(k, p)) && (!typen || typen.includes(PK_ITEMS[k].typ)) && (!filter || pkFilter(filter, {k, D: PK_ITEMS[k], el: pkElemente({k}), pp: {}})));
+const pkOhneKarten = (k, p) => !(PK_ITEMS[k] && PK_ITEMS[k].typ === "karte" && p && p._x && (p._x.v || 0) >= 26);   // 10.5.9: Spielkarten gibt es nicht mehr
+const pkImPool = (k, p) => pkOhneKarten(k, p) && pkElemente({k}).some(e => e === "neutral" || p.elemente.includes(e));
+const pkZufallsItem = (z, p, rar, typen, filter) => { let l = Object.keys(PK_ITEMS).filter(k => pkOhneKarten(k, p) && (!rar || PK_ITEMS[k].r === rar) && (rar === "f" || PK_ITEMS[k].r !== "f") && (filter || pkImPool(k, p)) && (!typen || typen.includes(PK_ITEMS[k].typ)) && (!filter || pkFilter(filter, {k, D: PK_ITEMS[k], el: pkElemente({k}), pp: {}})));
   if (!l.length) l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r === (rar || "g")); return l[Math.floor(z() * l.length)]; };
 const pkZufallsTrank = (z, p) => { if (pkNeuTraenke(p)) { const k = pkTrankGewichtet(z, p, (p._x.v || 0) >= 18 ? PK_TRANK_ZUFALL2 : PK_TRANK_ZUFALL); if (k) return k; } const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
 const pkPlusP = (it, e) => { it.p = it.p || {}; Object.entries(e).forEach(([k, v]) => { if (k === "el") { it.p.el = [...new Set([...(it.p.el || []), ...(Array.isArray(v) ? v : [v])])].filter(x => x !== PK_ITEMS[it.k].el); } else it.p[k] = Math.round(((it.p[k] || 0) + v) * 1000) / 1000; }); };
@@ -5873,7 +5883,8 @@ function pkFreierPlatz(p, k) {   // neben gleiche Items, sonst erste freie Stell
     if (!p.lager.some(q => Math.abs(q.x - x) < PK_INV_B - 10 && Math.abs(q.y - y) < PK_INV_B - 10)) return {x, y};
   return {x: 0, y: 0};
 }
-function pkInsLager(p, it, x, y) { if (!it || !pkDef(it.k)) return; const pos = x == null ? pkFreierPlatz(p, it.k) : {x: Math.max(0, Math.round(+x || 0)), y: Math.max(0, Math.round(+y || 0))}; const {x: _a, y: _b, ...rein} = it; p.lager.push({...rein, ...pos}); }
+const PK_TRANK_MAX = 20, pkTrankVoll = (p, k) => pkIstTrank(k) && p._x && (p._x.v || 0) >= 26 && p.lager.filter(q => q.k === k).length >= PK_TRANK_MAX;   // 10.5.9: max. 20 gleiche Tränke
+function pkInsLager(p, it, x, y) { if (!it || !pkDef(it.k) || pkTrankVoll(p, it.k)) return; const pos = x == null ? pkFreierPlatz(p, it.k) : {x: Math.max(0, Math.round(+x || 0)), y: Math.max(0, Math.round(+y || 0))}; const {x: _a, y: _b, ...rein} = it; p.lager.push({...rein, ...pos}); }
 function pkNeuesItem(p, k, st) { return {id: "i" + (p.idPre || "") + (p.naechsteId++), k, st: st || 1}; }
 function pkSortieren(p) {   // gleiche Items nebeneinander, leicht überlappend; Tränke zuletzt, höhere Stufen und Seltenheiten zuerst
   const ord = {l: 0, e: 1, s: 2, g: 3}, gruppen = {};
@@ -5948,7 +5959,7 @@ function pkFressen(p, quelle, ziel) {   // Kanone frisst Bomben, Kobaltspeer fri
 }
 function pkShopAktion(p, d) {
   if (d.a === "kauf") { const i = +d.i, k = p.angebot[i]; if (!k || !pkDef(k)) return;
-    const preis = pkIstTrank(k) ? pkPreisVon({k}) : PK_RAR[PK_ITEMS[k].r].preis; if (p.muenzen < preis) return;
+    const preis = pkIstTrank(k) ? pkPreisVon({k}) : PK_RAR[PK_ITEMS[k].r].preis; if (p.muenzen < preis || pkTrankVoll(p, k)) return;
     p.muenzen -= preis; p.angebot[i] = null;
     const it = pkNeuesItem(p, k, 1), nach = String(d.nach || "");
     if (pkIstTrank(k)) { pkInsLager(p, it, nach === "l" ? d.x : null, nach === "l" ? d.y : null); return; }
@@ -6237,6 +6248,20 @@ const PK_RELIKTE = {
   krone: {i: "👑", n: "Krone des Händlers", t: "+1 Level sofort und Level-ups 2 billiger", f: p => { p.level = Math.min(PK_MAXLEVEL, p.level + 1); p.levelRabatt += (p._x && (p._x.v || 0) >= 23) ? 2 : 3; }},
 };
 const pkKartenCache = new Map();
+const PK_RELIKT_SVG = (() => {   // 10.5.9: eigene, epische Relikt-Bilder
+  const T = "#1a0f08", rahmen = (f1, f2, inhalt) => `<svg viewBox="0 0 64 64" class="pk-rel-svg"><defs><radialGradient id="rg${f1.slice(1)}"><stop offset="0" stop-color="${f1}" stop-opacity=".9"/><stop offset="1" stop-color="${f2}" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="32" cy="32" r="31" fill="url(#rg${f1.slice(1)})"/>${inhalt}<path class="rel-glanz" d="M14 8l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></svg>`;
+  return {
+    uhrwerk: rahmen("#ffcf5a", "#ff8a00", `<path d="M32 54C14 42 8 32 8 23c0-8 6-13 12-13 6 0 10 4 12 8 2-4 6-8 12-8 6 0 12 5 12 13 0 9-6 19-24 31z" fill="#e0a12a" stroke="${T}" stroke-width="3"/><circle cx="32" cy="29" r="12" fill="#fff3d0" stroke="${T}" stroke-width="2.5"/>${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="30.5" y="13" width="3" height="5" fill="${T}" transform="rotate(${i * 45} 32 29)"/>`).join("")}<path d="M32 29V21M32 29l6 4" stroke="${T}" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="29" r="2.4" fill="#c0392b"/>`),
+    baum: rahmen("#7dffa8", "#1f9d55", `<circle cx="32" cy="34" r="20" fill="rgba(160,255,200,.35)" stroke="#d7fff0" stroke-width="2.5"/><path d="M32 48V30" stroke="#6b3e17" stroke-width="4" stroke-linecap="round"/><path d="M32 32c-10-1-14-8-12-16 8 0 13 6 12 16zM32 30c8-2 12-9 9-16-7 1-11 7-9 16z" fill="#3ddc84" stroke="${T}" stroke-width="2"/><ellipse cx="32" cy="50" rx="11" ry="3.5" fill="#8a5a2b" stroke="${T}" stroke-width="2"/><circle cx="24" cy="24" r="3" fill="#fff" opacity=".7"/>`),
+    banner: rahmen("#ff5a4a", "#8a0d0d", `<path d="M16 8v50" stroke="#5a3414" stroke-width="4" stroke-linecap="round"/><circle cx="16" cy="7" r="3.5" fill="#f5c542" stroke="${T}" stroke-width="2"/><path d="M18 11h30l-6 10 6 10H18z" fill="#c0392b" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M18 14h26M18 28h26" stroke="#f5c542" stroke-width="2"/><path d="M29 17c-3 0-5 2-5 4.5 0 2 1 3 2 3.5v2h6v-2c1-.5 2-1.5 2-3.5 0-2.5-2-4.5-5-4.5z" fill="#f3ead6" stroke="${T}" stroke-width="1.5"/>`),
+    waage: rahmen("#ffe27a", "#b8860b", `<path d="M32 10v40M22 52h20" stroke="#c99a2e" stroke-width="4" stroke-linecap="round"/><path d="M12 18h40" stroke="#e8b840" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="12" r="4" fill="#f5c542" stroke="${T}" stroke-width="2"/><path d="M14 18l-7 16h14zM50 18l-7 16h14z" fill="none" stroke="${T}" stroke-width="1.6"/><path d="M5 34c0 6 18 6 18 0zM41 34c0 6 18 6 18 0z" fill="#f5c542" stroke="${T}" stroke-width="2.5"/>`),
+    aegis: rahmen("#7ec8ff", "#1a4fa0", `<path d="M32 6l22 7v15c0 14-10 24-22 30C20 52 10 42 10 28V13z" fill="#2f6fd0" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M32 11l17 5v12c0 11-8 19-17 24-9-5-17-13-17-24V16z" fill="none" stroke="#f5c542" stroke-width="2.5"/><path d="M32 20l5 9-5 9-5-9z" fill="#bff0ff" stroke="${T}" stroke-width="2"/>`),
+    donner: rahmen("#b48cff", "#3b1d8a", `<path d="M32 6l16 14-6 26-10 12-10-12-6-26z" fill="#6a3fd0" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><path d="M32 6l-6 40 6 12M48 20H16" stroke="#cbb4ff" stroke-width="1.6" fill="none" opacity=".8"/><path d="M36 16l-9 15h7l-5 14 11-18h-7l4-11z" fill="#fff36b" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`),
+    klee: rahmen("#6bffb5", "#0f8a4a", `${[0, 90, 180, 270].map(a => `<path d="M32 30c-2-9 2-16 8-16 5 0 7 6 3 11-3 4-7 5-11 5z" fill="#29c46e" stroke="${T}" stroke-width="2.5" transform="rotate(${a} 32 30)"/>`).join("")}<path d="M32 32c2 8 6 14 12 18" stroke="#1a7a3e" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="32" cy="30" r="4" fill="#f5c542" stroke="${T}" stroke-width="2"/>`),
+    krone: rahmen("#ffd75a", "#c47a00", `<path d="M10 46l-2-26 12 10 12-18 12 18 12-10-2 26z" fill="#f5c542" stroke="${T}" stroke-width="3" stroke-linejoin="round"/><rect x="10" y="44" width="44" height="8" rx="2" fill="#e0a12a" stroke="${T}" stroke-width="3"/><circle cx="32" cy="36" r="4.5" fill="#e74c3c" stroke="${T}" stroke-width="2"/><circle cx="19" cy="38" r="3" fill="#3fa9f5" stroke="${T}" stroke-width="1.5"/><circle cx="45" cy="38" r="3" fill="#2ecc71" stroke="${T}" stroke-width="1.5"/>`),
+  };
+})();
 function pkKarte21(x, akt) {   // 10.5.2: Wege wie bei Slay the Spire – mehrere Läufe durch ein Raster, nur Nachbarzeilen, keine Kreuzungen
   const z = zufall(x.seed + "|karte21|" + akt), N = PK_KARTE_SPALTEN, Z = 5, knoten = {}, kanten = [], hat = new Set(), id = (w, c) => w + "-" + c;
   const kreuzt = (c, a, b) => b !== a && hat.has(id(b, c) + ">" + id(a, c + 1));
@@ -7489,7 +7514,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 25, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 26, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7523,6 +7548,8 @@ function pkArena(r) {
   else if (S.phase === "shop") pkShopZeigen(r, S, neu);
   else if (["karte", "ereignis", "relikte", "besuch"].includes(S.phase)) pkKarteZeigen(r, S, neu);
   else { pkBuehne(r, S, neu); if (S.phase === "ende") pkEndeZeigen(r, S); else if (pkTeil($("pk-overlay"), "")) $("pk-overlay").className = "pk-overlay"; }
+  { const ichP = S.spieler && S.spieler.find(q => q.uid === pkIch()), rl = (ichP && ichP.relikte) || [];
+    pkTeil($("pk-relikt-leiste"), rl.map(id => PK_RELIKTE[id] ? `<span class="pk-rl" title="${esc(PK_RELIKTE[id].n)}: ${esc(PK_RELIKTE[id].t)}">${PK_RELIKT_SVG[id] || PK_RELIKTE[id].i}</span>` : "").join("")); }
   { const art = S.phase === "kampf" && S.knoten ? pkSzeneArt(S.knoten) : ""; if ($("pk-szene")._art !== art) { $("pk-szene")._art = art; $("pk-szene").innerHTML = art ? pkSzeneSVG(art) : ""; } $("pk-buehne").classList.toggle("adv-szene", !!art); }
 }
 // ===== 10.5: Adventure Mode – Karte in der Hand
@@ -7536,6 +7563,7 @@ const PK_K_ICON = {   // Tinten-Silhouetten wie auf einer gezeichneten Karte
 };
 const pkKx = k => 120 + k.x * 740, pkKy = k => K21 ? 168 + k.y * 292 : 150 + k.y * 290; let K21 = false;
 const PK_K_STIFT = `<g class="pk-k-stift"><path d="M0 0l3-9 22-22 6 6-22 22z" fill="#f2c14e" stroke="${PK_K_TINTE}" stroke-width="2" stroke-linejoin="round"/><path d="M0 0l3-9 6 6z" fill="#3a2a1a"/><path d="M25-31l6 6 3-3-6-6z" fill="#e57373" stroke="${PK_K_TINTE}" stroke-width="2"/></g>`;
+const pkStrichGespielt = new Map();
 function pkKarteSVG(K, ak, o) {
   o = o || {}; K21 = !!K.knoten["B"] && K.knoten.B.x > 1; const erg = ak.erg || {}, weg = ak.weg || [], wb = new Set(o.waehlbar || []), pos = ak.pos && K.knoten[ak.pos];
   const start = {x: -.09, y: .5, id: "S"}, P = k => [pkKx(k), pkKy(k)];
@@ -7543,7 +7571,8 @@ function pkKarteSVG(K, ak, o) {
   let kanten = K.kanten.map(([a, b]) => { const [x1, y1] = P(K.knoten[a]), [x2, y2] = P(K.knoten[b]); const l = Math.hypot(x2 - x1, y2 - y1), kx = (x2 - x1) / l, ky = (y2 - y1) / l, r1 = 22, r2 = b === "B" ? 46 : 22;
     return strich(x1 + kx * r1, y1 + ky * r1, x2 - kx * r2, y2 - ky * r2); }).join("");
   kanten += Object.values(K.knoten).filter(k => k.c === 0).map(k => { const [x1, y1] = P(start), [x2, y2] = P(k), l = Math.hypot(x2 - x1, y2 - y1), kx = (x2 - x1) / l, ky = (y2 - y1) / l; return strich(x1 + kx * 34, y1 + ky * 34, x2 - kx * 22, y2 - ky * 22); }).join("");
-  const neuDurch = o.frisch && weg.length ? weg[weg.length - 1] : null, FX = -30, FY = -12;   // Figur steht links oben neben dem Feld
+  const neuDurch0 = o.frisch && weg.length ? weg[weg.length - 1] : null, nk = neuDurch0 && (o.raum || "") + "|" + K.akt + "|" + neuDurch0, FX = -30, FY = -12;
+  const neuDurch = nk && (!pkStrichGespielt.has(nk) || performance.now() - pkStrichGespielt.get(nk) < 200) ? neuDurch0 : null; if (nk && !pkStrichGespielt.has(nk)) pkStrichGespielt.set(nk, performance.now());   // Figur steht links oben neben dem Feld
   const knoten = Object.values(K.knoten).map(k => { const [x, y] = P(k), e = erg[k.id], st = (o.stimmen || []).filter(v => v.n === k.id), hier = pos && pos.id === k.id;
     let inhalt;
     if (k.typ === "boss") { const m = o.boss; inhalt = `<g class="ki"><rect x="-40" y="-40" width="80" height="80" rx="12" fill="url(#pkkBossGr)" stroke="${PK_K_TINTE}" stroke-width="4"/><rect x="-34" y="-34" width="68" height="68" rx="8" fill="none" stroke="#e9dcff" stroke-width="2" opacity=".7"/>
@@ -7596,7 +7625,7 @@ function pkKarteZeigen(r, S, neu) {
   const meine = S.stimmen && S.stimmen[ich] ? S.stimmen[ich].n : null, darf = S.phase === "karte" && p && p.lebt && S.drehStart == null;
   const bossM = (() => { try { return pkMonster(r, S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })(), ichK = D.konten.find(k => String(k.id) === ich);
   pkTeil($("pk-k-papier"), pkKarteSVG(K, ak, {waehlbar: S.phase === "karte" ? S.waehlbar : [], stimmen: S.phase === "karte" ? stimmen : [], meine: S.phase === "karte" ? meine : null,
-    frisch: S.phase === "karte" && S.start != null && jetzt - S.start < 3500, boss: bossM, farbe: PK_FARBEN[Math.max(0, S.spieler.findIndex(q => q.uid === ich))]}));
+    frisch: S.phase === "karte" && S.start != null && jetzt - S.start < 3500, raum: r.id, boss: bossM, farbe: PK_FARBEN[Math.max(0, S.spieler.findIndex(q => q.uid === ich))]}));
   const lebend = S.spieler.filter(q => q.lebt), fehlt = lebend.filter(q => !(S.stimmen || {})[q.uid]);
   pkTeil($("pk-k-info"), S.phase === "karte" ? (S.drehStart != null ? `<b>🎲 Der Weg wird ausgewürfelt …</b>` : !p ? "👀 Die Spieler wählen ihren Weg" : !p.lebt ? "💀 Du bist ausgeschieden" :
     meine ? `<b>✔ Du hast gewählt.</b> ${fehlt.length ? "Warte auf " + fehlt.map(q => esc(pkName(q.uid))).join(", ") + " …" : ""}<small>Du kannst noch umentscheiden.</small>` : `<b>Klicke auf das nächste Feld</b><small>Bei verschiedenen Stimmen entscheidet das Glück – jede Stimme zählt gleich viel.</small>`) : "");
@@ -7693,9 +7722,12 @@ function pkBesuchZeigen(r, S, neu) {
     el.innerHTML = `<div class="pk-b-szene"><div class="pk-szene">${pkSzeneSVG(pkSzeneArt(S.knoten, true))}</div>${BG ? `<div class="pk-b-portrait">${PK_BEG_BILD[BG.id] ? `<img src="data:image/webp;base64,${PK_BEG_BILD[BG.id]}" alt="">` : `<span>${BG.i}</span>`}</div>` : pkBesucherSVG(V.farbe)}
       <div class="pk-b-name"><b>${esc(V.n)}</b><small>${esc(V.u)}</small></div>
       <div class="pk-b-dialog"><div class="pk-b-sprecher"><span>💬</span><i>${esc(V.saetze[B.satz % V.saetze.length])}</i></div><div class="pk-b-wahl" id="pk-b-wahl"></div><div class="pk-b-ziel" id="pk-b-ziel"></div><div class="pk-b-info" id="pk-b-info"></div></div></div>`; }
-  pkTeil($("pk-b-wahl"), B.angebot.map((g, i) => { const G = gabe(i), wer = Object.entries(B.wahl).filter(([, v]) => v.w === i).map(([u]) => u);
-    return `<div class="pk-b-option ${mein && mein.w === i ? "an" : ""} ${B.fertig ? "fertig" : ""}" data-gabe="${i}" style="--d:${.15 + i * .12}s">${G.i ? `<span class="pk-b-oi">${G.i}</span>` : ""}<div><b>${esc(G.n)}</b><small class="${G.rot ? "rot" : ""}">${esc(G.t)}</small></div>
-      <div class="pk-b-wer">${wer.map(u => `<span title="${esc(pkName(u))}" style="--pf:${PK_FARBEN[S.spieler.findIndex(q => q.uid === u)]}">${pkAva(u)}</span>`).join("")}</div></div>`; }).join(""));
+  const wk = r.id + "|" + S.runde + "|" + (B.beg || B.b);
+  if ($("pk-b-wahl")._k !== wk) { $("pk-b-wahl")._k = wk; $("pk-b-wahl").innerHTML = B.angebot.map((g, i) => { const G = gabe(i);
+    return `<div class="pk-b-option" data-gabe="${i}" style="--d:${.15 + i * .12}s">${G.i ? `<span class="pk-b-oi">${G.i}</span>` : ""}<div><b>${esc(G.n)}</b><small class="${G.rot ? "rot" : ""}">${esc(G.t)}</small></div><div class="pk-b-wer"></div></div>`; }).join(""); }
+  $("pk-b-wahl").querySelectorAll(".pk-b-option").forEach((o, i) => { o.classList.toggle("an", !!mein && mein.w === i); o.classList.toggle("fertig", !!B.fertig); o.classList.add("da");
+    const wer = Object.entries(B.wahl).filter(([, v]) => v.w === i).map(([u]) => u);
+    pkTeil(o.querySelector(".pk-b-wer"), wer.map(u => `<span title="${esc(pkName(u))}" style="--pf:${PK_FARBEN[S.spieler.findIndex(q => q.uid === u)]}">${pkAva(u)}</span>`).join("")); });
   const fehlt = S.spieler.filter(q => q.lebt && !B.wahl[q.uid]);
   pkTeil($("pk-b-info"), B.fertig ? (mein ? `✔ Du bekommst: ${gabe(mein.w).i} ${esc(gabe(mein.w).n)}` : "Die Gaben wurden verteilt.") :
     !p || !p.lebt ? "👀 Die Spieler wählen ihre Gabe" : mein ? (fehlt.length ? `Warte auf ${fehlt.map(q => esc(pkName(q.uid))).join(", ")} … (du kannst noch umwählen)` : "…") : "Wähle eine Gabe – jeder bekommt seine eigene.");
@@ -7713,9 +7745,10 @@ function pkRelikteZeigen(r, S, neu) {
   if (neu || !el.querySelector(".pk-r-szene")) { el.className = "pk-karte relikte"; el.innerHTML = `<div class="pk-r-szene"><div class="pk-r-boss">${S.monster ? pkMonsterSVG(S.monster, true) : ""}</div><div class="pk-r-titel"><b>Der Boss ist besiegt!</b><small id="pk-r-unter"></small></div>
       <div class="pk-r-boden"></div><div class="pk-r-reihe" id="pk-r-reihe"></div><div class="pk-r-steuer" id="pk-r-steuer"></div></div>`; }
   pkTeil($("pk-r-unter"), R.zu ? "So wurden die Relikte verteilt" : lebend.length > 1 ? "Jeder sucht sich ein Relikt aus. Wollen mehrere dasselbe, gewinnt das höchste Gebot (Gold)." : "Ein Relikt gehört dir!");
-  pkTeil($("pk-r-reihe"), R.angebot.map((id, i) => { const D = PK_RELIKTE[id], wer = Object.entries(R.wahl).filter(([, v]) => v.w === i).map(([u]) => u), sieger = R.zu ? Object.entries(R.zu).find(([, v]) => v.i === i) : null;
-    return `<div class="pk-r-relikt ${mein && mein.w === i ? "an" : ""} ${sieger ? "vergeben" : ""}" data-rel="${i}" style="--d:${i * .15}s"><div class="pk-r-sockel"><span class="pk-r-icon">${D.i}</span></div><b>${esc(D.n)}</b><small>${esc(D.t)}</small>
+  const rReihe = $("pk-r-reihe"), rGeaendert = pkTeil(rReihe, R.angebot.map((id, i) => { const D = PK_RELIKTE[id], wer = Object.entries(R.wahl).filter(([, v]) => v.w === i).map(([u]) => u), sieger = R.zu ? Object.entries(R.zu).find(([, v]) => v.i === i) : null;
+    return `<div class="pk-r-relikt ${mein && mein.w === i ? "an" : ""} ${sieger ? "vergeben" : ""}" data-rel="${i}" style="--d:${i * .15}s"><div class="pk-r-sockel"><span class="pk-r-icon">${PK_RELIKT_SVG[id] || D.i}</span></div><b>${esc(D.n)}</b><small>${esc(D.t)}</small>
       <div class="pk-r-wer">${(sieger ? [sieger[0]] : wer).map(u => `<span style="--pf:${PK_FARBEN[S.spieler.findIndex(q => q.uid === u)]}">${pkAva(u)}${esc(pkName(u))}${sieger ? (sieger[1].g ? ` · ${sieger[1].g} Gold` : "") + " 👑" : R.wahl[u].ok ? " ✔" : ""}</span>`).join("")}</div></div>`; }).join(""));
+  if (rGeaendert && rReihe._gezeigt) rReihe.classList.add("still"); rReihe._gezeigt = true;
   const steuer = $("pk-r-steuer");
   if (R.zu || !p || !p.lebt || lebend.length <= 1) pkTeil(steuer, R.zu ? `<b>${R.zu[ich] ? `Du bekommst: ${PK_RELIKTE[R.angebot[R.zu[ich].i]].i} ${esc(PK_RELIKTE[R.angebot[R.zu[ich].i]].n)}` : ""}</b>` : "");
   else { const key = "st|" + S.runde + "|" + (mein ? mein.w + "|" + mein.ok : "-");

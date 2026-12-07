@@ -1,4 +1,18 @@
-## 🆕 Was ist neu in 10.5.8
+## 🆕 Was ist neu in 10.5.9
+
+**🏺 Relikte**
+- Relikte haben jetzt eigene epische Bilder, zum Beispiel ein Uhrwerk-Herz, eine Kristall-Sämling-Kugel, ein Kriegsbanner, eine goldene Waage, ein Schild, ein Donnerkristall, ein Kleeblatt und eine Krone. Alle leuchten und funkeln.
+- Deine Relikte stehen nach dem Endboss oben in der Leiste neben deinem Namen. Wenn du mit der Maus darüber gehst, siehst du, was sie tun.
+
+**⚖️ Balancing (neue Räume)**
+- Die Spielkarten (Pik-Ass, Herz-Dame, Kreuz-Bube usw.) gibt es nicht mehr im Spiel.
+- Von jedem Trank kann man höchstens 20 Stück im Inventar haben. Das bremst vor allem die Hexen-Builds.
+
+**🐛 Behoben**
+- Ein ?-Raum wurde beim Weg zum Boss manchmal ein zweites Mal durchgestrichen. Der Strich wird jetzt nur einmal gezeichnet.
+- Beim Anklicken eines Angebots im ?-Raum sprang die Auswahl kurz zurück oder flackerte. Das passiert nicht mehr. Auch die Relikte fliegen nicht mehr bei jeder Wahl neu herein.
+
+## Was war neu in 10.5.8
 
 **🗺️ Adventure Mode**
 - Neue Hintergründe für Kämpfe:
