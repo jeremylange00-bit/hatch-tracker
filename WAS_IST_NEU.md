@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.7
+## 🆕 Was ist neu in 10.7.1
+
+- 🧪 **Pet Battles:** Nach einem Kampf bekommt man jetzt bis zu **12 Tränke** statt 6. Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.7
 
 **🗺️ Adventure Mode: 20 Akte (neue Räume)**
 - Das Abenteuer hat jetzt 20 Akte, jeder in einem eigenen Gebiet mit eigenem Hintergrund, eigenen Monstern, zwei Mini-Bossen und einem Endboss:

@@ -6612,7 +6612,7 @@ function pkSpiel(x, jetzt) {
       p.bonusHp += dh.hp; p.schockPlus += dh.schock; p.einkommen += dh.einkommen; p.freiRerolls += dh.frei;
       dh.platz.forEach(([s, w]) => { const ks = Object.keys(PK_PLATZ); p.slots[s] = ks[w % ks.length]; });
       if (!p.beute || p.beute.r !== r) p.beute = {r, l: []};   // 8.8: was aus dem Kampf kam (Anzeige im Shop)
-      const tMax = (x.v || 0) >= 29 ? 6 : 1e9, tG = Math.min(dh.traenkeG || 0, tMax), tN = Math.min(dh.traenke || 0, tMax - tG);   // 10.6.3: höchstens 6 Tränke pro Kampf
+      const tMax = (x.v || 0) >= 31 ? 12 : (x.v || 0) >= 29 ? 6 : 1e9, tG = Math.min(dh.traenkeG || 0, tMax), tN = Math.min(dh.traenke || 0, tMax - tG);   // 10.6.3: höchstens 6 Tränke pro Kampf · 10.7.1: ab v31 höchstens 12
       for (let i = 0; i < tG; i++) { const tk = pkTrankGewichtet(zt, p, (x.v || 0) >= 29 ? PK_TRANK_BUCH3 : PK_TRANK_BUCH) || pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }   // 10.0: Einfache Flüche ★★★
       for (let i = 0; i < tN; i++) { const tk = pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }
       dh.neu.forEach(k => { const kk = pkBeuteItem(p, k, zt); if (kk) { pkInsLager(p, pkNeuesItem(p, kk, 1)); p.beute.l.push(kk); } });
@@ -7680,7 +7680,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 30, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 31, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
