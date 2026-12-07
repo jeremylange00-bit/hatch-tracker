@@ -1,14 +1,19 @@
-## 🆕 Was ist neu in 9.5
+## 🆕 Was ist neu in 9.6
 
-**⚔️ Kampf**
-- Auf den Items im Kampf aktualisieren sich jetzt auch Gift, Brand, Blutung, Schock, Frost, Schild und Heilung live, nicht nur der Schaden. Ein Beispiel ist die Pyramide, die zu Kampfbeginn dem Item rechts einen Debuff gibt. Auch die Info beim Drüberfahren zeigt die neuen Werte.
+**🎒 Inventar rechts**
+- Das Inventar ist jetzt eine hohe, breite Spalte rechts neben dem Laden statt unten. Man muss viel weniger scrollen. Geld und Level stehen unter dem Laden.
+- Neu: **🗂️ Stapeln**. Gleiche Items (gleiche Stufe und gleiche Boni) liegen auf einem Stapel mit „×3“. **Auseinander** zeigt wieder alle einzeln. Das betrifft nur deine Ansicht und wird gespeichert.
 
-**🎒 Geteiltes Inventar**
-- Items verschmelzen wieder von selbst, sobald 3 gleiche im Inventar liegen, auch zu zweit oder zu dritt. Das verschmolzene Item bleibt im gemeinsamen Inventar, und jeder kann es nehmen.
-- Die Upgrade-Pfeile im Shop erscheinen wieder, sobald 2 gleiche im Inventar liegen.
+**👥 Mitspieler**
+- Neben deinem Turm steht ein Mitspieler-Turm. Zu dritt schaltest du mit ◀ ▶ um, welchen Mitspieler du siehst.
 
-*Das Verschmelzen im geteilten Inventar gilt in neu eröffneten Räumen.*
+**🔋 Ladungskrug**
+- Lässt sich nur noch auf Items benutzen, die schon Ladungen haben (z. B. Traumfänger, Kanone). Bei anderen Items kommt ein Hinweis.
+- Items ohne eigene Ladungen werden durch einen Ladungskrug nicht mehr auf 1 Auslösung pro Kampf begrenzt.
 
+*Ladungskrug-Regel und schmaleres Inventar-Raster gelten in neu eröffneten Räumen.*
+
+**9.5:** Live-Werte für alle Effekte, geteiltes Inventar verschmilzt wieder.
 **9.4:** Monster-Fähigkeiten gegen riesigen Multicast (Dornen, Anpassung, Panzer, Raserei).
 **9.3:** Glücksladen, Trank-Stufen und Gewichtung wie im Original.
 **9.2:** Lebensleiste beim Einschlag, viele neue Item-Animationen.

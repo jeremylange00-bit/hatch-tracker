@@ -1729,6 +1729,22 @@ HTML = r"""<!DOCTYPE html>
   #pk-shop.glueck { box-shadow: inset 0 0 60px rgba(255,200,60,.35); }
   @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
   .pk-chip.pk-faehig { background: rgba(70,10,10,.85); border-color: #ff6b6b; color: #ffd0d0; font-weight: 900; }
+  /* 9.6: Inventar als breite Spalte rechts */
+  #pk-shop.seitlich { display: grid !important; grid-template-columns: minmax(0, 1fr) clamp(330px, 25vw, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
+  #pk-shop.seitlich > .pk-uhrbalken { grid-column: 1 / -1; grid-row: 1; }
+  #pk-shop.seitlich > .pk-shop-oben { grid-column: 1; grid-row: 2; min-width: 0; }
+  #pk-shop.seitlich > .pk-shop-unten { display: contents; }
+  #pk-shop.seitlich .pk-geldbox { grid-column: 1; grid-row: 3; flex-direction: row; height: 92px; }
+  #pk-shop.seitlich .pk-geldbox > div { padding: 4px 10px; }
+  #pk-shop.seitlich .pk-inventar { grid-column: 2; grid-row: 2 / span 2; min-height: 0; }
+  #pk-shop.seitlich .pk-inv-kopf { flex-wrap: wrap; row-gap: 4px; }
+  #pk-shop.seitlich .pk-inv-tipp { order: 9; flex-basis: 100%; font-size: 11px; line-height: 1.3; opacity: .75; white-space: normal; }
+  #pk-shop.seitlich.bereit .pk-inventar, #pk-shop.seitlich.bereit .pk-geldbox { filter: saturate(.5) brightness(.75); pointer-events: none; }
+  #pk-shop.seitlich.zuschauer .pk-inventar, #pk-shop.seitlich.zuschauer .pk-geldbox { visibility: hidden; }
+  #pk-shop.seitlich .pk-shop-oben.mit1 { grid-template-columns: 330px 250px minmax(0, 1fr) !important; }
+  #pk-shop.seitlich .pk-shop-oben.mit1 #pk-mit-rechts { order: 2; } #pk-shop.seitlich .pk-shop-oben.mit1 .pk-laden { order: 3; }
+  .pk-mitwahl { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 2px; } .pk-mitwahl small { font-weight: 900; color: #e8d3b0; }
+  .pk-stapelzahl { position: absolute; right: -6px; bottom: -6px; z-index: 8; padding: 1px 7px; border-radius: 10px; background: #2b1d10; border: 2px solid #ffd36b; color: #ffe9a8; font-size: 14px; font-weight: 900; font-style: normal; pointer-events: none; }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -2314,7 +2330,7 @@ HTML = r"""<!DOCTYPE html>
             <div class="pk-el-karten" id="pk-el-karten"></div><div class="pk-perks" id="pk-perks"></div>
             <div class="pk-el-unten"><div class="pk-wer" id="pk-el-status"></div><button class="rad-dreh pk-start" id="pk-el-ok" disabled>✓ Diese 3 nehmen</button></div>
           </div>
-          <div class="pk-shop" id="pk-shop" style="display:none">
+          <div class="pk-shop seitlich" id="pk-shop" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-shop-uhr"></i></div>
             <div class="pk-shop-oben" id="pk-shop-oben">
               <div class="pk-mitturm" id="pk-mit-links"></div>
@@ -2340,7 +2356,7 @@ HTML = r"""<!DOCTYPE html>
             </div>
             <div class="pk-shop-unten">
               <div class="pk-geldbox" id="pk-geldbox"></div>
-              <div class="pk-inventar"><div class="pk-inv-kopf"><b>Inventar</b><small id="pk-inv-zahl"></small><span class="pk-inv-tipp">Rechtsklick = in den Turm / zurück · Trank: einmal auf ein Item ziehen, danach Rechtsklick · Rahmen ziehen = mehrere Tränke · Ziehen: Laden = verkaufen · Mitspieler = schicken</span><button class="knopf grau klein" id="pk-verkaufen" disabled style="display:none">💰 Verkaufen</button><button class="knopf klein" id="pk-sortieren">⇅ Sortieren</button></div>
+              <div class="pk-inventar"><div class="pk-inv-kopf"><b>Inventar</b><small id="pk-inv-zahl"></small><span class="pk-inv-tipp">Rechtsklick = in den Turm / zurück · Trank: einmal auf ein Item ziehen, danach Rechtsklick · Rahmen ziehen = mehrere Tränke · Ziehen: Laden = verkaufen · Mitspieler = schicken</span><button class="knopf grau klein" id="pk-verkaufen" disabled style="display:none">💰 Verkaufen</button><button class="knopf grau klein" id="pk-stapeln" title="Gleiche Items auf einen Stapel legen oder wieder auseinander">🗂️ Stapeln</button><button class="knopf klein" id="pk-sortieren">⇅ Sortieren</button></div>
                 <div class="pk-inv-flaeche" id="pk-lager" data-drop="l"><div class="pk-inv-inhalt" id="pk-lager-inhalt"></div></div></div>
             </div>
           </div>
@@ -5432,7 +5448,7 @@ const PK_FAEHIG = {   // 9.4: Konter gegen riesigen Multicast
 function pkMonsterFaehig(x, r, m) { const z = zufall(x.seed + "|faehig|" + r), l = Object.keys(PK_FAEHIG); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
-function pkMonster(x, r, n) { const m0 = pkMonster0(x, r, n); if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, r, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
+function pkMonster(x, r, n) { const m0 = pkMonster0(x, r, n); if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, r, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, r, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1; return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n) {
   const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
   if (r % 5 === 0) { const [icon, name, el] = PK_BOSSE[(r / 5 - 1) % PK_BOSSE.length];
@@ -5547,9 +5563,10 @@ function pkFinde(p, ref) {   // "t3" = Turmplatz 3, "l:<id>" = Item im Inventar
   return null;
 }
 function pkEntfernen(p, f) { if (f.wo === "t") p.turm[f.i] = null; else p.lager.splice(f.i, 1); }
+const pkInvBreite = p => p && p._x && (p._x.v || 0) >= 16 ? 450 : 1060;   // 9.6: Inventar-Spalte rechts
 function pkFreierPlatz(p, k) {   // neben gleiche Items, sonst erste freie Stelle
   const gleich = p.lager.filter(q => q.k === k); if (gleich.length) { const l = gleich[gleich.length - 1]; return {x: l.x + PK_INV_UEBER, y: l.y}; }
-  for (let y = 0; y < 2000; y += PK_INV_B + 10) for (let x = 0; x < 1100; x += PK_INV_B + 12)
+  for (let y = 0; y < 4000; y += PK_INV_B + 10) for (let x = 0; x < pkInvBreite(p) + 40; x += PK_INV_B + 12)
     if (!p.lager.some(q => Math.abs(q.x - x) < PK_INV_B - 10 && Math.abs(q.y - y) < PK_INV_B - 10)) return {x, y};
   return {x: 0, y: 0};
 }
@@ -5560,7 +5577,7 @@ function pkSortieren(p) {   // gleiche Items nebeneinander, leicht überlappend;
   p.lager.forEach(q => (gruppen[q.k + "|" + (q.st || 1)] = gruppen[q.k + "|" + (q.st || 1)] || []).push(q));
   let x = 0, y = 0;
   const liste = Object.values(gruppen).sort((a, b) => pkIstTrank(a[0].k) - pkIstTrank(b[0].k) || (b[0].st || 1) - (a[0].st || 1) || ord[pkDef(a[0].k).r] - ord[pkDef(b[0].k).r] || (pkDef(a[0].k).el || "").localeCompare(pkDef(b[0].k).el || "") || a[0].k.localeCompare(b[0].k));
-  liste.forEach(g => { const w = PK_INV_B + (g.length - 1) * PK_INV_UEBER; if (x > 0 && x + w > 1060) { x = 0; y += PK_INV_B + 14; }
+  liste.forEach(g => { const w = PK_INV_B + (g.length - 1) * PK_INV_UEBER; if (x > 0 && x + w > pkInvBreite(p)) { x = 0; y += PK_INV_B + 14; }
     g.forEach((q, j) => { q.x = x + j * PK_INV_UEBER; q.y = y; }); x += w + 18; });
   p.lager.splice(0, p.lager.length, ...liste.flat());   // 8.8: nicht neu zuweisen – sonst zerfällt das geteilte Inventar (Tränke doppelt)
 }
@@ -5652,7 +5669,8 @@ function pkShopAktion(p, d) {
       const f = pkFinde(p, von); if (!f || !pkIstTrank(f.it.k)) return; const T = PK_TRAENKE[f.it.k];
       let ziel = null; if (T.ziel) { let g = pkFinde(p, auf);
         if ((!g || g.it.id !== zielId) && zielId) { const i = p.turm.findIndex(q => q && q.id === zielId); g = i >= 0 ? pkFinde(p, "t" + i) : pkFinde(p, "l:" + zielId); }   // Ziel nach Verschmelzen wiederfinden
-        if (!g || pkIstTrank(g.it.k)) return; if (T.e.stern && (g.it.st || 1) !== 1) return; if (T.e.stern2 && (g.it.st || 1) !== 3) return; ziel = g.it; }
+        if (!g || pkIstTrank(g.it.k)) return; if (T.e.lad && (p._x && (p._x.v || 0) >= 16) && !(PK_ITEMS[g.it.k].lad > 0)) return;   // 9.6: Ladungen nur für Items mit Ladungen
+        if (T.e.stern && (g.it.st || 1) !== 1) return; if (T.e.stern2 && (g.it.st || 1) !== 3) return; ziel = g.it; }
       pkEntfernen(p, f); pkTrankWirken(p, T, ziel); if (T.e.kopie || T.e.stern || T.e.stern2 || T.e.morph) pkVerschmelzen(p); }); }
   else if (d.a === "beg") { const B = p._beg, o = B && B.o[+d.w]; if (!o || p.beg[p._r]) return;
     let it = null; if (o.ziel) { const g = pkFinde(p, d.auf); if (!g || pkIstTrank(g.it.k) || (typeof o.ziel === "function" && !o.ziel(g.it))) return; it = g.it; }
@@ -5800,7 +5818,7 @@ function pkKampf(spieler, m, seed) {
   function schockTick(P, tiefe) { const d = Math.round(P.schockDmg * P.schockMal * MF("schock")); M.hp -= d; P.dmg += d; M.schock = Math.max(0, M.schock - 1); lg({t, a: "dot", art: "schock", d, mh: M.hp}); ereignis(P, "schockTick", 1, null, tiefe || 0); }
   function ausloesen(P, o, tiefe, kette) {
     if (tiefe > 7 || budget > bmax() || M.hp <= 0 || !P.lebt) return; budget++; arbeit++;
-    const ladMax = (o.D.lad || 0) + (o.pp.lad || 0) + (o.bon.lad || 0); if (ladMax && o.lad >= ladMax) return; o.lad++; if (ladMax && (ladMax <= 99 || o.lad === 1)) log.push({t, a: "lad", p: P.pi, s: o.s, r: ladMax - o.lad, m: ladMax, x: 1});
+    const ladMax = (o.D.lad || !m.ladFix) ? (o.D.lad || 0) + (o.pp.lad || 0) + (o.bon.lad || 0) : 0; if (ladMax && o.lad >= ladMax) return; o.lad++; if (ladMax && (ladMax <= 99 || o.lad === 1)) log.push({t, a: "lad", p: P.pi, s: o.s, r: ladMax - o.lad, m: ladMax, x: 1});
     const mal = 1 + Math.max(0, Math.round(wert(o, "m"))), runden = Math.min(mal, 16), bf = mal / runden;   // riesiger Multicast: max. 16 Durchläufe, jeder zählt anteilig mehr
     for (let w = 0; w < runden; w++) {
       o.n++; arbeit++; if (w && budget > bmax()) break;
@@ -6861,7 +6879,7 @@ function pkItemKarte(it, extra, pfeile, ef, ld, liveD) {   // Icon ohne Hintergr
   const fams = pkElemente(it).filter(e => e !== "neutral"), W = pkKartenWerte(it, ef);
   if (liveD != null) { if (typeof liveD === "number") W.d = liveD; else { W.d = liveD.d;   // 8.7/9.5: Werte steigen schon während des Kampfes
       W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveD.w[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } }
-  const nb = W.neben[0], ladM = Math.round((D.lad || 0) + (pp.lad || 0)), L = ld || (ladM ? [ladM, ladM] : null);   // 8.1: Ladungen (übrig / gesamt)
+  const nb = W.neben[0], ladM = Math.round((D.lad || 0) + (pp.lad || 0)), L = ld || (ladM && (D.lad || !((pkStand || {}).v >= 16)) ? [ladM, ladM] : null);   // 8.1: Ladungen (übrig / gesamt)
   return `<div class="pk-item stufe${st} ${extra || ""} ${L && L[0] <= 0 ? "ausgeladen" : ""}">${L ? `<i class="pk-lad ${L[0] <= 0 ? "pk-lad0" : ""}">${L[1] > 99 ? "∞" : L[0] + "/" + L[1]}</i>` : ""}
     ${st > 1 ? `<i class="pk-sterne">${PK_STERN_SVG.repeat(st - 1)}</i>` : ""}<span class="ic">${pkIconSVG(it.k)}</span>
     <i class="pk-wtop">${W.d >= .5 ? `<i class="pk-wd">${pkZahlKurz(W.d)}</i>` : ""}${nb ? `<i class="pk-wn" style="--nc:${nb.c}">${pkUi(nb.k, nb.i)}${pkZahlKurz(nb.v)}</i>` : ""}${W.m ? `<i class="pk-wm">${pkUi("m", "🔁")}×${W.m + 1}</i>` : ""}</i>
@@ -6989,7 +7007,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 15});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 16});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7082,7 +7100,8 @@ function pkPerkRollen(raum, w) {
   const zu = () => { o.classList.add("weg"); setTimeout(() => o.remove(), 300); };
   o.querySelector("#pk-roll-ok").onclick = zu; setTimeout(() => { if (document.body.contains(o)) zu(); }, 9000);
 }
-let pkBeuteGezeigt = "", pkGlueckGezeigt = "";
+let pkBeuteGezeigt = "", pkGlueckGezeigt = "", pkMitWahl = 0, pkStapeln = false;
+try { pkStapeln = localStorage.getItem("pk-stapeln") === "1"; } catch (e) {}
 function pkBeuteZeigen(l) {   // 8.8: "Aus dem Kampf: ..." – damit man sieht, was Nachahmerstab & Co. gebracht haben
   const n = {}; l.forEach(k => { n[k] = (n[k] || 0) + 1; });
   const d = document.createElement("div"); d.className = "pk-beutezettel";
@@ -7114,8 +7133,10 @@ function pkShopZeigen(r, S, neu) {
         <div class="pk-turm duell pk-mitbau ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
         <div class="pk-mauer">${q.turm.map((it, s) => `<div class="pk-fenster ${it ? "" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "imturm", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots)) : ""}</div>`).join("")}</div>
         <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div>`; };
-    pkTeil($("pk-mit-rechts"), mit[0] ? html(mit[0]) : ""); pkTeil($("pk-mit-links"), mit[1] ? html(mit[1]) : "");
-    const ob = $("pk-shop-oben"); ob.classList.toggle("mit1", mit.length === 1); ob.classList.toggle("mit2", mit.length >= 2); }
+    if (pkMitWahl >= mit.length) pkMitWahl = 0; const q0 = mit[pkMitWahl];   // 9.6: ein Mitspieler-Turm, bei dreien mit Pfeilen umschalten
+    pkTeil($("pk-mit-rechts"), q0 ? (mit.length > 1 ? `<div class="pk-mitwahl"><button class="pk-sichtpfeil" data-mw="-1">◀</button><small>${pkMitWahl + 1} / ${mit.length}</small><button class="pk-sichtpfeil" data-mw="1">▶</button></div>` : "") + html(q0) : ""); pkTeil($("pk-mit-links"), "");
+    $("pk-mit-rechts").querySelectorAll("[data-mw]").forEach(b => b.onclick = () => { pkMitWahl = (pkMitWahl + +b.dataset.mw + mit.length) % mit.length; pkJetzt(); });
+    const ob = $("pk-shop-oben"); ob.classList.toggle("mit1", mit.length >= 1); ob.classList.toggle("mit2", false); }
   // Turm
   const sichtbar = S.spieler.filter(q => q.uid === ich); pkSicht = ich;   // 8.7: keine Pfeile mehr – Mitspieler-Türme stehen daneben
   const V = S.spieler.find(q => q.uid === pkSicht) || p, fremd = V.uid !== ich, vi = S.spieler.indexOf(V);
@@ -7136,14 +7157,21 @@ function pkShopZeigen(r, S, neu) {
     const sl = V.slots[i]; el.dataset.platz = sl ? PK_PLATZ[sl][0] : ""; el.title = sl ? "Verstärkter Platz: " + PK_PLATZ[sl][1] : ""; });
   // Inventar: freie Positionen, überlappend, unendlich groß
   const inh = $("pk-lager-inhalt"), da = new Set();
+  const stapel = {}, kopfVon = {}, stapelPos = {}; if (pkStapeln) {   // 9.6: gleiche Items auf einen Stapel (nur Ansicht)
+    const ord = {l: 0, e: 1, s: 2, g: 3, v: -1}; p.lager.forEach(it => { const k = it.k + "|" + (it.st || 1) + "|" + JSON.stringify(it.p || {}); (stapel[k] = stapel[k] || []).push(it); kopfVon[it.id] = k; });
+    const sp = Math.max(1, Math.floor(($("pk-lager").clientWidth - 24) / (PK_INV_B + 12)));
+    Object.keys(stapel).sort((a, b) => pkIstTrank(stapel[a][0].k) - pkIstTrank(stapel[b][0].k) || (stapel[b][0].st || 1) - (stapel[a][0].st || 1) || (ord[pkDef(stapel[a][0].k).r] || 0) - (ord[pkDef(stapel[b][0].k).r] || 0) || a.localeCompare(b))
+      .forEach((k, i) => { stapelPos[k] = {x: (i % sp) * (PK_INV_B + 12), y: Math.floor(i / sp) * (PK_INV_B + 16)}; }); }
   p.lager.forEach((it, z) => { da.add(it.id);
     let el = pkInvEls.get(it.id); if (!el || !inh.contains(el)) { el = document.createElement("div"); el.className = "pk-invitem"; inh.appendChild(el); pkInvEls.set(it.id, el); el.onclick = () => pkKlick("l:" + el.dataset.id); }
-    el.dataset.id = it.id; el.style.left = it.x + "px"; el.style.top = it.y + "px"; el.style.zIndex = z + 1;
-    if (pkTeil(el, pkItemKarte(it)) && it.neu) pkKlasse(el, "verschmolzen", 900);
+    const sk = pkStapeln ? kopfVon[it.id] : null, st0 = sk ? stapel[sk] : null, istKopf = !st0 || st0[st0.length - 1] === it, pos = sk ? stapelPos[sk] : it;
+    el.dataset.id = it.id; el.style.left = pos.x + "px"; el.style.top = pos.y + "px"; el.style.zIndex = z + 1; el.style.display = istKopf ? "" : "none";
+    if (pkTeil(el, pkItemKarte(it) + (st0 && st0.length > 1 && istKopf ? `<i class="pk-stapelzahl">×${st0.length}</i>` : "")) && it.neu) pkKlasse(el, "verschmolzen", 900);
     el.dataset.tip = `${it.k}|${it.st || 1}|l:${p.uid}|${it.id}`; el.dataset.drag = "l:" + it.id; el.dataset.drop = "l:" + it.id; el.classList.toggle("gewaehlt", pkGewaehlt === "l:" + it.id); el.classList.toggle("pk-sel", pkAuswahl.has("l:" + it.id)); el.classList.toggle("pk-trankziel", !!pkTrankZielId && pkTrankZielId === it.id); });
   pkAuswahl.forEach(r => { if (!da.has(r.slice(2))) pkAuswahl.delete(r); });
   pkInvEls.forEach((el, id) => { if (!da.has(id)) { el.remove(); pkInvEls.delete(id); } });
-  inh.style.width = Math.max(0, ...p.lager.map(q => q.x + PK_INV_B + 40)) + "px"; inh.style.height = Math.max(0, ...p.lager.map(q => q.y + PK_INV_B + 10)) + "px";
+  const posL = pkStapeln ? Object.values(stapelPos) : p.lager; inh.style.width = Math.max(0, ...posL.map(q => q.x + PK_INV_B + 40)) + "px"; inh.style.height = Math.max(0, ...posL.map(q => q.y + PK_INV_B + 10)) + "px";
+  pkTeil($("pk-stapeln"), pkStapeln ? "🗂️ Auseinander" : "🗂️ Stapeln");
   pkTeil($("pk-inv-zahl"), p.lager.length ? `${p.lager.length} Items` : "leer – zieh Items hierher");
   // Regale
   if (!$("pk-angebote").children.length) { $("pk-angebote").innerHTML = Array.from({length: PK_ANGEBOTE}, (_, i) => `<div class="pk-ware" data-i="${i}"></div>`).join("");
@@ -7230,6 +7258,9 @@ function pkTraenkeAnwenden(refs, auf, bestaetigt) {   // mehrere Tränke auf ein
     pkFrage(`${T.i} ${esc(T.n)}${wandel.length > 1 ? ` ×${wandel.length}` : ""} benutzen?`, `<b>${esc(D.n)}</b>${(g.it.st || 1) > 1 ? " " + "★".repeat((g.it.st || 1) - 1) : ""} wird in ein ${T.e.morph === 2 ? "völlig zufälliges" : "zufälliges gleich seltenes"} Item verwandelt. Die Sterne bleiben, das alte Item ist weg.`, "Verwandeln", "Abbrechen")
       .then(ja => { if (ja) pkTraenkeAnwenden(refs, auf, true); });
     return true; }
+  const neuR = (pkRaeume().find(x => x.id === pkAnsicht) || {}).v >= 16, ohneLad = !(PK_ITEMS[g.it.k].lad > 0);
+  if (neuR && ohneLad && refs.some(r => { const f = pkFinde(p, r); return f && pkIstTrank(f.it.k) && PK_TRAENKE[f.it.k].e.lad; })) { const el = document.querySelector(`[data-drag="${auf}"]`) || document.querySelector(`#pk-meinturm [data-wo="${auf}"]`); if (el) { pkKlasse(el, "pk-nein", 500); pkHinweis(el, "🔋 Nur für Items, die schon Ladungen haben"); }
+    refs = refs.filter(r => { const f = pkFinde(p, r); return !(f && pkIstTrank(f.it.k) && PK_TRAENKE[f.it.k].e.lad); }); if (!refs.length) return true; }
   const tr = refs.map(r => [r, pkFinde(p, r)]).filter(([, f]) => f && pkIstTrank(f.it.k)), mit = tr.filter(([, f]) => PK_TRAENKE[f.it.k].ziel).map(([r]) => r), ohne = tr.filter(([, f]) => !PK_TRAENKE[f.it.k].ziel).map(([r]) => r);
   if (!mit.length && !ohne.length) return false;
   pkTrankZielId = g.it.id; const r = pkRaeume().find(x => x.id === pkAnsicht), stapel = r && (r.v || 0) >= 10;
@@ -7344,6 +7375,7 @@ $("pk-reroll").onclick = () => { $("pk-angebote").querySelectorAll(".pk-ware").f
 $("pk-frieren").onclick = () => { pkKlasse($("pk-angebote"), "eiszeit", 600); pkAktion({a: "frieren"}); };
 $("pk-level").onclick = () => { pkKlasse($("pk-level"), "gekauft", 500); pkAktion({a: "level"}); };
 $("pk-sortieren").onclick = () => pkAktion({a: "sortieren"});
+$("pk-stapeln").onclick = () => { pkStapeln = !pkStapeln; try { localStorage.setItem("pk-stapeln", pkStapeln ? "1" : "0"); } catch (e) {} pkJetzt(); };
 $("pk-verkaufen").onclick = () => { if (!pkGewaehlt) return; const w = pkGewaehlt; pkGewaehlt = null; pkAktion({a: "verkauf", w}); };
 $("pk-bereit").onclick = async () => { const r = pkRaeume().find(x => x.id === pkAnsicht); if (!r || !r.spiel || r.spiel.phase !== "shop") return; const war = $("pk-bereit").dataset.an === "1";
   $("pk-bereit").disabled = true; await pkSendet; await pkEreignis(r.id, "bereit", war ? {r: r.spiel.runde, aus: 1} : {r: r.spiel.runde}); pkJetzt(); };
