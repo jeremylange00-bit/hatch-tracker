@@ -1,4 +1,12 @@
-## 🆕 Was ist neu in 10.4.4
+## 🆕 Was ist neu in 10.4.5
+
+**⚖️ Shop-Balancing (nur in neuen Räumen)**
+- Trank-Essenzen kommen viel seltener: etwa 0,2 % pro Angebot statt 1,7 %.
+- Verfluchte Items gibt es nur noch im 🍀 Glücksladen.
+- Tränke halten sich jetzt an dein Shop-Level. Bisher konnten epische und legendäre Tränke schon auf Level 1 auftauchen. Das hat sich angefühlt, als kämen epische Sachen viel zu oft.
+- Geprüft: Die angezeigten Chancen stimmen für die Items. Bei 10 % Episch ist aber in etwa jedem zweiten Laden mit 6 Angeboten mindestens ein episches Item dabei. Das ist normal.
+
+## Was war neu in 10.4.4
 
 **⚠️ Admin-Testmenü im Pet-Kampf**
 - Der Admin sieht im Shop oben ein rotes Warndreieck. Ein Klick darauf klappt ein kleines Menü aus.

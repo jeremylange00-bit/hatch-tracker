@@ -5542,9 +5542,14 @@ const pkIstTrank = k => !!PK_TRAENKE[k];
 const PK_GROSS = ["t_krone", "t_ladung", "t_dschungel", "t_wissen", "t_spiegel", "t_phantom", "t_gluecksklee", "t_stern", "t_tresor"];   // 9.3: große Tränke (selten)
 const pkTrankStufe = k => k === "t_krone" ? "krone" : PK_GROSS.includes(k) ? "gross" : k.startsWith("t_l") || k.startsWith("t_ess_") ? "klein" : PK_TRAENKE[k].r === "g" || k === "t_morph" ? "phiole" : "trank";
 const pkNeuTraenke = p => p && p._x && (p._x.v || 0) >= 13;
-function pkTrankGewichtet(z, p, gew) {   // erst Stufe würfeln, dann gleichmäßig innerhalb der Stufe
-  const st = pkWurf(gew, z()), l = Object.keys(PK_TRAENKE).filter(k => k !== "t_wunder" && pkTrankStufe(k) === st && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)));
-  return l.length ? l[Math.floor(z() * l.length)] : null; }
+const PK_RAR_ORD = {g: 0, s: 1, e: 2, l: 3, v: 3, f: 3};
+function pkTrankGewichtet(z, p, gew, maxR) {   // erst Stufe würfeln, dann gleichmäßig innerhalb der Stufe · 10.4.5 (maxR): nicht seltener als das Shop-Level erlaubt, Essenzen seltener
+  const st = pkWurf(gew, z()), l = Object.keys(PK_TRAENKE).filter(k => k !== "t_wunder" && pkTrankStufe(k) === st && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess))
+    && (!maxR || PK_RAR_ORD[PK_TRAENKE[k].r] <= PK_RAR_ORD[maxR]));
+  if (!l.length) return null;
+  let k = l[Math.floor(z() * l.length)];
+  if (maxR && PK_TRAENKE[k].ess && z() >= .3) { const ohne = l.filter(q => !PK_TRAENKE[q].ess); k = ohne.length ? ohne[Math.floor(z() * ohne.length)] : null; }
+  return k; }
 const PK_TRANK_ZUFALL = [["klein", .15], ["phiole", .50], ["trank", .30], ["gross", .049], ["krone", .001]];   // wie "Random Potion" im Original
 const PK_TRANK_ZUFALL2 = [["klein", .15], ["phiole", .49], ["trank", .30], ["gross", .05], ["krone", .01]];   // 10.0: Kronenschmiede 1 %
 const PK_TRANK_BUCH = [["klein", .10], ["phiole", .30], ["trank", .34], ["gross", .25], ["krone", .01]];   // 10.0: Einfache Flüche ★★★: viel öfter große Tränke
@@ -5691,10 +5696,10 @@ function pkAngebote(x, p, r) {
   return Array.from({length: PK_ANGEBOTE}, (_, i) => {
     if (p.gefroren && p.angebot[i]) return p.angebot[i];   // eingefroren: bleibt
     let rar = pkWurf([["l", ch.l], ["e", ch.e], ["s", ch.s], ["g", ch.g]], z());
-    if ((x.v || 0) >= 13 && z() < PK_TRANK_CHANCE + (p.trankPlus || 0)) { const k = pkTrankGewichtet(z, p, PK_TRANK_LADEN); if (k) return k; }
+    if ((x.v || 0) >= 13 && z() < PK_TRANK_CHANCE + (p.trankPlus || 0)) { const k = pkTrankGewichtet(z, p, PK_TRANK_LADEN, (x.v || 0) >= 19 ? rar : null); if (k) return k; }
     else if ((x.v || 0) < 13 && z() < PK_TRANK_CHANCE + (p.trankPlus || 0)) { const tl = Object.keys(PK_TRAENKE).filter(k => PK_TRAENKE[k].r === (rar === "l" && z() < .6 ? "e" : rar) && (!PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)) && k !== "t_wunder");
       if (tl.length) return tl[Math.floor(z() * tl.length)]; }
-    if (rar === "l" && z() < .25) rar = "v";
+    if (rar === "l" && z() < .25) rar = (x.v || 0) >= 19 ? "l" : "v";   // 10.4.5: verfluchte Items nur noch im Glücksladen
     let liste = pool.filter(k => PK_ITEMS[k].r === rar); if (!liste.length) liste = pool.filter(k => PK_ITEMS[k].r === "l"); if (!liste.length) liste = pool;
     const k1 = liste[Math.floor(z() * liste.length)], k2 = liste[Math.floor(z() * liste.length)];   // eigene Familien etwas häufiger als neutral
     return PK_ITEMS[k1].el === "neutral" && PK_ITEMS[k2].el !== "neutral" ? k2 : k1;
@@ -7180,7 +7185,7 @@ document.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => {
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 18});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 19});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
