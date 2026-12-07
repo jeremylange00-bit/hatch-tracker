@@ -5568,7 +5568,8 @@ function pkVerschmelzen(p) {   // 3 gleiche (gleiche Stufe) -> 1 mit einer Stufe
   for (let runde = 0; runde < 6; runde++) {
     const alle = [...p.turm.map((it, i) => it && {it, ref: "t" + i}), ...p.lager.map(it => ({it, ref: "l:" + it.id}))].filter(e => e && !pkIstTrank(e.it.k));
     const gruppe = {}; alle.forEach(e => { if ((e.it.st || 1) < PK_STUFEN) (gruppe[e.it.k + "|" + (e.it.st || 1)] = gruppe[e.it.k + "|" + (e.it.st || 1)] || []).push(e); });
-    const g0 = Object.values(gruppe).find(l => l.length >= 3 && (!p.idPre || l.some(e => e.ref[0] === "t")));   // 7.8: geteiltes Inventar verschmilzt nicht von selbst
+    const auto = !p.idPre || (p._x && (p._x.v || 0) >= 15);   // 9.5: auch das geteilte Inventar verschmilzt wieder von selbst
+    const g0 = Object.values(gruppe).find(l => l.length >= 3 && (auto || l.some(e => e.ref[0] === "t")));
     if (!g0) return; const g = p.idPre ? [...g0].sort((a, b) => (a.ref[0] === "t" ? 0 : 1) - (b.ref[0] === "t" ? 0 : 1)) : g0;
     const erster = g[0], neu = {...pkNeuesItem(p, erster.it.k, (erster.it.st || 1) + 1), neu: true}, pos = erster.ref.startsWith("l:") ? {x: erster.it.x, y: erster.it.y} : null;
     g.slice(0, 3).forEach(e => { if (e.it.p) { const {el, ...rest} = e.it.p; pkPlusP(neu, rest); if (el) el.forEach(x => pkPlusP(neu, {el: x})); } const f = pkFinde(p, e.ref); if (f) pkEntfernen(p, f); });
@@ -5684,7 +5685,8 @@ function pkKampf(spieler, m, seed) {
   const M = {hp: m.hp, schild: m.schild || 0, gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, stun: 0, verw: 0, brandAcc: 0, ...(m.deb || {})};
   const MF = k => 1 + ((m.mod && m.mod[k]) || 0), KM = m.uk ? 1e9 : 1, FA = m.fa || {};   // FA: Monster-Fähigkeiten (9.4)
   let rasTreffer = 0;
-  const geaendert = new Set(), werteMelden = () => { for (const o of geaendert) log.push({t, a: "wert", p: o.pi, s: o.s, d: Math.round(wert(o, "d") * 10) / 10}); geaendert.clear(); };   // 8.7: Schaden der Items live im Kampf   // 8.6: KM = Krit-Obergrenze (neue Räume: keine)   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
+  const geaendert = new Set(), werteMelden = () => { for (const o of geaendert) { const w = {}; ["gift", "brand", "blut", "schock", "frost", "schild", "heil"].forEach(k => { const v = wert(o, k); if (v >= .05) w[k] = Math.round(v * 10) / 10; });
+    log.push({t, a: "wert", p: o.pi, s: o.s, d: Math.round(wert(o, "d") * 10) / 10, w}); } geaendert.clear(); };   // 8.7: Schaden der Items live im Kampf   // 8.6: KM = Krit-Obergrenze (neue Räume: keine)   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
   const T = spieler.map((p, pi) => {
     const alle = p.turm.map((it, s) => { if (!it || !PK_ITEMS[it.k]) return null; const D = PK_ITEMS[it.k], st = it.st || 1, f = PK_STERN[st - 1], pp = it.p || {}, sl = p.slots && p.slots[s];
       const o = {s, pi, k: it.k, D, st, f, pp, bon: {}, neu: {}, n: 0, lad: 0, kz: {}, el: pkElemente(it), gs: 0};
@@ -5774,7 +5776,7 @@ function pkKampf(spieler, m, seed) {
     if (e === "zufallsFamilie") { zl.forEach(o => { for (let i = 0; i < v; i++) { const l = PK_WAEHLBAR.filter(f => !o.el.includes(f)); if (!l.length) break; const f = l[Math.floor(z() * l.length)]; o.el.push(f); if (perm) o.neu.el = [...(o.neu.el || []), f]; } }); return; }
     if (e === "alleFam") { zl.forEach(o => { o.el = ["neutral", ...PK_WAEHLBAR]; if (perm) o.neu.alleFam = 1; }); return; }
     if (e === "lsExtra") { const h = Math.round((q.letzteHeilung || 0) * v); if (h > 0) { P.hp = Math.min(P.max, P.hp + h); lg({t, a: "heil", p: P.pi, s: q.s, n: h, th: P.hp}); ereignis(P, "ls", h, q, tiefe); } return; }
-    const plus = (o, k, n) => { if (!n) return; o.bon[k] = (o.bon[k] || 0) + n; if (perm) o.neu[k] = (o.neu[k] || 0) + n; if (k === "d") geaendert.add(o); };
+    const plus = (o, k, n) => { if (!n) return; o.bon[k] = (o.bon[k] || 0) + n; if (perm) o.neu[k] = (o.neu[k] || 0) + n; geaendert.add(o); };
     let anz = null;
     zl.forEach(o => {
       if (e === "d") { if (hatD(o)) plus(o, "d", v); }
@@ -6856,9 +6858,10 @@ function pkItemKarte(it, extra, pfeile, ef, ld, liveD) {   // Icon ohne Hintergr
   if (!it) return "";
   if (pkIstTrank(it.k)) { const T = PK_TRAENKE[it.k]; return `<div class="pk-item trank ${extra || ""}"><span class="ic">${pkIconSVG(it.k)}</span>${T.ess ? pkFamPills([T.ess]) : ""}</div>`; }
   const D = PK_ITEMS[it.k], st = it.st || 1, pp = it.p || {}, rt = pkRichtungen(it.k), dh = Object.keys(pp).some(k => k !== "wert" && k !== "wertMal");
-  const fams = pkElemente(it).filter(e => e !== "neutral"), W = pkKartenWerte(it, ef), nb = W.neben[0];
-  if (liveD != null) W.d = liveD;   // 8.7: Schaden steigt schon während des Kampfes
-  const ladM = Math.round((D.lad || 0) + (pp.lad || 0)), L = ld || (ladM ? [ladM, ladM] : null);   // 8.1: Ladungen (übrig / gesamt)
+  const fams = pkElemente(it).filter(e => e !== "neutral"), W = pkKartenWerte(it, ef);
+  if (liveD != null) { if (typeof liveD === "number") W.d = liveD; else { W.d = liveD.d;   // 8.7/9.5: Werte steigen schon während des Kampfes
+      W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveD.w[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } }
+  const nb = W.neben[0], ladM = Math.round((D.lad || 0) + (pp.lad || 0)), L = ld || (ladM ? [ladM, ladM] : null);   // 8.1: Ladungen (übrig / gesamt)
   return `<div class="pk-item stufe${st} ${extra || ""} ${L && L[0] <= 0 ? "ausgeladen" : ""}">${L ? `<i class="pk-lad ${L[0] <= 0 ? "pk-lad0" : ""}">${L[1] > 99 ? "∞" : L[0] + "/" + L[1]}</i>` : ""}
     ${st > 1 ? `<i class="pk-sterne">${PK_STERN_SVG.repeat(st - 1)}</i>` : ""}<span class="ic">${pkIconSVG(it.k)}</span>
     <i class="pk-wtop">${W.d >= .5 ? `<i class="pk-wd">${pkZahlKurz(W.d)}</i>` : ""}${nb ? `<i class="pk-wn" style="--nc:${nb.c}">${pkUi(nb.k, nb.i)}${pkZahlKurz(nb.v)}</i>` : ""}${W.m ? `<i class="pk-wm">${pkUi("m", "🔁")}×${W.m + 1}</i>` : ""}</i>
@@ -6878,16 +6881,16 @@ function pkTipInhalt(t) {
   const D = PK_ITEMS[k], stufe = +st || 1;
   let it = {k, st: stufe}, ef = null, live = "";
   const vorschau = stufe > (+st0 || 1) ? `<div class="tt-vorschau">🔍 Vorschau ${pkSterne(stufe)} · Mausrad runter = zurück</div>` : (+st0 || 1) < PK_STUFEN ? '<div class="tt-hinweis">🖱️ Mausrad hoch = nächste Sterne ansehen</div>' : "";
-  let liveD = null;
+  let liveD = null, liveW = null;
   if (ort && S) {
     const uid = ort.slice(2), p = S.spieler.find(q => q.uid === uid);
     if (p && ort.startsWith("t:") && p.turm[+s]) { it = {...p.turm[+s], st: stufe}; ef = pkEffekt(p.turm, +s, p.slots); }
     if (p && ort.startsWith("l:")) { const q = p.lager.find(q => q.id === s); if (q) it = {...q, st: stufe}; }
     if (S.phase === "kampf" && S.duelle && ort.startsWith("t:")) { const d = S.duelle.find(x => (x.uids || [x.uid]).includes(uid)), dp = d ? (d.uids || [d.uid]).indexOf(uid) : 0, jetzt = jetztS();
-      if (d && jetzt >= d.start) { let n = 0, sum = 0; for (const e of d.sim.log) { if (e.t > pkSimT(d.seg, d.start, jetzt)) break; if (e.s === +s && (e.p || 0) === dp) { if (e.a === "hit") { sum += e.d; n++; } else if (e.a === "wert") liveD = e.d; } }
+      if (d && jetzt >= d.start) { let n = 0, sum = 0; for (const e of d.sim.log) { if (e.t > pkSimT(d.seg, d.start, jetzt)) break; if (e.s === +s && (e.p || 0) === dp) { if (e.a === "hit") { sum += e.d; n++; } else if (e.a === "wert") { liveD = e.d; liveW = e.w || null; } } }
         live = `<div class="tt-live">Im Kampf: ${n} Treffer · ${sum.toLocaleString("de-DE")} Schaden</div>`; } }
   }
-  const W = pkKartenWerte(it, ef), pp = it.p || {}; if (liveD !== null && stufe === (+st0 || 1)) W.d = liveD; const cd = Math.max(.2, (D.cd - (pp.cd || 0)) / (1 + ((ef && ef.tempo) || 0)));
+  const W = pkKartenWerte(it, ef), pp = it.p || {}; if (liveD !== null && stufe === (+st0 || 1)) { W.d = liveD; if (liveW) W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveW[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } const cd = Math.max(.2, (D.cd - (pp.cd || 0)) / (1 + ((ef && ef.tempo) || 0)));
   const kr = ((D.krit || 0) + .05 * (stufe - 1) + (pp.krit || 0) + ((ef && ef.krit) || 0));
   const chips = [...W.neben.map(x => `<span style="--nc:${x.c}" title="${x.n}">${pkUi(x.k, x.i)} ${pkZahlKurz(x.v)}</span>`), W.m ? `<span style="--nc:#6fd3ff" title="Multicast: löst ${W.m + 1}× pro Auslösung aus">${pkUi("m", "🔁")} +${W.m}</span>` : "",
     kr > 0 && W.d > 0 ? `<span style="--nc:#ff9ad5" title="Krit">${pkUi("krit", "🎯")} ${Math.round(kr * 100)}%</span>` : "",
@@ -6986,7 +6989,7 @@ function pkVollbild(an) { document.body.classList.toggle("pk-vollbild", an && pk
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 14});
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 15});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7148,7 +7151,7 @@ function pkShopZeigen(r, S, neu) {
   $("pk-angebote").querySelectorAll(".pk-ware").forEach((w, i) => {
     const k = p.angebot[i], D = k && pkDef(k), hat = k && !pkIstTrank(k) ? [...p.turm, ...p.lager].filter(it => it && it.k === k && (it.st || 1) === 1).length : 0;
     const fl = k ? (pkIstTrank(k) ? (PK_TRAENKE[k].ess ? [PK_TRAENKE[k].ess] : []) : pkElemente({k}).filter(e => e !== "neutral")) : [];
-    const rf = D && PK_RAR[D.r] ? PK_RAR[D.r].farbe : "#ffffff", hoch = hat >= 2 && (!p.idPre || p.turm.some(it => it && it.k === k && (it.st || 1) === 1));   // geteilt: verschmilzt nur mit einem Item im eigenen Turm
+    const rf = D && PK_RAR[D.r] ? PK_RAR[D.r].farbe : "#ffffff", hoch = hat >= 2 && (!p.idPre || (p._x && (p._x.v || 0) >= 15) || p.turm.some(it => it && it.k === k && (it.st || 1) === 1));   // geteilt: verschmilzt nur mit einem Item im eigenen Turm
     const html = k ? `<div class="pk-w-famname">${fl.length ? fl.map(e => `<span style="--fc:${PK_EL[e].farbe}">${PK_EL[e].icon} ${PK_EL[e].name}</span>`).join("") : ""}</div><div class="pk-w-ding ${hoch ? "hoch" : ""}" style="--rg:${rf}"><i class="pk-glanz"></i>${hoch ? '<i class="pk-hoch"><b></b><b></b><b></b></i>' : ""}${pkItemKarte({k, st: 1})}<i class="pk-eis"></i></div>
       <div class="pk-preis ${p.muenzen < pkKaufpreis(k) ? "teuer" : ""}"><span class="pk-muenze">${pkUi("gold", "🪙")}</span>${pkKaufpreis(k)}</div>` : "";
     if (pkTeil(w, html) && k) pkKlasse(w, "rein", 600);
@@ -7387,7 +7390,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   let {mh, msch, gift, brand, frost, blut, schock} = c, hp = [...c.hp], sch = [...c.sch], fall = [...c.fall], gold = [...c.gold], li = c.i;
   for (; li < sim.log.length; li++) { const e = sim.log[li]; if (e.t > tS) break; const pi = e.p || 0;
     if (e.a === "lad") { c.lad[pi + "|" + e.s] = [e.r, e.m]; continue; }
-    if (e.a === "wert") { c.wd[pi + "|" + e.s] = e.d; continue; }
+    if (e.a === "wert") { c.wd[pi + "|" + e.s] = e.w ? {d: e.d, w: e.w} : e.d; continue; }
     if (e.a === "gold" && e.ges !== undefined) gold[pi] = e.ges;
     else if (e.a === "stand" || e.a === "sammel") { if (e.goldA) e.goldA.forEach((g, k) => { gold[k] = Math.max(gold[k], g); }); else if (e.gold !== undefined) gold[0] = Math.max(gold[0], e.gold); }
     if (e.mh !== undefined) mh = e.mh; if (e.ms !== undefined) msch = e.ms;

@@ -1,19 +1,15 @@
-## 🆕 Was ist neu in 9.4
+## 🆕 Was ist neu in 9.5
 
-**👹 Monster wehren sich gegen riesigen Multicast**
-1000× Multicast bleibt erlaubt, aber ab Welle 6 können Monster Fähigkeiten haben, die genau solche Builds kontern:
-- 🌵 **Dornen**: Jeder Treffer am Monster verletzt deinen Turm ein wenig. Bei 1000 Treffern wird das gefährlich, also brauchst du Schild, Heilung oder Lebensraub.
-- 🧠 **Anpassung**: Mit jedem Treffer eines Items wird das Monster gegen genau dieses Item um 1 % widerstandsfähiger. Das baut sich jede Sekunde wieder ab, verschiedene Waffen lohnen sich also.
-- 🪨 **Panzer**: Jeder einzelne Treffer macht ein paar Punkte weniger Schaden. Viele schwache Treffer leiden darunter, wenige starke kaum.
-- 😤 **Raserei**: Alle 60 Treffer greift das Monster 8 % schneller an, bis +240 %.
+**⚔️ Kampf**
+- Auf den Items im Kampf aktualisieren sich jetzt auch Gift, Brand, Blutung, Schock, Frost, Schild und Heilung live, nicht nur der Schaden. Ein Beispiel ist die Pyramide, die zu Kampfbeginn dem Item rechts einen Debuff gibt. Auch die Info beim Drüberfahren zeigt die neuen Werte.
 
-**Wann kommen die Fähigkeiten?**
-- Ab Welle 6 hat ein normales Monster zu 40 % eine Fähigkeit, ab Welle 15 immer.
-- Bosse haben immer eine, ab Welle 15 zwei.
-- Die Fähigkeiten stehen rot über dem Kopf und auf dem Steckbrief. Beim Drüberfahren wird erklärt, was sie tun.
+**🎒 Geteiltes Inventar**
+- Items verschmelzen wieder von selbst, sobald 3 gleiche im Inventar liegen, auch zu zweit oder zu dritt. Das verschmolzene Item bleibt im gemeinsamen Inventar, und jeder kann es nehmen.
+- Die Upgrade-Pfeile im Shop erscheinen wieder, sobald 2 gleiche im Inventar liegen.
 
-*Gilt in neu eröffneten Räumen.*
+*Das Verschmelzen im geteilten Inventar gilt in neu eröffneten Räumen.*
 
+**9.4:** Monster-Fähigkeiten gegen riesigen Multicast (Dornen, Anpassung, Panzer, Raserei).
 **9.3:** Glücksladen, Trank-Stufen und Gewichtung wie im Original.
 **9.2:** Lebensleiste beim Einschlag, viele neue Item-Animationen.
 **9.1:** Lebensleiste am Kampfende korrekt, keine alten Räume automatisch, Blut statt Konfetti.
