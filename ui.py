@@ -2060,6 +2060,14 @@ HTML = r"""<!DOCTYPE html>
   .pk-lv-balken i { background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 70%, #fff), var(--rc)); min-width: 4px; transition: flex .5s; }
   .pk-lv-leg { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 12px; font-weight: 800; color: #d9c9a4; }
   .pk-lk.rr, .pk-lk.eis, .pk-lk.lv { background: linear-gradient(180deg, var(--k1), var(--k2)); }
+  .pk-lk.rr.auto { box-shadow: inset 0 3px 0 rgba(255,255,255,.35), 0 5px 0 #1c1208, 0 0 0 3px #fff3b0, 0 0 22px #ffcf5a; } .pk-lk.rr.auto .pk-lk-ic { animation: pkflocke .5s linear infinite !important; }
+  #pk-autorr-meldung { position: fixed; left: 50%; bottom: 140px; transform: translateX(-50%); z-index: 9999; padding: 10px 22px; border-radius: 999px; background: rgba(20,12,6,.92); border: 3px solid #ffd21f; color: #fff;
+    font-family: "PkRund", system-ui, sans-serif; font-size: 20px; pointer-events: none; opacity: 0; }
+  #pk-autorr-meldung.an { animation: pkautorr 2.6s ease-out forwards; } @keyframes pkautorr { 0% { opacity: 0; transform: translate(-50%, 20px) scale(.8); } 10%, 75% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; transform: translate(-50%, -10px); } }
+  /* eingefroren: Items stehen still */
+  .pk-shop.gefroren .pk-w-ding, .pk-shop.gefroren .pk-w-ding *:not(.pk-eis) { animation: none !important; transition: none !important; }
+  .pk-shop.gefroren .pk-ware .pk-eis { animation: pkeisrein .55s cubic-bezier(.2,1,.3,1) !important; }
+  .pk-shop.gefroren .pk-ware .pk-eis::after { animation: pkeisglanz 3.4s ease-in-out infinite !important; }
   .pk-lv-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--rc); margin-right: 4px; vertical-align: 0; } .pk-lv-leg b { color: var(--rc); }
 </style>
 </head>
@@ -2466,7 +2474,7 @@ HTML = r"""<!DOCTYPE html>
             </div>
             <div class="pk-shop-unten">
               <div class="pk-geldbox" id="pk-geldbox">
-                <div class="pk-gb2 geld"><div class="pk-gb2-inhalt" id="pk-geldinhalt"></div><div class="pk-laden-knoepfe pk-gb2-knoepfe"><div><button class="pk-lk rr" id="pk-reroll" title="Neue Angebote"><svg class="pk-lk-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20A14.5 14.5 0 0 0 11.5 15M10 28a14.5 14.5 0 0 0 26.5 5" stroke="#1c1208" stroke-width="9"/><path d="M38 20A14.5 14.5 0 0 0 11.5 15M10 28a14.5 14.5 0 0 0 26.5 5" stroke="#fff" stroke-width="4.5"/></g><path d="M5 9l3 12 11-6z M43 39l-3-12-11 6z" fill="#fff" stroke="#1c1208" stroke-width="2.8" stroke-linejoin="round"/></svg></button><small id="pk-reroll-preis"></small></div><div><button class="pk-lk eis" id="pk-frieren" title="Einfrieren: Angebote bleiben für die nächste Runde"><svg class="pk-lk-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round"><g id="a" stroke="#123a5c" stroke-width="7"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 8l6 5 6-5M18 40l6-5 6 5M7 21.5l7.6-1.4 2.4-7.3M41 26.5l-7.6 1.4-2.4 7.3M7 26.5l7.6 1.4 2.4 7.3M41 21.5l-7.6-1.4-2.4-7.3"/></g><g stroke="#f2fbff" stroke-width="3.2"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 8l6 5 6-5M18 40l6-5 6 5M7 21.5l7.6-1.4 2.4-7.3M41 26.5l-7.6 1.4-2.4 7.3M7 26.5l7.6 1.4 2.4 7.3M41 21.5l-7.6-1.4-2.4-7.3"/></g></g></svg><i class="pk-lk-frost"></i></button><small id="pk-frieren-text">Einfrieren</small></div></div></div>
+                <div class="pk-gb2 geld"><div class="pk-gb2-inhalt" id="pk-geldinhalt"></div><div class="pk-laden-knoepfe pk-gb2-knoepfe"><div><button class="pk-lk rr" id="pk-reroll" title="Neue Angebote · Rechtsklick: automatisch würfeln, bis ein Glücksladen oder ein Item zum Verschmelzen kommt"><svg class="pk-lk-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20A14.5 14.5 0 0 0 11.5 15M10 28a14.5 14.5 0 0 0 26.5 5" stroke="#1c1208" stroke-width="9"/><path d="M38 20A14.5 14.5 0 0 0 11.5 15M10 28a14.5 14.5 0 0 0 26.5 5" stroke="#fff" stroke-width="4.5"/></g><path d="M5 9l3 12 11-6z M43 39l-3-12-11 6z" fill="#fff" stroke="#1c1208" stroke-width="2.8" stroke-linejoin="round"/></svg></button><small id="pk-reroll-preis"></small></div><div><button class="pk-lk eis" id="pk-frieren" title="Einfrieren: Angebote bleiben für die nächste Runde"><svg class="pk-lk-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round"><g id="a" stroke="#123a5c" stroke-width="7"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 8l6 5 6-5M18 40l6-5 6 5M7 21.5l7.6-1.4 2.4-7.3M41 26.5l-7.6 1.4-2.4 7.3M7 26.5l7.6 1.4 2.4 7.3M41 21.5l-7.6-1.4-2.4-7.3"/></g><g stroke="#f2fbff" stroke-width="3.2"><path d="M24 4v40M6.7 14l34.6 20M6.7 34l34.6-20"/><path d="M18 8l6 5 6-5M18 40l6-5 6 5M7 21.5l7.6-1.4 2.4-7.3M41 26.5l-7.6 1.4-2.4 7.3M7 26.5l7.6 1.4 2.4 7.3M41 21.5l-7.6-1.4-2.4-7.3"/></g></g></svg><i class="pk-lk-frost"></i></button><small id="pk-frieren-text">Einfrieren</small></div></div></div>
                 <div class="pk-gb2 level"><div class="pk-gb2-inhalt" id="pk-levelinhalt"></div><div class="pk-laden-knoepfe pk-gb2-knoepfe"><div><button class="pk-lk lv" id="pk-level" title="Level up"><svg class="pk-lk-ic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="c1" d="M11 30l13-12 13 12" stroke="#1c1208" stroke-width="10"/><path class="c1" d="M11 30l13-12 13 12" stroke="#fff" stroke-width="5"/><path class="c2" d="M11 40l13-12 13 12" stroke="#1c1208" stroke-width="10" opacity=".9"/><path class="c2" d="M11 40l13-12 13 12" stroke="#ffe9a8" stroke-width="5"/><path d="M11 19l13-12 13 12" stroke="#1c1208" stroke-width="10"/><path d="M11 19l13-12 13 12" stroke="#fff" stroke-width="5"/></g></svg></button><small id="pk-level-preis"></small></div></div></div>
               </div>
               <div class="pk-inventar"><div class="pk-inv-kopf"><b>Inventar</b><small id="pk-inv-zahl"></small><span class="pk-inv-tipp">Rechtsklick = in den Turm / zurück · Trank: einmal auf ein Item ziehen, danach Rechtsklick · Rahmen ziehen = mehrere Tränke · Ziehen: Laden = verkaufen · Mitspieler = schicken</span><button class="knopf grau klein" id="pk-verkaufen" disabled style="display:none">💰 Verkaufen</button><button class="knopf grau klein" id="pk-stapeln" title="Gleiche Items auf einen Stapel legen oder wieder auseinander">🗂️ Stapeln</button><button class="knopf klein" id="pk-sortieren">⇅ Sortieren</button></div>
@@ -7333,7 +7341,7 @@ function pkShopZeigen(r, S, neu) {
   $("pk-angebote").querySelectorAll(".pk-ware").forEach((w, i) => {
     const k = p.angebot[i], D = k && pkDef(k), hat = k && !pkIstTrank(k) ? [...p.turm, ...p.lager].filter(it => it && it.k === k && (it.st || 1) === 1).length : 0;
     const fl = k ? (pkIstTrank(k) ? (PK_TRAENKE[k].ess ? [PK_TRAENKE[k].ess] : []) : pkElemente({k}).filter(e => e !== "neutral")) : [];
-    const rf = D && PK_RAR[D.r] ? PK_RAR[D.r].farbe : "#ffffff", hoch = hat >= 2 && (!p.idPre || (p._x && (p._x.v || 0) >= 15) || p.turm.some(it => it && it.k === k && (it.st || 1) === 1));   // geteilt: verschmilzt nur mit einem Item im eigenen Turm
+    const rf = D && PK_RAR[D.r] ? PK_RAR[D.r].farbe : "#ffffff", hoch = pkWirdHoch(p, k, hat);   // geteilt: verschmilzt nur mit einem Item im eigenen Turm
     const html = k ? `<div class="pk-w-famname">${fl.length ? fl.map(e => `<span style="--fc:${PK_EL[e].farbe}">${PK_EL[e].icon} ${PK_EL[e].name}</span>`).join("") : ""}</div><div class="pk-w-ding ${hoch ? "hoch" : ""}" style="--rg:${rf}"><i class="pk-glanz"></i>${hoch ? '<i class="pk-hoch"><b></b><b></b><b></b></i>' : ""}${pkItemKarte({k, st: 1})}<i class="pk-eis"></i></div>
       <div class="pk-preis ${p.muenzen < pkKaufpreis(k) ? "teuer" : ""}"><img class="pk-sack" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g" data-z="${pkGross(pkKaufpreis(k))}">${pkGross(pkKaufpreis(k))}</span></div>` : "";
     if (pkTeil(w, html) && k) pkKlasse(w, "rein", 600);
@@ -7450,6 +7458,33 @@ function pkRechtsklick(t) {
     if (frei < 0) { pkKlasse(t, "pk-nein", 500); return; } pkAktion({a: "zug", von: ref, nach: "t" + frei}); return; }
   if (/^t\d$/.test(ref) && p.turm[+ref.slice(1)]) pkAktion({a: "zug", von: ref, nach: "l"});
 }
+function pkWirdHoch(p, k, hat) {   // würde ein Kauf von k sofort verschmelzen? (geteilt: nur mit einem Item im eigenen Turm)
+  if (!k || pkIstTrank(k)) return false; if (hat == null) hat = [...p.turm, ...p.lager].filter(it => it && it.k === k && (it.st || 1) === 1).length;
+  return hat >= 2 && (!p.idPre || (p._x && (p._x.v || 0) >= 15) || p.turm.some(it => it && it.k === k && (it.st || 1) === 1));
+}
+// 10.4.3: Rechtsklick auf „Neu würfeln“ = so lange würfeln, bis ein Glücksladen oder ein Item zum Verschmelzen kommt (nochmal Rechtsklick = Stopp)
+let pkAutoRR = null;
+async function pkAutoReroll() {
+  if (pkAutoRR) { pkAutoRR.stop = true; return; }
+  const st = pkAutoRR = {stop: false, n: 0}, knopf = $("pk-reroll"); knopf.classList.add("auto");
+  let grund = "";
+  try {
+    while (!st.stop && st.n < 300) {
+      const M = pkMich(); if (!M) { grund = "Runde vorbei"; break; }
+      const p = M.p;
+      if (st.n > 0 && p.glueck) { grund = "🍀 Glücksladen!"; break; }
+      if (st.n > 0 && p.angebot.some(k => pkWirdHoch(p, k))) { grund = "✨ Item zum Verschmelzen!"; break; }
+      if (!p.freiRerolls && p.muenzen < pkRerollKosten(p)) { grund = "Kein Geld mehr"; break; }
+      $("pk-angebote").querySelectorAll(".pk-ware").forEach(w => pkKlasse(w, "wuerfel", 300));
+      await pkAktion({a: "reroll"}); st.n++;
+      await new Promise(r => setTimeout(r, 140));
+    }
+    if (st.stop) grund = "Gestoppt";
+  } finally { pkAutoRR = null; knopf.classList.remove("auto"); }
+  if (st.n) pkMeldungKurz(`${grund} · ${st.n}× gewürfelt`);
+}
+function pkMeldungKurz(t) { let el = $("pk-autorr-meldung"); if (!el) { el = document.createElement("div"); el.id = "pk-autorr-meldung"; document.body.appendChild(el); }
+  el.textContent = t; el.classList.remove("an"); void el.offsetWidth; el.classList.add("an"); }
 function pkAktion(d) {   // nacheinander senden, damit die Reihenfolge stimmt
   const r = pkRaeume().find(x => x.id === pkAnsicht); if (!r || !r.spiel || r.spiel.phase !== "shop") return;
   const runde = r.spiel.runde;
@@ -7537,7 +7572,8 @@ document.addEventListener("pointerup", e => {
   if (z === d.quelle) return;
   pkGewaehlt = null; pkAktion({a: "zug", von: d.quelle, nach: z[0] === "l" ? "l" : z, ...pos});
 });
-$("pk-reroll").onclick = () => { pkKlasse($("pk-reroll"), "dreht", 650); $("pk-angebote").querySelectorAll(".pk-ware").forEach(w => pkKlasse(w, "wuerfel", 500)); pkAktion({a: "reroll"}); };
+$("pk-reroll").oncontextmenu = e => { e.preventDefault(); if (!$("pk-reroll").disabled || pkAutoRR) pkAutoReroll(); };
+$("pk-reroll").onclick = () => { if (pkAutoRR) { pkAutoRR.stop = true; return; } pkKlasse($("pk-reroll"), "dreht", 650); $("pk-angebote").querySelectorAll(".pk-ware").forEach(w => pkKlasse(w, "wuerfel", 500)); pkAktion({a: "reroll"}); };
 $("pk-frieren").onclick = () => { pkKlasse($("pk-angebote"), "eiszeit", 600); pkKlasse($("pk-frieren"), "klick", 600); pkAktion({a: "frieren"}); };
 $("pk-level").onclick = () => { pkKlasse($("pk-level"), "gekauft", 500); pkAktion({a: "level"}); };
 $("pk-sortieren").onclick = () => pkAktion({a: "sortieren"});

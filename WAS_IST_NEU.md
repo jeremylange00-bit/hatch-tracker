@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.4.2
+## 🆕 Was ist neu in 10.4.3
+
+**🔄 Automatisch würfeln**
+- Rechtsklick auf „Neu würfeln“: Der Händler würfelt so lange weiter, bis ein 🍀 Glücksladen kommt oder ein Item, das beim Kauf sofort verschmilzt. Er hört auch auf, wenn dein Geld nicht mehr reicht.
+- Solange er würfelt, leuchtet der Knopf und die Pfeile drehen sich. Mit einem Klick oder Rechtsklick hältst du ihn an.
+- Danach siehst du kurz, warum er aufgehört hat und wie oft er gewürfelt hat.
+
+**🧊 Eingefroren = Stillstand**
+- Eingefrorene Items schweben und wackeln nicht mehr. Sie stehen still im Eisblock.
+
+## Was war neu in 10.4.2
 
 **💰 Preise**
 - Die Zahlen funkeln jetzt: Ein Lichtschimmer läuft darüber, und ab und zu blitzt ein kleiner Stern auf. Der Geldsack steht still.
