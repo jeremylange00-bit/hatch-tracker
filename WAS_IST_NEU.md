@@ -1,4 +1,19 @@
-## 🆕 Was ist neu in 10.4.5
+## 🆕 Was ist neu in 10.5
+
+**🗺️ Adventure Mode (neuer Spielmodus im Pet-Kampf)**
+- In der Lobby gibt es den neuen Knopf „🗺️ ADVENTURE MODE“. Der Spielleiter wählt den Modus beim Eröffnen aus. In der Raumliste steht dann „🗺️ Adventure“.
+- Nach dem Laden kämpft ihr nicht sofort. Stattdessen rollt sich eine Karte in euren Händen aus. Sie hat 3 Wege mit je 10 Feldern, und an manchen Stellen kreuzen sich die Wege.
+- Jeder klickt auf das nächste Feld, das Feld wird rot umkringelt. Wählt ihr verschiedene Felder, springt das Leuchten hin und her und bleibt irgendwo stehen. Jede Stimme zählt gleich viel (2 gegen 1 = 66,6 %).
+- Besiegte Felder werden rot durchgestrichen. Danach geht es in den Laden und zurück auf die Karte, einen Schritt weiter.
+- **Gegner:** ein normaler Kampf.
+- **?-Räume (3–5 pro Weg):** Mit Glück gibt es ein Geschenk für jeden: 50 Gold, +10 % max. Leben, 2 Tränke oder ein episches Item. Mit Pech wartet ein wütendes Monster (+60 % Leben) oder gleich zwei Monster.
+- **Mini-Bosse (1–3 pro Weg):** etwas mehr Gold und Tickets.
+- **Fliegender Glückshändler:** nur auf einem Weg. Danach ist der nächste Laden ein 🍀 Glücksladen.
+- **Großer Boss am Ende:** viel Gold und Tickets. Danach gibt es Relikte: so viele, wie Spieler noch leben. Jeder sucht sich eins aus. Wollen zwei dasselbe, gewinnt das höhere Gebot in Gold. Allein bekommst du eins zufällig.
+- Relikte sind dauerhafte Boosts, z. B. Uhrwerk-Herz (alle Items 15 % schneller), Samen des Lebensbaums (+2 % max. Leben pro Runde), Kriegsbanner (+10 % Krit), Aegis (25 % Schild zu Kampfbeginn) und mehr.
+- Nach dem Boss geht es mit einer neuen Karte (Akt 2, 3 …) und stärkeren Monstern weiter.
+
+## Was war neu in 10.4.5
 
 **⚖️ Shop-Balancing (nur in neuen Räumen)**
 - Trank-Essenzen kommen viel seltener: etwa 0,2 % pro Angebot statt 1,7 %.
