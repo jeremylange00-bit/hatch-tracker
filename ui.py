@@ -1748,6 +1748,9 @@ HTML = r"""<!DOCTYPE html>
   .pk-stapelzahl { position: absolute; right: -6px; bottom: -6px; z-index: 8; padding: 1px 7px; border-radius: 10px; background: #2b1d10; border: 2px solid #ffd36b; color: #ffe9a8; font-size: 14px; font-weight: 900; font-style: normal; pointer-events: none; }
   #pk-elemente.ohne-uhr .pk-uhrbalken { display: none; }
   @media (min-aspect-ratio: 3/1) { #pk-shop.seitlich { grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 880px); } }   /* 10.1: 32:9 etwas breiter, aber begrenzt */
+  #pk-fps { position: fixed; left: 10px; bottom: 10px; z-index: 9900; padding: 4px 10px; border-radius: 8px; background: rgba(10,8,16,.8); border: 1px solid #3a3150; color: #ddd; font: 700 13px/1.3 system-ui, sans-serif; pointer-events: none; }
+  #pk-fps b { font-size: 16px; } #pk-fps small { opacity: .75; font-weight: 600; }
+  #pk-fps-knopf.an { background: #2f5d7d !important; color: #fff; }
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -2326,7 +2329,7 @@ HTML = r"""<!DOCTYPE html>
         </div>
         <div id="pk-arena" style="display:none"><div id="pk-skala">
           <div class="pk-kopf"><div class="pk-welle" id="pk-welle"></div><div id="pk-info"></div><div class="pk-herzen" id="pk-herzen"></div><div class="pk-phase" id="pk-phase"></div>
-            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
+            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein" id="pk-fps-knopf" title="Bildrate (FPS) anzeigen">📈</button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
           <div class="pk-elemente" id="pk-elemente" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-el-uhr"></i></div>
             <div class="pk-el-titel"><span id="pk-el-titeltext">WÄHLE DEINE FAMILIEN</span><small>Ihre Waffen tauchen bei deinem Händler auf. Neutrale Waffen ⚔️ gibt es immer.</small></div>
@@ -7511,8 +7514,11 @@ function pkPosRoh(el) {
   const box = $("pk-buehne"), b = box.getBoundingClientRect(), r = el.getBoundingClientRect(), zf = box.clientWidth ? b.width / box.clientWidth : 1;
   return [(r.left - b.left + r.width / 2) / zf, (r.top - b.top + r.height / 2) / zf, r.width / zf, r.height / zf];
 }
-function pkPartikel(t) { pkFxSys().teile.push({t0: performance.now(), vx: 0, vy: 0, g: 0, reib: 1, ...t}); }
+function pkPartikel(t) { const F = pkFxSys(), q = pkLeistung.q, max = 900 * q;   // 10.2: bei Rucklern weniger Partikel
+  if (F.teile.length > max) return; if (q < 1 && !t.form && Math.random() > q) return;
+  F.teile.push({t0: performance.now(), vx: 0, vy: 0, g: 0, reib: 1, ...t}); }
 function pkFunken(x, y, farbe, n, kraft, gross) {
+  n = Math.ceil(n * pkLeistung.q);
   for (let i = 0; i < n; i++) { const a = Math.random() * 7, v = (1 + Math.random() * 4) * (kraft || 1);
     pkPartikel({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, g: .12, reib: .96, r: (1.5 + Math.random() * 2.5) * (gross || 1), leben: 450 + Math.random() * 400, farbe}); }
 }
@@ -7943,7 +7949,7 @@ function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen 
   if (!pkAnim.los && t >= 0) { pkAnim.los = true; pkBanner("⚔️ KAMPF!", (S.team ? "Alle Türme" : esc(pkName(S.uid))) + " gegen " + esc(S.monster.name), "los"); }
   if (t >= 0) {
     let n = 0;   // pro Bild höchstens 14 Effekte zeichnen, sonst ruckelt es bei riesigem Multicast
-    while (pkAnim.idx < S.sim.log.length && S.sim.log[pkAnim.idx].t <= t) { const e = S.sim.log[pkAnim.idx++]; if (t - e.t < 1500 && e.a !== "stand" && e.a !== "sammel" && e.a !== "wert" && !(e.a === "lad" && !e.x) && (n++ < 14 || e.a === "monster" || e.a === "flaeche")) pkEintragAbspielen(e, S); }
+    while (pkAnim.idx < S.sim.log.length && S.sim.log[pkAnim.idx].t <= t) { const e = S.sim.log[pkAnim.idx++]; if (t - e.t < 1500 && e.a !== "stand" && e.a !== "sammel" && e.a !== "wert" && !(e.a === "lad" && !e.x) && (n++ < Math.max(3, Math.round(14 * pkLeistung.q)) || e.a === "monster" || e.a === "flaeche")) pkEintragAbspielen(e, S); }
   }
   if (!pkAnim.ende && jetzt >= S.kampfEnde) {
     pkAnim.ende = true;
@@ -7961,8 +7967,22 @@ function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen 
   }
 }
 function pkSchleifeStart() { if (!pkLaeuft) { pkLaeuft = true; requestAnimationFrame(pkSchleife); } }
+const pkLeistung = {q: 1, ema: 16.7, minDt: 16.7, letzt: 0, bilder: 0, fpsZeit: 0, fps: 0, anpass: 0, an: (() => { try { return localStorage.getItem("pk-fps") === "1"; } catch (e) { return false; } })()};
+function pkLeistungMessen(ts) {   // 10.2: Bildrate messen, bei Rucklern automatisch weniger Effekte
+  const L = pkLeistung, dt = L.letzt ? ts - L.letzt : 16.7; L.letzt = ts; if (dt <= 0 || dt > 500) return;
+  L.ema = L.ema * .9 + dt * .1; L.minDt = Math.min(L.minDt * 1.0005 + .0001, dt);   // kürzester Abstand ≈ Bildwiederholrate des Monitors
+  L.bilder++; if (ts - L.fpsZeit >= 500) { L.fps = Math.round(L.bilder * 1000 / (ts - L.fpsZeit)); L.bilder = 0; L.fpsZeit = ts; pkFpsZeigen(); }
+  if (ts - L.anpass > 250) { L.anpass = ts; const ziel = Math.max(L.minDt, 4);
+    if (L.ema > ziel * 1.35) L.q = Math.max(.15, L.q * .85); else if (L.ema < ziel * 1.12) L.q = Math.min(1, L.q + .04); }
+}
+function pkFpsZeigen() { let el = $("pk-fps"); if (!pkLeistung.an) { if (el) el.style.display = "none"; return; }
+  if (!el) { el = document.createElement("div"); el.id = "pk-fps"; document.body.appendChild(el); }
+  const L = pkLeistung, hz = Math.round(1000 / L.minDt); el.style.display = "";
+  el.innerHTML = `<b style="color:${L.fps >= hz * .9 ? "#7dffb5" : L.fps >= hz * .6 ? "#ffd36b" : "#ff7a7a"}">${L.fps}</b> FPS <small>/ ${hz} Hz · Effekte ${Math.round(L.q * 100)} %</small>`; }
+$("pk-fps-knopf").onclick = () => { pkLeistung.an = !pkLeistung.an; try { localStorage.setItem("pk-fps", pkLeistung.an ? "1" : "0"); } catch (e) {} $("pk-fps-knopf").classList.toggle("an", pkLeistung.an); pkFpsZeigen(); };
+$("pk-fps-knopf").classList.toggle("an", pkLeistung.an);
 function pkSchleife(ts) {
-  pkPosCache = new Map();
+  pkPosCache = new Map(); pkLeistungMessen(ts);
   if (!$("seite-spiele").classList.contains("aktiv") || aktivesSpiel !== "turm" || !pkAnsicht) { pkLaeuft = false; return; }
   try {
     if (ts - pkStandZeit > 150 || !pkStand || pkStand.id !== pkAnsicht) { pkStandZeit = ts; pkStand = pkRaeume().find(x => x.id === pkAnsicht) || null; if (pkStand && pkStand.spiel) pkArena(pkStand); }

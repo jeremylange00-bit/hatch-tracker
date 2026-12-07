@@ -1,16 +1,13 @@
-## 🆕 Was ist neu in 10.1
+## 🆕 Was ist neu in 10.2
 
-**🚀 Kein Ruckeln mehr**
-- Der Spielstand wird nur noch neu berechnet, wenn wirklich etwas passiert (Kauf, neue Phase usw.), nicht mehr 7× pro Sekunde.
-- Das Inventar wird nur neu gezeichnet, wenn sich darin etwas ändert.
-- Ab 150 Items im Inventar wird automatisch gestapelt. Hunderte einzelne Tränke haben den Shop stark ausgebremst.
-- Monster-Grafiken brauchen weniger Rechenleistung (keine teuren Leucht-Filter mehr). Im Steckbrief ist das Monster jetzt ruhig.
-- Item-Werte im Kampf werden höchstens 2× pro Sekunde aktualisiert.
-- Im Test mit 2500 Tränken im Inventar lief der Shop vorher mit 1 Bild pro Sekunde, jetzt mit 58.
+**📈 FPS-Anzeige**
+- Mit dem Knopf 📈 oben rechts im Pet-Kampf blendest du unten links eine Anzeige ein: aktuelle FPS, die Hz deines Monitors und wie viel Prozent der Effekte gerade gezeigt werden. Grün heißt volle Bildrate, gelb und rot heißt es ruckelt.
 
-**🖥️ 32:9**
-- Das Inventar ist auf 32:9 jetzt höchstens so breit wie ein Viertel des Bildschirms (max. 880 px).
+**✨ Effekte passen sich automatisch an**
+- Bei Monster-Builds (riesiger Multicast) schaut der Tracker laufend, ob Bilder wegfallen. Falls ja, zeigt er automatisch weniger Funken, Partikel und Treffer-Effekte (bis auf 15 %). Läuft es wieder flüssig, kommen sie nach und nach zurück.
+- So bleiben 165 bzw. 240 FPS auch bei vielen Treffern gleichzeitig möglich.
 
+**10.1:** Großes Performance-Update: Spielstand nur bei Änderungen neu berechnen, Inventar ab 150 Items automatisch gestapelt, leichtere Monster-Grafiken.
 **10.0:** Bis 1000 Tränke und 20 Items pro Kampf, Einfache Flüche ★★★ mit 25 % großen Tränken, Kronenschmiede-Bräu 1 %.
 **9.9:** Rechtsklick nutzt den ganzen Stapel, breites Inventar nur auf 32:9.
 **9.8:** 5 Familien, mind. 5 Perks, kein Wahl-Timer, Nachahmerstab und Multicast über 1000 abgeschwächt, zähere Monster ab Welle 25.
