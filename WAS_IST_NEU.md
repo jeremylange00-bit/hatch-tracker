@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.6.3
+## 🆕 Was ist neu in 10.6.4
+
+**🐛 Behoben**
+- Neben dem Mauszeiger tauchte im Pet-Kampf manchmal ein kleiner leerer Kasten auf. Das war eine leere Info-Blase, sie erscheint jetzt nicht mehr.
+- Nach dem Scrollen über einem Item (Sterne-Vorschau) kam das große Info-Fenster manchmal nicht mehr, bis man nochmal gescrollt hat. Die Vorschau setzt sich jetzt richtig zurück.
+
+## Was war neu in 10.6.3
 
 **⚖️ Pet-Kampf: Tränke aus dem Kampf (neue Räume)**
 - Aus einem Kampf bekommt man jetzt höchstens 6 Tränke, egal wie viele die Items erzeugen. Vorher konnten es Tausende sein, und das Inventar war nach jedem Kampf wieder voll.

@@ -7589,7 +7589,7 @@ document.addEventListener("wheel", e => {
   if (alt !== pkTipOff) { pkVorschauKarte(t); pkTipZeigen(); }
 }, {passive: false});
 function pkTipZeigen() {
-  if (!pkTipZiel || !document.body.contains(pkTipZiel) || !pkTipZiel.dataset.tip) { if (pkTipEl) pkTipEl.style.display = "none"; pkTipZiel = null; return; }
+  if (!pkTipZiel || !document.body.contains(pkTipZiel) || !pkTipZiel.dataset.tip) { if (pkTipEl) pkTipEl.style.display = "none"; pkTipZiel = null; pkTipOff = 0; return; }   // 10.6.4: Sterne-Vorschau nicht hängen lassen
   const tipH = pkTipInhalt(pkTipZiel); if (!tipH || !String(tipH).trim()) { pkTipEl.style.display = "none"; return; }   // 10.5.8: kein leerer Kasten
   pkTeil(pkTipEl, tipH); pkTipEl.style.display = "block";
   const b = (pkTipZiel.querySelector(".pk-item") || pkTipZiel).getBoundingClientRect(), w = pkTipEl.offsetWidth;
@@ -7598,6 +7598,7 @@ function pkTipZeigen() {
 document.addEventListener("mouseover", e => {
   if (!pkTipEl) { pkTipEl = document.createElement("div"); pkTipEl.className = "pk-tip"; document.body.appendChild(pkTipEl); }
   const neu = e.target.closest && e.target.closest("[data-tip]");
+  if (pkTipOff && (!pkTipZiel || !document.body.contains(pkTipZiel))) pkTipOff = 0;
   if (pkTipOff) return;   // während der Vorschau entscheidet "mousemove"
   if (neu !== pkTipZiel) { const alt = pkTipZiel; pkTipZiel = neu; if (pkTipOff) { pkTipOff = 0; if (alt) pkVorschauKarte(alt); } }
   pkTipZeigen();
@@ -8111,9 +8112,9 @@ function pkMich() { const r = pkRaeume().find(x => x.id === pkAnsicht); const S 
 // ---- 7.7: einfache Infos (title) im Spiel im gleichen Stil wie die Item-Info
 let pkTitelEl = null;
 document.addEventListener("mouseover", e => { const t = e.target.closest && e.target.closest("#seite-spiele [title], .pk-roll [title]"); if (!t || t.closest("[data-tip]")) return;
-  t.dataset.titel = t.getAttribute("title"); t.removeAttribute("title"); });
+  const tt = t.getAttribute("title"); t.removeAttribute("title"); if (tt && tt.trim()) t.dataset.titel = tt; else delete t.dataset.titel; });
 document.addEventListener("mousemove", e => { const t = e.target.closest && e.target.closest("[data-titel]");
-  if (!t || t.closest("[data-tip]") && t.closest("[data-tip]") !== t) { if (pkTitelEl) pkTitelEl.style.display = "none"; return; }
+  if (!t || !t.dataset.titel || !t.dataset.titel.trim() || t.closest("[data-tip]") && t.closest("[data-tip]") !== t) { if (pkTitelEl) pkTitelEl.style.display = "none"; return; }   // 10.6.4: kein leerer Kasten
   if (!pkTitelEl) { pkTitelEl = document.createElement("div"); pkTitelEl.className = "pk-tip pk-tip-text"; document.body.appendChild(pkTitelEl); }
   if (pkTitelEl._t !== t.dataset.titel) { pkTitelEl._t = t.dataset.titel; pkTitelEl.textContent = t.dataset.titel; pkMzText(pkTitelEl); }
   pkTitelEl.style.display = "block"; const w = pkTitelEl.offsetWidth, h = pkTitelEl.offsetHeight;
