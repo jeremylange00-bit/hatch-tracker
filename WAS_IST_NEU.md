@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.5.3
+## 🆕 Was ist neu in 10.5.4
+
+**✨ Besucher in ?-Räumen (neue Adventure-Räume)**
+- Habt ihr in einem ?-Raum Glück, erscheint ein Besucher in einer Höhle mit Wasserfällen: der Wanderer, Madame Mirra oder der Krämer Grumbel. Es ist ein großer verhüllter Wanderer mit leuchtenden Augen und einer Laterne, und er hat ein paar Worte für euch.
+- Er bietet 3 Gaben an, und jeder sucht sich seine eigene aus. Unter den Gaben sind zum Beispiel Sack voll Gold, Lebenselixier, Trankbeutel, Verzierte Truhe (episches Item), Glücksmünze (nächster Laden ist ein Glücksladen), Uraltes Lehrbuch (+1 Level), Händlerbrief und der Blutpakt (+150 Gold, aber −15 % Leben).
+- Neben jeder Gabe siehst du, wer sie gewählt hat.
+
+**🧍 Echter Roblox-Avatar auf der Karte**
+- Auf der Karte läuft jetzt dein ganzer Roblox-Avatar statt des gezeichneten Männchens und watschelt von Feld zu Feld. Das Bild lädt der Tracker beim nächsten Start einmal nach.
+
+## Was war neu in 10.5.3
 
 **🚶 Kleines Männchen auf der Karte**
 - Statt dem großen Bilderrahmen steht jetzt ein kleines Männchen auf der Karte. Es hat deinen Avatar als Kopf, einen kleinen Körper und Beine, und darüber schwebt ein gelber Pfeil.

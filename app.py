@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.5.3"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.5.4"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -439,12 +439,12 @@ class Tracker:
         geaendert = False
         for uid in self.beobachtet():
             p = self.profile.get(str(uid)) or {}
-            if p.get("avatar") and p.get("name"):
+            if p.get("avatar") and p.get("name") and p.get("koerper"):
                 continue
             try:
                 d = http_json(f"https://users.roblox.com/v1/users/{uid}")
                 self.profile[str(uid)] = {"name": d["name"], "anzeige": d.get("displayName") or d["name"],
-                                          "avatar": self.avatar_url(uid)}
+                                          "avatar": self.avatar_url(uid), "koerper": self.avatar_url(uid, "avatar")}
                 geaendert = True
             except Exception:
                 pass
@@ -2023,9 +2023,10 @@ class Tracker:
         t = treffer[0]
         return int(t["id"]), t["name"], t.get("displayName") or t["name"]
 
-    def avatar_url(self, uid):
+    def avatar_url(self, uid, art="avatar-headshot"):
+        """art: "avatar-headshot" (Kopf) oder "avatar" (ganzer Körper, 10.5.4 für die Adventure-Karte)"""
         try:
-            d = http_json("https://thumbnails.roblox.com/v1/users/avatar-headshot?" +
+            d = http_json(f"https://thumbnails.roblox.com/v1/users/{art}?" +
                           urllib.parse.urlencode({"userIds": uid, "size": "150x150", "format": "Png"}))
             return (d.get("data") or [{}])[0].get("imageUrl")
         except Exception:
