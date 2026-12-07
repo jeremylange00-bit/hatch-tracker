@@ -1,4 +1,17 @@
-## 🆕 Was ist neu in 10.5.9
+## 🆕 Was ist neu in 10.6
+
+**🏺 41 neue Relikte mit Seltenheit (neue Adventure-Räume)**
+- Relikte gibt es jetzt in vier Seltenheiten. Je seltener, desto stärker.
+  - **Gewöhnlich** (13): kleine Boni, z. B. Wetzstein (Schwerter/Dolche/Äxte +3 Schaden), Anker (15 % Schild), Giftei, Lavagestein, Kunai.
+  - **Selten** (12): z. B. Shuriken (Bögen/Speere +1 Mehrfach), Zierfächer (8 % schneller), Schlangenring (Gift-Items +1 Mehrfach), Sparschwein (+3 Einkommen).
+  - **Episch** (9): z. B. Federkiel (+6 Schaden), Vajra (+15 % Krit), Taschenuhr (15 % schneller), Trankgürtel (jede Runde ein Trank), Zauberkern (Zauber 25 % schneller).
+  - **Legendär** (7): z. B. Schwarzer Stern (alle Items +1 Mehrfach), Schlangenauge (25 % schneller), Chemisches X (+2 Mehrfach, aber langsamer), Stein der Weisen (+12 Schaden, aber −2 Herzen), Büchse der Pandora (3 legendäre Items).
+- Viele Relikte passen zu bestimmten Item-Arten. So entstehen mit etwas Glück richtig starke Kombinationen.
+- Nach dem großen Boss werden die Relikte nach Seltenheit gezogen. In Akt 1 sind es ungefähr 45 % gewöhnlich, 33 % selten, 17 % episch und 5 % legendär. In späteren Akten werden die seltenen häufiger.
+- Mini-Bosse lassen mit 12 % Chance ein gewöhnliches oder seltenes Relikt fallen („🏺 RELIKT GEFUNDEN!“).
+- Jedes Relikt hat ein eigenes Bild. In der Leiste oben leuchtet der Rahmen in der Farbe der Seltenheit, legendäre Relikte pulsieren.
+
+## Was war neu in 10.5.9
 
 **🏺 Relikte**
 - Relikte haben jetzt eigene epische Bilder, zum Beispiel ein Uhrwerk-Herz, eine Kristall-Sämling-Kugel, ein Kriegsbanner, eine goldene Waage, ein Schild, ein Donnerkristall, ein Kleeblatt und eine Krone. Alle leuchten und funkeln.
