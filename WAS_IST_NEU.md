@@ -1,18 +1,9 @@
-## 🆕 Was ist neu in 9.6
+## 🆕 Was ist neu in 9.7
 
-**🎒 Inventar rechts**
-- Das Inventar ist jetzt eine hohe, breite Spalte rechts neben dem Laden statt unten. Man muss viel weniger scrollen. Geld und Level stehen unter dem Laden.
-- Neu: **🗂️ Stapeln**. Gleiche Items (gleiche Stufe und gleiche Boni) liegen auf einem Stapel mit „×3“. **Auseinander** zeigt wieder alle einzeln. Das betrifft nur deine Ansicht und wird gespeichert.
+**🔧 Repariert**
+- Seit 9.6 war der Laden auch beim Elemente-Wählen und im Kampf zu sehen und hat sich mit den anderen Ansichten überlagert. Das ist behoben.
 
-**👥 Mitspieler**
-- Neben deinem Turm steht ein Mitspieler-Turm. Zu dritt schaltest du mit ◀ ▶ um, welchen Mitspieler du siehst.
-
-**🔋 Ladungskrug**
-- Lässt sich nur noch auf Items benutzen, die schon Ladungen haben (z. B. Traumfänger, Kanone). Bei anderen Items kommt ein Hinweis.
-- Items ohne eigene Ladungen werden durch einen Ladungskrug nicht mehr auf 1 Auslösung pro Kampf begrenzt.
-
-*Ladungskrug-Regel und schmaleres Inventar-Raster gelten in neu eröffneten Räumen.*
-
+**9.6:** Inventar als Spalte rechts, Stapeln, Mitspieler umschalten, Ladungskrug nur für Items mit Ladungen.
 **9.5:** Live-Werte für alle Effekte, geteiltes Inventar verschmilzt wieder.
 **9.4:** Monster-Fähigkeiten gegen riesigen Multicast (Dornen, Anpassung, Panzer, Raserei).
 **9.3:** Glücksladen, Trank-Stufen und Gewichtung wie im Original.

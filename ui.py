@@ -1730,7 +1730,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
   .pk-chip.pk-faehig { background: rgba(70,10,10,.85); border-color: #ff6b6b; color: #ffd0d0; font-weight: 900; }
   /* 9.6: Inventar als breite Spalte rechts */
-  #pk-shop.seitlich { display: grid !important; grid-template-columns: minmax(0, 1fr) clamp(330px, 25vw, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
+  #pk-shop.seitlich { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 25vw, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
   #pk-shop.seitlich > .pk-uhrbalken { grid-column: 1 / -1; grid-row: 1; }
   #pk-shop.seitlich > .pk-shop-oben { grid-column: 1; grid-row: 2; min-width: 0; }
   #pk-shop.seitlich > .pk-shop-unten { display: contents; }
