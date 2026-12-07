@@ -1658,8 +1658,8 @@ HTML = r"""<!DOCTYPE html>
   .pk-frage div { display: flex; gap: 10px; justify-content: center; } .pk-frage button { min-width: 120px; }
   @keyframes pkfrageein { from { opacity: 0; } }
   /* 8.9: Monster-Grafiken */
-  .pk-m-icon svg.pk-mon { width: 1.3em; height: 1.4em; margin-bottom: -.12em; display: block; overflow: visible; filter: drop-shadow(0 10px 14px rgba(0,0,0,.55)); }
-  .pk-sb-bild svg.pk-mon { width: 96px; height: 104px; overflow: visible; }
+  .pk-m-icon svg.pk-mon { width: 1.3em; height: 1.4em; margin-bottom: -.12em; display: block; overflow: visible; }
+  .pk-sb-bild svg.pk-mon { width: 96px; height: 104px; overflow: visible; } .pk-sb-bild svg.pk-mon * { animation: none !important; }   /* 10.1: Steckbrief ruhig = weniger Last im Shop */
   svg.pk-mon .mw-atem { transform-box: view-box; transform-origin: 100px 190px; animation: mwatem 2.4s ease-in-out infinite; }
   svg.pk-mon .mw-kopf { transform-box: view-box; transform-origin: 96px 100px; animation: mwkopf 3.1s ease-in-out infinite; }
   svg.pk-mon .mw-blinzel { transform-box: fill-box; transform-origin: center; animation: mwblink 4.6s infinite; }
@@ -1680,14 +1680,14 @@ HTML = r"""<!DOCTYPE html>
   @keyframes mwwiege { 50% { transform: rotate(6deg); } }
   @keyframes mwflugl { to { transform: rotate(14deg) scaleX(.9); } } @keyframes mwflugr { to { transform: rotate(-14deg) scaleX(.9); } }
   @keyframes mwschwanz { to { transform: rotate(-10deg); } } @keyframes mwtentakel { to { transform: skewX(8deg); } } @keyframes mwschere { to { transform: rotate(-12deg); } }
-  @keyframes mwglimm { to { opacity: .55; filter: brightness(1.6); } }
+  @keyframes mwglimm { to { opacity: .55; } }
   @keyframes mwhieb { 0% { transform: rotate(0); } 35% { transform: rotate(38deg); } 65% { transform: rotate(-82deg); } 100% { transform: rotate(0); } }
   @keyframes mwbruell { 40% { transform: translateX(-6px) rotate(-6deg) scale(1.06); } }
   /* 9.0: Boss-Aura, glühende Augen, Tod */
   svg.pk-mon .mw-flamme { transform-box: fill-box; transform-origin: 50% 100%; animation: mwflamme .9s ease-in-out infinite alternate; }
   svg.pk-mon .mw-glut { animation: mwglut 1.3s ease-in-out infinite alternate; }
-  svg.pk-mon .mw-waffenglut { filter: drop-shadow(0 0 6px var(--wg)); }
-  svg.pk-mon.boss { filter: drop-shadow(0 0 18px rgba(0,0,0,.6)); }
+  
+  
   svg.pk-mon.tot * { animation: none !important; }
   svg.pk-mon.tot .mw-arm { transform-box: view-box; transform-origin: 66px 112px; transform: rotate(-70deg) translate(-6px, 14px); transition: transform .35s; }
   svg.pk-mon .mw-kopf.platzt { animation: mwplatzt .35s ease-out forwards !important; }
@@ -1695,7 +1695,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-monster.stirbt.tot .pk-m-icon { animation: mwkollaps .9s ease-in forwards; }
   .pk-monster.stirbt .pk-aura { animation: pktot 1.4s ease-in forwards; }
   @keyframes mwflamme { from { transform: scaleY(.85) skewX(-4deg); opacity: .25; } to { transform: scaleY(1.12) skewX(4deg); opacity: .5; } }
-  @keyframes mwglut { from { filter: drop-shadow(0 0 2px #fff); } to { filter: drop-shadow(0 0 9px #fff) brightness(1.25); } }
+  @keyframes mwglut { from { opacity: .8; } to { opacity: 1; } }
   @keyframes mwplatzt { 0% { transform: scale(1); } 40% { transform: scale(1.35); filter: brightness(2.5); } 100% { transform: scale(1.8); opacity: 0; } }
   @keyframes mwzittern { 0% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 100% { transform: translate(-1px, 2px); } }
   @keyframes mwkollaps { 0% { transform: none; } 30% { transform: translateY(6px) scaleY(.92) rotate(-4deg); } 100% { transform: translateY(60px) scaleY(.15) rotate(12deg); opacity: 0; filter: grayscale(1) brightness(.6); } }
@@ -1747,7 +1747,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-mitwahl { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 2px; } .pk-mitwahl small { font-weight: 900; color: #e8d3b0; }
   .pk-stapelzahl { position: absolute; right: -6px; bottom: -6px; z-index: 8; padding: 1px 7px; border-radius: 10px; background: #2b1d10; border: 2px solid #ffd36b; color: #ffe9a8; font-size: 14px; font-weight: 900; font-style: normal; pointer-events: none; }
   #pk-elemente.ohne-uhr .pk-uhrbalken { display: none; }
-  @media (min-aspect-ratio: 3/1) { #pk-shop.seitlich { grid-template-columns: fit-content(1180px) minmax(360px, 1fr); } }   /* 9.9: breites Inventar nur auf 32:9 */
+  @media (min-aspect-ratio: 3/1) { #pk-shop.seitlich { grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 880px); } }   /* 10.1: 32:9 etwas breiter, aber begrenzt */
   .pk-nein { animation: pknein .4s; } @keyframes pknein { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   /* Egg Battles */
   .eb-innen { max-width: 1600px; margin: 0 auto; }
@@ -5935,7 +5935,7 @@ function pkSpiel(x, jetzt) {
     if (l.length === famN) elw[e.uid] = {l, t: e.t, p: perk, zufall: !!(pool && pool.length), pool: pool || []}; });
   out.elw = elw;
   const alleEl = S.every(p => elw[p.uid]), elEnde = alleEl ? Math.max(x.t0 + 2500, ...Object.values(elw).map(w => w.t)) + 600 : elEnde0;
-  if (jetzt < elEnde) return {...out, phase: "elemente", start: x.t0, ende: elEnde0, spieler: S, elw};
+  if (jetzt < elEnde) return {...out, phase: "elemente", start: x.t0, ende: elEnde0, bis: elEnde, spieler: S, elw};
   S.forEach(p => { if (elw[p.uid]) { p.elemente = elw[p.uid].l; p.perk = elw[p.uid].p; }
     else { const z = zufall(x.seed + "|el|" + p.uid), l = [...PK_WAEHLBAR]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } p.elemente = l.slice(0, famN); p.perk = pkPerkAngebot(x, p.uid)[0]; }
     const P = PK_PERKS.find(q => q.id === p.perk), z = zufall(x.seed + "|perkz|" + p.uid);
@@ -5963,7 +5963,7 @@ function pkSpiel(x, jetzt) {
       if (e.d.a === "tempo") return;
       if (e.d.a === "senden") pkSenden(p, L.find(q => q.uid === String(e.d.an)), e.d); else pkShopAktion(p, e.d); });
     const alle = L.every(p => bereit[p.uid]), shopEnde = alle ? Math.max(T + 1500, ...Object.values(bereit)) + 600 : ende0;
-    if (jetzt < shopEnde) return {...out, phase: "shop", start: T, ende: ende0, spieler: S, monster, bereit, begegnung: beg};
+    if (jetzt < shopEnde) return {...out, phase: "shop", start: T, ende: ende0, bis: shopEnde, spieler: S, monster, bereit, begegnung: beg};
     if (!aktionen.some(e => L.some(p => p.uid === e.uid)) && r > 1) return {...out, phase: "ende", spieler: S, monster, erreicht: r - 1, rueckzug: true};
     S.forEach(p => p.turm.forEach(it => { if (it) delete it.neu; }));
     // --- Duelle nacheinander: jeder Turm gegen das Monster
@@ -5982,7 +5982,7 @@ function pkSpiel(x, jetzt) {
     else L.forEach(p => { const i = S.indexOf(p), sim = pkKampf([p], monster, x.seed + "|kampf|" + r + "|" + p.uid);
       duelle.push({i, uid: p.uid, is: [i], uids: [p.uid], ...lauf(sim), sim}); t = duelle[duelle.length - 1].ende + PK_PAUSE; });
     const kampfEnde = t - PK_PAUSE;
-    if (jetzt < kampfEnde + PK_NACH) return {...out, phase: "kampf", start: shopEnde, kampfStart: duelle[0].start, kampfEnde, ende: kampfEnde + PK_NACH, spieler: vorher, monster, duelle};
+    if (jetzt < kampfEnde + PK_NACH) return {...out, phase: "kampf", start: shopEnde, kampfStart: duelle[0].start, kampfEnde, ende: kampfEnde + PK_NACH, bis: kampfEnde + PK_NACH, spieler: vorher, monster, duelle};
     const leer = {items: [], hp: 0, schock: 0, gold: 0, einkommen: 0, frei: 0, traenke: 0, neu: [], platz: []};
     [...duelle, ...(duelle.ohne || []).map(si => ({is: [si], sim: {dauerhaft: [leer], schaden: [0], sieg: duelle[0].teamSieg}, teamSieg: duelle[0].teamSieg}))].forEach(d => d.is.forEach((si, j) => { const p = S[si], dh = d.sim.dauerhaft[j]; p.schaden += d.sim.schaden[j];
       const sieg = d.teamSieg !== undefined ? d.teamSieg : d.sim.sieg;
@@ -6744,7 +6744,7 @@ function turmEvents() {
   if (neu.length) { C.liste = C.liste.concat(neu).sort((a, b) => a.t - b.t || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)); C.ver++; }
   C.ref = alle; return C;
 }
-const pkEndCache = new Map();   // Ergebnisse beendeter Räume
+const pkEndCache = new Map(), pkSpielCache = new Map();   // Ergebnisse beendeter Räume
 let pkCache = {ref: null, n: -1};
 function pkRaeume() {
   const TE = turmEvents();
@@ -6769,7 +6769,10 @@ function pkRaeume() {
     const y = {...x};
     if (y.status === "wartet" && jetzt - y.t_erstellt > PK_ABLAUF) y.status = "abgelaufen";
     if (y.status === "laeuft") { const ek = "n|" + y.id + "|" + y.ev.length, c = pkEndCache.get(ek), fertig = c && c.t <= jetzt && c.s;   // beendete Räume nur einmal rechnen
-      y.spiel = fertig || pkSpiel(y, jetzt); if (y.spiel.phase === "ende") { y.status = "ende"; if (!fertig) pkEndCache.set(ek, {s: y.spiel, t: jetzt}); } }
+      const sk = y.ev.length + "|" + (y.ev.length ? y.ev[y.ev.length - 1].t : 0), alt = pkSpielCache.get(y.id);   // 10.1: nicht 7× pro Sekunde alles neu rechnen
+      if (!fertig && alt && alt.k === sk && jetzt >= alt.ab && jetzt < alt.bis) y.spiel = alt.s;
+      else { y.spiel = fertig || pkSpiel(y, jetzt); if (!fertig && y.spiel.bis) { let bis = y.spiel.bis; for (const e of y.ev) if (e.t > jetzt && e.t < bis) bis = e.t; pkSpielCache.set(y.id, {k: sk, s: y.spiel, ab: jetzt, bis}); } }
+      if (y.spiel.phase === "ende") { y.status = "ende"; if (!fertig) pkEndCache.set(ek, {s: y.spiel, t: jetzt}); } }
     return y;
   }).sort((a, b) => b.t_erstellt - a.t_erstellt);
 }
@@ -7168,21 +7171,26 @@ function pkShopZeigen(r, S, neu) {
     const sl = V.slots[i]; el.dataset.platz = sl ? PK_PLATZ[sl][0] : ""; el.title = sl ? "Verstärkter Platz: " + PK_PLATZ[sl][1] : ""; });
   // Inventar: freie Positionen, überlappend, unendlich groß
   const inh = $("pk-lager-inhalt"), da = new Set();
-  const stapel = {}, kopfVon = {}, stapelPos = {}; if (pkStapeln) {   // 9.6: gleiche Items auf einen Stapel (nur Ansicht)
+  const autoStapel = p.lager.length > 150, stapelAn = pkStapeln || autoStapel;   // 10.1: riesige Inventare automatisch gestapelt (sonst ruckelt es)
+  const lsig = stapelAn + "|" + $("pk-lager").clientWidth + "|" + pkGewaehlt + "|" + pkTrankZielId + "|" + [...pkAuswahl].join(",") + "|" + p.lager.map(q => q.id + ":" + (q.st || 1) + ":" + q.x + ":" + q.y + (q.p ? JSON.stringify(q.p) : "") + (q.neu ? "n" : "")).join("|");
+  if (inh._sig !== lsig) { inh._sig = lsig;
+  const stapel = {}, kopfVon = {}, stapelPos = {}; if (stapelAn) {   // 9.6: gleiche Items auf einen Stapel (nur Ansicht)
     const ord = {l: 0, e: 1, s: 2, g: 3, v: -1}; p.lager.forEach(it => { const k = it.k + "|" + (it.st || 1) + "|" + JSON.stringify(it.p || {}); (stapel[k] = stapel[k] || []).push(it); kopfVon[it.id] = k; });
     const sp = Math.max(1, Math.floor(($("pk-lager").clientWidth - 24) / (PK_INV_B + 12)));
     Object.keys(stapel).sort((a, b) => pkIstTrank(stapel[a][0].k) - pkIstTrank(stapel[b][0].k) || (stapel[b][0].st || 1) - (stapel[a][0].st || 1) || (ord[pkDef(stapel[a][0].k).r] || 0) - (ord[pkDef(stapel[b][0].k).r] || 0) || a.localeCompare(b))
       .forEach((k, i) => { stapelPos[k] = {x: (i % sp) * (PK_INV_B + 12), y: Math.floor(i / sp) * (PK_INV_B + 16)}; }); }
   p.lager.forEach((it, z) => { da.add(it.id);
+    const sk = stapelAn ? kopfVon[it.id] : null, st0 = sk ? stapel[sk] : null, istKopf = !st0 || st0[st0.length - 1] === it, pos = sk ? stapelPos[sk] : it;
+    if (!istKopf) { const e0 = pkInvEls.get(it.id); if (e0) { e0.remove(); pkInvEls.delete(it.id); } return; }
     let el = pkInvEls.get(it.id); if (!el || !inh.contains(el)) { el = document.createElement("div"); el.className = "pk-invitem"; inh.appendChild(el); pkInvEls.set(it.id, el); el.onclick = () => pkKlick("l:" + el.dataset.id); }
-    const sk = pkStapeln ? kopfVon[it.id] : null, st0 = sk ? stapel[sk] : null, istKopf = !st0 || st0[st0.length - 1] === it, pos = sk ? stapelPos[sk] : it;
-    el.dataset.id = it.id; el.style.left = pos.x + "px"; el.style.top = pos.y + "px"; el.style.zIndex = z + 1; el.style.display = istKopf ? "" : "none";
+    el.dataset.id = it.id; el.style.left = pos.x + "px"; el.style.top = pos.y + "px"; el.style.zIndex = z + 1;
     if (pkTeil(el, pkItemKarte(it) + (st0 && st0.length > 1 && istKopf ? `<i class="pk-stapelzahl">×${st0.length}</i>` : "")) && it.neu) pkKlasse(el, "verschmolzen", 900);
     el.dataset.tip = `${it.k}|${it.st || 1}|l:${p.uid}|${it.id}`; el.dataset.drag = "l:" + it.id; el.dataset.drop = "l:" + it.id; el.classList.toggle("gewaehlt", pkGewaehlt === "l:" + it.id); el.classList.toggle("pk-sel", pkAuswahl.has("l:" + it.id)); el.classList.toggle("pk-trankziel", !!pkTrankZielId && pkTrankZielId === it.id); });
   pkAuswahl.forEach(r => { if (!da.has(r.slice(2))) pkAuswahl.delete(r); });
   pkInvEls.forEach((el, id) => { if (!da.has(id)) { el.remove(); pkInvEls.delete(id); } });
-  const posL = pkStapeln ? Object.values(stapelPos) : p.lager; inh.style.width = Math.max(0, ...posL.map(q => q.x + PK_INV_B + 40)) + "px"; inh.style.height = Math.max(0, ...posL.map(q => q.y + PK_INV_B + 10)) + "px";
-  pkTeil($("pk-stapeln"), pkStapeln ? "🗂️ Auseinander" : "🗂️ Stapeln");
+  const posL = stapelAn ? Object.values(stapelPos) : p.lager; inh.style.width = Math.max(0, ...posL.map(q => q.x + PK_INV_B + 40)) + "px"; inh.style.height = Math.max(0, ...posL.map(q => q.y + PK_INV_B + 10)) + "px";
+  }
+  pkTeil($("pk-stapeln"), stapelAn ? (autoStapel ? "🗂️ Gestapelt (viele Items)" : "🗂️ Auseinander") : "🗂️ Stapeln");
   pkTeil($("pk-inv-zahl"), p.lager.length ? `${p.lager.length} Items` : "leer – zieh Items hierher");
   // Regale
   if (!$("pk-angebote").children.length) { $("pk-angebote").innerHTML = Array.from({length: PK_ANGEBOTE}, (_, i) => `<div class="pk-ware" data-i="${i}"></div>`).join("");
@@ -7448,6 +7456,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     else { if (e.th !== undefined) hp[pi] = e.th; if (e.sch !== undefined) sch[pi] = e.sch; }
     if (e.a === "flaeche") e.tr.forEach(q => { hp[q.p] = q.th; sch[q.p] = q.sch; if (q.fall) fall[q.p] = true; }); if (e.fall) fall[pi] = true; }
   if (tS >= sim.dauer && sim.mhp !== undefined) { mh = sim.mhp; msch = sim.msch || 0; }   // 9.1: am Kampfende immer den echten Stand zeigen
+  if (!c.wdZ || jetzt - c.wdZ > 500 || jetzt < c.wdZ) { c.wdAnz = {...c.wd}; c.ladAnz = {...c.lad}; c.wdZ = jetzt; }   // 10.1: Item-Karten höchstens 2× pro Sekunde neu zeichnen
   Object.assign(c, {t: tS, i: li, mh, msch, gift, brand, frost, blut, schock, hp, sch, fall, gold});
   const a = Math.max(0, mh) / m.hp;
   pkTeil($("pk-mname"), `${m.boss ? "👑 " : ""}${esc(m.name)}${m.team > 1 ? ` <small class="pk-mteam">gegen ${m.team} Türme</small>` : ""}`);
@@ -7459,7 +7468,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   pkTeil($("pk-mmods"), pkModChips(m));   // 8.7: Stärken/Schwächen über dem Kopf des Monsters
   V.spieler.forEach((P, k) => { const el = $("pk-turm-" + k); if (!el) return;
     el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s], pf = pkPfeile(P.turm, s);
-      if (pkTeil(f, it ? `<span class="pk-cd"></span>${pkItemKarte(it, "imturm", pf, pkEffekt(P.turm, s, P.slots), c.lad[k + "|" + s], c.wd[k + "|" + s])}` : "")) {
+      if (pkTeil(f, it ? `<span class="pk-cd"></span>${pkItemKarte(it, "imturm", pf, pkEffekt(P.turm, s, P.slots), c.ladAnz[k + "|" + s], c.wdAnz[k + "|" + s])}` : "")) {
         f.classList.toggle("frei", !it); if (it) f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; else delete f.dataset.tip; } });
     const max = sim.max[k] || 1, w = Math.max(0, hp[k]) / max;
     el.querySelector(".pk-thp .wert").style.width = (w * 100) + "%"; el.querySelector(".pk-thp .spur").style.width = (w * 100) + "%";
