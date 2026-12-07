@@ -1507,13 +1507,13 @@ HTML = r"""<!DOCTYPE html>
   .pk-turmsaeule.fremd .pk-ladenturm { position: relative; } .pk-turmsaeule.fremd .pk-ladenturm::after { content: attr(data-sendtext); position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); padding: 4px 10px; border-radius: 8px; background: rgba(30,20,40,.85); color: #ffd36b; font-weight: 900; font-size: 13px; white-space: nowrap; pointer-events: none; }
   .pk-ladenturm.pk-drop-an .pk-mauer { box-shadow: inset 0 0 0 4px #ffd36b; }
   /* Laden-Turm: alte Regeln aushebeln, exakt wie der Kampf-Turm */
-  #pk-meinturm.pk-mauer { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: auto !important; gap: 14px !important; padding: 16px 18px 46px !important; border-radius: 0 !important; justify-items: center;
+  :is(#pk-meinturm, .pk-gleich).pk-mauer { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; grid-auto-rows: auto !important; gap: 14px !important; padding: 16px 18px 46px !important; border-radius: 0 !important; justify-items: center;
     background: repeating-linear-gradient(0deg, rgba(0,0,0,.35) 0 2px, transparent 2px 20px), repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 34px), linear-gradient(90deg, #5d616c, #8a8f9c 35%, #7a7f8b 65%, #4d515b) !important;
     border-left: 3px solid #3c3f48 !important; border-right: 3px solid #3c3f48 !important; box-shadow: inset 0 0 26px rgba(0,0,0,.45) !important; }
-  #pk-meinturm .pk-fenster.pk-slot { width: var(--fz) !important; height: var(--fz) !important; aspect-ratio: auto !important; border-radius: calc(var(--fz) / 2) calc(var(--fz) / 2) 6px 6px !important;
+  :is(#pk-meinturm, .pk-gleich) .pk-fenster.pk-slot { width: var(--fz) !important; height: var(--fz) !important; aspect-ratio: auto !important; border-radius: calc(var(--fz) / 2) calc(var(--fz) / 2) 6px 6px !important;
     background: radial-gradient(circle at 50% 40%, #2b2440, #120e1c) !important; border: 3px solid #3c3f48 !important; box-shadow: inset 0 0 14px rgba(0,0,0,.8) !important; }
   #pk-meinturm .pk-fenster.pk-slot.pk-drop-an { box-shadow: 0 0 0 4px #ffd36b, 0 0 20px #ffd36b !important; }
-  #pk-meinturm .pk-item .ic { font-size: inherit; }
+  :is(#pk-meinturm, .pk-gleich) .pk-item .ic { font-size: inherit; }
   .pk-ladenturm { --fz: 104px !important; width: auto !important; } .pk-ladenturm .pk-zinnen { width: 100%; }
   .pk-regale { top: 22px !important; bottom: 62px !important; }
   .pk-w-famname { margin: 0 0 12px !important; } .pk-laden .pk-ware .pk-w-ding { width: 96px !important; height: 96px !important; margin-bottom: 10px !important; }
@@ -1559,9 +1559,9 @@ HTML = r"""<!DOCTYPE html>
   .pk-laden .pk-ware .pk-w-ding:hover .pk-item .ic { animation-play-state: paused; }
   /* 7.3 Holzturm wie bei Oaken: Holzschrank mit eckigen Fächern (Shop und Kampf gleich) */
   .pk-turm .pk-zinnen { height: 16px !important; background: repeating-linear-gradient(90deg, #6e4a2c 0 22px, transparent 22px 34px) !important; border-bottom: 6px solid #5a3a22 !important; box-shadow: none !important; }
-  .pk-turm .pk-mauer, #pk-meinturm.pk-mauer { background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 12%, transparent 88%, rgba(0,0,0,.25)), repeating-linear-gradient(0deg, #4a3020 0 3px, #5c3c26 3px 40px) !important;
+  .pk-turm .pk-mauer, :is(#pk-meinturm, .pk-gleich).pk-mauer { background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 12%, transparent 88%, rgba(0,0,0,.25)), repeating-linear-gradient(0deg, #4a3020 0 3px, #5c3c26 3px 40px) !important;
     border: 10px solid #7a5233 !important; border-image: linear-gradient(180deg, #8a5e3a, #5a3a22) 1 !important; box-shadow: inset 0 0 0 3px #2a1a0e, inset 0 0 30px rgba(0,0,0,.5), 0 6px 0 #2a1a0e !important; }
-  .pk-turm .pk-fenster, #pk-meinturm .pk-fenster.pk-slot { border-radius: 4px !important; background: linear-gradient(180deg, #3a2516, #2a1a10) !important; border: 4px solid #8a5a34 !important;
+  .pk-turm .pk-fenster, :is(#pk-meinturm, .pk-gleich) .pk-fenster.pk-slot { border-radius: 4px !important; background: linear-gradient(180deg, #3a2516, #2a1a10) !important; border: 4px solid #8a5a34 !important;
     box-shadow: inset 0 0 0 2px #1a0f08, inset 0 6px 14px rgba(0,0,0,.6), 0 2px 0 #2a1a0e !important; }
   .pk-turm .pk-tor { display: none !important; }
   .pk-turm .pk-thp, .pk-turmhp { border-radius: 2px !important; border: 4px solid #4a3a2c !important; box-shadow: inset 0 0 0 2px #120d0a !important; }
@@ -1760,7 +1760,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkglueck { to { box-shadow: 0 0 30px rgba(255,220,90,1); transform: translateX(-50%) scale(1.05); } }
   .pk-chip.pk-faehig { background: rgba(70,10,10,.85); border-color: #ff6b6b; color: #ffd0d0; font-weight: 900; }
   /* 9.6: Inventar als breite Spalte rechts */
-  #pk-shop.seitlich { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 25vw, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
+  #pk-shop.seitlich { display: grid; grid-template-columns: minmax(0, 1fr) clamp(330px, 25%, 620px); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; }
   #pk-shop.seitlich > .pk-uhrbalken { grid-column: 1 / -1; grid-row: 1; }
   #pk-shop.seitlich > .pk-shop-oben { grid-column: 1; grid-row: 2; min-width: 0; }
   #pk-shop.seitlich > .pk-shop-unten { display: contents; }
@@ -1772,12 +1772,17 @@ HTML = r"""<!DOCTYPE html>
   #pk-shop.seitlich.bereit .pk-inventar, #pk-shop.seitlich.bereit .pk-geldbox { filter: saturate(.5) brightness(.75); pointer-events: none; }
   #pk-shop.seitlich.zuschauer .pk-inventar, #pk-shop.seitlich.zuschauer .pk-geldbox { visibility: hidden; }
   #pk-shop.seitlich .pk-shop-oben { grid-template-columns: 330px minmax(560px, 1fr) !important; }
-  #pk-shop.seitlich .pk-shop-oben.mit1 { grid-template-columns: 300px 240px minmax(540px, 1fr) !important; }
+  #pk-shop.seitlich .pk-shop-oben.mit1 { grid-template-columns: 286px 286px minmax(520px, 1fr) !important; column-gap: 22px !important; }   /* 10.7.4: beide Türme gleich groß, mit Abstand */
+  .pk-mitsaeule .pk-gleich .pk-fenster.pk-slot { cursor: default; } .pk-mitsaeule .pk-ladenturm.gefallen { filter: grayscale(1) brightness(.6); }
+  .pk-mitsaeule .pk-ladenturm.pk-drop-an { outline: 4px solid #ffd36b; outline-offset: 2px; }
+  .pk-shop-oben.mit1 .pk-ladenturm .pk-thp { width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; box-sizing: border-box; }
+  .pk-shop-oben.mit1 .pk-turmkopf { min-height: 46px; flex-wrap: nowrap; } .pk-shop-oben.mit1 .pk-turmkopf .pk-banner-klein { max-width: 160px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .pk-shop-oben.mit1 #pk-mit-rechts { align-items: stretch; gap: 0; }
   #pk-shop.seitlich .pk-shop-oben.mit1 #pk-mit-rechts { order: 2; } #pk-shop.seitlich .pk-shop-oben.mit1 .pk-laden { order: 3; }
   .pk-mitwahl { display: flex; align-items: center; gap: 8px; justify-content: center; margin-bottom: 2px; } .pk-mitwahl small { font-weight: 900; color: #e8d3b0; }
   .pk-stapelzahl { position: absolute; right: -6px; bottom: -6px; z-index: 8; padding: 1px 7px; border-radius: 10px; background: #2b1d10; border: 2px solid #ffd36b; color: #ffe9a8; font-size: 14px; font-weight: 900; font-style: normal; pointer-events: none; }
   #pk-elemente.ohne-uhr .pk-uhrbalken { display: none; }
-  @media (min-aspect-ratio: 3/1) { #pk-shop.seitlich { grid-template-columns: minmax(0, 1fr) clamp(330px, 24vw, 880px); } }   /* 10.1: 32:9 etwas breiter, aber begrenzt */
+  @media (min-aspect-ratio: 3/1) { #pk-shop.seitlich { grid-template-columns: minmax(0, 1fr) clamp(330px, 24%, 880px); } }   /* 10.1: 32:9 etwas breiter, aber begrenzt */
   #pk-fps { position: fixed; left: 10px; bottom: 10px; z-index: 9900; padding: 4px 10px; border-radius: 8px; background: rgba(10,8,16,.8); border: 1px solid #3a3150; color: #ddd; font: 700 13px/1.3 system-ui, sans-serif; pointer-events: none; }
   #pk-fps b { font-size: 16px; } #pk-fps small { opacity: .75; font-weight: 600; }
   #pk-fps-knopf.an { background: #2f5d7d !important; color: #fff; }
@@ -2305,7 +2310,6 @@ HTML = r"""<!DOCTYPE html>
   <img class="avatar" id="avatar" alt="">
   <div class="wer"><b id="name">1337 Tracker</b><span id="status">startet ...</span></div>
   <div class="kopf-tickets" id="kopf-tickets" title="Deine Tickets – klicken für die Übersicht"></div>
-  <button class="kopf-schnee" id="kopf-schnee" title="Schnee an/aus">❄️</button>
   <div class="kopf-advent" id="kopf-advent" title="Adventskalender – jeden Tag Free Spins"><span class="baum">🎄</span>
     <span class="txt"><b>Adventskalender</b><small id="kopf-advent-info"></small></span><span class="punkt" id="kopf-advent-punkt"></span></div>
   <nav>
@@ -2678,7 +2682,7 @@ HTML = r"""<!DOCTYPE html>
         </div>
         <div id="pk-arena" style="display:none"><div id="pk-skala">
           <div class="pk-kopf"><div class="pk-welle" id="pk-welle"></div><div id="pk-info"></div><div class="pk-herzen" id="pk-herzen"></div><div class="pk-relikt-leiste" id="pk-relikt-leiste"></div><div class="pk-phase" id="pk-phase"></div>
-            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-admin-knopf" id="pk-admin-knopf" title="Admin-Testmenü" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 23 21.5H1z" fill="#e8261b" stroke="#1c0606" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.5" fill="#fff"/></svg></button><button class="knopf grau klein" id="pk-fps-knopf" title="Bildrate (FPS) anzeigen">📈</button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
+            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-admin-knopf" id="pk-admin-knopf" title="Admin-Testmenü" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 23 21.5H1z" fill="#e8261b" stroke="#1c0606" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.5" fill="#fff"/></svg></button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
           <div class="pk-elemente" id="pk-elemente" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-el-uhr"></i></div>
             <div class="pk-el-titel"><span id="pk-el-titeltext">WÄHLE DEINE FAMILIEN</span><small>Ihre Waffen tauchen bei deinem Händler auf. Neutrale Waffen ⚔️ gibt es immer.</small></div>
@@ -2846,6 +2850,12 @@ HTML = r"""<!DOCTYPE html>
         <label><input type="checkbox" id="e-index"> bei neuen Index-Einträgen</label>
         <label><input type="checkbox" id="e-ton"> mit Ton</label>
       </div>
+      <h2>Anzeige</h2>
+      <div class="haken">
+        <label><input type="checkbox" id="e-schnee"> ❄️ Schnee im Hintergrund</label>
+        <label><input type="checkbox" id="e-fps"> 📈 FPS-Anzeige (Bildrate in Pet Battles)</label>
+      </div>
+      <div class="hinweis">Wirkt sofort, ohne Speichern.</div>
       <div style="margin-top:22px;display:flex;gap:10px">
         <button class="knopf" id="e-speichern">Speichern</button>
         <button class="knopf grau" id="e-test">Test-Benachrichtigung</button>
@@ -3029,8 +3039,8 @@ function zeichneTopHatches() {
 (function () {
   const c = $("schnee"), g = c.getContext("2d"); let an = true, fl = [], letzt = 0;
   try { an = localStorage.getItem("schnee") !== "0"; } catch (e) {}
-  const knopf = $("kopf-schnee"); knopf.classList.toggle("aus", !an);
-  knopf.onclick = () => { an = !an; knopf.classList.toggle("aus", !an); try { localStorage.setItem("schnee", an ? "1" : "0"); } catch (e) {} if (!an) g.clearRect(0, 0, c.width, c.height); };
+  const knopf = $("e-schnee"); knopf.checked = an;   // 10.7.4: Schalter in den Einstellungen
+  knopf.onchange = () => { an = knopf.checked; try { localStorage.setItem("schnee", an ? "1" : "0"); } catch (e) {} if (!an) g.clearRect(0, 0, c.width, c.height); };
   const groesse = () => { c.width = innerWidth; c.height = innerHeight; const n = Math.round(Math.min(160, innerWidth * innerHeight / 14000));
     fl = Array.from({length: n}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28, a: .35 + Math.random() * .55})); };
   groesse(); addEventListener("resize", groesse);
@@ -5870,7 +5880,7 @@ function pkMonsterFaehig(x, r, m, rw) { const z = zufall(x.seed + "|faehig|" + r
   const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
 function pkMonster(x, r, n, art, akt) { const m0 = pkMonster0(x, r, n, art, akt), rs = art === "boss" && akt && (x.v || 0) >= 20 ? 1000 + akt : r; if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, rs, m0, (x.v || 0) >= 33 ? r : undefined); if (fa) m0.fa = fa; }   // 10.7.3: Boss-Fähigkeiten nach echter Runde (vorher Panzer ~500)
-  if ((x.v || 0) >= 33) m0.v33 = 1; const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
+  if ((x.v || 0) >= 33) m0.v33 = 1; if ((x.v || 0) >= 34) m0.v34 = 1; const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
   if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
   return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n, art, akt) {
@@ -5890,7 +5900,7 @@ function pkMonster0(x, r, n, art, akt) {
 }
 function pkElFaktor(itemEl, m) { if (m && m.of) return 1; const l = Array.isArray(itemEl) ? itemEl : [itemEl]; return l.includes(PK_SCHWACH[m.el]) ? 1.5 : l.includes(m.el) ? .5 : 1; }
 // ---- Begegnungen (alle 3 Wellen besucht dich jemand im Laden) und Perks (Startbonus)
-const pkOhneKarten = (k, p) => !(PK_ITEMS[k] && PK_ITEMS[k].typ === "karte" && p && p._x && (p._x.v || 0) >= 26);   // 10.5.9: Spielkarten gibt es nicht mehr
+const pkOhneKarten = (k, p) => !(PK_ITEMS[k] && PK_ITEMS[k].typ === "karte" && p && p._x && (p._x.v || 0) >= 26) && !(k === "enchanted_deck" && p && p._x && (p._x.v || 0) >= 34);   // 10.7.4: Zauberdeck entfernt   // 10.5.9: Spielkarten gibt es nicht mehr
 const pkImPool = (k, p) => pkOhneKarten(k, p) && pkElemente({k}).some(e => e === "neutral" || p.elemente.includes(e));
 const pkZufallsItem = (z, p, rar, typen, filter) => { let l = Object.keys(PK_ITEMS).filter(k => pkOhneKarten(k, p) && (!rar || PK_ITEMS[k].r === rar) && (rar === "f" || PK_ITEMS[k].r !== "f") && (filter || pkImPool(k, p)) && (!typen || typen.includes(PK_ITEMS[k].typ)) && (!filter || pkFilter(filter, {k, D: PK_ITEMS[k], el: pkElemente({k}), pp: {}})));
   if (!l.length) l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r === (rar || "g")); return l[Math.floor(z() * l.length)]; };
@@ -6056,7 +6066,7 @@ function pkTrankWirken(p, T, it) {   // T = Trank-Def, it = Ziel-Item (falls nö
     if (e.stern) { if ((it.st || 1) === 1) it.st = 2; }
     else if (e.stern2) { if ((it.st || 1) === 3) it.st = 4; }
     else if (e.kopie) pkInsLager(p, pkNeuesItem(p, it.k, 1));
-    else if (e.morph) { const l = Object.keys(PK_ITEMS).filter(k => (e.morph === 2 || PK_ITEMS[k].r === PK_ITEMS[it.k].r) && PK_ITEMS[k].r !== "f" && k !== it.k); it.k = l[Math.floor(z() * l.length)]; }
+    else if (e.morph) { const l = Object.keys(PK_ITEMS).filter(k => (e.morph === 2 || PK_ITEMS[k].r === PK_ITEMS[it.k].r) && PK_ITEMS[k].r !== "f" && k !== it.k && ((p._x && p._x.v || 0) < 34 || pkOhneKarten(k, p))); it.k = l[Math.floor(z() * l.length)]; }
     else if (e.wunder) { const opt = [{d: 2.7}, {krit: .25}, {m: 1}, {cd: .4}, {gift: 2}, {brand: 1.6}, {schild: 3.2}, {heil: 3.2}, {blut: 2}]; for (let i = 0; i < 3; i++) pkPlusP(it, opt[Math.floor(z() * opt.length)]); }
     else if (e.wertMal) { it.p = it.p || {}; it.p.wertMal = (it.p.wertMal || 1) * e.wertMal; }
     else { const {morph, ...rest} = e; pkPlusP(it, rest); }
@@ -6151,7 +6161,7 @@ function pkKampf(spieler, m, seed) {
       o.timer = Math.max(.4, D.cd - (pp.cd || 0)) * 1000 * (.6 + .07 * s);
       return o; });
     const max = pkMaxHp(p.level, p);
-    return {pi, p, hp: max, max, schild: Math.round(max * (p.startSchild || 0)), lebt: true, alle, items: alle.filter(Boolean), kx: 2, schockDmg: 4 + (p.schockPlus || 0),
+    return {pi, p, hp: max, max, max0: max, schild: Math.round(max * (p.startSchild || 0)), lebt: true, alle, items: alle.filter(Boolean), kx: 2, schockDmg: 4 + (p.schockPlus || 0),
       gold: 0, hpNeu: 0, schockNeu: 0, einkommen: 0, frei: 0, traenke: 0, traenkeG: 0, neuItems: [], platz: [], dmg: 0, lsHp: 0, brandTempo: 0, schockMal: 1, startMal: 0};
   });
   const wert = (o, k) => (PK_WERT.includes(k) ? (o.D[k] || 0) * o.f : (o.D[k] || 0) + (k === "krit" ? .05 * (o.st - 1) : 0)) + (o.pp[k] || 0) + (o.bon[k] || 0);
@@ -6201,7 +6211,7 @@ function pkKampf(spieler, m, seed) {
     if (!v) return;
     const perm = fx.p && q.st >= fx.p, e = fx.e;
     if (fx.z === "turm" || fx.z === "monster") {
-      if (e === "hp") { const n = Math.round(v); P.max += n; P.hp += n; if (perm) P.hpNeu += n; lg({t, a: "maxhp", p: P.pi, s: q.s, n}); }
+      if (e === "hp") { const n = Math.round(v); P.max += n; P.hp += n; if (perm) P.hpNeu += n; lg({t, a: "maxhp", p: P.pi, s: q.s, n, mx: P.max}); }
       else if (e === "gold") goldPlus(P, q, v, tiefe);
       else if (e === "goldSinkend") { const n = Math.max(0, v - (q.pp.gs || 0) - q.gs); q.gs++; q.neu.gs = (q.neu.gs || 0) + 1; goldPlus(P, q, n, tiefe); }
       else if (e === "einkommen") P.einkommen += v;
@@ -6266,8 +6276,10 @@ function pkKampf(spieler, m, seed) {
         let d = d0 * bf * pkElFaktor(o.el, m) * (krit ? 1 + (P.kx - 1) * kn : 1);
         const extra = {krit, kn: kn > 1 ? kn : 0, m: mal > 1 ? Math.round((w + 1) * bf) : 0, kette: kette ? 1 : 0}; const ls = o.D.ls || 0;
         treffe(P, o, d, extra, bf);
-        if (ls) { const h = Math.round(d * ls * (1 + (o.bon.lsx || 0))); P.hp = Math.min(P.max, P.hp + h); o.letzteHeilung = h; lg({t, a: "heil", p: P.pi, s: o.s, n: h, th: P.hp, ls: 1});
-          if (P.lsHp) { const n = Math.round(h * P.lsHp); if (n) { P.max += n; P.hpNeu += n; } } ereignis(P, "ls", h, o, tiefe); ereignis(P, "heil", h, o, tiefe); }
+        if (ls) { const h = Math.round(d * ls * (1 + (o.bon.lsx || 0)));
+          if (P.lsHp && m.v34) { const n = Math.round(h * P.lsHp); if (n) { P.max += n; P.hpNeu += n; } }   // 10.7.4: Rote Rose – max. Leben steigt sofort, Heilung kann es gleich füllen
+          P.hp = Math.min(P.max, P.hp + h); o.letzteHeilung = h; lg({t, a: "heil", p: P.pi, s: o.s, n: h, th: P.hp, ls: 1, mx: P.max});
+          if (P.lsHp && !m.v34) { const n = Math.round(h * P.lsHp); if (n) { P.max += n; P.hpNeu += n; } } ereignis(P, "ls", h, o, tiefe); ereignis(P, "heil", h, o, tiefe); }
         if (krit) { (o.D.fx || []).forEach((fx, fi) => { if (fx.w === "krit") wirken(P, o, fx, tiefe, null, fi); }); ereignis(P, "kritAlle", 1, null, tiefe); } }
       const fr = Math.round(wert(o, "frost")); if (fr > 0) { M.frost = Math.min(20, M.frost + fr); lg({t, a: "status", p: P.pi, s: o.s, art: "frost", n: fr, ges: M.frost}); }
       ["gift", "brand", "blut", "schock"].forEach(k => { let n = wert(o, k); if (n > 0) { if (k === "brand") n *= pkElFaktor("feuer", m); statusAuf(P, o, k, n * dbx * bf, tiefe); } });
@@ -6315,7 +6327,7 @@ function pkKampf(spieler, m, seed) {
       }
     }
     werteMelden();
-    if (gesammelt) { log.push({t, a: "sammel", mh: M.hp, ms: M.schild, th: T[0].hp, sch: T[0].schild, gold: Math.round(T[0].gold * 10) / 10, thA: T.map(P => P.hp), schA: T.map(P => P.schild), goldA: T.map(P => Math.round(P.gold * 10) / 10)}); gesammelt = false; } proSchritt = 0;
+    if (gesammelt) { log.push({t, a: "sammel", mh: M.hp, ms: M.schild, th: T[0].hp, sch: T[0].schild, gold: Math.round(T[0].gold * 10) / 10, thA: T.map(P => P.hp), mxA: T.map(P => P.max), schA: T.map(P => P.schild), goldA: T.map(P => Math.round(P.gold * 10) / 10)}); gesammelt = false; } proSchritt = 0;
     const wut = t > 60000 ? 1 + (t - 60000) / 1000 * .05 : 1, langsam = 1 + Math.min(.8, M.frost * .04 * MF("frost"));
     const triff = (pi, faktor) => { const P = T[pi]; let d = Math.max(1, Math.round(m.dmg * faktor * wut)); const weg = Math.min(P.schild, d); P.schild -= weg; d -= weg;
       P.hp = Math.max(0, P.hp - d); if (P.hp <= 0) P.lebt = false; return {d, weg, th: P.hp, sch: P.schild, fall: !P.lebt}; };
@@ -6324,8 +6336,8 @@ function pkKampf(spieler, m, seed) {
     if (m.boss) { aoeTimer -= PK_DT; if (aoeTimer <= 0 && lebt()) { aoeTimer += 8000; const tr = []; T.forEach((P, pi) => { if (P.lebt) tr.push({p: pi, ...triff(pi, .6)}); }); lg({t, a: "flaeche", tr, mh: M.hp}); } }
     if (!lebt()) break;
   }
-  log.push({t, a: "sammel", mh: M.hp, ms: M.schild, th: T[0].hp, sch: T[0].schild, gold: Math.round(T[0].gold * 10) / 10, thA: T.map(P => P.hp), schA: T.map(P => P.schild), goldA: T.map(P => Math.round(P.gold * 10) / 10)});   // 9.1: Endstand
-  const erg = {log, dauer: t, sieg: M.hp <= 0, mhp: M.hp, msch: M.schild, mdeb: {gift: M.gift, brand: M.brand, frost: M.frost, blut: M.blut, schock: M.schock, verw: M.verw}, max: T.map(P => P.max), schaden: T.map(P => P.dmg),
+  log.push({t, a: "sammel", mh: M.hp, ms: M.schild, th: T[0].hp, sch: T[0].schild, gold: Math.round(T[0].gold * 10) / 10, thA: T.map(P => P.hp), mxA: T.map(P => P.max), schA: T.map(P => P.schild), goldA: T.map(P => Math.round(P.gold * 10) / 10)});   // 9.1: Endstand
+  const erg = {log, dauer: t, sieg: M.hp <= 0, mhp: M.hp, msch: M.schild, mdeb: {gift: M.gift, brand: M.brand, frost: M.frost, blut: M.blut, schock: M.schock, verw: M.verw}, max: T.map(P => P.max), max0: T.map(P => P.max0), schaden: T.map(P => P.dmg),
     dauerhaft: T.map(P => ({items: P.alle.map(o => o && Object.keys(o.neu).length ? o.neu : null), hp: P.hpNeu, schock: P.schockNeu, gold: P.gold, einkommen: P.einkommen, frei: P.frei, traenke: P.traenke, traenkeG: P.traenkeG, neu: P.neuItems, platz: P.platz}))};
   pkKampfCache.set(schluessel, erg); if (pkKampfCache.size > 300) pkKampfCache.delete(pkKampfCache.keys().next().value);
   return erg;
@@ -6343,7 +6355,7 @@ function pkSenden(p, q, d) {   // Item an einen Mitspieler schicken (wird pro Se
 function pkBeuteItem(p, k, z) {   // "@f" = zufällig geschmiedet, "@bombe", "@el:x", "@typ:x"
   if (k === "@f") return pkZufallsItem(z, p, "f", null, "el:neutral") || Object.keys(PK_ITEMS).find(q => PK_ITEMS[q].r === "f");
   if (k === "@bombe") return PK_BOMBEN[Math.floor(z() * PK_BOMBEN.length)];
-  if (k.startsWith("@")) { const l = Object.keys(PK_ITEMS).filter(q => PK_ITEMS[q].r !== "f" && pkFilter(k.slice(1), {k: q, D: PK_ITEMS[q], el: pkElemente({k: q}), pp: {}})); return l[Math.floor(z() * l.length)]; }
+  if (k.startsWith("@")) { const l = Object.keys(PK_ITEMS).filter(q => PK_ITEMS[q].r !== "f" && ((p && p._x && p._x.v || 0) < 34 || pkOhneKarten(q, p)) && pkFilter(k.slice(1), {k: q, D: PK_ITEMS[q], el: pkElemente({k: q}), pp: {}})); return l[Math.floor(z() * l.length)]; }
   return PK_ITEMS[k] ? k : null;
 }
 // Zwischenstände: Stand zu Beginn jeder Runde merken, damit nicht jedes Mal das ganze Spiel neu gerechnet wird
@@ -6586,7 +6598,7 @@ function pkSpiel(x, jetzt) {
           monster = mGruppe(doppelt ? {...m, name: "Zwei " + m.name, doppelt: true, hp: Math.round(m.hp * 2), schild: Math.round((m.schild || 0) * 2), dmg: Math.round(m.dmg * 1.25)}
             : {...m, name: "Wütender " + m.name, wuetend: true, hp: Math.round(m.hp * 1.6), schild: Math.round((m.schild || 0) * 1.6), dmg: Math.round(m.dmg * 1.3)});
           knoten = {...knoten, falle: doppelt ? "doppelt" : "stark"}; } }
-      else monster = mGruppe(pkMonster(x, r, 1, knoten.typ, ak.akt));
+      else monster = mGruppe(pkMonster(x, knoten.typ === "boss" && (x.v || 0) >= 34 ? (ak.bossR = ak.bossR || r) : r, 1, knoten.typ, ak.akt));   // 10.7.4: Endboss wächst bei neuen Versuchen nicht mehr mit
       if (ereignis) {   // kein Kampf: Ereignis zeigen, Einkommen gibt es trotzdem
         L.forEach(p => { p.letzteBeute = 8 + p.level + Math.floor(p.einkommen); p.letzterSieg = true; p.muenzen += p.letzteBeute; pkVerschmelzen(p); });
         ak.erg[gew] = "ereignis"; out.verlauf.push({r, ereignis: ereignis.typ, siege: 0, von: 0});
@@ -6617,7 +6629,7 @@ function pkSpiel(x, jetzt) {
       const zt = zufall(x.seed + "|beute|" + r + "|" + p.uid);
       dh.items.forEach((neu, s) => { const it = p.turm[s]; if (!neu || !it) return; const {verwandeln, vz, el, alleFam, ...rest} = neu;   // dauerhafte Boni aus dem Kampf
         pkPlusP(it, rest); if (el) pkPlusP(it, {el}); if (alleFam) it.p.alleFam = 1;
-        if (verwandeln) { const l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r !== "f" && k !== it.k); p.turm[s] = {id: it.id, k: l[vz % l.length], st: Math.min(PK_STUFEN, verwandeln)}; } });
+        if (verwandeln) { const l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r !== "f" && k !== it.k && ((x.v || 0) < 34 || pkOhneKarten(k, p))); p.turm[s] = {id: it.id, k: l[vz % l.length], st: Math.min(PK_STUFEN, verwandeln)}; } });
       p.bonusHp += dh.hp; p.schockPlus += dh.schock; p.einkommen += dh.einkommen; p.freiRerolls += dh.frei;
       dh.platz.forEach(([s, w]) => { const ks = Object.keys(PK_PLATZ); p.slots[s] = ks[w % ks.length]; });
       if (!p.beute || p.beute.r !== r) p.beute = {r, l: []};   // 8.8: was aus dem Kampf kam (Anzeige im Shop)
@@ -7493,7 +7505,7 @@ function pkFxText(fx, st) {   // nur die aktuelle Stufe; noch gesperrte Fähigke
   return `<span class="pk-fx${ab ? " aus" : ""}">${ab ? `<i class="ab">Ab ${"★".repeat(ab)}:</i> ` : ""}<u>${wann}:</u> ${txt}${pro}${mal}${perm}</span>`;
 }
 // Boni vom Kampfbeginn (Nachbarn, Platz-Verstärkung) – genau wie im Kampf gerechnet
-function pkEffekt(turm, s, slots) {
+function pkEffekt(turm, s, slots, relikte) {
   const e = {gift: 0, brand: 0, krit: 0, tempo: 0, d: 0, heil: 0, schild: 0, m: 0, von: []}, it = turm[s]; if (!it || !PK_ITEMS[it.k]) return e;
   const sl = slots && slots[s]; if (sl && PK_PLATZ[sl]) { e[sl] = (e[sl] || 0) + PK_PLATZ[sl][2]; e.von.push(`${PK_PLATZ[sl][0]} Turmplatz`); }
   const hatD = (PK_ITEMS[it.k].d || 0) + ((it.p && it.p.d) || 0) > 0, anzahl = f => turm.filter(q => q && PK_ITEMS[q.k] && pkFilter(f, {k: q.k, D: PK_ITEMS[q.k], el: pkElemente(q), pp: q.p || {}})).length;
@@ -7501,6 +7513,9 @@ function pkEffekt(turm, s, slots) {
     const st = q.st || 1; let v = fx.v[st - 1]; if (!v) return; if (fx.pro) v *= anzahl(fx.pro);
     const trifft = fx.z === "selbst" ? i === s : fx.z === "nb" ? pkNachbarn(i).includes(s) : fx.z === "oben" ? s === i - 2 : fx.z === "unten" ? s === i + 2 : fx.z === "links" ? i % 2 === 1 && s === i - 1 : fx.z === "rechts" ? i % 2 === 0 && s === i + 1 : fx.z === "alle" ? true : !["turm", "monster"].includes(fx.z) ? pkFilter(fx.z, {k: it.k, D: PK_ITEMS[it.k], el: pkElemente(it), pp: it.p || {}, s}, {s: i}) : false;
     if (!trifft || (fx.e === "d" && !hatD) || (fx.zf && !pkFilter(fx.zf, {k: it.k, D: PK_ITEMS[it.k], el: pkElemente(it), pp: it.p || {}}))) return; e[fx.e] += v; if (i !== s) e.von.push(`${PK_ITEMS[q.k].n}${pkNachbarn(s).includes(i) ? ` (${pkRichtung(s, i)})` : ""}`); }); });
+  if (relikte && relikte.length) { const o = {s, k: it.k, D: PK_ITEMS[it.k], st: it.st || 1, pp: it.p || {}, el: pkElemente(it), bon: {}};   // 10.7.4: Relikt-Boni auch in den Item-Infos
+    relikte.forEach(id => { const RL = PK_RELIKTE[id]; if (!RL || !RL.kb) return; const vor = JSON.stringify(o.bon); try { RL.kb(o); } catch (err) { return; } if (JSON.stringify(o.bon) !== vor) e.von.push(`${RL.n} (Relikt)`); });
+    Object.entries(o.bon).forEach(([k, v]) => { e[k] = (e[k] || 0) + v; }); }
   return e;
 }
 function pkWerte(it, ef) {   // Zeilen mit echten Zahlen (inkl. dauerhafter Boni und Kampfbeginn-Boni)
@@ -7569,13 +7584,13 @@ function pkTipInhalt(t) {
   let liveD = null, liveW = null;
   if (ort && S) {
     const uid = ort.slice(2), p = S.spieler.find(q => q.uid === uid);
-    if (p && ort.startsWith("t:") && p.turm[+s]) { it = {...p.turm[+s], st: stufe}; ef = pkEffekt(p.turm, +s, p.slots); }
+    if (p && ort.startsWith("t:") && p.turm[+s]) { it = {...p.turm[+s], st: stufe}; ef = pkEffekt(p.turm, +s, p.slots, p.relikte); }
     if (p && ort.startsWith("l:")) { const q = p.lager.find(q => q.id === s); if (q) it = {...q, st: stufe}; }
     if (S.phase === "kampf" && S.duelle && ort.startsWith("t:")) { const d = S.duelle.find(x => (x.uids || [x.uid]).includes(uid)), dp = d ? (d.uids || [d.uid]).indexOf(uid) : 0, jetzt = jetztS();
       if (d && jetzt >= d.start) { let n = 0, sum = 0; for (const e of d.sim.log) { if (e.t > pkSimT(d.seg, d.start, jetzt)) break; if (e.s === +s && (e.p || 0) === dp) { if (e.a === "hit") { sum += e.d; n++; } else if (e.a === "wert") { liveD = e.d; liveW = e.w || null; } } }
         live = `<div class="tt-live">Im Kampf: ${n} Treffer · ${sum.toLocaleString("de-DE")} Schaden</div>`; } }
   }
-  const W = pkKartenWerte(it, ef), pp = it.p || {}; if (liveD !== null && stufe === (+st0 || 1)) { W.d = liveD; if (liveW) W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveW[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } const cd = Math.max(.2, (D.cd - (pp.cd || 0)) / (1 + ((ef && ef.tempo) || 0)));
+  const W = pkKartenWerte(it, ef), pp = it.p || {}; if (liveD !== null && stufe === (+st0 || 1)) { W.d = liveD; if (liveW) W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveW[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } const cd = Math.max(.2, (D.cd - (pp.cd || 0) - ((ef && ef.cd) || 0)) / (1 + ((ef && ef.tempo) || 0)));
   const kr = ((D.krit || 0) + .05 * (stufe - 1) + (pp.krit || 0) + ((ef && ef.krit) || 0));
   const chips = [...W.neben.map(x => `<span style="--nc:${x.c}" title="${x.n}">${pkUi(x.k, x.i)} ${pkZahlKurz(x.v)}</span>`), W.m ? `<span style="--nc:#6fd3ff" title="Multicast: löst ${W.m + 1}× pro Auslösung aus">${pkUi("m", "🔁")} +${W.m}</span>` : "",
     kr > 0 && W.d > 0 ? `<span style="--nc:#ff9ad5" title="Krit">${pkUi("krit", "🎯")} ${Math.round(kr * 100)}%</span>` : "",
@@ -7590,11 +7605,12 @@ function pkTipInhalt(t) {
 let pkTipOff = 0;
 function pkVorschauKarte(t) {   // Karte des Items mit Vorschau-Stern neu zeichnen (zurück auf echt, wenn pkTipOff = 0)
   const karte = t && t.querySelector(".pk-item"); if (!karte) return;
-  if (!pkTipOff) { t._h = null; if (pkAnsicht) pkJetzt(); return; }
   const [k, st0, ort, s] = t.dataset.tip.split("|"); if (!PK_ITEMS[k]) return;
+  if (!pkTipOff) { for (let e = t; e; e = e.parentElement) e._h = null; }   // 10.7.4: auch fremde Türme (Cache über mehrere Ebenen) wieder echt zeichnen
   const r = pkStand || pkRaeume().find(x => x.id === pkAnsicht), S = r && r.spiel; let it = {k, st: +st0 || 1}, ef = null;
-  if (ort && S) { const p = S.spieler.find(q => q.uid === ort.slice(2)); if (p && ort.startsWith("t:") && p.turm[+s]) { it = p.turm[+s]; ef = pkEffekt(p.turm, +s, p.slots); } if (p && ort.startsWith("l:")) it = p.lager.find(q => q.id === s) || it; }
+  if (ort && S) { const p = S.spieler.find(q => q.uid === ort.slice(2)); if (p && ort.startsWith("t:") && p.turm[+s]) { it = p.turm[+s]; ef = pkEffekt(p.turm, +s, p.slots, p.relikte); } if (p && ort.startsWith("l:")) it = p.lager.find(q => q.id === s) || it; }
   pkVorschauZeit = performance.now(); const neu = document.createElement("div"); neu.innerHTML = pkItemKarte({...it, st: Math.min(PK_STUFEN, (it.st || 1) + pkTipOff)}, karte.classList.contains("imturm") ? "imturm" : "", null, ef); karte.replaceWith(neu.firstElementChild);
+  if (!pkTipOff && pkAnsicht) pkJetzt();
 }
 let pkVorschauZeit = 0;
 document.addEventListener("mousemove", e => {   // Vorschau zurücksetzen, sobald die Maus das Item wirklich verlässt (Trefferprüfung am Bildschirmpunkt)
@@ -7689,7 +7705,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 33, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 34, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7801,7 +7817,7 @@ function pkKarteZeigen(r, S, neu) {
     if (S.phase === "karte" && (S.start == null || jetzt - S.start < 4000)) { el.classList.add("rollt"); setTimeout(() => el.classList.remove("rollt"), 1300); } }
   const stimmen = Object.entries(S.stimmen || {}).map(([uid, v]) => ({n: v.n, farbe: PK_FARBEN[S.spieler.findIndex(q => q.uid === uid)] || "#888", name: pkName(uid), bild: ((D.konten || []).find(k => String(k.id) === uid) || {}).avatar || ""}));
   const meine = S.stimmen && S.stimmen[ich] ? S.stimmen[ich].n : null, darf = S.phase === "karte" && p && p.lebt && S.drehStart == null;
-  const bossM = (() => { try { return pkMonster(r, S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })(), ichK = D.konten.find(k => String(k.id) === ich);
+  const bossM = (() => { try { return pkMonster(r, (r.v || 0) >= 34 && ak.bossR ? ak.bossR : S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })(), ichK = D.konten.find(k => String(k.id) === ich);
   pkTeil($("pk-k-papier"), pkKarteSVG(K, ak, {waehlbar: S.phase === "karte" ? S.waehlbar : [], stimmen: S.phase === "karte" ? stimmen : [], meine: S.phase === "karte" ? meine : null,
     frisch: S.phase === "karte" && S.start != null && jetzt - S.start < 3500, raum: r.id, boss: bossM, farbe: PK_FARBEN[Math.max(0, S.spieler.findIndex(q => q.uid === ich))]}));
   const lebend = S.spieler.filter(q => q.lebt), fehlt = lebend.filter(q => !(S.stimmen || {})[q.uid]);
@@ -7976,10 +7992,11 @@ function pkRelikteZeigen(r, S, neu) {
   if (rGeaendert && rReihe._gezeigt) rReihe.classList.add("still"); rReihe._gezeigt = true;
   const steuer = $("pk-r-steuer");
   if (R.zu || !p || !p.lebt || lebend.length <= 1) pkTeil(steuer, R.zu ? `<b>${R.zu[ich] ? `Du bekommst: ${PK_RELIKTE[R.angebot[R.zu[ich].i]].i} ${esc(PK_RELIKTE[R.angebot[R.zu[ich].i]].n)}` : ""}</b>` : "");
-  else { const key = "st|" + S.runde + "|" + (mein ? mein.w + "|" + mein.ok : "-");
+  else { const konflikt = !!mein && Object.entries(R.wahl).some(([u, v]) => u !== ich && v.w === mein.w && lebend.some(q => q.uid === u)), key = "st|" + S.runde + "|" + (mein ? mein.w + "|" + mein.ok + "|" + konflikt : "-");   // 10.7.4: Gebot nur, wenn jemand dasselbe will
     if (steuer._k !== key) { steuer._k = key; steuer._h = null;
-      steuer.innerHTML = mein ? `<span>Dein Gebot (falls ein anderer dasselbe will):</span><div class="rad-einsatz pk-r-gebot"><input type="number" id="pk-r-g" min="0" max="${p.muenzen}" value="${mein.g}" ${mein.ok ? "disabled" : ""}><span>Gold</span></div>
-        <button class="knopf ${mein.ok ? "grau" : ""}" id="pk-r-ok">${mein.ok ? "Ändern" : "✔ Bestätigen"}</button><small>Du hast ${pkGross(p.muenzen)} Gold. Bezahlt wird nur, wenn jemand dasselbe Relikt will.</small>` : `<span>Klicke auf ein Relikt, das du haben willst.</span>`;
+      steuer.innerHTML = mein && !konflikt ? `<span>Niemand sonst will dieses Relikt – es gehört dir ohne Gebot.</span><input type="hidden" id="pk-r-g" value="0">
+        <button class="knopf ${mein.ok ? "grau" : ""}" id="pk-r-ok">${mein.ok ? "Ändern" : "✔ Bestätigen"}</button>` : mein ? `<span>⚔️ Ein Mitspieler will dasselbe Relikt – dein Gebot:</span><div class="rad-einsatz pk-r-gebot"><input type="number" id="pk-r-g" min="0" max="${p.muenzen}" value="${mein.g}" ${mein.ok ? "disabled" : ""}><span>Gold</span></div>
+        <button class="knopf ${mein.ok ? "grau" : ""}" id="pk-r-ok">${mein.ok ? "Ändern" : "✔ Bestätigen"}</button><small>Du hast ${pkGross(p.muenzen)} Gold. Das höchste Gebot gewinnt und bezahlt.</small>` : `<span>Klicke auf ein Relikt, das du haben willst.</span>`;
       if (mein) $("pk-r-ok").onclick = async () => { const g = Math.max(0, Math.min(p.muenzen, Math.floor(+$("pk-r-g").value || 0))); await pkEreignis(r.id, "kauf", {r: S.runde, a: "relikt", w: mein.w, g, ok: mein.ok ? 0 : 1}); pkJetzt(); zeichnePK(); }; } }
   $("pk-r-reihe").querySelectorAll("[data-rel]").forEach(b => b.onclick = async () => { if (R.zu || !p || !p.lebt || lebend.length <= 1 || (mein && mein.ok)) return;
     await pkEreignis(r.id, "kauf", {r: S.runde, a: "relikt", w: +b.dataset.rel, g: mein ? mein.g : 0, ok: 0}); pkJetzt(); zeichnePK(); });
@@ -8067,7 +8084,7 @@ function pkShopZeigen(r, S, neu) {
     if (!$("pk-naechstes")._klapp) { $("pk-naechstes")._klapp = true; $("pk-naechstes").addEventListener("click", e => { const t = e.target.closest(".pk-adv-sb .pk-sb-titel"); if (!t) return;
       const c = t.closest(".pk-adv-sb"), z = !c.classList.contains("zu"); c.classList.toggle("zu", z); try { localStorage.setItem("pk-karte-zu", z ? "1" : "0"); } catch (e2) {} }); }
     pkTeil($("pk-naechstes"), `<div class="pk-steckbrief pk-adv-sb ${zu ? "zu" : ""}"><div class="pk-sb-titel" title="Ein- und ausklappen">🗺️ AKT ${ak.akt || 1} · SCHRITT ${(ak.weg || []).length + 1}/${PK_KARTE_SPALTEN + 1}<span class="pk-adv-pfeil">▾</span></div>
-      <div class="pk-adv-sb-bild">${pkKarteSVG(K, ak, {klein: true, boss: (() => { try { return pkMonster(r, S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })()})}</div><small>Nach dem Laden wählt ihr auf der Karte den nächsten Schritt.</small>${pos ? "" : "<small>Am Ende wartet der große Boss mit Relikten.</small>"}</div>`); }
+      <div class="pk-adv-sb-bild">${pkKarteSVG(K, ak, {klein: true, boss: (() => { try { return pkMonster(r, (r.v || 0) >= 34 && ak.bossR ? ak.bossR : S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })()})}</div><small>Nach dem Laden wählt ihr auf der Karte den nächsten Schritt.</small>${pos ? "" : "<small>Am Ende wartet der große Boss mit Relikten.</small>"}</div>`); }
   else pkTeil($("pk-naechstes"), `<div class="pk-steckbrief ${m.boss ? "boss" : ""}" style="--mf:${PK_EL[m.el].farbe}"><div class="pk-sb-titel">${m.boss ? "👑 BOSS" : "GESUCHT"} · WELLE ${S.runde}</div>
     <div class="pk-sb-bild">${pkMonsterSVG(m)}</div><b>${esc(m.name)}</b><small>❤️ ${m.hp.toLocaleString("de-DE")}${m.schild ? ` · 🛡️ ${m.schild.toLocaleString("de-DE")}` : ""} · ⚔️ ${m.dmg} / ${pkZahlText(m.cd)} s</small>${m.schild ? '<small class="pk-sb-hinweis">Schild blockt Treffer – Gift, Brand, Blutung, Schock gehen durch</small>' : ""}
     <div class="pk-v-chips">${pkModChips(m)}</div>
@@ -8081,12 +8098,12 @@ function pkShopZeigen(r, S, neu) {
   if (!aktiv) return;
   // 7.6: Türme der Mitspieler daneben (2 Spieler: rechts, 3. Spieler: zusätzlich links) – zum Ansehen, Item draufziehen = schicken
   { const mit = S.spieler.filter(q => q.uid !== ich), html = q => { const qi = S.spieler.indexOf(q), mx = pkMaxHp(q.level, q);
-      return `<div class="pk-mit-kopf" style="--pf:${PK_FARBEN[qi]}">${pkAva(q.uid)}<b>${esc(pkName(q.uid))}</b><small>Lv ${q.level} · ❤️${q.herzen}${S.bereit && S.bereit[q.uid] ? " · ✅" : ""}</small></div>
-        <div class="pk-turm duell pk-mitbau ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
-        <div class="pk-mauer">${q.turm.map((it, s) => `<div class="pk-fenster ${it ? "" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "imturm", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots)) : ""}</div>`).join("")}</div>
-        <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div>`; };
+      return `<div class="pk-turmsaeule pk-mitsaeule"><div class="pk-turmkopf">${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[qi]}">${pkAva(q.uid)}${esc(pkName(q.uid))}</span><span class="pk-lvchip">Level ${q.level}</span><span class="pk-lvchip" title="Herzen${S.bereit && S.bereit[q.uid] ? " · bereit" : ""}">❤️${q.herzen}${S.bereit && S.bereit[q.uid] ? " ✅" : ""}</span>${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="1">▶</button>' : ""}</div>
+        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
+        <div class="pk-mauer pk-gleich">${q.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots, q.relikte)) : ""}</div>`).join("")}<div class="pk-tor"></div></div>
+        <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div></div>`; };
     if (pkMitWahl >= mit.length) pkMitWahl = 0; const q0 = mit[pkMitWahl];   // 9.6: ein Mitspieler-Turm, bei dreien mit Pfeilen umschalten
-    pkTeil($("pk-mit-rechts"), q0 ? (mit.length > 1 ? `<div class="pk-mitwahl"><button class="pk-sichtpfeil" data-mw="-1">◀</button><small>${pkMitWahl + 1} / ${mit.length}</small><button class="pk-sichtpfeil" data-mw="1">▶</button></div>` : "") + html(q0) : ""); pkTeil($("pk-mit-links"), "");
+    pkTeil($("pk-mit-rechts"), q0 ? html(q0) : "");   // 10.7.4: sieht aus wie der eigene Turm pkTeil($("pk-mit-links"), "");
     $("pk-mit-rechts").querySelectorAll("[data-mw]").forEach(b => b.onclick = () => { pkMitWahl = (pkMitWahl + +b.dataset.mw + mit.length) % mit.length; pkJetzt(); });
     const ob = $("pk-shop-oben"); ob.classList.toggle("mit1", mit.length >= 1); ob.classList.toggle("mit2", false); }
   // Turm
@@ -8102,10 +8119,10 @@ function pkShopZeigen(r, S, neu) {
     $("pk-meinturm").querySelectorAll(".pk-slot").forEach(sl => sl.onclick = () => pkKlick(sl.dataset.wo));
   }
   V.turm.forEach((it, i) => { const el = $("pk-meinturm").children[i];
-    if (pkTeil(el, it ? pkItemKarte(it, "", pkPfeile(V.turm, i), pkEffekt(V.turm, i, V.slots)) : "") && it && it.neu && !fremd) pkKlasse(el, "verschmolzen", 900);
+    if (pkTeil(el, it ? pkItemKarte(it, "", pkPfeile(V.turm, i), pkEffekt(V.turm, i, V.slots, V.relikte)) : "") && it && it.neu && !fremd) pkKlasse(el, "verschmolzen", 900);
     if (it) { el.dataset.tip = `${it.k}|${it.st || 1}|t:${V.uid}|${i}`; if (fremd) delete el.dataset.drag; else el.dataset.drag = "t" + i; } else { delete el.dataset.tip; delete el.dataset.drag; }
     if (fremd) delete el.dataset.drop; else el.dataset.drop = "t" + i;
-    el.classList.toggle("voll", !!it); el.classList.toggle("gewaehlt", pkGewaehlt === "t" + i); el.classList.toggle("pk-trankziel", !fremd && !!it && !!pkTrankZielId && it.id === pkTrankZielId); el.classList.toggle("bekommt", pkEffekt(V.turm, i, V.slots).von.length > 0);
+    el.classList.toggle("voll", !!it); el.classList.toggle("gewaehlt", pkGewaehlt === "t" + i); el.classList.toggle("pk-trankziel", !fremd && !!it && !!pkTrankZielId && it.id === pkTrankZielId); el.classList.toggle("bekommt", pkEffekt(V.turm, i, V.slots, V.relikte).von.length > 0);
     const sl = V.slots[i]; el.dataset.platz = sl ? PK_PLATZ[sl][0] : ""; el.title = sl ? "Verstärkter Platz: " + PK_PLATZ[sl][1] : ""; });
   // Inventar: freie Positionen, überlappend, unendlich groß
   const inh = $("pk-lager-inhalt"), da = new Set();
@@ -8384,7 +8401,7 @@ document.addEventListener("pointerup", e => {
   const geben = async d => { if (!pkMich()) { meld("Nur im Shop möglich"); return; } await pkAktion({a: "admin", ...d}); zeichnePK(); };
   const liste = () => {
     const q = $("pk-ap-suche").value.trim().toLowerCase();
-    const alle = [...Object.keys(PK_ITEMS).map(k => ({k, n: PK_ITEMS[k].n, r: PK_ITEMS[k].r, t: false})), ...Object.keys(PK_TRAENKE).map(k => ({k, n: PK_TRAENKE[k].n, r: PK_TRAENKE[k].r, t: true}))]
+    const alle = [...Object.keys(PK_ITEMS).filter(k => k !== "enchanted_deck").map(k => ({k, n: PK_ITEMS[k].n, r: PK_ITEMS[k].r, t: false})), ...Object.keys(PK_TRAENKE).map(k => ({k, n: PK_TRAENKE[k].n, r: PK_TRAENKE[k].r, t: true}))]
       .filter(x => x.n && (!q || x.n.toLowerCase().includes(q) || x.k.toLowerCase().includes(q))).sort((a, b) => a.n.localeCompare(b.n)).slice(0, 60);
     $("pk-ap-liste").innerHTML = alle.map(x => `<button class="pk-ap-item" data-apk="${x.k}" title="${esc(x.n)}" style="--rc:${(PK_RAR[x.r] || {}).farbe || "#888"}"><span class="ic">${pkIconSVG(x.k)}</span><b>${esc(x.n)}</b>${x.t ? "<small>Trank</small>" : ""}</button>`).join("") || '<div class="hinweis">Nichts gefunden.</div>';
     $("pk-ap-liste").querySelectorAll("[data-apk]").forEach(b => b.onclick = async () => { const n = Math.max(1, Math.min(100, +$("pk-ap-n").value || 1)); await geben({k: b.dataset.apk, st, n}); meld(`✓ ${n}× ${b.title}${st > 1 && !pkIstTrank(b.dataset.apk) ? " " + "★".repeat(st - 1) : ""}`); });
@@ -8435,7 +8452,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     $("pk-tuerme").classList.toggle("mehrere", $("pk-tuerme").children.length > 1); $("pk-tuerme").querySelectorAll(".pk-fenster").forEach(f => f._h = null);
     $("pk-tuerme").querySelectorAll(".pk-nichtdran").forEach(el => { const ohne = el.classList.contains("pk-ohne"), [j, k] = ohne ? [0, 0] : el.id.slice(9).split("_").map(Number), d = S.duelle[j];
       const P = ohne ? S.spieler[+el.dataset.si] : S.spieler[(d.is || [d.i])[k]], max = ohne ? pkMaxHp(P.level, P) : (d.sim.max[k] || 1);
-      el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s]; f.classList.toggle("frei", !it); if (it) { f.innerHTML = pkItemKarte(it, "imturm", pkPfeile(P.turm, s), pkEffekt(P.turm, s, P.slots)); f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; } });
+      el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s]; f.classList.toggle("frei", !it); if (it) { f.innerHTML = pkItemKarte(it, "imturm", pkPfeile(P.turm, s), pkEffekt(P.turm, s, P.slots, P.relikte)); f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; } });
       el.querySelector(".pk-thp .wert").style.width = "100%"; el.querySelector(".pk-thp .spur").style.width = "100%"; el.querySelector(".pk-thp span").textContent = `${max} / ${max}`; }); }
   $("pk-tuerme").querySelectorAll(".pk-nichtdran:not(.pk-ohne)").forEach(el => { const d = S.duelle[+el.dataset.duell], fertig = jetzt >= d.ende;
     el.classList.toggle("wartet", !fertig); el.classList.toggle("sieg", fertig && d.sim.sieg); el.classList.toggle("gefallen", fertig && !d.sim.sieg);
@@ -8447,8 +8464,8 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   if (box._m !== key) { box._m = key; box.classList.remove("tot", "erscheint", "stirbt"); void box.offsetWidth; if (!(V.staffel && i > 0)) box.classList.add("erscheint");
     $("pk-m-icon").innerHTML = pkMonsterSVG(m); box.classList.toggle("boss", m.boss); $("pk-buehne").style.setProperty("--mf", E.farbe); }
   const t = pkSimT(V.seg, V.kampfStart, jetzt), sim = V.sim, tS = t - 420 * pkRateBei(V.seg, jetzt);   // 9.2: Leisten folgen den Geschossen (Flugzeit)
-  let c = sim._lauf; if (!c || c.t > tS) c = sim._lauf = {t: -1, i: 0, mh: V.mStart !== undefined ? V.mStart : m.hp, msch: V.msStart !== undefined ? V.msStart : (m.schild || 0), gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, hp: [...sim.max], sch: sim.max.map(() => 0), fall: sim.max.map(() => false), gold: sim.max.map(() => 0), lad: {}, wd: {}};   // nur neue Einträge lesen
-  let {mh, msch, gift, brand, frost, blut, schock} = c, hp = [...c.hp], sch = [...c.sch], fall = [...c.fall], gold = [...c.gold], li = c.i;
+  let c = sim._lauf; if (!c || c.t > tS) c = sim._lauf = {t: -1, i: 0, mh: V.mStart !== undefined ? V.mStart : m.hp, msch: V.msStart !== undefined ? V.msStart : (m.schild || 0), gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, hp: [...(sim.max0 || sim.max)], mx: [...(sim.max0 || sim.max)], sch: sim.max.map(() => 0), fall: sim.max.map(() => false), gold: sim.max.map(() => 0), lad: {}, wd: {}};   // nur neue Einträge lesen
+  let {mh, msch, gift, brand, frost, blut, schock} = c, hp = [...c.hp], mx = [...(c.mx || sim.max)], sch = [...c.sch], fall = [...c.fall], gold = [...c.gold], li = c.i;
   for (; li < sim.log.length; li++) { const e = sim.log[li]; if (e.t > tS) break; const pi = e.p || 0;
     if (e.a === "lad") { c.lad[pi + "|" + e.s] = [e.r, e.m]; continue; }
     if (e.a === "wert") { c.wd[pi + "|" + e.s] = e.w ? {d: e.d, w: e.w} : e.d; continue; }
@@ -8457,12 +8474,13 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     if (e.mh !== undefined) mh = e.mh; if (e.ms !== undefined) msch = e.ms;
     if (e.a === "stand") { gift = e.gift; brand = e.brand; frost = e.frost; blut = e.blut || 0; schock = e.schock || 0; }
     if (e.a === "status") { if (e.art === "gift" || e.art === "seuche") gift = e.ges; if (e.art === "brand") brand = e.ges; if (e.art === "frost") frost = e.ges; if (e.art === "blut") blut = e.ges; if (e.art === "schock") schock = e.ges; }
+    if (e.mx !== undefined) mx[pi] = e.mx; if (e.mxA) e.mxA.forEach((v, k) => { mx[k] = v; });   // 10.7.4: max. Leben wächst live (z.B. Rote Rose)
     if (e.a === "sammel" && e.thA) { e.thA.forEach((v, k) => { hp[k] = v; }); (e.schA || []).forEach((v, k) => { sch[k] = v; }); }
     else { if (e.th !== undefined) hp[pi] = e.th; if (e.sch !== undefined) sch[pi] = e.sch; }
     if (e.a === "flaeche") e.tr.forEach(q => { hp[q.p] = q.th; sch[q.p] = q.sch; if (q.fall) fall[q.p] = true; }); if (e.fall) fall[pi] = true; }
-  if (tS >= sim.dauer && sim.mhp !== undefined) { mh = sim.mhp; msch = sim.msch || 0; }   // 9.1: am Kampfende immer den echten Stand zeigen
+  if (tS >= sim.dauer && sim.mhp !== undefined) { mh = sim.mhp; msch = sim.msch || 0; mx = [...sim.max]; }   // 9.1: am Kampfende immer den echten Stand zeigen
   if (!c.wdZ || jetzt - c.wdZ > 500 || jetzt < c.wdZ) { c.wdAnz = {...c.wd}; c.ladAnz = {...c.lad}; c.wdZ = jetzt; }   // 10.1: Item-Karten höchstens 2× pro Sekunde neu zeichnen
-  Object.assign(c, {t: tS, i: li, mh, msch, gift, brand, frost, blut, schock, hp, sch, fall, gold});
+  Object.assign(c, {t: tS, i: li, mh, msch, gift, brand, frost, blut, schock, hp, mx, sch, fall, gold});
   const a = Math.max(0, mh) / m.hp;
   pkTeil($("pk-mname"), `${m.boss ? "👑 " : ""}${esc(m.name)}${m.team > 1 ? ` <small class="pk-mteam">gegen ${m.team} Türme</small>` : ""}`);
   $("pk-mhp").style.width = (a * 100) + "%"; $("pk-mhp-spur").style.width = (a * 100) + "%";
@@ -8473,9 +8491,9 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   pkTeil($("pk-mmods"), pkModChips(m));   // 8.7: Stärken/Schwächen über dem Kopf des Monsters
   V.spieler.forEach((P, k) => { const el = $("pk-turm-" + k); if (!el) return;
     el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s], pf = pkPfeile(P.turm, s);
-      if (pkTeil(f, it ? `<span class="pk-cd"></span>${pkItemKarte(it, "imturm", pf, pkEffekt(P.turm, s, P.slots), c.ladAnz[k + "|" + s], c.wdAnz[k + "|" + s])}` : "")) {
+      if (pkTeil(f, it ? `<span class="pk-cd"></span>${pkItemKarte(it, "imturm", pf, pkEffekt(P.turm, s, P.slots, P.relikte), c.ladAnz[k + "|" + s], c.wdAnz[k + "|" + s])}` : "")) {
         f.classList.toggle("frei", !it); if (it) f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; else delete f.dataset.tip; } });
-    const max = sim.max[k] || 1, w = Math.max(0, hp[k]) / max;
+    const max = mx[k] || sim.max[k] || 1, w = Math.max(0, hp[k]) / max;
     el.querySelector(".pk-thp .wert").style.width = (w * 100) + "%"; el.querySelector(".pk-thp .spur").style.width = (w * 100) + "%";
     el.querySelector(".pk-thp .schild").style.width = Math.min(100, sch[k] / max * 100) + "%";
     el.querySelector(".pk-thp span").textContent = `${Math.max(0, hp[k])} / ${max}${sch[k] ? `  🛡️${sch[k]}` : ""}`;
@@ -8643,7 +8661,7 @@ function pkAusloesen(S, e) {   // Abklingring im Fenster neu starten
   if (e.s < 0) return; const f = pkFenster(e.p, e.s); if (!f) return; pkKlasse(f, "feuert", 300);
   { const it0 = S.spieler[e.p] && S.spieler[e.p].turm[e.s], g = it0 && PK_ITEMS[it0.k] && PK_ANIM_GRUPPE[PK_ITEMS[it0.k].typ]; if (g) pkKlasse(f, "pk-a-" + g, 520); }   // 9.2: jede Itemart bewegt sich anders
   const it = S.spieler[e.p].turm[e.s], cd = f.querySelector(".pk-cd"); if (!it || !cd) return;
-  const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots).tempo) * pkRateBei(S.seg, jetztS()), dauer = Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
+  const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots, P.relikte).tempo) * pkRateBei(S.seg, jetztS()), dauer = Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
   try { if (cd._a) cd._a.cancel(); cd._a = cd.animate([{transform: "scaleY(0)"}, {transform: "scaleY(1)"}], {duration: dauer * 1000, easing: "linear", fill: "forwards"}); } catch (e) {}   // läuft auf der Grafikkarte
 }
 // ---- 8.9: eigene 2D-Monster (SVG, animiert: Atmen, Blinzeln, Flügel, Schwanz, Waffenhieb beim Angriff)
@@ -9069,8 +9087,8 @@ function pkFpsZeigen() { let el = $("pk-fps"); if (!pkLeistung.an) { if (el) el.
   if (!el) { el = document.createElement("div"); el.id = "pk-fps"; document.body.appendChild(el); }
   const L = pkLeistung, hz = Math.round(1000 / L.minDt); el.style.display = "";
   el.innerHTML = `<b style="color:${L.fps >= hz * .9 ? "#7dffb5" : L.fps >= hz * .6 ? "#ffd36b" : "#ff7a7a"}">${L.fps}</b> FPS <small>/ ${hz} Hz · Effekte ${Math.round(L.q * 100)} %</small>`; }
-$("pk-fps-knopf").onclick = () => { pkLeistung.an = !pkLeistung.an; try { localStorage.setItem("pk-fps", pkLeistung.an ? "1" : "0"); } catch (e) {} $("pk-fps-knopf").classList.toggle("an", pkLeistung.an); pkFpsZeigen(); };
-$("pk-fps-knopf").classList.toggle("an", pkLeistung.an);
+$("e-fps").onchange = () => { pkLeistung.an = $("e-fps").checked; try { localStorage.setItem("pk-fps", pkLeistung.an ? "1" : "0"); } catch (e) {} pkFpsZeigen(); };   // 10.7.4: Schalter in den Einstellungen
+$("e-fps").checked = pkLeistung.an;
 function pkSchleife(ts) {
   pkPosCache = new Map(); pkLeistungMessen(ts);
   if (!$("seite-spiele").classList.contains("aktiv") || aktivesSpiel !== "turm" || !pkAnsicht) { pkLaeuft = false; return; }

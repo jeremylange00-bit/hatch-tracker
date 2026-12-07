@@ -1,4 +1,25 @@
-## 🆕 Was ist neu in 10.7.3
+## 🆕 Was ist neu in 10.7.4
+
+**🏰 Pet Battles – Shop**
+- Der Turm deines Mitspielers sieht jetzt genauso aus wie deiner: gleiche Größe, gleiche Höhe, oben Name, Level und Herzen.
+- Zwischen den beiden Türmen und ihren Lebensbalken ist jetzt Platz. Das Layout ist auf allen Bildschirmgrößen gleich.
+
+**📜 Relikte**
+- Relikt-Boni stehen jetzt direkt in den Item-Infos. Mit *Kriegsbemalung* zeigt z. B. ein Schild-Item +6 Schild mehr an, unten steht „Bonus von Kriegsbemalung (Relikt)“.
+- Wählt ihr nach dem Boss **verschiedene** Relikte, gibt es kein Gebot mehr – nur bestätigen. Das Gebot erscheint nur, wenn jemand dasselbe will.
+
+**⚔️ Kampf & Balance**
+- **Endboss:** Verliert ihr gegen ihn, bleibt er beim nächsten Versuch gleich stark. Vorher wuchsen Leben, Schaden und Dornen mit jeder Runde weiter.
+- **Rote Rose:** Das zusätzliche max. Leben aus Lebensraub steigt jetzt sofort im Kampf (der Lebensbalken wächst mit), und die Heilung kann es direkt auffüllen.
+- **Zauberdeck** gibt es nicht mehr – weder im Shop noch als Beute.
+- Mausrad im Turm des Mitspielers: Nach der Sterne-Vorschau springt das Item jetzt wieder auf seine echten Sterne zurück.
+
+**⚙️ Einstellungen**
+- Schnee und FPS-Anzeige schaltest du jetzt unter **Einstellungen → Anzeige** an und aus.
+
+Kampf-Änderungen und das Zauberdeck gelten für neu eröffnete Räume.
+
+## Was war neu in 10.7.3
 
 - 🐛 **Adventure Mode – Endboss-Panzer behoben:** Endbosse hatten durch einen Fehler über **500 Panzer**. Jeder einzelne Treffer verlor dadurch über 500 Schaden, und fast alles prallte mit 1 Schaden ab. Jetzt richtet sich der Panzer wieder nach der echten Runde: anfangs etwa 8–12, später mehr. Auch die Zahl der Boss-Fähigkeiten passt sich wieder der Runde an.
 - 🪝 **Enterhaken:** Gibt jetzt **1 🪙 pro Krit** (★★: 1,5 · ★★★: 2) statt 0,5.
