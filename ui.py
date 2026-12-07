@@ -2070,6 +2070,9 @@ HTML = r"""<!DOCTYPE html>
   .pk-lv-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
   .pk-lv-naechst { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 900; color: #e3c2ff; font-size: 14px; }
   .pk-lv-naechst b { display: flex; align-items: center; gap: 2px; } .pk-lv-naechst .pk-g { font-size: 22px; }
+  .pk-xp { position: relative; height: 16px; border-radius: 8px; background: #1c0f33; border: 2px solid #000; overflow: hidden; }
+  .pk-xp i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(180deg, #9ef0ff, #2f9be0); box-shadow: inset 0 -3px 0 rgba(0,0,0,.25); transition: width .35s cubic-bezier(.3,1.4,.5,1); }
+  .pk-xp span { position: relative; display: block; text-align: center; font: 900 11px/12px system-ui, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000, -1px 1px 0 #000, 1px -1px 0 #000, -1px -1px 0 #000; }
   .pk-lv-titel { font-size: 11px; font-weight: 900; color: #d9c9a4; text-transform: uppercase; letter-spacing: .08em; }
   .pk-lv-balken { display: flex; height: 14px; border-radius: 999px; overflow: hidden; border: 2px solid #1c1208; background: #1c1208; gap: 2px; }
   .pk-lv-balken i { background: linear-gradient(180deg, color-mix(in srgb, var(--rc) 70%, #fff), var(--rc)); min-width: 4px; transition: flex .5s; }
@@ -5755,7 +5758,7 @@ const PK_TRAENKE = {
   t_lschild: {n: "Kleiner Schildschluck", i: "🥛", r: "g", ziel: 1, e: {schild: .4}, t: "+0,4 Schild"},
   t_lgold: {n: "Kleiner Goldschluck", i: "🪙", r: "g", e: {gold: 1}, t: "+1 🪙"},
   t_lleben: {n: "Kleiner Lebensschluck", i: "❤️", r: "g", e: {hp: 3}, t: "+3 max. Leben"},
-  t_lxp: {n: "Kleiner Wissensschluck", i: "📗", r: "g", e: {gold: 1}, t: "+1 🪙 (Erfahrung)"},
+  t_lxp: {n: "Kleiner Wissensschluck", i: "📗", r: "g", e: {gold: 1, xp: 1}, t: "+1 Erfahrung (XP) für das nächste Level"},
   t_lwolke: {n: "Wolkentropfen", i: "☁️", r: "g", e: {frei: 1}, t: "+1 kostenloser Reroll"},
   t_kraft: {n: "Kraftphiole", i: "⚗️", r: "g", ziel: 1, e: {d: 1.35}, t: "+1,35 Schaden"},
   t_krit: {n: "Zielphiole", i: "🔭", r: "g", ziel: 1, e: {krit: .1}, t: "+10 % Krit"},
@@ -5768,7 +5771,7 @@ const PK_TRAENKE = {
   t_zeitk: {n: "Zeitphiole", i: "⏱️", r: "g", ziel: 1, e: {cd: .2}, t: "−0,2 s Abklingzeit"},
   t_gold: {n: "Goldphiole", i: "💰", r: "g", e: {gold: 2}, t: "+2 🪙"},
   t_leben: {n: "Lebensphiole", i: "💗", r: "s", e: {hp: 15}, t: "+15 max. Leben"},
-  t_xp: {n: "Wissensphiole", i: "📘", r: "s", e: {gold: 3}, t: "+3 🪙 (Erfahrung)"},
+  t_xp: {n: "Wissensphiole", i: "📘", r: "s", e: {gold: 3, xp: 3}, t: "+3 Erfahrung (XP) für das nächste Level"},
   t_wolke: {n: "Wolke im Fläschchen", i: "🌥️", r: "s", e: {frei: 3}, t: "+3 kostenlose Rerolls"},
   t_wut: {n: "Zorntrank", i: "🍷", r: "s", ziel: 1, e: {d: 3.6}, t: "+3,6 Schaden"},
   t_feuer: {n: "Feuerflasche", i: "🍾", r: "s", ziel: 1, e: {brand: .8}, t: "+0,8 Brand"},
@@ -5823,6 +5826,10 @@ const PK_PLATZ = {d: ["⚔️", "+3 Schaden", 3], krit: ["🎯", "+15 % Krit", .
 const PK_STERN = [1, 1.6, 2.4, 3.6];   // Grundwerte je Stufe (Fähigkeiten wachsen zusätzlich über ihre eigenen Stufenwerte)
 const PK_STUFEN = 4, PK_MAXLEVEL = 20;
 const pkLevelKosten = (lv, p) => Math.max(2, 4 + 2 * lv - ((p && p.levelRabatt) || 0));
+const PK_XP_KLICK = 4;   // 10.7.2: Level-Button kauft Erfahrung in Häppchen
+const pkXpNeu = p => ((p && p._x && p._x.v) || 0) >= 32;
+const pkXpKlick = p => Math.min(PK_XP_KLICK, Math.max(1, pkLevelKosten(p.level, p) - (p.xp || 0)));
+function pkXpGeben(p, n) { p.xp = (p.xp || 0) + n; while (p.level < PK_MAXLEVEL && p.xp >= pkLevelKosten(p.level, p)) { p.xp -= pkLevelKosten(p.level, p); p.level++; pkLevelUp(p); } if (p.level >= PK_MAXLEVEL) p.xp = 0; }
 function pkLevelChance(lv) {   // je höher das Level, desto seltener die Items
   const l = Math.min(.22, Math.max(0, (lv - 3) * .014)), e = Math.min(.38, Math.max(0, (lv - 1.5) * .032)), s = Math.min(.45, .16 + (lv - 1) * .028);
   const g = Math.max(.05, 1 - l - e - s), sum = g + s + e + l;
@@ -6038,7 +6045,7 @@ function pkShopFx(p, it, wann, z) {   // Fähigkeiten eines Items mit diesem Aus
 const pkAlleItems = p => [...p.turm, ...(p.lagerFx === false ? [] : p.lager)].filter(it => it && PK_ITEMS[it.k]);
 function pkTrankWirken(p, T, it) {   // T = Trank-Def, it = Ziel-Item (falls nötig)
   const e = T.e, z = pkZ(p);
-  if (e.gold) p.muenzen += e.gold;
+  if (e.xp && pkXpNeu(p)) pkXpGeben(p, e.xp); else if (e.gold) p.muenzen += e.gold;
   if (e.hp) p.bonusHp += e.hp;
   if (e.frei) p.freiRerolls += e.frei;
   if (e.einkommen) p.einkommen += e.einkommen;
@@ -6107,6 +6114,7 @@ function pkShopAktion(p, d) {
   else if (d.a === "sortieren") pkSortieren(p);
   else if (d.a === "reroll") { if (p.freiRerolls > 0) p.freiRerolls--; else { const k = pkRerollKosten(p); if (p.muenzen < k) return; p.muenzen -= k; p.rerollsBez = (p.rerollsBez || 0) + 1; } p.rerolls++; p.gefroren = false; p.angebot = pkAngebote(p._x, p, p._r); }
   else if (d.a === "frieren") p.gefroren = !p.gefroren;
+  else if (d.a === "level" && pkXpNeu(p)) { const k = pkXpKlick(p); if (p.level < PK_MAXLEVEL && p.muenzen >= k) { p.muenzen -= k; pkXpGeben(p, k); } }
   else if (d.a === "level") { const k = pkLevelKosten(p.level, p); if (p.level < PK_MAXLEVEL && p.muenzen >= k) { p.muenzen -= k; p.level++; pkLevelUp(p); } }
 }
 // ---- Kampf-Simulation (100-ms-Schritte, gleicher Zufall bei allen)
@@ -7680,7 +7688,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 31, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 32, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -8142,11 +8150,11 @@ function pkShopZeigen(r, S, neu) {
   $("pk-begegnung").style.display = B && !gew ? "" : "none";   // 8.7: nach der Wahl verschwindet der Besuch
   $("pk-begegnung").querySelectorAll("[data-beg]").forEach(b => b.onclick = () => { const o = B.o[+b.dataset.beg]; if (o.ziel) pkZielSetzen({art: "beg", w: +b.dataset.beg}); else { pkKlasse(b, "gekauft", 500); pkAktion({a: "beg", w: +b.dataset.beg}); } });
   // Knöpfe + Geld/Level
-  const lk = pkLevelKosten(p.level, p), max = p.level >= PK_MAXLEVEL;
+  const lv0 = pkLevelKosten(p.level, p), max = p.level >= PK_MAXLEVEL, xpm = pkXpNeu(p), lk = xpm ? pkXpKlick(p) : lv0, xp = p.xp || 0;
   const rk = pkRerollKosten(p); $("pk-reroll").disabled = (p.muenzen < rk && !p.freiRerolls) || !!bereit; pkTeil($("pk-reroll-preis"), p.freiRerolls ? `gratis ×${p.freiRerolls}` : `<img class="pk-sack klein" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g">${pkGross(rk)}</span>`); $("pk-frieren").classList.toggle("an", !!p.gefroren); $("pk-frieren").disabled = !!bereit; pkTeil($("pk-frieren-text"), p.gefroren ? "Eingefroren" : "Einfrieren");
   $("pk-level").disabled = max || p.muenzen < lk || !!bereit;
   pkTeil($("pk-level-preis"), max ? "MAX" : `<img class="pk-sack klein" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g">${pkGross(lk)}</span>`);
-  $("pk-level").title = max ? "Höchstes Level" : `Level ${p.level + 1}: seltenere Items und +30 ❤️ Turm-HP`;
+  $("pk-level").title = max ? "Höchstes Level" : xpm ? `+${lk} Erfahrung für ${lk} 🪙 · Level ${p.level + 1} bei ${lv0} XP` : `Level ${p.level + 1}: seltenere Items und +30 ❤️ Turm-HP`;
   const ch = pkLevelChance(p.level), zeile = c => Object.entries(c).filter(([, v]) => v > .001).map(([k, v]) => `<span style="color:${PK_RAR[k].farbe}">${Math.round(v * 100)}%</span>`).join(" ");
   const chL = Object.entries(ch).filter(([, v]) => v > .001), sackK = `<img class="pk-sack klein" src="${PK_MUENZE}" alt="" draggable="false">`;
   pkTeil($("pk-geldinhalt"), `<div class="pk-gb2-reihe"><img class="pk-gb2-sack" src="${PK_MUENZE}" alt="" draggable="false"><b class="pk-g" data-z="${pkGross(p.muenzen)}">${pkGross(p.muenzen)}</b></div><div class="pk-gb2-spalte">
@@ -8154,6 +8162,7 @@ function pkShopZeigen(r, S, neu) {
       <div class="pk-w-famname pk-gb2-fams">${p.elemente.map(e => `<span style="--fc:${PK_EL[e].farbe}">${PK_EL[e].icon} ${PK_EL[e].name}</span>`).join("")}</div></div>`);
   pkTeil($("pk-levelinhalt"), `<div class="pk-lv-orden ${max ? "max" : ""}"><small>LEVEL</small><b>${p.level}</b></div>
       <div class="pk-lv-info"><div class="pk-lv-naechst">${max ? "<span>Höchstes Level erreicht</span>" : `<span>Nächstes Level: seltenere Items · +30 ❤️ Turm-HP</span>`}</div>
+        ${xpm && !max ? `<div class="pk-xp" title="Erfahrung: ${xp} / ${lv0} – Level-Button kauft ${PK_XP_KLICK} XP pro Klick"><i style="width:${Math.min(100, xp / lv0 * 100)}%"></i><span>XP ${xp} / ${lv0}</span></div>` : ""}
         <div class="pk-lv-titel">Chancen im Shop</div>
         <div class="pk-lv-balken">${chL.map(([k, v]) => `<i style="flex:${v};--rc:${PK_RAR[k].farbe}" title="${PK_RAR[k].name}: ${Math.round(v * 100)} %"></i>`).join("")}</div>
         <div class="pk-lv-leg">${chL.map(([k, v]) => `<span style="--rc:${PK_RAR[k].farbe}"><i></i>${PK_RAR[k].name} <b>${Math.round(v * 100)} %</b></span>`).join("")}</div></div>`);

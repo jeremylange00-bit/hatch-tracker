@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.7.1
+## 🆕 Was ist neu in 10.7.2
+
+**⭐ Pet Battles: Erfahrung (XP) statt Level kaufen**
+- Der Level-Button kauft jetzt **Erfahrung**: pro Klick 4 XP für 4 🪙. Hast du genug XP gesammelt, steigst du ein Level auf.
+- Beispiel: Kostet das nächste Level 14 🪙, klickst du viermal (4 + 4 + 4 + 2). Der letzte Klick kostet nur so viel, wie noch fehlt.
+- Unter dem Level-Abzeichen zeigt ein **XP-Balken**, wie weit du bist.
+- **Kleiner Wissensschluck** (+1 XP) und **Wissensphiole** (+3 XP) geben jetzt wirklich Erfahrung statt Münzen.
+- Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.7.1
 
 - 🧪 **Pet Battles:** Nach einem Kampf bekommt man jetzt bis zu **12 Tränke** statt 6. Gilt für neu eröffnete Räume.
 
