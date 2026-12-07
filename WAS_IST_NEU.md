@@ -1,4 +1,26 @@
-## 🆕 Was ist neu in 10.4.1
+## 🆕 Was ist neu in 10.4.2
+
+**💰 Preise**
+- Die Zahlen funkeln jetzt: Ein Lichtschimmer läuft darüber, und ab und zu blitzt ein kleiner Stern auf. Der Geldsack steht still.
+- Fährst du mit der Maus über ein Angebot, hüpft sein Preis.
+
+**🧊 Einfrieren wie ein echter Eisblock**
+- Eingefrorene Angebote stecken jetzt in einem Eisblock mit Rissen, Frost oben und kleinen Eiszapfen unten. Das Eis friert von unten nach oben ein, und ein Glanz zieht ab und zu darüber. Die Items darin sind leicht verschwommen und schief.
+- Der Knopf zeigt eine Schneeflocke, die sich dreht, solange eingefroren ist. Unter dem Knopf steht dann „Eingefroren“.
+
+**🔘 Neue Knöpfe**
+- Neu würfeln, Einfrieren und Level-up sind jetzt glänzende 3D-Knöpfe mit eigenen Symbolen. Sie lassen sich richtig eindrücken.
+- Neu würfeln: Die Pfeile wackeln beim Drüberfahren und drehen sich beim Klicken einmal ganz herum.
+- Level-up: Die Pfeile schieben sich nach oben.
+- Die Knöpfe sitzen jetzt unten neben Geld und Level und verdecken keine Preise mehr im Laden.
+
+**🏦 Geld- und Level-Leiste neu**
+- Links siehst du dein Geld und dein Einkommen pro Runde. Daneben ist eine Hand, in die immer wieder ein Geldsack fällt.
+- Deine Familien stehen dort ausgeschrieben, so wie über den Items.
+- Rechts ist dein Level als lila Wappen. Ein farbiger Balken zeigt die Chancen im Shop (Gewöhnlich, Selten …).
+- Die kleinen runden Familien-Symbole auf den Items sind weg.
+
+## Was war neu in 10.4.1
 
 **💰 Preise mit Geldsack**
 - Das „G“ ist wieder weg. Neben jedem Preis steht jetzt der Geldsack, z. B. 💰 3.
