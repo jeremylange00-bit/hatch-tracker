@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.6.2
+## 🆕 Was ist neu in 10.6.3
+
+**⚖️ Pet-Kampf: Tränke aus dem Kampf (neue Räume)**
+- Aus einem Kampf bekommt man jetzt höchstens 6 Tränke, egal wie viele die Items erzeugen. Vorher konnten es Tausende sein, und das Inventar war nach jedem Kampf wieder voll.
+- Kronenschmiede-Bräu kommt aus zufälligen Tränken (Kampf-Beute, Bücher) nur noch mit 0,1 % statt 1 %.
+
+**🏆 Startseite**
+- Die Ruhmes-Bühne wechselt nur noch alle 16 Sekunden, und der Übergang ist weicher und langsamer.
+
+## Was war neu in 10.6.2
 
 **🏆 Ruhmes-Bühne auf der Startseite**
 - Hatch des Tages und Hatch des Monats stehen jetzt groß auf einer gemeinsamen Bühne über die ganze Breite.

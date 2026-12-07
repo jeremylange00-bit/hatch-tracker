@@ -2260,7 +2260,7 @@ HTML = r"""<!DOCTYPE html>
 
   /* 10.6.2: Ruhmes-Bühne für Hatch des Tages / Monats */
   .top-hatches.ruhm { display: block; position: relative; height: 270px; margin-bottom: 14px; }
-  .ruhm .top-hatch { position: absolute; inset: 0; opacity: 0; transform: translateX(50px) scale(.97); pointer-events: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,1,.3,1); }
+  .ruhm .top-hatch { position: absolute; inset: 0; opacity: 0; transform: translateX(50px) scale(.97); pointer-events: none; transition: opacity 1.4s ease, transform 1.4s cubic-bezier(.2,1,.3,1); }
   .ruhm .top-hatch.an { opacity: 1; transform: none; pointer-events: auto; } .ruhm .top-hatch:hover { transform: translateY(-2px); }
   .ruhm .top-hatch .innen { height: 100%; min-height: 0; padding: 0 28px 0 0; gap: 28px; background: radial-gradient(ellipse at 18% 60%, color-mix(in srgb, var(--th) 32%, #14151d), #14151d 70%); }
   .ruhm .top-hatch .innen::before { background: repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px); }
@@ -3005,7 +3005,7 @@ function zeichneTopHatch(id, titelText, wort, treffer, leerText) {
 }
 ["top-tag", "top-monat"].forEach(id => $(id).addEventListener("click", () => { const t = TOP[id]; if (t) jackpot(null, t.e, t.wort); }));
 // 10.6.2: Ruhmes-Bühne – Tag und Monat wechseln sich automatisch ab (Maus drauf = Pause)
-const RUHM_DAUER = 8000;
+const RUHM_DAUER = 16000;
 function ruhmZeigen(i) { ruhmI = i; ruhmZeit = 0; ["top-tag", "top-monat"].forEach((id, j) => $(id).classList.toggle("an", j === i)); document.querySelectorAll("[data-ruhm]").forEach(b => b.classList.toggle("an", +b.dataset.ruhm === i)); }
 document.querySelectorAll("[data-ruhm]").forEach(b => b.onclick = e => { e.stopPropagation(); ruhmZeigen(+b.dataset.ruhm); });
 setInterval(() => { const r = $("ruhm"); if (!r || !r.offsetParent || r.matches(":hover")) return; ruhmZeit += 100; $("ruhm-balken").style.width = Math.min(100, ruhmZeit / RUHM_DAUER * 100) + "%"; if (ruhmZeit >= RUHM_DAUER) ruhmZeigen(1 - ruhmI); }, 100);
@@ -5808,6 +5808,8 @@ function pkTrankGewichtet(z, p, gew, maxR) {   // erst Stufe würfeln, dann glei
 const PK_TRANK_ZUFALL = [["klein", .15], ["phiole", .50], ["trank", .30], ["gross", .049], ["krone", .001]];   // wie "Random Potion" im Original
 const PK_TRANK_ZUFALL2 = [["klein", .15], ["phiole", .49], ["trank", .30], ["gross", .05], ["krone", .01]];   // 10.0: Kronenschmiede 1 %
 const PK_TRANK_BUCH = [["klein", .10], ["phiole", .30], ["trank", .34], ["gross", .25], ["krone", .01]];   // 10.0: Einfache Flüche ★★★: viel öfter große Tränke
+const PK_TRANK_ZUFALL3 = [["klein", .15], ["phiole", .49], ["trank", .309], ["gross", .05], ["krone", .001]];   // 10.6.3: Kronenschmiede wieder 0,1 %
+const PK_TRANK_BUCH3 = [["klein", .10], ["phiole", .30], ["trank", .349], ["gross", .25], ["krone", .001]];
 const PK_TRANK_LADEN = [["klein", .38], ["phiole", .40], ["trank", .20], ["gross", .02]];   // normaler Laden: große Tränke selten
 const pkKaufpreis = k => PK_TRAENKE[k] ? pkPreisVon({k}) : PK_RAR[PK_ITEMS[k].r].preis;
 const pkDef = k => PK_ITEMS[k] || PK_TRAENKE[k];
@@ -5874,7 +5876,7 @@ const pkOhneKarten = (k, p) => !(PK_ITEMS[k] && PK_ITEMS[k].typ === "karte" && p
 const pkImPool = (k, p) => pkOhneKarten(k, p) && pkElemente({k}).some(e => e === "neutral" || p.elemente.includes(e));
 const pkZufallsItem = (z, p, rar, typen, filter) => { let l = Object.keys(PK_ITEMS).filter(k => pkOhneKarten(k, p) && (!rar || PK_ITEMS[k].r === rar) && (rar === "f" || PK_ITEMS[k].r !== "f") && (filter || pkImPool(k, p)) && (!typen || typen.includes(PK_ITEMS[k].typ)) && (!filter || pkFilter(filter, {k, D: PK_ITEMS[k], el: pkElemente({k}), pp: {}})));
   if (!l.length) l = Object.keys(PK_ITEMS).filter(k => PK_ITEMS[k].r === (rar || "g")); return l[Math.floor(z() * l.length)]; };
-const pkZufallsTrank = (z, p) => { if (pkNeuTraenke(p)) { const k = pkTrankGewichtet(z, p, (p._x.v || 0) >= 18 ? PK_TRANK_ZUFALL2 : PK_TRANK_ZUFALL); if (k) return k; } const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
+const pkZufallsTrank = (z, p) => { if (pkNeuTraenke(p)) { const k = pkTrankGewichtet(z, p, (p._x.v || 0) >= 29 ? PK_TRANK_ZUFALL3 : (p._x.v || 0) >= 18 ? PK_TRANK_ZUFALL2 : PK_TRANK_ZUFALL); if (k) return k; } const l = Object.keys(PK_TRAENKE).filter(k => !PK_TRAENKE[k].ess || p.elemente.includes(PK_TRAENKE[k].ess)); return l[Math.floor(z() * l.length)]; };
 const pkPlusP = (it, e) => { it.p = it.p || {}; Object.entries(e).forEach(([k, v]) => { if (k === "el") { it.p.el = [...new Set([...(it.p.el || []), ...(Array.isArray(v) ? v : [v])])].filter(x => x !== PK_ITEMS[it.k].el); } else it.p[k] = Math.round(((it.p[k] || 0) + v) * 1000) / 1000; }); };
 const PK_BEGEGNUNGEN = [
   {id: "priester", i: "🧙‍♂️", n: "Priesterin", ab: 3, o: [
@@ -6600,8 +6602,9 @@ function pkSpiel(x, jetzt) {
       p.bonusHp += dh.hp; p.schockPlus += dh.schock; p.einkommen += dh.einkommen; p.freiRerolls += dh.frei;
       dh.platz.forEach(([s, w]) => { const ks = Object.keys(PK_PLATZ); p.slots[s] = ks[w % ks.length]; });
       if (!p.beute || p.beute.r !== r) p.beute = {r, l: []};   // 8.8: was aus dem Kampf kam (Anzeige im Shop)
-      for (let i = 0; i < (dh.traenkeG || 0); i++) { const tk = pkTrankGewichtet(zt, p, PK_TRANK_BUCH) || pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }   // 10.0: Einfache Flüche ★★★
-      for (let i = 0; i < dh.traenke; i++) { const tk = pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }
+      const tMax = (x.v || 0) >= 29 ? 6 : 1e9, tG = Math.min(dh.traenkeG || 0, tMax), tN = Math.min(dh.traenke || 0, tMax - tG);   // 10.6.3: höchstens 6 Tränke pro Kampf
+      for (let i = 0; i < tG; i++) { const tk = pkTrankGewichtet(zt, p, (x.v || 0) >= 29 ? PK_TRANK_BUCH3 : PK_TRANK_BUCH) || pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }   // 10.0: Einfache Flüche ★★★
+      for (let i = 0; i < tN; i++) { const tk = pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }
       dh.neu.forEach(k => { const kk = pkBeuteItem(p, k, zt); if (kk) { pkInsLager(p, pkNeuesItem(p, kk, 1)); p.beute.l.push(kk); } });
       if (sieg) { p.kills++; if (monster.boss) { p.bosse++; p.tickets += A ? (monster.gross ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, out.ak.akt)] : PK_BOSS_TICKETS[0]) : PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
       else { p.herzen -= r < 5 ? 1 : r < 10 ? 2 : 3; if (p.herzen <= 0) { p.herzen = 0; p.lebt = false; } }
@@ -7665,7 +7668,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 28, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 29, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
