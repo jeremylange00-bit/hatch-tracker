@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.4
+## 🆕 Was ist neu in 10.4.1
+
+**💰 Preise mit Geldsack**
+- Das „G“ ist wieder weg. Neben jedem Preis steht jetzt der Geldsack, z. B. 💰 3.
+- Preise und Geldsack unter den Items im Shop sind kleiner.
+- Die Geldsäcke im Shop pendeln leicht hin und her. Fährst du mit der Maus über ein Angebot, hüpft sein Sack. Ist es zu teuer, wird der Sack grau und der Preis rot.
+- Ändert sich dein Geld, hüpft der Geldsack beim Kontostand kurz auf.
+- Versionen zählen ab jetzt in kleinen Schritten weiter (10.4.1, 10.4.2 …).
+
+## Was war neu in 10.4
 
 **💰 Neue Währung im Pet-Kampf**
 - Statt der Münze gibt es jetzt überall einen Geldsack.

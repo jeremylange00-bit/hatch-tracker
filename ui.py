@@ -1061,6 +1061,16 @@ HTML = r"""<!DOCTYPE html>
   .pk-g { font-family: "PkRund", "Fredoka One", system-ui, sans-serif; font-weight: 400; color: #ffd21f; letter-spacing: .02em; line-height: 1;
     text-shadow: 2px 0 0 #000, -2px 0 0 #000, 0 2px 0 #000, 0 -2px 0 #000, 1.5px 1.5px 0 #000, -1.5px 1.5px 0 #000, 1.5px -1.5px 0 #000, -1.5px -1.5px 0 #000, 0 4px 0 #000; }
   .pk-g.teuer, .teuer .pk-g { color: #ff6b5e; }
+  /* 10.4.1: Geldsack neben dem Preis – pendelt leicht, Kontostand hüpft bei Änderung */
+  img.pk-sack { width: 24px; height: 24px; display: inline-block; vertical-align: -5px; margin-right: 3px; transform-origin: 50% 15%; animation: pksack 2.6s ease-in-out infinite; filter: drop-shadow(0 2px 0 rgba(0,0,0,.55)); }
+  img.pk-sack.klein { width: 17px; height: 17px; vertical-align: -3px; margin-right: 2px; animation: none; }
+  .pk-ware:nth-child(2) img.pk-sack { animation-delay: -.6s; } .pk-ware:nth-child(3) img.pk-sack { animation-delay: -1.2s; } .pk-ware:nth-child(4) img.pk-sack { animation-delay: -1.8s; } .pk-ware:nth-child(5) img.pk-sack { animation-delay: -.3s; } .pk-ware:nth-child(6) img.pk-sack { animation-delay: -2.1s; }
+  .teuer img.pk-sack { filter: grayscale(.7) brightness(.8) drop-shadow(0 2px 0 rgba(0,0,0,.55)); animation: none; }
+  .pk-ware:hover img.pk-sack:not(.teuer img) { animation: pksackhuepf .5s ease-in-out infinite alternate; }
+  @keyframes pksack { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  @keyframes pksackhuepf { from { transform: translateY(0) scale(1); } to { transform: translateY(-4px) scale(1.12); } }
+  .pk-gb-geld img.pk-mz, #pk-muenzen img.pk-mz { animation: pksackpop .45s cubic-bezier(.3,1.8,.5,1); }
+  @keyframes pksackpop { 0% { transform: scale(.6) rotate(-14deg); } 60% { transform: scale(1.2) rotate(6deg); } 100% { transform: none; } }
   .pk-relikte { margin-bottom: 18px; padding: 14px; border-radius: 18px; background: linear-gradient(180deg, rgba(120,60,200,.25), rgba(0,0,0,.2)); border: 2px solid transparent;
     background-clip: padding-box; position: relative; } .pk-relikte::before { content: ""; position: absolute; inset: -2px; border-radius: 20px; z-index: -1; background: linear-gradient(90deg, #ff6b6b, #ffd36b, #7dffb5, #5dade2, #c084fc, #ff6b6b); background-size: 300% 100%; animation: pkglanz 4s linear infinite; }
   .pk-relikt-titel { text-align: center; font-weight: 900; font-size: 18px; letter-spacing: .08em; color: #ffd36b; margin-bottom: 10px; }
@@ -1308,7 +1318,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-laden .pk-ware .pk-w-ding { width: 118px; height: 118px; margin-bottom: 18px; filter: drop-shadow(0 10px 8px rgba(0,0,0,.6)); }
   .pk-laden .pk-ware.weg { border: 0 !important; }
   .pk-laden .pk-ware .pk-preis { margin: 0 0 -6px; background: none; box-shadow: none; color: #ffe2a0; font-size: 30px; padding: 0; text-shadow: 0 3px 0 #3d2000; display: flex; align-items: center; gap: 4px; }
-  .pk-laden .pk-ware .pk-preis.teuer { color: #ff8a80; } .pk-laden .pk-ware .pk-preis .pk-g { font-size: 30px; } .pk-gb-geld b.pk-g { font-size: 38px; color: #ffd21f; } #pk-reroll-preis .pk-g, #pk-level-preis .pk-g { font-size: 15px; } .pk-laden .pk-preis .pk-muenze { font-size: 26px; }
+  .pk-laden .pk-ware .pk-preis.teuer { color: #ff8a80; } .pk-laden .pk-ware .pk-preis .pk-g { font-size: 22px; } .pk-gb-geld b.pk-g { font-size: 38px; color: #ffd21f; } #pk-reroll-preis .pk-g, #pk-level-preis .pk-g { font-size: 15px; } .pk-laden .pk-preis .pk-muenze { font-size: 26px; }
   .pk-laden .pk-ware:nth-child(-n+3) .pk-preis { position: relative; top: 4px; }
   .pk-eis { display: none; position: absolute; inset: -8px; border-radius: 10px; pointer-events: none; z-index: 6;
     background: linear-gradient(135deg, rgba(220,245,255,.55), rgba(120,200,240,.35) 45%, rgba(200,240,255,.5)),
@@ -7069,7 +7079,7 @@ function pkArena(r) {
       return `<span class="pk-tm ${q.lebt ? "" : "tot"} ${andere ? "sendbar" : ""} ${q.uid === ich0 ? "ich" : ""}" style="--pf:${PK_FARBEN[i]}" ${andere ? `data-drop="senden:${q.uid}" title="Item hierher ziehen = an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}>${pkAva(q.uid)}<b>${esc(pkName(q.uid))}</b>
         <small>❤️${q.herzen}</small>${!q.lebt ? "💀" : shop ? (S.bereit && S.bereit[q.uid] ? "✅" : "⏳") : ""}${andere ? `<em class="pk-send">📦 ${pkUi("gold", "🪙")}${kosten}</em>` : ""}</span>`; }).join("")}${p ? "" : '<span class="hinweis" style="margin:0">👀 Zuschauer</span>'}</div>`); }
   pkTeil($("pk-herzen"), p && S.phase !== "elemente" ? pkHerzenHTML(p.herzen) : "");
-  pkTeil($("pk-muenzen"), p && S.phase === "shop" ? `<span class="pk-muenze">${pkUi("gold", "🪙")}</span><b class="pk-g">${pkGross(p.muenzen)}G</b>` : "");
+  pkTeil($("pk-muenzen"), p && S.phase === "shop" ? `<span class="pk-muenze">${pkUi("gold", "🪙")}</span><b class="pk-g">${pkGross(p.muenzen)}</b>` : "");
   const jetzt = jetztS(), rest = Math.max(0, (S.ende || 0) - jetzt);
   { const tb = $("pk-tempo"), neu = (r.v || 0) >= 11 && !!p && S.phase !== "elemente", w = neu ? pkTempoVon(r.ev, jetzt) : 1, laeuft = w;   // 8.7: Kampf-Tempo
     tb.style.display = neu ? "" : "none"; pkTeil(tb, `⏩ ${w}×${laeuft !== w ? "<small> ab nächstem Kampf</small>" : ""}`); tb.classList.toggle("an", w === 2); }
@@ -7231,7 +7241,7 @@ function pkShopZeigen(r, S, neu) {
     const fl = k ? (pkIstTrank(k) ? (PK_TRAENKE[k].ess ? [PK_TRAENKE[k].ess] : []) : pkElemente({k}).filter(e => e !== "neutral")) : [];
     const rf = D && PK_RAR[D.r] ? PK_RAR[D.r].farbe : "#ffffff", hoch = hat >= 2 && (!p.idPre || (p._x && (p._x.v || 0) >= 15) || p.turm.some(it => it && it.k === k && (it.st || 1) === 1));   // geteilt: verschmilzt nur mit einem Item im eigenen Turm
     const html = k ? `<div class="pk-w-famname">${fl.length ? fl.map(e => `<span style="--fc:${PK_EL[e].farbe}">${PK_EL[e].icon} ${PK_EL[e].name}</span>`).join("") : ""}</div><div class="pk-w-ding ${hoch ? "hoch" : ""}" style="--rg:${rf}"><i class="pk-glanz"></i>${hoch ? '<i class="pk-hoch"><b></b><b></b><b></b></i>' : ""}${pkItemKarte({k, st: 1})}<i class="pk-eis"></i></div>
-      <div class="pk-preis ${p.muenzen < pkKaufpreis(k) ? "teuer" : ""}"><span class="pk-g">${pkGross(pkKaufpreis(k))}G</span></div>` : "";
+      <div class="pk-preis ${p.muenzen < pkKaufpreis(k) ? "teuer" : ""}"><img class="pk-sack" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g">${pkGross(pkKaufpreis(k))}</span></div>` : "";
     if (pkTeil(w, html) && k) pkKlasse(w, "rein", 600);
     w.classList.toggle("weg", !k); w.classList.toggle("aus", !!k && p.muenzen < pkKaufpreis(k));
     if (k) { w.dataset.tip = `${k}|1`; w.dataset.drag = "s" + i; } else { delete w.dataset.tip; delete w.dataset.drag; } });
@@ -7245,13 +7255,13 @@ function pkShopZeigen(r, S, neu) {
   $("pk-begegnung").querySelectorAll("[data-beg]").forEach(b => b.onclick = () => { const o = B.o[+b.dataset.beg]; if (o.ziel) pkZielSetzen({art: "beg", w: +b.dataset.beg}); else { pkKlasse(b, "gekauft", 500); pkAktion({a: "beg", w: +b.dataset.beg}); } });
   // Knöpfe + Geld/Level
   const lk = pkLevelKosten(p.level, p), max = p.level >= PK_MAXLEVEL;
-  const rk = pkRerollKosten(p); $("pk-reroll").disabled = (p.muenzen < rk && !p.freiRerolls) || !!bereit; pkTeil($("pk-reroll-preis"), p.freiRerolls ? `gratis ×${p.freiRerolls}` : `<span class="pk-g">${pkGross(rk)}G</span>`); $("pk-frieren").classList.toggle("an", !!p.gefroren); $("pk-frieren").disabled = !!bereit;
+  const rk = pkRerollKosten(p); $("pk-reroll").disabled = (p.muenzen < rk && !p.freiRerolls) || !!bereit; pkTeil($("pk-reroll-preis"), p.freiRerolls ? `gratis ×${p.freiRerolls}` : `<img class="pk-sack klein" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g">${pkGross(rk)}</span>`); $("pk-frieren").classList.toggle("an", !!p.gefroren); $("pk-frieren").disabled = !!bereit;
   $("pk-level").disabled = max || p.muenzen < lk || !!bereit;
-  pkTeil($("pk-level-preis"), max ? "MAX" : `<span class="pk-g">${pkGross(lk)}G</span>`);
+  pkTeil($("pk-level-preis"), max ? "MAX" : `<img class="pk-sack klein" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g">${pkGross(lk)}</span>`);
   $("pk-level").title = max ? "Höchstes Level" : `Level ${p.level + 1}: seltenere Items und +30 ❤️ Turm-HP`;
   const ch = pkLevelChance(p.level), zeile = c => Object.entries(c).filter(([, v]) => v > .001).map(([k, v]) => `<span style="color:${PK_RAR[k].farbe}">${Math.round(v * 100)}%</span>`).join(" ");
-  pkTeil($("pk-geldbox"), `<div class="pk-gb-geld"><span class="pk-muenze gross">${pkUi("gold", "🪙")}</span><b class="pk-g">${pkGross(p.muenzen)}G</b><small>Einkommen: ${8 + p.level + Math.floor(p.einkommen)}<span class="pk-meinefam">${p.elemente.map(e => `<b style="--fc:${PK_EL[e].farbe}" title="${PK_EL[e].name}">${PK_EL[e].icon}</b>`).join("")}</span></small></div>
-    <div class="pk-gb-level"><small>Level: ${p.level}</small><b>${max ? "MAX" : `nächstes: <span class="pk-g">${pkGross(lk)}G</span>`}</b><small>Shop: ${zeile(ch)}</small></div>`);
+  pkTeil($("pk-geldbox"), `<div class="pk-gb-geld"><span class="pk-muenze gross">${pkUi("gold", "🪙")}</span><b class="pk-g">${pkGross(p.muenzen)}</b><small>Einkommen: ${8 + p.level + Math.floor(p.einkommen)}<span class="pk-meinefam">${p.elemente.map(e => `<b style="--fc:${PK_EL[e].farbe}" title="${PK_EL[e].name}">${PK_EL[e].icon}</b>`).join("")}</span></small></div>
+    <div class="pk-gb-level"><small>Level: ${p.level}</small><b>${max ? "MAX" : `nächstes: <img class="pk-sack klein" src="${PK_MUENZE}" alt="" draggable="false"><span class="pk-g">${pkGross(lk)}</span>`}</b><small>Shop: ${zeile(ch)}</small></div>`);
   const sel = pkGewaehlt && pkFinde(p, pkGewaehlt);
   pkTeil($("pk-verkaufen"), sel ? `💰 Verkaufen +${pkVerkauf(sel.it)}` : "💰 Verkaufen");
   $("pk-verkaufen").disabled = !sel || !!bereit;
