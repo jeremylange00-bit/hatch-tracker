@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.7.2
+## 🆕 Was ist neu in 10.7.3
+
+- 🐛 **Adventure Mode – Endboss-Panzer behoben:** Endbosse hatten durch einen Fehler über **500 Panzer**. Jeder einzelne Treffer verlor dadurch über 500 Schaden, und fast alles prallte mit 1 Schaden ab. Jetzt richtet sich der Panzer wieder nach der echten Runde: anfangs etwa 8–12, später mehr. Auch die Zahl der Boss-Fähigkeiten passt sich wieder der Runde an.
+- 🪝 **Enterhaken:** Gibt jetzt **1 🪙 pro Krit** (★★: 1,5 · ★★★: 2) statt 0,5.
+- Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.7.2
 
 **⭐ Pet Battles: Erfahrung (XP) statt Level kaufen**
 - Der Level-Button kauft jetzt **Erfahrung**: pro Klick 4 XP für 4 🪙. Hast du genug XP gesammelt, steigst du ein Level auf.

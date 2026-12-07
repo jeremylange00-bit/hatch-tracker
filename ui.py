@@ -5632,7 +5632,7 @@ const PK_ITEMS = {
   holy_sigil: {n: "Heiliges Siegel", el: "heilig", typ: "artefakt", r: "e", cd: 3.8, heil: 16, fx: [{w: "ausl", z: "links", e: "ausl", v: [1, 2, 3, 4], zf: "el:heilig"}, {w: "ausl", z: "links", e: "heil", v: [0.0, 0.0, 0.0, 20.0], p: 4, zf: "el:heilig"}]},
   home_brew: {n: "Hausgebräu", el: "neutral", typ: "flasche", r: "s", cd: 5.0, sp: 1, fx: [{w: "erhalten", z: "selbst", e: "zufallsWerte", v: [3, 3, 6, 12]}]},
   honing_steel: {n: "Wetzstahl", el: "goblin", typ: "keule", r: "g", cd: 3.0, d: 2, fx: [{w: "ausl", z: "alle", e: "d", v: [0.45, 0.9, 1.8, 0.0]}, {w: "ausl", z: "alle", e: "d", v: [0.0, 0.0, 0.0, 0.9], p: 4}]},
-  hook: {n: "Enterhaken", el: "neutral", typ: "dolch", r: "s", cd: 2.9, d: 7, krit: 0.3, fx: [{w: "krit", z: "turm", e: "gold", v: [0.5, 1.0, 1.5, 0.0]}, {w: "krit", z: "turm", e: "neu:goblet", v: [0, 0, 0, 2]}]},
+  hook: {n: "Enterhaken", el: "neutral", typ: "dolch", r: "s", cd: 2.9, d: 7, krit: 0.3, fx: [{w: "krit", z: "turm", e: "gold", v: [1.0, 1.5, 2.0, 0.0], vAlt: [0.5, 1.0, 1.5, 0.0]}, {w: "krit", z: "turm", e: "neu:goblet", v: [0, 0, 0, 2]}]},
   how_to_grow: {n: "Wachstumskunde", el: "elfen", typ: "zauber", r: "s", cd: 5.5, fx: [{w: "ausl", z: "rechts", e: "d", v: [1.35, 2.7, 5.4, 0.0], p: 1, zf: "el:elfen"}, {w: "ausl", z: "el:elfen", e: "d", v: [0.0, 0.0, 0.0, 5.4], p: 4}]},
   hunter_s_tome: {n: "Jägerfibel", el: "neutral", typ: "zauber", r: "s", cd: 2.9, d: 11, fx: [{w: "ausl", z: "selbst", e: "d", v: [0.45, 0.9, 1.35, 2.7], p: 1}, {w: "ausl", z: "selbst", e: "krit", v: [0.0, 0.0, 0.05, 0.1], p: 3}]},
   ice_spear: {n: "Eisspeer", el: "frost", typ: "speer", r: "s", cd: 2.4, d: 9, fx: [{w: "ausl", z: "selbst", e: "krit", v: [0.02, 0.04, 0.08, 0.16], p: 1}, {w: "ausl", z: "selbst", e: "d", v: [0.0, 0.0, 1.8, 3.6], p: 3}]},
@@ -5866,10 +5866,11 @@ const PK_FAEHIG = {   // 9.4: Konter gegen riesigen Multicast
   panzer: ["🪨", "Panzer", (m, v) => `Jeder einzelne Treffer macht ${v} weniger Schaden (mindestens 1)`],
   anpassung: ["🧠", "Anpassung", (m, v) => `Jeder Treffer eines Items macht ihn gegen genau dieses Item 1 % widerstandsfähiger – baut sich jede Sekunde wieder ab`],
   raserei: ["😤", "Raserei", (m, v) => `Alle ${v} Treffer greift er 8 % schneller an (bis +240 %)`]};
-function pkMonsterFaehig(x, r, m) { const z = zufall(x.seed + "|faehig|" + r), l = Object.keys(PK_FAEHIG); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
+function pkMonsterFaehig(x, r, m, rw) { const z = zufall(x.seed + "|faehig|" + r); if (rw !== undefined) r = rw; const l = Object.keys(PK_FAEHIG); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
   const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
-function pkMonster(x, r, n, art, akt) { const m0 = pkMonster0(x, r, n, art, akt), rs = art === "boss" && akt && (x.v || 0) >= 20 ? 1000 + akt : r; if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, rs, m0); if (fa) m0.fa = fa; } const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
+function pkMonster(x, r, n, art, akt) { const m0 = pkMonster0(x, r, n, art, akt), rs = art === "boss" && akt && (x.v || 0) >= 20 ? 1000 + akt : r; if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, rs, m0, (x.v || 0) >= 33 ? r : undefined); if (fa) m0.fa = fa; }   // 10.7.3: Boss-Fähigkeiten nach echter Runde (vorher Panzer ~500)
+  if ((x.v || 0) >= 33) m0.v33 = 1; const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
   if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
   return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n, art, akt) {
@@ -6190,7 +6191,7 @@ function pkKampf(spieler, m, seed) {
   const schildPlus = (P, q, n, tiefe) => { n = Math.round(n); if (n <= 0) return; P.schild += n; lg({t, a: "schild", p: P.pi, s: q ? q.s : -1, n, sch: P.schild}); ereignis(P, "schild", n, q, tiefe); };
   function startEffekte(P, tiefe) { P.items.forEach(o => (o.D.fx || []).forEach((fx, fi) => { if (fx.w === "start") wirken(P, o, fx, tiefe, null, fi); })); }
   function wirken(P, q, fx, tiefe, menge, fi) {
-    let v = fx.v[q.st - 1]; if (!v || tiefe > 7 || budget > bmax()) return; budget++; arbeit++;
+    let v = (!m.v33 && fx.vAlt || fx.v)[q.st - 1]; if (!v || tiefe > 7 || budget > bmax()) return; budget++; arbeit++;
     if (fx.w === "kette" || fx.w === "jedeKette") { if (fx.n) { q.kz[fi] = (q.kz[fi] || 0) + 1; if (q.kz[fi] % fx.n) return; } }
     if (!bedingung(P, q, fx.bed)) return;
     if (fx.ch && z() >= fx.ch) return;
@@ -7237,7 +7238,7 @@ function pkKampf(spieler, m, seed) {
   const ereignis = (P, art, menge, quelle, tiefe) => { if (!menge) return;
     for (const o of P.items) for (const fx of o.D.fx || []) if (fx.w === art && !(fx.e === "ausl" && o === quelle)) wirken(P, o, fx, tiefe + 1, menge); };
   function wirken(P, q, fx, tiefe, menge) {
-    let v = fx.v[q.st - 1]; if (!v || tiefe > 6 || budget > 4000 || ++arbeit > 2e6) return;
+    let v = (fx.vAlt || fx.v)[q.st - 1]; if (!v || tiefe > 6 || budget > 4000 || ++arbeit > 2e6) return;
     if (fx.pro) v *= P.items.filter(o => pkFilter(fx.pro, o)).length;
     if (fx.mal && menge) v = v * menge;
     const perm = fx.p && q.st >= fx.p, e = fx.e;
@@ -7688,7 +7689,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 32, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 33, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
