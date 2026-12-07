@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.5.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.5.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.

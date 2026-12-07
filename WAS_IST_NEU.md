@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.5.1
+## 🆕 Was ist neu in 10.5.2
+
+**🗺️ Adventure-Karte überarbeitet (neue Räume)**
+- Die Wege werden jetzt wie bei Slay the Spire erzeugt: Mehrere Läufe ziehen durch ein Raster mit 5 Reihen, verzweigen sich, laufen wieder zusammen und kreuzen sich nie. Jede Karte sieht dadurch anders aus, und die Wege sind schön verteilt statt zusammengequetscht.
+- Der Boss steht weiter rechts, mit Abstand zu den letzten Feldern.
+- Das „?“ ist jetzt ein sauberes, dickes Fragezeichen.
+- Wenn du ein Feld anklickst, erscheint dort dein eigener Avatar als kleines rundes Bild. Die Mitspieler siehst du genauso.
+- Der Hinweis („Klicke auf das nächste Feld“ usw.) steht jetzt oben rechts und verdeckt keine Felder mehr.
+
+## Was war neu in 10.5.1
 
 **🗺️ Neue Karte im Adventure Mode**
 - Die Karte ist komplett neu gezeichnet: altes, zerfleddertes Papier mit Gebietsnamen (z. B. „-SCHATTENWALD- AKT.1“), einer blassen Burg-Zeichnung im Hintergrund und gestrichelten Wegen, die sich durchs Bild schlängeln.
