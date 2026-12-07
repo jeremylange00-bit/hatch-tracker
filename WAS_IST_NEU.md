@@ -1,4 +1,11 @@
-## 🆕 Was ist neu in 10.5.5
+## 🆕 Was ist neu in 10.5.6
+
+**🗺️ Adventure-Karte**
+- Die kleine Karte im Laden lässt sich ein- und ausklappen: Klick auf „AKT 1 · SCHRITT …“. Der Tracker merkt sich, ob sie offen oder zu ist. Eingeklappt sieht man das Item dahinter wieder.
+- Statt dem Roblox-Bild läuft jetzt ein gezeichneter kleiner Abenteurer über die Karte. Er hat eine Kapuze in deiner Spielerfarbe, einen Umhang, einen Gürtel und einen Speer. Beim Laufen schwingen Beine und Umhang mit.
+- Der gelbe Kreis um wählbare Felder ist weg. Die Felder, die man anklicken kann, wippen jetzt leicht auf und ab.
+
+## Was war neu in 10.5.5
 
 **⚖️ Adventure: Gold neu ausbalanciert (neue Räume)**
 - Die Belohnungen sind jetzt auf die Shop-Preise abgestimmt. Ein normaler Sieg bringt etwa 12–17 Gold. Zum Vergleich: Items kosten 3, 6, 10 oder 15, Neu würfeln 1, 2, 3 … und Level-up 6, 8, 10 …

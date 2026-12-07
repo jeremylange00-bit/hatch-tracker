@@ -2113,7 +2113,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-k-kante { stroke: #1b120b; stroke-width: 2.6; stroke-dasharray: 5 6; stroke-linecap: butt; opacity: .85; }
   .pk-k-knoten { cursor: default; } .pk-k-knoten .ki { transition: transform .2s; transform-box: fill-box; transform-origin: center; }
   .pk-k-glow { fill: rgba(255,214,90,0); stroke: none; transition: fill .2s; }
-  .pk-k-knoten.waehlbar { cursor: pointer; } .pk-k-knoten.waehlbar .pk-k-glow { fill: rgba(255,236,150,.6); animation: pkkglow 1.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  .pk-k-knoten.waehlbar { cursor: pointer; } .pk-k-knoten.waehlbar .ki { animation: pkkwahl 1.1s ease-in-out infinite; } @keyframes pkkwahl { 50% { transform: translateY(-4px) scale(1.12); } }
   .pk-k-knoten.waehlbar:hover .ki { transform: scale(1.22) rotate(-4deg); } .pk-k-knoten.klick .ki { animation: pkkklick .4s; }
   @keyframes pkkglow { 50% { fill: rgba(255,236,150,.15); transform: scale(1.3); } } @keyframes pkkklick { 50% { transform: scale(1.45); } }
   .pk-k-knoten.erledigt .ki { opacity: .78; }
@@ -2129,6 +2129,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-k-roblox { transform-box: fill-box; transform-origin: 50% 100%; filter: drop-shadow(0 0 1.5px #1b120b) drop-shadow(0 0 1.5px #1b120b); }
   .pk-k-figur.laeuft .pk-k-roblox { animation: pkkwatschel .28s .9s 5 alternate ease-in-out; } @keyframes pkkwatschel { from { transform: rotate(-8deg) translateY(0); } to { transform: rotate(8deg) translateY(-3px); } }
   .pk-k-figur.laeuft .b1 { animation: pkkbein .26s .9s 5 alternate ease-in-out; } .pk-k-figur.laeuft .b2 { animation: pkkbein .26s .9s 5 alternate-reverse ease-in-out; }
+  .pk-k-figur.laeuft .pk-k-umhang { animation: pkkumhang .26s .9s 5 alternate ease-in-out; transform-box: fill-box; transform-origin: 50% 0; } @keyframes pkkumhang { to { transform: skewX(-12deg); } }
   .pk-k-figur.laeuft .pk-k-koerper { animation: pkkwipp .26s .9s 5 alternate ease-in-out; }
   @keyframes pkkbein { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } } @keyframes pkkwipp { to { transform: translateY(-2.5px) rotate(3deg); } }
   .pk-k-bosstext { font-family: "PkRund", system-ui; font-size: 15px; fill: #3a2410; letter-spacing: .2em; }
@@ -2149,6 +2150,8 @@ HTML = r"""<!DOCTYPE html>
   @keyframes pkkekarte { from { transform: scale(.3) rotate(-10deg); opacity: 0; } }
   .pk-adv-sb .pk-adv-sb-bild { width: 100%; height: 130px; border-radius: 8px; background: radial-gradient(ellipse at 50% 45%, #e9d6ab, #c9a56c); margin: 6px 0; position: relative; overflow: hidden; }
   .pk-adv-sb .pk-adv-sb-bild .pk-k-svg { position: absolute; inset: 0; } .pk-adv-sb small { display: block; }
+  .pk-adv-sb .pk-sb-titel { cursor: pointer; user-select: none; } .pk-adv-pfeil { display: inline-block; margin-left: 8px; transition: transform .25s; }
+  .pk-adv-sb.zu .pk-adv-pfeil { transform: rotate(-90deg); } .pk-adv-sb.zu .pk-adv-sb-bild, .pk-adv-sb.zu small { display: none; } .pk-adv-sb.zu { padding-bottom: 8px; }
   /* Relikte */
   .pk-karte.relikte { background: radial-gradient(ellipse at 50% 20%, #4a2030, #160a12 70%); }
   .pk-r-szene { position: absolute; inset: 0; }
@@ -7525,11 +7528,17 @@ function pkKarteSVG(K, ak, o) {
     : `<g class="pk-k-figur ${o.frisch && vor ? "laeuft" : ""}" transform="translate(${px} ${py})"><g class="pk-k-figur-in">
       ${o.frisch && vor ? `<animateMotion path="M${vx - px} ${vy - py}L0 0" begin="0s" dur="2.2s" fill="freeze" calcMode="linear" keyPoints="0;0;1" keyTimes="0;.41;1"/>` : ""}
       <ellipse cy="16" rx="11" ry="3.5" fill="rgba(40,25,10,.35)"/>
-      ${o.koerper ? `<g class="pk-k-roblox"><image href="${o.koerper}" x="-22" y="-38" width="44" height="54"/></g>` : `<g class="pk-k-beine"><path class="b1" d="M-3 4v11" stroke="${PK_K_TINTE}" stroke-width="4" stroke-linecap="round"/><path class="b2" d="M3 4v11" stroke="${PK_K_TINTE}" stroke-width="4" stroke-linecap="round"/></g>
-      <g class="pk-k-koerper"><path d="M-8 6c0-9 3-13 8-13s8 4 8 13z" fill="#3b6fd1" stroke="${PK_K_TINTE}" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cy="-16" r="11.5" fill="#f5c542" stroke="${PK_K_TINTE}" stroke-width="2.2"/>
-      ${o.figur ? `<image href="${o.figur}" x="-10" y="-26" width="20" height="20" clip-path="circle(10px)"/>` : `<text y="-11" text-anchor="middle" font-size="13">🙂</text>`}</g>`}
-      <path class="pk-k-pfeil" d="${o.koerper ? "M-6-52h12L0-44z" : "M-6-40h12L0-32z"}" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="2" stroke-linejoin="round"/></g></g>`;
+      <g class="pk-k-beine"><path class="b1" d="M-3.5 5v10" stroke="${PK_K_TINTE}" stroke-width="4.5" stroke-linecap="round"/><path class="b2" d="M3.5 5v10" stroke="${PK_K_TINTE}" stroke-width="4.5" stroke-linecap="round"/></g>
+      <g class="pk-k-koerper" style="--fc:${o.farbe || "#3b6fd1"}">
+        <path class="pk-k-umhang" d="M-9-6c-4 6-6 13-5 19l8-3 6 4 6-4 8 3c1-6-1-13-5-19z" fill="color-mix(in srgb, var(--fc) 70%, #000)" stroke="${PK_K_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M-9 8c0-10 4-15 9-15s9 5 9 15c-5 2-13 2-18 0z" fill="var(--fc)" stroke="${PK_K_TINTE}" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M-7 1h14" stroke="#7a4a1e" stroke-width="2.6"/><rect x="-2" y="-.4" width="4" height="3" fill="#f5c542" stroke="${PK_K_TINTE}" stroke-width="1"/>
+        <path d="M-13-14c0-11 6-17 13-17s13 6 13 17c0 4-3 7-13 7s-13-3-13-7z" fill="var(--fc)" stroke="${PK_K_TINTE}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M-8-13c0-6 3-10 8-10s8 4 8 10c0 3-3 4-8 4s-8-1-8-4z" fill="#f3c79c" stroke="${PK_K_TINTE}" stroke-width="1.6"/>
+        <circle cx="-3" cy="-14" r="1.5" fill="${PK_K_TINTE}"/><circle cx="3" cy="-14" r="1.5" fill="${PK_K_TINTE}"/>
+        <path d="M0-31c3-4 7-5 10-3" stroke="${PK_K_TINTE}" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M10 8l9-16" stroke="#7a4a1e" stroke-width="2.6" stroke-linecap="round"/><path d="M19-8l-2-6 6 2z" fill="#cfd6e0" stroke="${PK_K_TINTE}" stroke-width="1.4" stroke-linejoin="round"/></g>
+      <path class="pk-k-pfeil" d="M-6-46h12L0-38z" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="2" stroke-linejoin="round"/></g></g>`;
   const legende = o.klein ? "" : `<g class="pk-k-legende" transform="translate(52 34)">${[["gegner", "GEGNER"], ["mini", "MINI-BOSS"], ["frage", "EREIGNIS"], ["glueck", "GLÜCKSHÄNDLER"]].map(([t, n], i) => `<g transform="translate(0 ${i * 30})"><g transform="scale(.6)">${PK_K_ICON[t]}</g><text class="lt" x="22" y="5">${n}</text></g>`).join("")}</g>`;
   const titel = o.klein ? "" : `<text x="500" y="62" text-anchor="middle" class="pk-k-titel">-${PK_K_GEBIETE[(K.akt - 1) % PK_K_GEBIETE.length]}-</text><text x="500" y="96" text-anchor="middle" class="pk-k-akt">AKT.${K.akt}</text>`;
   const kulisse = o.klein ? "" : `<g class="pk-k-kulisse" fill="none" stroke="#6b4a26" stroke-width="3">${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${330 + i * 50} 330v-120a25 25 0 0 1 50 0v120"/>`).join("")}<path d="M300 330h400M310 205h380M290 180c60-40 360-40 420 0"/><path d="M420 175v-40l25-18 25 18v40M530 175v-40l25-18 25 18v40"/></g>`;
@@ -7551,7 +7560,7 @@ function pkKarteZeigen(r, S, neu) {
   const meine = S.stimmen && S.stimmen[ich] ? S.stimmen[ich].n : null, darf = S.phase === "karte" && p && p.lebt && S.drehStart == null;
   const bossM = (() => { try { return pkMonster(r, S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })(), ichK = D.konten.find(k => String(k.id) === ich);
   pkTeil($("pk-k-papier"), pkKarteSVG(K, ak, {waehlbar: S.phase === "karte" ? S.waehlbar : [], stimmen: S.phase === "karte" ? stimmen : [], meine: S.phase === "karte" ? meine : null,
-    frisch: S.phase === "karte" && S.start != null && jetzt - S.start < 3500, boss: bossM, figur: ichK && ichK.avatar, koerper: ichK && ichK.koerper}));
+    frisch: S.phase === "karte" && S.start != null && jetzt - S.start < 3500, boss: bossM, farbe: PK_FARBEN[Math.max(0, S.spieler.findIndex(q => q.uid === ich))]}));
   const lebend = S.spieler.filter(q => q.lebt), fehlt = lebend.filter(q => !(S.stimmen || {})[q.uid]);
   pkTeil($("pk-k-info"), S.phase === "karte" ? (S.drehStart != null ? `<b>🎲 Der Weg wird ausgewürfelt …</b>` : !p ? "👀 Die Spieler wählen ihren Weg" : !p.lebt ? "💀 Du bist ausgeschieden" :
     meine ? `<b>✔ Du hast gewählt.</b> ${fehlt.length ? "Warte auf " + fehlt.map(q => esc(pkName(q.uid))).join(", ") + " …" : ""}<small>Du kannst noch umentscheiden.</small>` : `<b>Klicke auf das nächste Feld</b><small>Bei verschiedenen Stimmen entscheidet das Glück – jede Stimme zählt gleich viel.</small>`) : "");
@@ -7698,7 +7707,10 @@ function pkShopZeigen(r, S, neu) {
   }
   const sw = PK_SCHWACH[m.el];
   if (S.karte) { const ak = S.ak || {}, K = S.karte, pos = ak.pos && K.knoten[ak.pos];
-    pkTeil($("pk-naechstes"), `<div class="pk-steckbrief pk-adv-sb"><div class="pk-sb-titel">🗺️ AKT ${ak.akt || 1} · SCHRITT ${(ak.weg || []).length + 1}/${PK_KARTE_SPALTEN + 1}</div>
+    const zu = (() => { try { return localStorage.getItem("pk-karte-zu") === "1"; } catch (e) { return false; } })();
+    if (!$("pk-naechstes")._klapp) { $("pk-naechstes")._klapp = true; $("pk-naechstes").addEventListener("click", e => { const t = e.target.closest(".pk-adv-sb .pk-sb-titel"); if (!t) return;
+      const c = t.closest(".pk-adv-sb"), z = !c.classList.contains("zu"); c.classList.toggle("zu", z); try { localStorage.setItem("pk-karte-zu", z ? "1" : "0"); } catch (e2) {} }); }
+    pkTeil($("pk-naechstes"), `<div class="pk-steckbrief pk-adv-sb ${zu ? "zu" : ""}"><div class="pk-sb-titel" title="Ein- und ausklappen">🗺️ AKT ${ak.akt || 1} · SCHRITT ${(ak.weg || []).length + 1}/${PK_KARTE_SPALTEN + 1}<span class="pk-adv-pfeil">▾</span></div>
       <div class="pk-adv-sb-bild">${pkKarteSVG(K, ak, {klein: true, boss: (() => { try { return pkMonster(r, S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })()})}</div><small>Nach dem Laden wählt ihr auf der Karte den nächsten Schritt.</small>${pos ? "" : "<small>Am Ende wartet der große Boss mit Relikten.</small>"}</div>`); }
   else pkTeil($("pk-naechstes"), `<div class="pk-steckbrief ${m.boss ? "boss" : ""}" style="--mf:${PK_EL[m.el].farbe}"><div class="pk-sb-titel">${m.boss ? "👑 BOSS" : "GESUCHT"} · WELLE ${S.runde}</div>
     <div class="pk-sb-bild">${pkMonsterSVG(m)}</div><b>${esc(m.name)}</b><small>❤️ ${m.hp.toLocaleString("de-DE")}${m.schild ? ` · 🛡️ ${m.schild.toLocaleString("de-DE")}` : ""} · ⚔️ ${m.dmg} / ${pkZahlText(m.cd)} s</small>${m.schild ? '<small class="pk-sb-hinweis">Schild blockt Treffer – Gift, Brand, Blutung, Schock gehen durch</small>' : ""}
