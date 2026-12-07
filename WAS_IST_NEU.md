@@ -1,4 +1,15 @@
-## 🆕 Was ist neu in 10.6.1
+## 🆕 Was ist neu in 10.6.2
+
+**🏆 Ruhmes-Bühne auf der Startseite**
+- Hatch des Tages und Hatch des Monats stehen jetzt groß auf einer gemeinsamen Bühne über die ganze Breite.
+- Das Pet schwebt groß über einem leuchtenden Podest, dahinter drehen sich Lichtstrahlen in der Seltenheitsfarbe, und es funkelt.
+- Tag und Monat wechseln sich alle 8 Sekunden automatisch ab. Ein Balken oben rechts zeigt, wann gewechselt wird. Mit den Knöpfen „🏆 Tag“ und „👑 Monat“ kannst du selbst umschalten, und solange die Maus darauf liegt, wird pausiert.
+- Ein Klick auf die Bühne startet wie gewohnt die Feier-Animation.
+
+**📐 Gleich hohe Fenster**
+- Die Fenster „Heute“ und „Status“ rechts sind jetzt zusammen genauso hoch wie das Update-Fenster links.
+
+## Was war neu in 10.6.1
 
 **❄️ Winter-Look**
 - Auf der ganzen Seite fällt im Hintergrund leise Schnee. Mit dem ❄️-Knopf oben schaltest du ihn an oder aus, der Tracker merkt sich das.

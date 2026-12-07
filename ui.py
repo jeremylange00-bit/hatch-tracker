@@ -2257,6 +2257,37 @@ HTML = r"""<!DOCTYPE html>
   .pk-rl.l { animation: pkrlein .6s cubic-bezier(.3,1.6,.5,1), pkrlleg 1.8s ease-in-out infinite alternate; } @keyframes pkrlleg { to { box-shadow: 0 0 22px var(--rc); } }
   .pk-r-icon img { width: 96px; height: 96px; } .pk-r-rar { font-style: normal; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--rc); text-shadow: 0 0 10px var(--rc); }
   .karte { background: rgba(30,32,42,.86); border-radius: 16px; }
+
+  /* 10.6.2: Ruhmes-Bühne für Hatch des Tages / Monats */
+  .top-hatches.ruhm { display: block; position: relative; height: 270px; margin-bottom: 14px; }
+  .ruhm .top-hatch { position: absolute; inset: 0; opacity: 0; transform: translateX(50px) scale(.97); pointer-events: none; transition: opacity .7s ease, transform .7s cubic-bezier(.2,1,.3,1); }
+  .ruhm .top-hatch.an { opacity: 1; transform: none; pointer-events: auto; } .ruhm .top-hatch:hover { transform: translateY(-2px); }
+  .ruhm .top-hatch .innen { height: 100%; min-height: 0; padding: 0 28px 0 0; gap: 28px; background: radial-gradient(ellipse at 18% 60%, color-mix(in srgb, var(--th) 32%, #14151d), #14151d 70%); }
+  .ruhm .top-hatch .innen::before { background: repeating-linear-gradient(115deg, rgba(255,255,255,.025) 0 2px, transparent 2px 22px); }
+  .ruhm-podest { position: relative; width: 330px; height: 100%; flex: none; display: grid; place-items: center; }
+  .ruhm-strahlen { position: absolute; left: 50%; top: 46%; width: 520px; height: 520px; margin: -260px 0 0 -260px; border-radius: 50%; opacity: .55;
+    background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--th) 55%, transparent) 0 8deg, transparent 8deg 22deg);
+    -webkit-mask: radial-gradient(circle, #000 18%, transparent 62%); mask: radial-gradient(circle, #000 18%, transparent 62%); animation: ruhmdreh 26s linear infinite; }
+  @keyframes ruhmdreh { to { transform: rotate(360deg); } }
+  .ruhm-sockel { position: absolute; left: 50%; bottom: 22px; width: 210px; height: 46px; margin-left: -105px; border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--th) 70%, #fff), color-mix(in srgb, var(--th) 40%, #1a1a22) 60%, #0e0e14);
+    box-shadow: 0 0 40px color-mix(in srgb, var(--th) 50%, transparent), 0 14px 0 -4px #0b0b10; }
+  .ruhm .top-hatch .tb { width: 168px; height: 168px; border-radius: 22px; margin-bottom: 40px; background: rgba(10,10,16,.65); box-shadow: 0 0 40px color-mix(in srgb, var(--th) 45%, transparent); z-index: 2; }
+  .ruhm .top-hatch .tb img { width: 148px; height: 148px; }
+  .ruhm .top-hatch .tb.leer-tb { border-style: dashed; border-color: #555; color: #555; font-size: 70px; font-weight: 900; box-shadow: none; }
+  .ruhm-funke { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fff; box-shadow: 0 0 10px var(--th), 0 0 4px #fff; z-index: 3;
+    left: calc(22% + var(--i) * 11%); top: calc(18% + (var(--i) * 37 % 60) * 1%); animation: ruhmfunke 2.4s calc(var(--i) * -.4s) ease-in-out infinite; }
+  @keyframes ruhmfunke { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.3) translateY(-10px); } }
+  .ruhm-text { min-width: 0; position: relative; flex: 1; }
+  .ruhm .top-hatch .kopfzeile { font-size: 14px; } .ruhm .top-hatch .tname { font-size: 32px; margin: 8px 0 12px; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .ruhm .top-hatch .twer { font-size: 16px; } .ruhm .top-hatch .twer img { width: 32px; height: 32px; } .ruhm .top-hatch .tmeta { font-size: 13px; margin-top: 10px; }
+  .ruhm-tabs { position: absolute; right: 16px; top: 14px; z-index: 5; display: flex; gap: 6px; align-items: center; }
+  .ruhm-tabs button { background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.15); color: #cfd0d8; font-weight: 800; font-size: 12px; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+  .ruhm-tabs button.an { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.4); }
+  .ruhm-balken { position: absolute; left: 0; right: 0; bottom: -7px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; } .ruhm-balken b { display: block; height: 100%; width: 0; background: rgba(255,255,255,.6); }
+  /* gleiche Höhe der Fenster unten */
+  .start-raster { align-items: stretch; } .start-raster > div:not(.karte) { display: flex; flex-direction: column; gap: 14px; }
+  .start-raster > div:not(.karte) > .karte { margin-top: 0 !important; } .start-raster > div:not(.karte) > .karte:last-child { flex: 1; }
 </style>
 </head>
 <body>
@@ -2293,9 +2324,10 @@ HTML = r"""<!DOCTYPE html>
       <div class="hinweis" style="margin-top:10px">Danach siehst du deinen Index und bekommst Benachrichtigungen für deine Hatches.
         Ändern kannst du das jederzeit unter Einstellungen.</div>
     </div>
-    <div class="top-hatches">
-      <div class="top-hatch leer" id="top-tag"></div>
+    <div class="top-hatches ruhm" id="ruhm">
+      <div class="top-hatch leer an" id="top-tag"></div>
       <div class="top-hatch leer" id="top-monat"></div>
+      <div class="ruhm-tabs"><button data-ruhm="0" class="an">🏆 Tag</button><button data-ruhm="1">👑 Monat</button><i class="ruhm-balken"><b id="ruhm-balken"></b></i></div>
     </div>
     <div class="start-raster">
       <div class="karte">
@@ -2946,22 +2978,25 @@ function besterHatch(filter) {
 }
 const imMonat = z => { const d = new Date(z), j = new Date(); return d.getMonth() === j.getMonth() && d.getFullYear() === j.getFullYear(); };
 const TOP = {};
+let ruhmI = 0, ruhmZeit = 0;
 function zeichneTopHatch(id, titelText, wort, treffer, leerText) {
   const box = $(id);
   TOP[id] = treffer ? {e: treffer.e, wort} : null;
   if (!treffer) {
-    box.className = "top-hatch leer"; box.style.removeProperty("--th");
-    box.innerHTML = `<div class="innen"><div><div class="kopfzeile" style="color:var(--grau)">${titelText}</div><div style="margin-top:6px">${leerText}</div></div></div>`;
+    box.className = "top-hatch leer" + (ruhmI === (id === "top-tag" ? 0 : 1) ? " an" : ""); box.style.removeProperty("--th");
+    box.innerHTML = `<div class="innen"><div class="ruhm-podest"><i class="ruhm-strahlen"></i><i class="ruhm-sockel"></i><div class="tb leer-tb">?</div></div>
+      <div class="ruhm-text"><div class="kopfzeile" style="color:var(--grau)">${titelText}</div><div class="tname" style="color:var(--grau);font-size:20px">${leerText}</div></div></div>`;
     return;
   }
   const {e, k} = treffer;
   const farbe = getComputedStyle(document.documentElement).getPropertyValue("--" + e.rar).trim() || "#ffd700";
-  box.className = "top-hatch " + e.rar;
+  box.className = "top-hatch " + e.rar + (ruhmI === (id === "top-tag" ? 0 : 1) ? " an" : "");
   box.style.setProperty("--th", e.rar === "ultimate" ? "#ffd700" : farbe);
   const meta = [e.egg && `<b>${esc(e.egg)} Egg</b>`, e.chance && `1/${Math.round(1 / e.chance).toLocaleString("de-DE")}`, e.wert && `<b>${esc(e.wert)}</b>`, vorZeit(e.zeit)].filter(Boolean).join(" · ");
   box.innerHTML = `<div class="innen">
-    <div class="tb t${e.tier}">${bild(e.bild) ? `<img src="${bild(e.bild)}">` : ""}${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}</div>
-    <div style="min-width:0;position:relative">
+    <div class="ruhm-podest"><i class="ruhm-strahlen"></i><i class="ruhm-sockel"></i>${[0, 1, 2, 3, 4, 5].map(i => `<i class="ruhm-funke" style="--i:${i}"></i>`).join("")}
+      <div class="tb t${e.tier}">${bild(e.bild) ? `<img src="${bild(e.bild)}">` : ""}${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}</div></div>
+    <div class="ruhm-text">
       <div class="kopfzeile">${titelText}</div>
       <div class="tname">${titel(e)}</div>
       <div class="twer">${k.avatar ? `<img src="${k.avatar}">` : "<img>"}${esc(k.anzeige || k.name)}</div>
@@ -2969,6 +3004,11 @@ function zeichneTopHatch(id, titelText, wort, treffer, leerText) {
     </div><div class="tklick">Klicken zum Feiern 🎉</div></div>`;
 }
 ["top-tag", "top-monat"].forEach(id => $(id).addEventListener("click", () => { const t = TOP[id]; if (t) jackpot(null, t.e, t.wort); }));
+// 10.6.2: Ruhmes-Bühne – Tag und Monat wechseln sich automatisch ab (Maus drauf = Pause)
+const RUHM_DAUER = 8000;
+function ruhmZeigen(i) { ruhmI = i; ruhmZeit = 0; ["top-tag", "top-monat"].forEach((id, j) => $(id).classList.toggle("an", j === i)); document.querySelectorAll("[data-ruhm]").forEach(b => b.classList.toggle("an", +b.dataset.ruhm === i)); }
+document.querySelectorAll("[data-ruhm]").forEach(b => b.onclick = e => { e.stopPropagation(); ruhmZeigen(+b.dataset.ruhm); });
+setInterval(() => { const r = $("ruhm"); if (!r || !r.offsetParent || r.matches(":hover")) return; ruhmZeit += 100; $("ruhm-balken").style.width = Math.min(100, ruhmZeit / RUHM_DAUER * 100) + "%"; if (ruhmZeit >= RUHM_DAUER) ruhmZeigen(1 - ruhmI); }, 100);
 function zeichneTopHatches() {
   if (!D.konten.length) { $("top-tag").parentElement.style.display = "none"; return; }
   $("top-tag").parentElement.style.display = "";
