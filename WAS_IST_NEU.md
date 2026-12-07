@@ -1,4 +1,20 @@
-## 🆕 Was ist neu in 10.6.5
+## 🆕 Was ist neu in 10.7
+
+**🗺️ Adventure Mode: 20 Akte (neue Räume)**
+- Das Abenteuer hat jetzt 20 Akte, jeder in einem eigenen Gebiet mit eigenem Hintergrund, eigenen Monstern, zwei Mini-Bossen und einem Endboss:
+  - 1 Schattenwald (Heiliger Weltenbaum) · 2 Nebelsumpf (Sumpfmutter) · 3 Aschefestung (Drache Ignis) · 4 Frostgipfel (Gletscherdrache) · 5 Kristallhöhlen (Diamantkoloss)
+  - 6 Wüste der Stille (Sphinx der Stürme) · 7 Korallenriff (Leviathan) · 8 Pilzwald (Myzelmutter) · 9 Goblinminen (Goblinkönig Grobak) · 10 Geisterfriedhof (Knochenkoloss)
+  - 11 Vampirschloss (Fürst der Nacht) · 12 Mondsee (Mondwal) · 13 Himmelsinseln (Sturmauge) · 14 Drachenhort (Urdrache Pyroth) · 15 Verfluchte Bibliothek (Der Ewige Foliant)
+  - 16 Hexenzirkel (Erzhexe) · 17 Heiliger Tempel (Seraph des Lichts) · 18 Uhrwerkstadt (Die Große Uhr) · 19 Sternenleere (Kraken der Leere) · 20 Der Abgrund (Der Verschlinger)
+- Alle Monster eines Gebiets gehören zur passenden Familie. Wer weiß, was kommt, kann seinen Turm darauf ausrichten.
+- Die Hintergründe sind animiert, zum Beispiel mit Glühwürmchen, Schneeflocken, Luftblasen, sich drehenden Zahnrädern oder wehendem Seetang.
+- Auf der Karte steht jetzt der Gebietsname und „AKT x / 20“.
+- Wer den Abgrund besiegt, hat das Abenteuer gewonnen: „ALLE 20 AKTE GESCHAFFT – SIEG!“
+
+**🐛 Behoben**
+- Beim Besucher konnte man für „Zeitsprung“ (und andere Gaben mit Ziel) kein Item auswählen. Ein Klick auf das Item tat nichts. Das geht jetzt.
+
+## Was war neu in 10.6.5
 
 **❄️ Schnee überall**
 - Auch auf Rangliste, Spiele, Tickets und Admin fällt jetzt der Schnee im Hintergrund. Vorher hat der farbige Seitenhintergrund ihn verdeckt.

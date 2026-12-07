@@ -2288,6 +2288,11 @@ HTML = r"""<!DOCTYPE html>
   /* gleiche Höhe der Fenster unten */
   .start-raster { align-items: stretch; } .start-raster > div:not(.karte) { display: flex; flex-direction: column; gap: 14px; }
   .start-raster > div:not(.karte) > .karte { margin-top: 0 !important; } .start-raster > div:not(.karte) > .karte:last-child { flex: 1; }
+
+  .sz-zahnrad { animation: szdreh 14s linear infinite; } @keyframes szdreh { to { transform: rotate(360deg); } }
+  .sz-wedel { animation: szwedel 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes szwedel { to { transform: skewX(6deg); } }
+  .sz-blase { animation: szblase 6s linear infinite; opacity: 0; } @keyframes szblase { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-420px); opacity: 0; } }
+  .sz-flocke { animation: szflocke 6s linear infinite; opacity: 0; } @keyframes szflocke { 0% { transform: translate(0, -300px); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(40px, 200px); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -5862,6 +5867,11 @@ function pkMonster(x, r, n, art, akt) { const m0 = pkMonster0(x, r, n, art, akt)
   return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n, art, akt) {
   const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
+  if ((x.v || 0) >= 30 && akt && art) { const A = pkAkt(akt), z = zufall(x.seed + "|aktm|" + akt + "|" + art + "|" + r);   // 10.7: Monster passend zum Gebiet
+    if (art === "boss") { const [icon, name] = A.b; return {icon, name, el: A.b[3] || A.el, boss: true, gross: true, hp: Math.round(hp * 4), dmg: Math.round(dmg * 1.4), cd: 2, schild: Math.round(hp * 4 * .3)}; }
+    if (art === "mini") { const [icon, name] = A.m[Math.floor(z() * A.m.length)]; return {icon, name, el: A.el, boss: true, mini: true, hp: Math.round(hp * 2.2), dmg: Math.round(dmg * 1.2), cd: 2.2, schild: r >= 10 ? Math.round(hp * 2.2 * .3) : 0}; }
+    const [icon, name] = A.g[Math.floor(z() * A.g.length)], schild = r >= 4 && z() < Math.min(.6, .2 + r * .02) ? Math.round(hp * (.25 + Math.min(.25, r * .01))) : 0;
+    return {icon, name, el: A.el, boss: false, hp: Math.round(hp), dmg: Math.round(dmg), cd: 2.5, schild}; }
   if (art === "boss") { const zb = zufall(x.seed + "|bigboss|" + ((x.v || 0) >= 20 && akt ? "akt" + akt : r)), [icon, name, el] = PK_BOSSE[Math.floor(zb() * PK_BOSSE.length)];   // 10.5: Adventure – großer Boss am Kartenende
     return {icon, name, el, boss: true, gross: true, hp: Math.round(hp * 4), dmg: Math.round(dmg * 1.4), cd: 2, schild: Math.round(hp * 4 * .3)}; }
   if (art === "mini" || (!art && r % 5 === 0)) { const [icon, name, el] = PK_BOSSE[(art ? Math.floor(zufall(x.seed + "|miniboss|" + r)() * PK_BOSSE.length) : r / 5 - 1) % PK_BOSSE.length];
@@ -6563,7 +6573,7 @@ function pkSpiel(x, jetzt) {
             if (g === "gold") p.muenzen += 50; else if (g === "leben") p.bonusHp += Math.max(10, Math.round(pkMaxHp(p.level, p) * .1));
             else if (g === "trank") for (let i = 0; i < 2; i++) pkInsLager(p, pkNeuesItem(p, pkZufallsTrank(zp, p), 1)); else pkInsLager(p, pkNeuesItem(p, pkZufallsItem(zp, p, "e"), 1)); });
           ereignis = {typ: "geschenk", g, i: PK_GESCHENKE[g].i, titel: "Glück gehabt!", text: PK_GESCHENKE[g].t + (L.length > 1 ? " – für jeden" : "")}; }
-        else { const doppelt = zf() < .5, m = pkMonster(x, r, 1, "gegner");
+        else { const doppelt = zf() < .5, m = pkMonster(x, r, 1, "gegner", ak.akt);
           monster = mGruppe(doppelt ? {...m, name: "Zwei " + m.name, doppelt: true, hp: Math.round(m.hp * 2), schild: Math.round((m.schild || 0) * 2), dmg: Math.round(m.dmg * 1.25)}
             : {...m, name: "Wütender " + m.name, wuetend: true, hp: Math.round(m.hp * 1.6), schild: Math.round((m.schild || 0) * 1.6), dmg: Math.round(m.dmg * 1.3)});
           knoten = {...knoten, falle: doppelt ? "doppelt" : "stark"}; } }
@@ -6631,6 +6641,7 @@ function pkSpiel(x, jetzt) {
         Lr.filter(p => !zu[p.uid]).forEach(p => { const j = Math.floor(zr() * frei.length); zu[p.uid] = {i: frei[j], g: 0, gegen: 0}; frei.splice(j, 1); });
         Lr.forEach(p => { const z0 = zu[p.uid], id = ang[z0.i]; p.muenzen -= z0.g; p.relikte = [...(p.relikte || []), id]; PK_RELIKTE[id].f(p, zufall(x.seed + "|relf|" + ak.akt + "|" + p.uid)); });
         if (jetzt < rEnde + 6000) return {...out, phase: "relikte", start: RT, ende: rEnde + 6000, bis: rEnde + 6000, spieler: S, monster, karte: pkKarte(x, ak.akt), relikte: {angebot: ang, wahl, zu}};
+        if ((x.v || 0) >= 30 && ak.akt >= PK_AKT_MAX) return {...out, phase: "ende", start: rEnde + 6000, spieler: S, monster, erreicht: r, gewonnen: true};   // 10.7: alle 20 Akte geschafft
         out.ak = {akt: ak.akt + 1, pos: null, weg: [], erg: {}, glueckNext: false}; T = rEnde + 6300; }
     }
   }
@@ -7669,7 +7680,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 29, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 30, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7707,7 +7718,7 @@ function pkArena(r) {
     if (pkReliktZahl.k === rk && rl.length > pkReliktZahl.n && S.phase !== "relikte") { const nid = rl[rl.length - 1]; if (PK_RELIKTE[nid]) pkBanner("🏺 RELIKT GEFUNDEN!", PK_RELIKTE[nid].n + " – " + PK_RELIKTE[nid].t, "boss"); }
     pkReliktZahl = {k: rk, n: rl.length};
     pkTeil($("pk-relikt-leiste"), rl.map(id => PK_RELIKTE[id] ? `<span class="pk-rl ${PK_RELIKTE[id].r || ""}" style="--rc:${PK_RELIKTE[id].r ? PK_RAR[PK_RELIKTE[id].r].farbe : "#f5c542"}" title="${esc(PK_RELIKTE[id].n)}${PK_RELIKTE[id].r ? " (" + PK_RAR[PK_RELIKTE[id].r].name + ")" : ""}: ${esc(PK_RELIKTE[id].t)}">${pkReliktBild(id)}</span>` : "").join("")); }
-  { const art = S.phase === "kampf" && S.knoten ? pkSzeneArt(S.knoten) : ""; if ($("pk-szene")._art !== art) { $("pk-szene")._art = art; $("pk-szene").innerHTML = art ? pkSzeneSVG(art) : ""; } $("pk-buehne").classList.toggle("adv-szene", !!art); }
+  { const art = S.phase === "kampf" && S.knoten ? ((r.v || 0) >= 30 && S.ak ? `akt:${S.ak.akt}:${S.knoten.typ}` : pkSzeneArt(S.knoten)) : ""; if ($("pk-szene")._art !== art) { $("pk-szene")._art = art; $("pk-szene").innerHTML = art ? pkSzeneSVG(art) : ""; } $("pk-buehne").classList.toggle("adv-szene", !!art); }
 }
 // ===== 10.5: Adventure Mode – Karte in der Hand
 const PK_K_TINTE = "#1b120b";
@@ -7762,7 +7773,7 @@ function pkKarteSVG(K, ak, o) {
         <path d="M10 8l9-16" stroke="#7a4a1e" stroke-width="2.6" stroke-linecap="round"/><path d="M19-8l-2-6 6 2z" fill="#cfd6e0" stroke="${PK_K_TINTE}" stroke-width="1.4" stroke-linejoin="round"/></g>
       <path class="pk-k-pfeil" d="M-6-46h12L0-38z" fill="#ffc21f" stroke="${PK_K_TINTE}" stroke-width="2" stroke-linejoin="round"/></g></g>`;
   const legende = o.klein ? "" : `<g class="pk-k-legende" transform="translate(52 34)">${[["gegner", "GEGNER"], ["mini", "MINI-BOSS"], ["frage", "EREIGNIS"], ["glueck", "GLÜCKSHÄNDLER"]].map(([t, n], i) => `<g transform="translate(0 ${i * 30})"><g transform="scale(.6)">${PK_K_ICON[t]}</g><text class="lt" x="22" y="5">${n}</text></g>`).join("")}</g>`;
-  const titel = o.klein ? "" : `<text x="500" y="62" text-anchor="middle" class="pk-k-titel">-${PK_K_GEBIETE[(K.akt - 1) % PK_K_GEBIETE.length]}-</text><text x="500" y="96" text-anchor="middle" class="pk-k-akt">AKT.${K.akt}</text>`;
+  const titel = o.klein ? "" : `<text x="500" y="62" text-anchor="middle" class="pk-k-titel" style="font-size:${pkAkt(K.akt).n.length > 16 ? 30 : 38}px">-${pkAkt(K.akt).n}-</text><text x="500" y="96" text-anchor="middle" class="pk-k-akt">AKT.${K.akt} / ${PK_AKT_MAX}</text>`;
   const kulisse = o.klein ? "" : `<g class="pk-k-kulisse" fill="none" stroke="#6b4a26" stroke-width="3">${[0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M${330 + i * 50} 330v-120a25 25 0 0 1 50 0v120"/>`).join("")}<path d="M300 330h400M310 205h380M290 180c60-40 360-40 420 0"/><path d="M420 175v-40l25-18 25 18v40M530 175v-40l25-18 25 18v40"/></g>`;
   const [zx, zy] = P(pos || start), vbx = Math.max(-20, Math.min(1040 - 520, zx - 170)), vby = Math.max(110, Math.min(500 - 250, zy - 125));
   return `<svg class="pk-k-svg" viewBox="${o.klein ? `${vbx} ${vby} 520 250` : "0 0 1000 500"}" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="pkkBossGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b48cf0"/><stop offset="1" stop-color="#5b2fa0"/></linearGradient></defs>${kulisse}${titel}${legende}<g class="pk-k-kanten">${kanten}</g>${knoten}${figur}</svg>`;
@@ -7808,6 +7819,7 @@ function pkKarteZeigen(r, S, neu) {
 }
 // 10.5.8: Hintergründe für Kämpfe und Besuche im Adventure Mode
 function pkSzeneSVG(art) {
+  if (String(art).startsWith("akt:")) { const [, a, t] = String(art).split(":"); return pkSzeneAkt(+a, t); }
   const sn = (i, a) => Math.sin(i * 12.9898 + a) * .5 + .5, B = (inhalt, defs) => `<svg class="pk-szene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs>${defs}</defs>${inhalt}</svg>`;
   const funken = (n, farbe, y0, y1) => Array.from({length: n}, (_, i) => `<circle class="sz-funke" cx="${(sn(i, 1) * 1600).toFixed(0)}" cy="${(y0 + sn(i, 2) * (y1 - y0)).toFixed(0)}" r="${(2 + sn(i, 3) * 3).toFixed(1)}" fill="${farbe}" style="animation-delay:${(-sn(i, 4) * 6).toFixed(2)}s;animation-duration:${(4 + sn(i, 5) * 4).toFixed(2)}s"/>`).join("");
   if (art === "wald") { const baum = (x, y, h, f) => `<path d="M${x} ${y}l${-h * .28} 0 ${h * .2} ${-h * .3} ${-h * .14} 0 ${h * .17} ${-h * .3} ${-h * .1} 0 ${h * .15} ${-h * .4} ${h * .15} ${h * .4} ${-h * .1} 0 ${h * .17} ${h * .3} ${-h * .14} 0 ${h * .2} ${h * .3}z" fill="${f}"/>`;
@@ -7851,6 +7863,52 @@ function pkSzeneSVG(art) {
     `<linearGradient id="szH" x2="0" y2="1"><stop offset="0" stop-color="#050b16"/><stop offset=".5" stop-color="#123a6a"/><stop offset="1" stop-color="#06101e"/></linearGradient>
      <linearGradient id="szF" x2="0" y2="1"><stop offset="0" stop-color="rgba(170,235,255,.15)"/><stop offset=".5" stop-color="rgba(170,235,255,.45)"/><stop offset="1" stop-color="rgba(170,235,255,.1)"/></linearGradient>`);
 }
+
+// 10.7: Szenen je Akt aus Bausteinen (Himmel, ferne Ebene, nahe Ebene, Boden, Teilchen)
+function pkSzeneAkt(akt, typ) {
+  const A = pkAkt(akt), Z = A.sz, sn = (i, a) => Math.sin(i * 12.9898 + a * 78.233) * .5 + .5;
+  const ebene = (art, f, y, gross, k) => { const R = (i, a) => sn(i + k * 31, a); let h = "";
+    const anz = n => Array.from({length: n}, (_, i) => i);
+    switch (art) {
+      case "kiefern": anz(Math.round(30 / gross)).forEach(i => { const x = i * 55 * gross - 20, hh = (220 + R(i, 1) * 150) * gross; h += `<path d="M${x} ${y}l${-hh * .28} 0 ${hh * .2} ${-hh * .3} ${-hh * .14} 0 ${hh * .17} ${-hh * .3} ${-hh * .1} 0 ${hh * .15} ${-hh * .4} ${hh * .15} ${hh * .4} ${-hh * .1} 0 ${hh * .17} ${hh * .3} ${-hh * .14} 0 ${hh * .2} ${hh * .3}z" fill="${f}"/>`; }); break;
+      case "baeume": anz(Math.round(14 / gross)).forEach(i => { const x = i * 120 * gross + R(i, 2) * 40, hh = (180 + R(i, 3) * 120) * gross; h += `<rect x="${x - 10 * gross}" y="${y - hh}" width="${20 * gross}" height="${hh}" fill="${f}"/><circle cx="${x}" cy="${y - hh}" r="${(60 + R(i, 4) * 40) * gross}" fill="${f}"/><circle cx="${x - 40 * gross}" cy="${y - hh + 30 * gross}" r="${45 * gross}" fill="${f}"/><circle cx="${x + 42 * gross}" cy="${y - hh + 26 * gross}" r="${48 * gross}" fill="${f}"/>`; }); break;
+      case "schilf": anz(90).forEach(i => { const x = i * 18 + R(i, 5) * 10, hh = 60 + R(i, 6) * 90; h += `<path d="M${x} ${y}q${(R(i, 7) - .5) * 20} ${-hh / 2} ${(R(i, 8) - .5) * 30} ${-hh}" stroke="${f}" stroke-width="4" fill="none"/>`; }); break;
+      case "tuerme": anz(7).forEach(i => { const x = i * 240 + R(i, 9) * 60, w = 70 + R(i, 10) * 50, hh = (220 + R(i, 11) * 200) * gross; h += `<rect x="${x}" y="${y - hh}" width="${w}" height="${hh}" fill="${f}"/><path d="M${x - 10} ${y - hh}l${w / 2 + 10} ${-w * .9} ${w / 2 + 10} ${w * .9}z" fill="${f}"/><rect x="${x + w / 2 - 6}" y="${y - hh + 40}" width="12" height="22" fill="${Z.t}" opacity=".5"/>`; }); break;
+      case "zinnen": h += `<rect x="0" y="${y - 140}" width="1600" height="140" fill="${f}"/>` + anz(40).map(i => i % 2 ? "" : `<rect x="${i * 40}" y="${y - 175}" width="40" height="36" fill="${f}"/>`).join(""); break;
+      case "berge": h += `<path d="M0 ${y}${anz(9).map(i => `L${i * 200 + 100} ${y - (200 + R(i, 12) * 260) * gross}L${i * 200 + 200} ${y - (40 + R(i, 13) * 80) * gross}`).join("")}L1600 ${y}z" fill="${f}"/>` + (Z.schnee ? `<path d="M0 ${y}${anz(9).map(i => `L${i * 200 + 100} ${y - (200 + R(i, 12) * 260) * gross}L${i * 200 + 130} ${y - (130 + R(i, 12) * 200) * gross}`).join("")}" stroke="#fff" stroke-width="10" fill="none" opacity=".7"/>` : ""); break;
+      case "kristalle": anz(16).forEach(i => { const x = i * 105 + R(i, 14) * 40, hh = (90 + R(i, 15) * 200) * gross, w = 24 + R(i, 16) * 30; h += `<path d="M${x - w} ${y}l${w * .4} ${-hh * .8} ${w * .6} ${-hh * .2} ${w * .6} ${hh * .2} ${w * .4} ${hh * .8}z" fill="${f}"/><path d="M${x} ${y - hh}l${w * .3} ${hh * .3}" stroke="${Z.t}" stroke-width="3" opacity=".6"/>`; }); break;
+      case "stalaktiten": anz(24).forEach(i => { const x = i * 70 + R(i, 17) * 20, hh = 80 + R(i, 18) * 180; h += `<path d="M${x} 0l${20 + R(i, 19) * 20} ${hh} ${20 + R(i, 19) * 20} ${-hh}z" fill="${f}"/>`; }); break;
+      case "duenen": anz(4).forEach(i => { h += `<path d="M-100 ${y - i * 30}c300 -${120 + i * 20} 500 40 800 -40s500 -60 900 20V900H-100z" fill="${f}" opacity="${.5 + i * .15}" transform="translate(${i * -160} 0)"/>`; }); break;
+      case "pyramiden": [[420, 260], [760, 340], [1120, 220]].forEach(([x, hh], i) => { h += `<path d="M${x - hh} ${y}L${x} ${y - hh}L${x + hh} ${y}z" fill="${f}"/><path d="M${x} ${y - hh}L${x + hh} ${y}H${x + hh * .3}z" fill="rgba(0,0,0,.18)"/>`; }); break;
+      case "korallen": anz(14).forEach(i => { const x = i * 120 + R(i, 20) * 40, hh = 100 + R(i, 21) * 140; h += `<path d="M${x} ${y}V${y - hh * .5}M${x} ${y - hh * .5}l-30 -${hh * .4}M${x} ${y - hh * .5}l26 -${hh * .5}M${x - 20} ${y - hh * .7}l-14 -30M${x + 18} ${y - hh * .8}l16 -26" stroke="${f}" stroke-width="${12 + R(i, 22) * 8}" stroke-linecap="round" fill="none"/>`; }); break;
+      case "seetang": anz(30).forEach(i => { const x = i * 55, hh = 160 + R(i, 23) * 220; h += `<path class="sz-wedel" d="M${x} ${y}q30 -${hh / 3} -10 -${hh * .6} q-30 -${hh / 4} 10 -${hh * .4}" stroke="${f}" stroke-width="10" fill="none" stroke-linecap="round" style="animation-delay:${-R(i, 24) * 3}s"/>`; }); break;
+      case "pilze": anz(Math.round(11 / gross)).forEach(i => { const x = i * 150 * gross + R(i, 25) * 50, hh = (120 + R(i, 26) * 180) * gross, w = (60 + R(i, 27) * 70) * gross; h += `<rect x="${x - w * .15}" y="${y - hh}" width="${w * .3}" height="${hh}" rx="${w * .1}" fill="#e8d8c8" opacity=".85"/><path d="M${x - w} ${y - hh}c0 -${w * .9} ${w * 2} -${w * .9} ${w * 2} 0z" fill="${f}"/>${[0, 1, 2].map(j => `<circle cx="${x - w * .5 + j * w * .5}" cy="${y - hh - w * .3 - (j % 2) * w * .15}" r="${w * .1}" fill="${Z.t}" opacity=".8"/>`).join("")}`; }); break;
+      case "balken": anz(6).forEach(i => { const x = i * 290 + 40; h += `<rect x="${x}" y="${y - 420}" width="34" height="420" fill="${f}"/><rect x="${x + 220}" y="${y - 420}" width="34" height="420" fill="${f}"/><rect x="${x - 10}" y="${y - 440}" width="274" height="34" fill="${f}"/><circle cx="${x + 127}" cy="${y - 380}" r="14" fill="${Z.t}" opacity=".8"/>`; }); break;
+      case "graeber": anz(14).forEach(i => { const x = i * 115 + R(i, 28) * 40, hh = 70 + R(i, 29) * 60; h += R(i, 30) < .5 ? `<path d="M${x - 26} ${y}V${y - hh + 26}a26 26 0 0 1 52 0V${y}z" fill="${f}"/>` : `<path d="M${x - 6} ${y}V${y - hh}M${x - 26} ${y - hh + 22}H${x + 26}" stroke="${f}" stroke-width="12"/>`; }); break;
+      case "schloss": h += `<path d="M300 ${y}V${y - 260}h60v-60l30 -80 30 80v60h80V${y - 420}l50 -140 50 140V${y - 260}h80v-60l30 -80 30 80v60h60V${y}z" fill="${f}"/>` + [380, 540, 760, 1040].map(x => `<rect x="${x}" y="${y - 200}" width="16" height="30" fill="${Z.t}" opacity=".7"/>`).join(""); break;
+      case "inseln": [[300, 420, 220], [820, 300, 300], [1300, 460, 200]].forEach(([x, yy, w]) => { h += `<path d="M${x - w} ${yy}h${w * 2}l-${w * .4} ${w * .5}l-${w * .6} ${w * .4}l-${w * .6} -${w * .4}z" fill="#7a5a3a"/><rect x="${x - w}" y="${yy - 14}" width="${w * 2}" height="18" rx="9" fill="${f}"/>`; }); break;
+      case "wolken": anz(9).forEach(i => { const x = i * 190 + R(i, 31) * 60, yy = y - R(i, 32) * 200; h += `<g fill="${f}" opacity=".9"><circle cx="${x}" cy="${yy}" r="50"/><circle cx="${x + 50}" cy="${yy - 20}" r="60"/><circle cx="${x + 110}" cy="${yy}" r="46"/><rect x="${x}" y="${yy}" width="110" height="46"/></g>`; }); break;
+      case "gold": [[260, 300], [800, 420], [1350, 320]].forEach(([x, w]) => { h += `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w * .3}" fill="${f}"/><ellipse cx="${x - w * .2}" cy="${y - w * .14}" rx="${w * .35}" ry="${w * .08}" fill="rgba(255,250,200,.4)"/>`; }); break;
+      case "regale": anz(6).forEach(i => { const x = i * 280 + 20; h += `<rect x="${x}" y="${y - 520}" width="220" height="520" fill="${f}"/>` + anz(5).map(j => `<rect x="${x + 10}" y="${y - 500 + j * 100}" width="200" height="8" fill="rgba(0,0,0,.4)"/>` + anz(9).map(q => `<rect x="${x + 14 + q * 22}" y="${y - 492 + j * 100 + R(q + j * 9 + i * 50, 33) * 20}" width="16" height="${72 - R(q + j * 9 + i * 50, 33) * 20}" fill="${["#7a2a2a", "#2a4a7a", "#3a6a3a", "#7a6a2a", "#5a2a6a"][(q + j + i) % 5]}"/>`).join("")).join(""); }); break;
+      case "saeulen": anz(6).forEach(i => { const x = i * 290 + 60; h += `<rect x="${x}" y="${y - 520}" width="70" height="520" fill="${f}"/><rect x="${x - 14}" y="${y - 540}" width="98" height="30" rx="6" fill="${f}"/><rect x="${x + 12}" y="${y - 500}" width="8" height="480" fill="rgba(255,255,255,.15)"/>`; }); break;
+      case "kuerbisse": anz(9).forEach(i => { const x = i * 180 + R(i, 34) * 60, w = 40 + R(i, 35) * 30; h += `<ellipse cx="${x}" cy="${y - w * .6}" rx="${w}" ry="${w * .75}" fill="#d0701a"/><path d="M${x - w * .4} ${y - w * .7}l10 -12 10 12zM${x + w * .1} ${y - w * .7}l10 -12 10 12zM${x - w * .45} ${y - w * .35}q${w * .45} ${w * .25} ${w * .9} 0" fill="${Z.t}" stroke="${Z.t}" stroke-width="3"/><rect x="${x - 4}" y="${y - w * 1.45}" width="8" height="16" fill="#3a5a1a"/>`; }); break;
+      case "zahnraeder": anz(8).forEach(i => { const x = i * 210 + R(i, 36) * 60, yy = y - 120 - R(i, 37) * 300, r = 50 + R(i, 38) * 70; h += `<g class="sz-zahnrad" style="transform-origin:${x}px ${yy}px;animation-duration:${10 + R(i, 39) * 14}s;animation-direction:${i % 2 ? "reverse" : "normal"}"><circle cx="${x}" cy="${yy}" r="${r}" fill="none" stroke="${f}" stroke-width="${r * .35}" stroke-dasharray="${r * .3} ${r * .2}"/><circle cx="${x}" cy="${yy}" r="${r * .72}" fill="${f}"/><circle cx="${x}" cy="${yy}" r="${r * .2}" fill="${Z.h[0]}"/></g>`; }); break;
+      case "planeten": [[260, 220, 90, "#7a5ad0"], [1300, 170, 130, "#d07a5a"], [880, 330, 50, "#5ad0c0"]].forEach(([x, yy, r, c]) => { h += `<circle cx="${x}" cy="${yy}" r="${r}" fill="${c}"/><circle cx="${x - r * .3}" cy="${yy - r * .3}" r="${r * .7}" fill="rgba(255,255,255,.12)"/><ellipse cx="${x}" cy="${yy}" rx="${r * 1.7}" ry="${r * .35}" fill="none" stroke="${c}" stroke-width="6" opacity=".6"/>`; }); break;
+      case "stacheln": anz(16).forEach(i => { h += `<path d="M${i * 105 - 20} ${y}l${30 + R(i, 40) * 30} ${-(180 + R(i, 41) * 220)} ${30 + R(i, 42) * 30} ${180 + R(i, 41) * 220}z" fill="${f}"/>`; }); break;
+    } return h; };
+  const sterne = Z.sterne || Z.mond ? Array.from({length: Z.sterne ? 140 : 50}, (_, i) => `<circle cx="${(sn(i, 50) * 1600).toFixed(0)}" cy="${(sn(i, 51) * 500).toFixed(0)}" r="${(.8 + sn(i, 52) * 1.8).toFixed(1)}" fill="#fff" opacity="${(.3 + sn(i, 53) * .6).toFixed(2)}"/>`).join("") : "";
+  const funken = Array.from({length: 26}, (_, i) => `<circle class="${Z.blasen ? "sz-blase" : Z.schnee ? "sz-flocke" : "sz-funke"}" cx="${(sn(i, 1) * 1600).toFixed(0)}" cy="${(300 + sn(i, 2) * 500).toFixed(0)}" r="${(2 + sn(i, 3) * 3).toFixed(1)}" fill="${Z.blasen ? "none" : Z.t}" ${Z.blasen ? `stroke="${Z.t}" stroke-width="2"` : ""} style="animation-delay:${(-sn(i, 4) * 6).toFixed(2)}s;animation-duration:${(4 + sn(i, 5) * 4).toFixed(2)}s"/>`).join("");
+  const boss = typ === "boss", mini = typ === "mini";
+  return `<svg class="pk-szene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="szA${akt}" x2="0" y2="1"><stop offset="0" stop-color="${Z.h[0]}"/><stop offset=".6" stop-color="${Z.h[1]}"/><stop offset="1" stop-color="${Z.h[2]}"/></linearGradient>
+    <radialGradient id="szAG${akt}"><stop offset="0" stop-color="${Z.mond || Z.sonne || "#fff"}"/><stop offset=".35" stop-color="${Z.mond || Z.sonne || "#fff"}" stop-opacity=".55"/><stop offset="1" stop-color="${Z.mond || Z.sonne || "#fff"}" stop-opacity="0"/></radialGradient>
+    <linearGradient id="szAL${akt}" x2="0" y2="1"><stop offset="0" stop-color="rgba(255,110,20,0)"/><stop offset="1" stop-color="rgba(255,140,30,.6)"/></linearGradient></defs>
+    <rect width="1600" height="900" fill="url(#szA${akt})"/>${sterne}
+    ${Z.mond || Z.sonne ? `<circle cx="1180" cy="190" r="${Z.sonne ? 160 : 120}" fill="url(#szAG${akt})"/><circle cx="1180" cy="190" r="${Z.sonne ? 60 : 52}" fill="${Z.mond || Z.sonne}"/>` : ""}
+    ${ebene(Z.l[0], Z.f[0], 580, .8, 1)}${Z.nebel ? `<rect y="480" width="1600" height="200" fill="rgba(220,240,235,.08)"/>` : ""}${ebene(Z.l[1], Z.f[1], 700, 1, 2)}
+    <rect y="${Z.see ? 640 : 700}" width="1600" height="300" fill="${Z.b}"/>${Z.see ? `<ellipse cx="1180" cy="700" rx="60" ry="160" fill="${Z.mond}" opacity=".18"/>` : ""}
+    ${Z.lava ? `<rect y="620" width="1600" height="280" fill="url(#szAL${akt})"/>` : ""}${funken}
+    ${boss ? `<rect width="1600" height="900" fill="rgba(120,0,20,.22)"/>` : mini ? `<rect width="1600" height="900" fill="rgba(40,0,60,.18)"/>` : ""}</svg>`;
+}
 function pkSzeneArt(knoten, besuch) { if (!knoten) return ""; const h = [...knoten.id].reduce((a, c) => a + c.charCodeAt(0), 0);
   if (besuch) return ["hoehle", "wald", "schatz", "ruine"][h % 4];
   return knoten.typ === "boss" ? "thron" : knoten.typ === "mini" ? (h % 2 ? "ruine" : "schatz") : knoten.typ === "frage" ? "hoehle" : (h % 3 ? "wald" : "ruine"); }
@@ -7877,7 +7935,7 @@ function pkBesuchZeigen(r, S, neu) {
   const V = BG ? {n: BG.n.toUpperCase(), u: "Ein Besuch auf eurem Weg", farbe: "#3a7fd5", saetze: ["Ah, Reisende! Ich habe etwas für euch.", "Nicht viele kommen diesen Weg entlang …", "Wählt – aber wählt mit Bedacht."]} : PK_BESUCHER[B.b];
   const gabe = i => BG ? {i: "", n: BG.o[i].n, t: BG.o[i].t + (BG.o[i].ziel ? " · 🎯 Item wählen" : "")} : PK_GABEN[B.angebot[i]];
   if (neu || !el.querySelector(".pk-b-szene")) { el.className = "pk-karte besuch"; el.style.setProperty("--bf", V.farbe);
-    el.innerHTML = `<div class="pk-b-szene"><div class="pk-szene">${pkSzeneSVG(pkSzeneArt(S.knoten, true))}</div>${BG ? `<div class="pk-b-portrait">${PK_BEG_BILD[BG.id] ? `<img src="data:image/webp;base64,${PK_BEG_BILD[BG.id]}" alt="">` : `<span>${BG.i}</span>`}</div>` : pkBesucherSVG(V.farbe)}
+    el.innerHTML = `<div class="pk-b-szene"><div class="pk-szene">${pkSzeneSVG((r.v || 0) >= 30 && S.ak ? `akt:${S.ak.akt}:frage` : pkSzeneArt(S.knoten, true))}</div>${BG ? `<div class="pk-b-portrait">${PK_BEG_BILD[BG.id] ? `<img src="data:image/webp;base64,${PK_BEG_BILD[BG.id]}" alt="">` : `<span>${BG.i}</span>`}</div>` : pkBesucherSVG(V.farbe)}
       <div class="pk-b-name"><b>${esc(V.n)}</b><small>${esc(V.u)}</small></div>
       <div class="pk-b-dialog"><div class="pk-b-sprecher"><span>💬</span><i>${esc(V.saetze[B.satz % V.saetze.length])}</i></div><div class="pk-b-wahl" id="pk-b-wahl"></div><div class="pk-b-ziel" id="pk-b-ziel"></div><div class="pk-b-info" id="pk-b-info"></div></div></div>`; }
   const wk = r.id + "|" + S.runde + "|" + (B.beg || B.b);
@@ -7890,8 +7948,8 @@ function pkBesuchZeigen(r, S, neu) {
   pkTeil($("pk-b-info"), B.fertig ? (mein ? `✔ Du bekommst: ${gabe(mein.w).i} ${esc(gabe(mein.w).n)}` : "Die Gaben wurden verteilt.") :
     !p || !p.lebt ? "👀 Die Spieler wählen ihre Gabe" : mein ? (fehlt.length ? `Warte auf ${fehlt.map(q => esc(pkName(q.uid))).join(", ")} … (du kannst noch umwählen)` : "…") : "Wähle eine Gabe – jeder bekommt seine eigene.");
   const zielW = pkBesuchZiel && pkBesuchZiel.k === r.id + "|" + S.runde ? pkBesuchZiel.w : null, zo = BG && zielW != null && BG.o[zielW] && BG.o[zielW].ziel ? BG.o[zielW] : null;
-  const zl = zo && p ? [...p.turm, ...p.lager].filter(it => it && !pkIstTrank(it.k) && (typeof zo.ziel !== "function" || zo.ziel(it))) : [];
-  pkTeil($("pk-b-ziel"), zo && !B.fertig ? `<b>🎯 ${esc(zo.n)}: Wähle ein Item</b><div class="pk-b-zl">${zl.length ? zl.map(it => `<button class="pk-b-zi" data-auf="${it.id}" title="${esc(pkDef(it.k).n)}">${pkIconSVG(it.k)}<i>${"★".repeat(Math.max(0, (it.st || 1) - 1))}</i></button>`).join("") : '<span class="hinweis">Du hast kein passendes Item.</span>'}</div>` : "");
+  const zl = zo && p ? [...p.turm.map((it, i) => it && {it, ref: "t" + i}), ...p.lager.map(it => ({it, ref: "l:" + it.id}))].filter(z => z && !pkIstTrank(z.it.k) && (typeof zo.ziel !== "function" || zo.ziel(z.it))) : [];   // 10.7: Ziel als Turmplatz/Inventar-Verweis
+  pkTeil($("pk-b-ziel"), zo && !B.fertig ? `<b>🎯 ${esc(zo.n)}: Wähle ein Item</b><div class="pk-b-zl">${zl.length ? zl.map(({it, ref}) => `<button class="pk-b-zi" data-auf="${ref}" title="${esc(pkDef(it.k).n)}">${pkIconSVG(it.k)}<i>${"★".repeat(Math.max(0, (it.st || 1) - 1))}</i></button>`).join("") : '<span class="hinweis">Du hast kein passendes Item.</span>'}</div>` : "");
   $("pk-b-ziel").querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { await pkEreignis(r.id, "kauf", {r: S.runde, a: "besuch", w: zielW, auf: b.dataset.auf}); pkBesuchZiel = null; pkJetzt(); zeichnePK(); });
   $("pk-b-wahl").querySelectorAll("[data-gabe]").forEach(b => b.onclick = async () => { if (B.fertig || !p || !p.lebt || (mein && mein.w === +b.dataset.gabe && !(BG && BG.o[+b.dataset.gabe].ziel))) return;
     pkKlasse(b, "klick", 400); const w = +b.dataset.gabe;
@@ -8417,8 +8475,8 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
 }
 function pkEndeZeigen(r, S) {
   const ich = pkIch(), gesamt = S.spieler.reduce((a, p) => a + p.tickets, 0);
-  if (!pkTeil($("pk-overlay"), `<div class="pk-endbox"><div class="pk-end-icon">🏰</div><div class="pk-end-titel">${S.rueckzug ? "RÜCKZUG" : "ALLE HERZEN SIND AUFGEBRAUCHT"}</div>
-    <div class="pk-end-welle">Welle <b>${S.erreicht}</b> erreicht</div>
+  if (!pkTeil($("pk-overlay"), `<div class="pk-endbox"><div class="pk-end-icon">${S.gewonnen ? "🏆" : "🏰"}</div><div class="pk-end-titel">${S.gewonnen ? "ALLE 20 AKTE GESCHAFFT – SIEG!" : S.rueckzug ? "RÜCKZUG" : "ALLE HERZEN SIND AUFGEBRAUCHT"}</div>
+    <div class="pk-end-welle">${S.ak ? `Akt <b>${S.ak.akt}</b> · ` : ""}Welle <b>${S.erreicht}</b> erreicht</div>
     <div class="pk-end-tabelle">${S.spieler.map((p, i) => `<div class="pk-team" style="--pf:${PK_FARBEN[i]}">${pkAva(p.uid)}<div><b>${esc(pkName(p.uid))}</b>
       <small>🏆 ${p.kills} Siege · 👑 ${p.bosse} Bosse · Lv ${p.level} · ⚔️ ${p.schaden.toLocaleString("de-DE")} Schaden · ${`<span class="pk-end-items">${p.turm.filter(Boolean).map(it => pkIconSVG(it.k)).join("")}</span>`}</small></div><span style="color:#2ecc71">${p.tickets ? "+" + p.tickets + " 🎟️" : ""}</span></div>`).join("")}</div>
     ${gesamt ? `<div class="pk-end-beute">Gesamtbeute: ${gesamt} 🎟️</div>` : ""}
@@ -8599,6 +8657,94 @@ const PK_MON_SPEZ = {
   "Uralter Ent": {k: "golem", f: "#6d4c2e", o: "geweih", mu: "rinde", w: "keule", aura: "blaetter", moos: 1}, "Erzhexe": {kt: "mensch", f: "#2c1b3d", haut: "#8bc48a", hut: 1, umhang: "#3d1f5c", w: "stab", mund: "zaehne", nase: "hexe", haar: "grau", aura: "gift"},
   "Kraken der Leere": {k: "tentakel", f: "#4a2c8a", augen: "zyklop", w: "dreizack", aura: "leere", o: "keine"},
 };
+// ===== 10.7: 20 Akte – jedes Gebiet mit eigenen Monstern, Mini-Bossen, Endboss und Hintergrund
+// m: [Icon, Name, Aussehen], el = Familie (Stärke/Schwäche); sz = Szene (Himmel, Ebenen, Teilchen …)
+const PK_AKTE = [
+  {n: "SCHATTENWALD", el: "elfen", sz: {h: ["#0d2b2e", "#1a4236", "#0a1a14"], l: ["kiefern", "baeume"], f: ["#1d4a3c", "#123428"], b: "#0b1d16", t: "#d9ff8a", mond: "#f6f1d0", nebel: 1},
+    g: [["🦌", "Waldhirsch", null], ["🐗", "Moorkeiler", null], ["🦊", "Dornenfuchs", {f: "#c0612b", o: "spitz", schnauze: "lang", w: "dolch", mu: "streifen"}], ["🪵", "Rindenkriecher", {k: "golem", f: "#6d4c2e", mu: "rinde", moos: 1, w: "keule"}]],
+    m: [["🐻", "Moosbär", {f: "#4e6b3a", o: "rund", schnauze: 1, w: "keule", moos: 1, mu: "fell", rund: 1}], ["🦌", "Hirschkönig", {f: "#8d5a2b", o: "geweih", schnauze: 1, w: "speer", helm: 1}]],
+    b: ["🌳", "Heiliger Weltenbaum", {k: "golem", f: "#7a5a32", o: "geweih", mu: "rinde", moos: 1, aura: "blaetter", w: "keule"}, "heilig"]},
+  {n: "NEBELSUMPF", el: "hexe", sz: {h: ["#1a2418", "#2e3a22", "#10160c"], l: ["baeume", "schilf"], f: ["#2a3a22", "#1a2614"], b: "#141c0e", t: "#b6ff5a", nebel: 1},
+    g: [["🐸", "Sumpfkröte", {f: "#5d7a3a", o: "keine", mu: "punkte", w: "dreizack", rund: 1}], ["🐍", "Moorschlange", {kt: "lang", f: "#4a6b2e", mu: "schuppen", w: "dolch"}], ["👻", "Irrlicht", null], ["🫧", "Schlammgeist", {k: "geist", f: "#6b5a3a", w: "stab"}]],
+    m: [["🧙‍♀️", "Moorhexe", {kt: "mensch", f: "#2c3b1d", haut: "#9ab06a", hut: 1, umhang: "#3a4a2a", w: "stab", nase: "hexe", haar: "grau"}], ["🐸", "Krötenkönig", {f: "#4d6a2e", rund: 1, helm: 1, w: "keule", mu: "punkte"}]],
+    b: ["🦑", "Sumpfmutter", {k: "tentakel", f: "#3e5a2a", augen: "zyklop", aura: "gift", w: "dreizack", o: "keine"}]},
+  {n: "ASCHEFESTUNG", el: "feuer", sz: {h: ["#1a0808", "#4a1a0a", "#1a0605"], l: ["tuerme", "zinnen"], f: ["#2a1210", "#180806"], b: "#140604", t: "#ffb04a", lava: 1},
+    g: [["🦎", "Lava-Echse", null], ["👹", "Feuerdämon", null], ["🗿", "Glutgolem", {k: "golem", f: "#5a3020", mu: "lava", aura: "feuer", w: "keule"}], ["⚔️", "Ascheritter", {kt: "mensch", helm: 1, f: "#3a2a2a", haut: "#6a5a5a", w: "schwert", umhang: "#7a1a0a"}]],
+    m: [["🐕", "Flammenhund", {f: "#c2451a", o: "spitz", schnauze: "lang", haar: "flamme", w: "keule"}], ["⚒️", "Schmiedemeister", {kt: "mensch", f: "#6b3a1a", haut: "#d08a5a", w: "axt", bart: 1}]],
+    b: ["🐉", "Drache Ignis", null]},
+  {n: "FROSTGIPFEL", el: "frost", sz: {h: ["#0a1830", "#2a5a8a", "#dfefff"], l: ["berge", "kiefern"], f: ["#6a9ac8", "#2a4a6a"], b: "#e8f4ff", t: "#ffffff", schnee: 1},
+    g: [["🐧", "Frostpinguin", null], ["🐻‍❄️", "Polarbär", null], ["❄️", "Eiswichtel", {f: "#9fd8ff", o: "spitz", w: "speer", mu: "kristall"}], ["🦍", "Schneeyeti", {f: "#eef4fb", o: "rund", mu: "fell", w: "keule", rund: 1}]],
+    m: [["🧊", "Frostriese", {k: "golem", f: "#a8d8f0", mu: "kristall", w: "axt"}], ["👸", "Eiskönigin", {kt: "mensch", haut: "#dff3ff", f: "#6fb0e0", umhang: "#2a5a9a", w: "stab"}]],
+    b: ["🐲", "Gletscherdrache", {kt: "lang", f: "#8fd0f0", o: "hoerner", fl: "fleder", mu: "schuppen", aura: "wasser", w: "speer"}]},
+  {n: "KRISTALLHÖHLEN", el: "kristall", sz: {h: ["#0a0618", "#2a1a4a", "#0a0614"], l: ["kristalle", "stalaktiten"], f: ["#3a2a6a", "#1a1236"], b: "#0e0a1e", t: "#c9a6ff"},
+    g: [["🦀", "Kristallkrabbe", null], ["🐌", "Edelsteinschnecke", null], ["💎", "Quarzgolem", {k: "golem", f: "#b48cf0", mu: "kristall", w: "keule"}], ["🦇", "Höhlenflatterer", {f: "#4a3a5a", fl: "fleder", o: "spitz", w: "dolch"}]],
+    m: [["🪱", "Amethystwurm", {kt: "lang", f: "#9a5ad0", mu: "kristall", w: "stab"}], ["🛡️", "Geodenwächter", {k: "golem", f: "#6a5a8a", helm: 1, w: "keule"}]],
+    b: ["💠", "Diamantkoloss", {k: "golem", f: "#cfe9ff", mu: "kristall", aura: "leere", w: "axt"}]},
+  {n: "WÜSTE DER STILLE", el: "sturm", sz: {h: ["#e8a040", "#f0c070", "#c88a3a"], l: ["duenen", "pyramiden"], f: ["#d09a50", "#b07a3a"], b: "#a06a30", t: "#fff0c0", sonne: "#fff3c0"},
+    g: [["🦂", "Sandskorpion", {f: "#d0a040", o: "keine", sw: "stachel", schere: 1, w: "sense"}], ["🧟", "Mumienwächter", {kt: "mensch", haut: "#d8c8a0", f: "#c8b890", mu: "streifen", w: "speer"}], ["🦎", "Dünenechse", {kt: "lang", f: "#c89040", w: "dolch"}], ["🦅", "Geierreiter", {schnabel: 1, fl: "feder", f: "#7a5a3a", w: "speer"}]],
+    m: [["🐈", "Pharaonenkatze", {f: "#d0b050", o: "spitz", helm: 1, w: "stab"}], ["🪱", "Sandwurm", {kt: "lang", f: "#b8904a", mu: "streifen", w: "keule", sw: "dick"}]],
+    b: ["🦁", "Sphinx der Stürme", {f: "#d4b06a", o: "spitz", fl: "feder", helm: 1, aura: "blitz", w: "speer"}]},
+  {n: "KORALLENRIFF", el: "frost", sz: {h: ["#04283a", "#0a5a7a", "#022030"], l: ["korallen", "seetang"], f: ["#e0607a", "#1a6a5a"], b: "#c8b080", t: "#bff6ff", blasen: 1},
+    g: [["🐡", "Kugelfisch", {f: "#e8c040", rund: 1, o: "stacheln", w: "dreizack"}], ["🦀", "Krabbenritter", {kt: "krabbe", f: "#d04a3a", schere: 1, helm: 1, w: "schwert"}], ["🪼", "Quallengeist", {k: "geist", f: "#e0a0f0", w: "stab"}], ["🐍", "Muränenwächter", {kt: "lang", f: "#5a7a3a", mu: "punkte", w: "dreizack"}]],
+    m: [["🦈", "Haikapitän", {f: "#6a7a8a", o: "flosse", w: "dreizack", mund: "zaehne"}], ["🐙", "Perlenkrake", {k: "tentakel", f: "#e070a0", w: "dreizack", o: "keine"}]],
+    b: ["🐳", "Leviathan", null]},
+  {n: "PILZWALD", el: "fee", sz: {h: ["#1a0a2a", "#3a1a4a", "#120818"], l: ["pilze", "pilze"], f: ["#6a2a6a", "#3a1438"], b: "#1a0c1c", t: "#ff9af0"},
+    g: [["🐸", "Zauberfrosch", null], ["🦋", "Irrfalter", null], ["🍄", "Pilzling", {f: "#d04030", mu: "punkte", o: "keine", w: "stab", rund: 1}], ["🪲", "Sporenkäfer", {f: "#6a4a8a", fl: "insekt", o: "fuehler", w: "speer"}]],
+    m: [["🍄", "Fliegenpilzkönig", {f: "#e03a2a", mu: "punkte", helm: 1, w: "keule", rund: 1}], ["🧚", "Feenfürstin", {kt: "mensch", haut: "#f0d0f0", f: "#b06ad0", fl: "insekt", w: "stab"}]],
+    b: ["🦑", "Myzelmutter", {k: "tentakel", f: "#b05ad0", aura: "gift", mu: "punkte", w: "stab", o: "keine"}]},
+  {n: "GOBLINMINEN", el: "goblin", sz: {h: ["#120c06", "#3a2a14", "#0c0804"], l: ["balken", "stalaktiten"], f: ["#5a3a1a", "#2a1a0a"], b: "#1a1208", t: "#ffcf6a"},
+    g: [["👺", "Goblinhäuptling", null], ["🐀", "Kanalratte", null], ["⛏️", "Minengoblin", {f: "#6aa84f", o: "spitz", helm: 1, w: "axt"}], ["💣", "Sprengkobold", {f: "#8ab04a", o: "spitz", w: "keule", augen: "gelb"}]],
+    m: [["🧙", "Goblinschamane", {f: "#5a9a3f", o: "spitz", hut: 1, w: "stab"}], ["🧌", "Felsenoger", {k: "golem", f: "#8a7a5a", hauer: 1, w: "keule"}]],
+    b: ["👑", "Goblinkönig Grobak", {kt: "mensch", haut: "#6aa84f", f: "#5a3a1a", helm: 1, bart: 1, w: "axt", aura: "feuer"}]},
+  {n: "GEISTERFRIEDHOF", el: "dunkel", sz: {h: ["#0a0c14", "#20283a", "#080a10"], l: ["graeber", "baeume"], f: ["#2a3040", "#141820"], b: "#0e1016", t: "#9fd0ff", mond: "#e8eef8", nebel: 1},
+    g: [["👻", "Grabgeist", {k: "geist", f: "#9ab0c0", w: "sense"}], ["💀", "Skelettkrieger", {kt: "schaedel", f: "#e8e1cf", mu: "knochen", w: "schwert"}], ["🦂", "Schattenskorpion", null], ["🦇", "Gruftflatterer", {f: "#3a2a4a", fl: "fleder", o: "spitz", w: "dolch"}]],
+    m: [["⚰️", "Totengräber", {kt: "mensch", haut: "#a0a8a0", hut: 1, w: "sense"}], ["🐕", "Knochenhund", {kt: "schaedel", o: "spitz", mu: "knochen", w: "keule"}]],
+    b: ["💀", "Knochenkoloss", null]},
+  {n: "VAMPIRSCHLOSS", el: "vampir", sz: {h: ["#140408", "#3a0a14", "#0c0206"], l: ["schloss", "zinnen"], f: ["#2a0a14", "#14040a"], b: "#10040a", t: "#ff5a6a", mond: "#ff8a8a"},
+    g: [["🧛", "Blutgraf", null], ["🦇", "Nachtschwinge", null], ["🗿", "Gargoyle", {k: "golem", f: "#6a6a7a", fl: "fleder", o: "hoerner", w: "keule"}], ["🗡️", "Blutdiener", {kt: "mensch", haut: "#d0c0c0", f: "#3a1a2a", w: "dolch", mund: "vampir"}]],
+    m: [["🧛‍♀️", "Gräfin Sanguina", {kt: "mensch", haut: "#f0e0e8", f: "#3a0a1a", umhang: "#8a0a2a", haar: "vampir", mund: "vampir", w: "schwert"}], ["🐺", "Werwolf", {f: "#5a4a3a", o: "spitz", schnauze: "lang", mu: "fell", w: "axt", augen: "rot"}]],
+    b: ["🦇", "Fürst der Nacht", {kt: "mensch", haut: "#e9e0ee", f: "#1a0a1a", umhang: "#5a0a1a", fl: "fleder", haar: "vampir", mund: "vampir", aura: "seelen", w: "sense"}]},
+  {n: "MONDSEE", el: "mond", sz: {h: ["#06081e", "#1a2050", "#0a0e2a"], l: ["berge", "schilf"], f: ["#1a2048", "#0e1230"], b: "#0a1030", t: "#cfd8ff", mond: "#f0f4ff", see: 1},
+    g: [["🐺", "Mondwolf", null], ["🦉", "Nachteule", null], ["🐇", "Mondhase", {f: "#cfd8f0", o: "spitz", w: "dolch"}], ["🦢", "Silberschwan", {f: "#f0f4ff", schnabel: 1, fl: "feder", w: "speer"}]],
+    m: [["🌙", "Mondpriesterin", {kt: "mensch", haut: "#dde6ff", f: "#3a4a8a", umhang: "#2a3a6a", w: "stab"}], ["🐴", "Nachtmahr", {f: "#2a2a4a", o: "horn", schnauze: 1, mu: "fell", w: "keule"}]],
+    b: ["🐋", "Mondwal", {kt: "lang", k: "tentakel", f: "#6a7ab0", o: "flosse", aura: "wasser", w: "dreizack"}]},
+  {n: "HIMMELSINSELN", el: "sturm", sz: {h: ["#5aa0e0", "#a8d4f8", "#e8f4ff"], l: ["inseln", "wolken"], f: ["#6a9a5a", "#ffffff"], b: "#f4f8ff", t: "#ffffff", sonne: "#fffbe0"},
+    g: [["🦅", "Donnervogel", null], ["🐝", "Blitzhornisse", null], ["🐑", "Wolkenschaf", {f: "#f4f6ff", rund: 1, mu: "fell", w: "stab"}], ["🌬️", "Windgeist", {k: "geist", f: "#bfe8ff", w: "speer"}]],
+    m: [["🦅", "Sturmgreif", {schnabel: 1, fl: "feder", f: "#b8904a", w: "speer", o: "federohr"}], ["🪽", "Himmelswächter", {kt: "mensch", helm: 1, haut: "#e0d0b0", f: "#d0d8f0", fl: "feder", w: "speer"}]],
+    b: ["👁️", "Sturmauge", null]},
+  {n: "DRACHENHORT", el: "drache", sz: {h: ["#1c0a04", "#5a2a0a", "#2a1004"], l: ["gold", "stalaktiten"], f: ["#e0a82e", "#3a1a08"], b: "#24140a", t: "#ffd77a", lava: 1},
+    g: [["🐲", "Jungdrache", null], ["🦖", "Raptor", null], ["🐉", "Drachenwelpe", {kt: "lang", f: "#3aa060", fl: "fleder", w: "dolch"}], ["🐍", "Kobaltwyrm", {kt: "lang", f: "#2a4ab0", mu: "schuppen", w: "speer"}]],
+    m: [["🛡️", "Drachenritter", {kt: "mensch", helm: 1, f: "#8a2a2a", haut: "#c09070", w: "schwert", umhang: "#3a0a0a"}], ["🔥", "Feuerwyvern", {kt: "lang", f: "#c0401a", fl: "fleder", w: "keule"}]],
+    b: ["🐉", "Urdrache Pyroth", {kt: "lang", f: "#8a1a0a", o: "hoerner", fl: "fleder", mu: "schuppen", aura: "feuer", sw: "dick", w: "axt"}]},
+  {n: "VERFLUCHTE BIBLIOTHEK", el: "arkan", sz: {h: ["#0c0814", "#2a1a3a", "#08060c"], l: ["regale", "saeulen"], f: ["#4a2a1a", "#1e1010"], b: "#140c0a", t: "#c9a6ff"},
+    g: [["👾", "Runengeist", null], ["🐙", "Leerenkrake", null], ["📕", "Buchmimik", {f: "#6a3a1a", o: "keine", mund: "zaehne", w: "dolch"}], ["🫧", "Tintenschleim", {k: "geist", f: "#2a2a5a", w: "stab"}]],
+    m: [["📜", "Archivar", {kt: "mensch", haut: "#c0b0d0", f: "#3a2a5a", hut: 1, w: "stab", bart: 1}], ["🗿", "Runengolem", {k: "golem", f: "#5a5a8a", mu: "runen", w: "keule"}]],
+    b: ["📖", "Der Ewige Foliant", {k: "geist", f: "#4a2c8a", augen: "zyklop", aura: "leere", mu: "runen", w: "stab"}]},
+  {n: "HEXENZIRKEL", el: "hexe", sz: {h: ["#14081a", "#3a1a2a", "#0e0610"], l: ["kuerbisse", "baeume"], f: ["#2a1a1a", "#160a0e"], b: "#120a0c", t: "#ffa04a", mond: "#ffd08a"},
+    g: [["🐈‍⬛", "Hexenkater", null], ["🕷️", "Giftspinne", null], ["🎃", "Kürbiskopf", {f: "#e0802a", rund: 1, mund: "zaehne", w: "sense"}], ["🐦‍⬛", "Unglücksrabe", {schnabel: 1, fl: "feder", f: "#2a2a3a", w: "dolch"}]],
+    m: [["🧹", "Kesselhexe", {kt: "mensch", haut: "#a8d0a0", f: "#3a1a4a", hut: 1, umhang: "#5a2a6a", w: "stab", nase: "hexe"}], ["🌾", "Strohgolem", {k: "golem", f: "#c8a040", hut: 1, w: "sense"}]],
+    b: ["🧙‍♀️", "Erzhexe", null]},
+  {n: "HEILIGER TEMPEL", el: "heilig", sz: {h: ["#f0e0b0", "#fff4d8", "#e8d8b0"], l: ["saeulen", "wolken"], f: ["#e8e0d0", "#d8c8a8"], b: "#e0d0b0", t: "#fff8c0", sonne: "#ffffff"},
+    g: [["🦄", "Lichteinhorn", null], ["🗿", "Tempelwächter", null], ["✨", "Lichtfee", {fl: "insekt", f: "#fff0a0", w: "stab"}], ["🗽", "Engelsstatue", {k: "golem", f: "#e8e0d0", fl: "feder", w: "schwert"}]],
+    m: [["⚜️", "Paladin", {kt: "mensch", helm: 1, f: "#d0c080", haut: "#e8c8a0", w: "schwert", umhang: "#f0f0ff"}], ["🦁", "Sonnenlöwe", {f: "#e8b040", o: "rund", haar: "flamme", w: "keule"}]],
+    b: ["😇", "Seraph des Lichts", {kt: "mensch", haut: "#fff0e0", f: "#fff8e0", fl: "feder", aura: "feuer", w: "speer"}]},
+  {n: "UHRWERKSTADT", el: "kristall", sz: {h: ["#1a1208", "#4a3418", "#140e06"], l: ["zahnraeder", "tuerme"], f: ["#8a6a2a", "#3a2a12"], b: "#1e160a", t: "#ffd06a"},
+    g: [["🪲", "Zahnradkäfer", {f: "#b08a4a", fl: "insekt", mu: "runen", w: "schwert"}], ["🤖", "Dampfgolem", {k: "golem", f: "#8a6a4a", helm: 1, w: "keule"}], ["🐀", "Messingratte", {f: "#c0902a", o: "rund", schnauze: "lang", w: "dolch"}], ["🕷️", "Federspinne", {f: "#6a5a3a", augen: "spinne", beine: 8, w: "dolch"}]],
+    m: [["🕰️", "Uhrmacher", {kt: "mensch", haut: "#e0c0a0", f: "#5a3a1a", hut: 1, bart: 1, w: "stab"}], ["🐉", "Messingdrache", {kt: "lang", f: "#c0902a", fl: "fleder", w: "speer"}]],
+    b: ["⏰", "Die Große Uhr", {k: "golem", f: "#c0902a", augen: "zyklop", mu: "runen", aura: "blitz", w: "stab"}]},
+  {n: "STERNENLEERE", el: "arkan", sz: {h: ["#02010a", "#140a30", "#050214"], l: ["planeten", "kristalle"], f: ["#3a2a6a", "#140a2a"], b: "#08041a", t: "#ffffff", sterne: 1},
+    g: [["🌌", "Leerling", {k: "geist", f: "#3a1a6a", w: "stab"}], ["☄️", "Kometenwurm", {kt: "lang", f: "#5a3aa0", w: "speer"}], ["🐙", "Leerenkrake", null], ["🌠", "Astralritter", {kt: "mensch", helm: 1, f: "#2a2a5a", haut: "#9a9ad0", w: "schwert"}]],
+    m: [["🦁", "Nebelsphinx", {f: "#6a4ab0", o: "spitz", fl: "feder", aura: "leere", w: "stab"}], ["🪐", "Sternenhüter", {k: "golem", f: "#4a4a8a", mu: "kristall", w: "axt"}]],
+    b: ["🦑", "Kraken der Leere", null]},
+  {n: "DER ABGRUND", el: "dunkel", sz: {h: ["#0d0202", "#3a0a0a", "#5a1405"], l: ["stacheln", "tuerme"], f: ["#1a0606", "#0e0202"], b: "#1a0505", t: "#ffb04a", lava: 1},
+    g: [["😈", "Abgrundteufel", {kt: "mensch", haut: "#8a1a1a", f: "#3a0a0a", o: "hoerner", fl: "fleder", w: "dreizack"}], ["🐕", "Höllenhund", {f: "#3a1a1a", o: "spitz", schnauze: "lang", haar: "flamme", w: "keule", augen: "rot"}], ["👻", "Seelenfresser", {k: "geist", f: "#2a0a2a", aura: "seelen", w: "sense"}], ["🪱", "Dämonenwurm", {kt: "lang", f: "#5a1a2a", mu: "schuppen", w: "dolch"}]],
+    m: [["👿", "Erzdämon", {kt: "mensch", haut: "#a02020", f: "#2a0a0a", o: "hoerner", fl: "fleder", w: "sense", augen: "rot"}], ["🌑", "Schattenfürst", {k: "geist", f: "#1a0a1a", o: "hoerner", w: "schwert", aura: "leere"}]],
+    b: ["🌀", "Der Verschlinger", {k: "tentakel", f: "#1a0a1a", augen: "zyklop", aura: "leere", o: "hoerner", w: "sense"}]},
+];
+const PK_AKT_MAX = PK_AKTE.length;
+PK_AKTE.forEach(A => [...A.g, ...A.m, A.b].forEach(([, n, sp]) => { if (sp && !PK_MON_SPEZ[n]) PK_MON_SPEZ[n] = sp; }));
+const pkAkt = akt => PK_AKTE[(Math.max(1, akt) - 1) % PK_AKT_MAX];
+
 const pkMonCache = new Map();
 function pkMonsterSVG(m, tot) {   // tot: x.x-Augen, Zunge raus (Todesanimation)
   const key = m.name + "|" + m.el + "|" + (m.boss ? 1 : 0) + "|" + (tot ? 1 : 0); if (pkMonCache.has(key)) return pkMonCache.get(key);
