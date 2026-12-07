@@ -2068,6 +2068,20 @@ HTML = r"""<!DOCTYPE html>
   .pk-shop.gefroren .pk-w-ding, .pk-shop.gefroren .pk-w-ding *:not(.pk-eis) { animation: none !important; transition: none !important; }
   .pk-shop.gefroren .pk-ware .pk-eis { animation: pkeisrein .55s cubic-bezier(.2,1,.3,1) !important; }
   .pk-shop.gefroren .pk-ware .pk-eis::after { animation: pkeisglanz 3.4s ease-in-out infinite !important; }
+  .pk-admin-knopf { padding: 4px 8px !important; border: 2px solid #e8261b !important; background: rgba(232,38,27,.15) !important; } .pk-admin-knopf svg { display: block; animation: pkwarn 1.6s ease-in-out infinite; }
+  @keyframes pkwarn { 50% { transform: scale(1.12); filter: drop-shadow(0 0 6px #ff3b2f); } }
+  #pk-admin-panel { position: fixed; z-index: 10000; width: 420px; max-height: 0; overflow: hidden; opacity: 0; pointer-events: none; transform-origin: top right; transform: scaleY(.6);
+    background: linear-gradient(180deg, #2b1414, #160a0a); border: 3px solid #e8261b; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.6); padding: 0 14px; transition: max-height .35s ease, opacity .2s, transform .3s cubic-bezier(.3,1.4,.5,1), padding .3s; }
+  #pk-admin-panel.an { max-height: 80vh; opacity: 1; pointer-events: auto; transform: none; padding: 12px 14px; overflow: auto; }
+  .pk-ap-kopf { font-weight: 900; font-size: 17px; color: #ff8a80; display: flex; flex-direction: column; } .pk-ap-kopf small { font-size: 11px; color: #c9a3a0; font-weight: 700; }
+  .pk-ap-label { margin: 12px 0 6px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: #c9a3a0; }
+  .pk-ap-zeile { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; font-size: 13px; font-weight: 800; color: #e8d6d4; }
+  .pk-ap-zeile input { flex: 1; min-width: 0; } .pk-ap-st.an { background: #e8261b !important; color: #fff !important; }
+  .pk-ap-liste { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; max-height: 300px; overflow: auto; padding: 2px; }
+  .pk-ap-item { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 10px; cursor: pointer; background: rgba(255,255,255,.05); border: 2px solid var(--rc); color: #fff; font-family: inherit; }
+  .pk-ap-item:hover { background: rgba(255,255,255,.14); transform: translateY(-2px); } .pk-ap-item .ic { width: 44px; height: 44px; display: grid; place-items: center; } .pk-ap-item .ic svg, .pk-ap-item .ic img { max-width: 44px; max-height: 44px; }
+  .pk-ap-item b { font-size: 10px; line-height: 1.1; text-align: center; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; } .pk-ap-item small { font-size: 9px; color: #9fd8ff; }
+  .pk-ap-meldung { min-height: 18px; margin-top: 8px; font-weight: 900; color: #7dff9e; opacity: 0; } .pk-ap-meldung.an { animation: pkapm 2.4s ease-out forwards; } @keyframes pkapm { 0% { opacity: 0; } 10%, 75% { opacity: 1; } 100% { opacity: 0; } }
   .pk-lv-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--rc); margin-right: 4px; vertical-align: 0; } .pk-lv-leg b { color: var(--rc); }
 </style>
 </head>
@@ -2446,7 +2460,7 @@ HTML = r"""<!DOCTYPE html>
         </div>
         <div id="pk-arena" style="display:none"><div id="pk-skala">
           <div class="pk-kopf"><div class="pk-welle" id="pk-welle"></div><div id="pk-info"></div><div class="pk-herzen" id="pk-herzen"></div><div class="pk-phase" id="pk-phase"></div>
-            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein" id="pk-fps-knopf" title="Bildrate (FPS) anzeigen">📈</button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
+            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-admin-knopf" id="pk-admin-knopf" title="Admin-Testmenü" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 23 21.5H1z" fill="#e8261b" stroke="#1c0606" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.5" fill="#fff"/></svg></button><button class="knopf grau klein" id="pk-fps-knopf" title="Bildrate (FPS) anzeigen">📈</button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
           <div class="pk-elemente" id="pk-elemente" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-el-uhr"></i></div>
             <div class="pk-el-titel"><span id="pk-el-titeltext">WÄHLE DEINE FAMILIEN</span><small>Ihre Waffen tauchen bei deinem Händler auf. Neutrale Waffen ⚔️ gibt es immer.</small></div>
@@ -5810,6 +5824,10 @@ function pkShopAktion(p, d) {
   else if (d.a === "beg") { const B = p._beg, o = B && B.o[+d.w]; if (!o || p.beg[p._r]) return;
     let it = null; if (o.ziel) { const g = pkFinde(p, d.auf); if (!g || pkIstTrank(g.it.k) || (typeof o.ziel === "function" && !o.ziel(g.it))) return; it = g.it; }
     p.beg[p._r] = +d.w + 1; o.f(p, it, pkZ(p)); pkVerschmelzen(p); }
+  else if (d.a === "admin" && EB_ADMINS.includes(String(p.uid))) {   // 10.4.4: Admin-Testmenü – Geld oder Items geben
+    if (d.gold) p.muenzen = Math.max(0, p.muenzen + Math.max(-1e12, Math.min(1e12, Math.floor(+d.gold || 0))));
+    if (d.k && pkDef(String(d.k))) { const st = Math.max(1, Math.min(PK_STUFEN, Math.floor(+d.st || 1))), n = Math.max(1, Math.min(100, Math.floor(+d.n || 1)));
+      for (let j = 0; j < n; j++) pkInsLager(p, pkNeuesItem(p, String(d.k), pkIstTrank(String(d.k)) ? 1 : st)); pkVerschmelzen(p); } }
   else if (d.a === "sortieren") pkSortieren(p);
   else if (d.a === "reroll") { if (p.freiRerolls > 0) p.freiRerolls--; else { const k = pkRerollKosten(p); if (p.muenzen < k) return; p.muenzen -= k; p.rerollsBez = (p.rerollsBez || 0) + 1; } p.rerolls++; p.gefroren = false; p.angebot = pkAngebote(p._x, p, p._r); }
   else if (d.a === "frieren") p.gefroren = !p.gefroren;
@@ -7572,6 +7590,37 @@ document.addEventListener("pointerup", e => {
   if (z === d.quelle) return;
   pkGewaehlt = null; pkAktion({a: "zug", von: d.quelle, nach: z[0] === "l" ? "l" : z, ...pos});
 });
+// 10.4.4: Admin-Testmenü (rotes Warndreieck)
+(function () {
+  const panel = document.createElement("div"); panel.id = "pk-admin-panel"; panel.innerHTML = `<div class="pk-ap-kopf">⚠️ Admin-Testmenü<small>nur für dich · wirkt im laufenden Raum</small></div>
+    <div class="pk-ap-label">Geld geben</div>
+    <div class="pk-ap-zeile"><input type="number" id="pk-ap-gold" value="100"><button class="knopf klein" id="pk-ap-gold-ok">Geben</button></div>
+    <div class="pk-ap-zeile">${[10, 100, 1000, 100000].map(v => `<button class="knopf grau klein" data-apgold="${v}">+${pkGross(v)}</button>`).join("")}<button class="knopf grau klein" data-apgold="-1000000000000">Auf 0</button></div>
+    <div class="pk-ap-label">Items geben</div>
+    <div class="pk-ap-zeile"><input type="text" id="pk-ap-suche" placeholder="Item oder Trank suchen …"></div>
+    <div class="pk-ap-zeile"><span>Stufe</span>${[1, 2, 3, 4].map(n => `<button class="knopf grau klein pk-ap-st ${n === 1 ? "an" : ""}" data-apst="${n}">${n === 1 ? "–" : "★".repeat(n - 1)}</button>`).join("")}<span style="margin-left:8px">Anzahl</span><input type="number" id="pk-ap-n" value="1" min="1" max="100" style="width:64px"></div>
+    <div class="pk-ap-liste" id="pk-ap-liste"></div><div class="pk-ap-meldung" id="pk-ap-meldung"></div>`;
+  document.body.appendChild(panel);
+  let st = 1;
+  const meld = t => { const m = $("pk-ap-meldung"); m.textContent = t; m.classList.remove("an"); void m.offsetWidth; m.classList.add("an"); };
+  const geben = async d => { if (!pkMich()) { meld("Nur im Shop möglich"); return; } await pkAktion({a: "admin", ...d}); zeichnePK(); };
+  const liste = () => {
+    const q = $("pk-ap-suche").value.trim().toLowerCase();
+    const alle = [...Object.keys(PK_ITEMS).map(k => ({k, n: PK_ITEMS[k].n, r: PK_ITEMS[k].r, t: false})), ...Object.keys(PK_TRAENKE).map(k => ({k, n: PK_TRAENKE[k].n, r: PK_TRAENKE[k].r, t: true}))]
+      .filter(x => x.n && (!q || x.n.toLowerCase().includes(q) || x.k.toLowerCase().includes(q))).sort((a, b) => a.n.localeCompare(b.n)).slice(0, 60);
+    $("pk-ap-liste").innerHTML = alle.map(x => `<button class="pk-ap-item" data-apk="${x.k}" title="${esc(x.n)}" style="--rc:${(PK_RAR[x.r] || {}).farbe || "#888"}"><span class="ic">${pkIconSVG(x.k)}</span><b>${esc(x.n)}</b>${x.t ? "<small>Trank</small>" : ""}</button>`).join("") || '<div class="hinweis">Nichts gefunden.</div>';
+    $("pk-ap-liste").querySelectorAll("[data-apk]").forEach(b => b.onclick = async () => { const n = Math.max(1, Math.min(100, +$("pk-ap-n").value || 1)); await geben({k: b.dataset.apk, st, n}); meld(`✓ ${n}× ${b.title}${st > 1 && !pkIstTrank(b.dataset.apk) ? " " + "★".repeat(st - 1) : ""}`); });
+  };
+  $("pk-ap-suche").oninput = liste;
+  panel.querySelectorAll("[data-apst]").forEach(b => b.onclick = () => { st = +b.dataset.apst; panel.querySelectorAll("[data-apst]").forEach(x => x.classList.toggle("an", x === b)); });
+  panel.querySelectorAll("[data-apgold]").forEach(b => b.onclick = async () => { await geben({gold: +b.dataset.apgold}); meld(+b.dataset.apgold < 0 ? "✓ Geld auf 0" : `✓ +${pkGross(+b.dataset.apgold)} Geld`); });
+  $("pk-ap-gold-ok").onclick = async () => { const v = Math.floor(+$("pk-ap-gold").value || 0); if (!v) return; await geben({gold: v}); meld(`✓ ${v > 0 ? "+" : ""}${pkGross(v)} Geld`); };
+  $("pk-admin-knopf").onclick = e => { e.stopPropagation(); const an = !panel.classList.contains("an");
+    if (an) { const r = $("pk-admin-knopf").getBoundingClientRect(); panel.style.top = r.bottom + 8 + "px"; panel.style.right = Math.max(8, innerWidth - r.right) + "px"; liste(); }
+    panel.classList.toggle("an", an); if (an) $("pk-ap-suche").focus(); };
+  document.addEventListener("mousedown", e => { if (panel.classList.contains("an") && !panel.contains(e.target) && !$("pk-admin-knopf").contains(e.target)) panel.classList.remove("an"); });
+  setInterval(() => { const zeig = istAdmin() && $("seite-spiele").classList.contains("aktiv") && !!pkMich(); $("pk-admin-knopf").style.display = zeig ? "" : "none"; if (!zeig) panel.classList.remove("an"); }, 700);
+})();
 $("pk-reroll").oncontextmenu = e => { e.preventDefault(); if (!$("pk-reroll").disabled || pkAutoRR) pkAutoReroll(); };
 $("pk-reroll").onclick = () => { if (pkAutoRR) { pkAutoRR.stop = true; return; } pkKlasse($("pk-reroll"), "dreht", 650); $("pk-angebote").querySelectorAll(".pk-ware").forEach(w => pkKlasse(w, "wuerfel", 500)); pkAktion({a: "reroll"}); };
 $("pk-frieren").onclick = () => { pkKlasse($("pk-angebote"), "eiszeit", 600); pkKlasse($("pk-frieren"), "klick", 600); pkAktion({a: "frieren"}); };

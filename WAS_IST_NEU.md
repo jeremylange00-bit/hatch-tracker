@@ -1,4 +1,12 @@
-## 🆕 Was ist neu in 10.4.3
+## 🆕 Was ist neu in 10.4.4
+
+**⚠️ Admin-Testmenü im Pet-Kampf**
+- Der Admin sieht im Shop oben ein rotes Warndreieck. Ein Klick darauf klappt ein kleines Menü aus.
+- Dort kannst du dir Geld geben (eigener Betrag oder +10 / +100 / +1.000 / +100K, auch „Auf 0“).
+- Du kannst nach Items und Tränken suchen und sie dir in jeder Stufe (–, ★, ★★, ★★★) und Anzahl (1–100) direkt ins Inventar legen.
+- Das Menü funktioniert nur beim Admin. Alle anderen sehen es nicht und können es auch nicht benutzen.
+
+## Was war neu in 10.4.3
 
 **🔄 Automatisch würfeln**
 - Rechtsklick auf „Neu würfeln“: Der Händler würfelt so lange weiter, bis ein 🍀 Glücksladen kommt oder ein Item, das beim Kauf sofort verschmilzt. Er hört auch auf, wenn dein Geld nicht mehr reicht.
