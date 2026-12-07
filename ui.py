@@ -15,6 +15,10 @@ HTML = r"""<!DOCTYPE html>
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 "Segoe UI", system-ui, sans-serif;
          user-select: none; overflow: hidden; display: flex; flex-direction: column; }
 
+  /* 10.6.1: Schnee im Hintergrund der ganzen Seite */
+  #schnee { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+  body { background: radial-gradient(ellipse at 50% -10%, #1d2238, var(--bg) 60%) fixed; }
+  .kopf-schnee { background: none; border: 1px solid var(--rand); color: #cfe6ff; border-radius: 10px; padding: 6px 9px; cursor: pointer; font-size: 15px; } .kopf-schnee.aus { opacity: .45; }
   /* Startlogo */
   #splash { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; align-items: center;
             justify-content: center; transition: opacity .9s ease; }
@@ -102,7 +106,18 @@ HTML = r"""<!DOCTYPE html>
   .update-box { margin-top: 12px; padding: 14px 16px; border-radius: 12px; background: linear-gradient(90deg, #3b3fa8, #5865f2);
                 display: flex; align-items: center; gap: 14px; }
   .update-box .knopf { background: #fff; color: #3b3fa8; margin-left: auto; white-space: nowrap; }
-  .notizen { white-space: pre-wrap; color: #cfd0d8; margin-top: 12px; font-size: 13px; max-height: 260px; overflow: auto; }
+  .notizen { color: #cfd0d8; margin-top: 12px; font-size: 13px; max-height: 430px; overflow: auto; padding-right: 6px; user-select: text; }
+  .notizen::-webkit-scrollbar { width: 8px; } .notizen::-webkit-scrollbar-thumb { background: #3a3d48; border-radius: 8px; }
+  .nz-neu { padding: 14px 16px; border-radius: 14px; background: linear-gradient(160deg, rgba(88,101,242,.16), rgba(88,101,242,.04)); border: 1px solid rgba(124,138,255,.35); }
+  .nz-titel { font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+  .nz-gruppe { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.22); border-left: 3px solid #7c8aff; }
+  .nz-kopf { font-weight: 900; color: #e9ecff; font-size: 14px; margin-bottom: 4px; }
+  .notizen ul { margin: 2px 0 0; padding-left: 18px; } .notizen ul ul { margin: 2px 0 4px; } .notizen li { margin: 3px 0; line-height: 1.45; }
+  .notizen li::marker { color: #7c8aff; } .notizen b { color: #fff; } .notizen p { margin: 6px 0; } .notizen q { quotes: none; color: #ffd77a; }
+  .nz-alt-kopf { margin: 16px 0 6px; font-size: 11px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--grau); }
+  .nz-alt { margin: 6px 0; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid var(--rand); }
+  .nz-alt summary { cursor: pointer; padding: 8px 12px; font-weight: 800; color: #cfd0d8; list-style: none; } .nz-alt summary::before { content: "▸"; display: inline-block; margin-right: 8px; transition: transform .2s; color: #7c8aff; }
+  .nz-alt[open] summary::before { transform: rotate(90deg); } .nz-alt > :not(summary) { margin: 0 12px; } .nz-alt[open] { padding-bottom: 10px; }
   .wer-bist-du { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; }
   .wer-bist-du button { background: var(--panel2); border: 2px solid var(--rand); border-radius: 16px; padding: 16px 22px;
                         color: var(--text); font: inherit; font-weight: 700; font-size: 16px; cursor: pointer;
@@ -2241,14 +2256,17 @@ HTML = r"""<!DOCTYPE html>
   .pk-rl { border-color: var(--rc) !important; box-shadow: 0 0 12px color-mix(in srgb, var(--rc) 60%, transparent) !important; } .pk-rl img { width: 32px; height: 32px; image-rendering: auto; }
   .pk-rl.l { animation: pkrlein .6s cubic-bezier(.3,1.6,.5,1), pkrlleg 1.8s ease-in-out infinite alternate; } @keyframes pkrlleg { to { box-shadow: 0 0 22px var(--rc); } }
   .pk-r-icon img { width: 96px; height: 96px; } .pk-r-rar { font-style: normal; font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--rc); text-shadow: 0 0 10px var(--rc); }
+  .karte { background: rgba(30,32,42,.86); border-radius: 16px; }
 </style>
 </head>
 <body>
 <div id="splash"><img id="splash-bild" alt=""></div>
+<canvas id="schnee"></canvas>
 <header>
   <img class="avatar" id="avatar" alt="">
   <div class="wer"><b id="name">1337 Tracker</b><span id="status">startet ...</span></div>
   <div class="kopf-tickets" id="kopf-tickets" title="Deine Tickets – klicken für die Übersicht"></div>
+  <button class="kopf-schnee" id="kopf-schnee" title="Schnee an/aus">❄️</button>
   <div class="kopf-advent" id="kopf-advent" title="Adventskalender – jeden Tag Free Spins"><span class="baum">🎄</span>
     <span class="txt"><b>Adventskalender</b><small id="kopf-advent-info"></small></span><span class="punkt" id="kopf-advent-punkt"></span></div>
   <nav>
@@ -2959,7 +2977,42 @@ function zeichneTopHatches() {
   zeichneTopHatch("top-monat", `👑 Hatch des Monats · ${monat}`, "HATCH DES MONATS!", besterHatch(e => imMonat(e.zeit)), "Diesen Monat noch nichts Seltenes gehatcht.");
 }
 
+// ---------------- 10.6.1: Schnee
+(function () {
+  const c = $("schnee"), g = c.getContext("2d"); let an = true, fl = [], letzt = 0;
+  try { an = localStorage.getItem("schnee") !== "0"; } catch (e) {}
+  const knopf = $("kopf-schnee"); knopf.classList.toggle("aus", !an);
+  knopf.onclick = () => { an = !an; knopf.classList.toggle("aus", !an); try { localStorage.setItem("schnee", an ? "1" : "0"); } catch (e) {} if (!an) g.clearRect(0, 0, c.width, c.height); };
+  const groesse = () => { c.width = innerWidth; c.height = innerHeight; const n = Math.round(Math.min(160, innerWidth * innerHeight / 14000));
+    fl = Array.from({length: n}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28, a: .35 + Math.random() * .55})); };
+  groesse(); addEventListener("resize", groesse);
+  const schritt = t => { requestAnimationFrame(schritt); if (!an || document.hidden || t - letzt < 33) return; const dt = Math.min(3, (t - letzt) / 16.7); letzt = t;
+    g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#fff";
+    for (const f of fl) { f.y += f.v * dt * (1 + f.r * .25); f.w += .012 * dt; f.x += Math.sin(f.w) * .35 * dt;
+      if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; } if (f.x > c.width + 4) f.x = -4; if (f.x < -4) f.x = c.width + 4;
+      g.globalAlpha = f.a; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); }
+    g.globalAlpha = 1; };
+  requestAnimationFrame(schritt);
+})();
 // ---------------- Updates (auf der Startseite)
+function mdZeile(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/„(.+?)“/g, "<q>„$1“</q>"); }
+function notizenBlock(zeilen) {   // ein Versionsabschnitt: **Überschrift** + Listen
+  let h = "", offen = false, liste = 0;
+  const zu = () => { while (liste > 0) { h += "</ul>"; liste--; } };
+  zeilen.forEach(z => { const m = z.match(/^\*\*(.+)\*\*\s*$/), li = z.match(/^(\s*)- (.*)$/);
+    if (m) { zu(); if (offen) h += "</div>"; h += `<div class="nz-gruppe"><div class="nz-kopf">${mdZeile(m[1])}</div>`; offen = true; }
+    else if (li) { const tief = li[1].length >= 2 ? 2 : 1; while (liste < tief) { h += "<ul>"; liste++; } while (liste > tief) { h += "</ul>"; liste--; } h += `<li>${mdZeile(li[2])}</li>`; }
+    else if (z.trim()) { zu(); h += `<p>${mdZeile(z)}</p>`; } });
+  zu(); if (offen) h += "</div>"; return h;
+}
+function notizenHtml(text) {
+  const teile = []; let akt = null;
+  String(text).split(/\r?\n/).forEach(z => { const m = z.match(/^##\s+(.*)$/); if (m) { akt = {titel: m[1].replace(/^🆕\s*/, ""), zeilen: []}; teile.push(akt); } else if (akt) akt.zeilen.push(z); else { akt = {titel: "", zeilen: [z]}; teile.push(akt); } });
+  if (!teile.length) return `<p>${esc(text)}</p>`;
+  const [erst, ...alt] = teile;
+  return `<div class="nz-neu"><div class="nz-titel">✨ ${mdZeile(erst.titel || "Was ist neu")}</div>${notizenBlock(erst.zeilen)}</div>` +
+    (alt.length ? `<div class="nz-alt-kopf">Frühere Versionen</div>` + alt.slice(0, 25).map(a => `<details class="nz-alt"><summary>${mdZeile(a.titel.replace(/^Was war neu in /, "Version "))}</summary>${notizenBlock(a.zeilen)}</details>`).join("") : "");
+}
 function zeichneUpdate() {
   const u = D.update; if (!u) return;
   $("version-zeile").textContent = `1337 Tracker ${u.aktuell}`;
@@ -2970,7 +3023,8 @@ function zeichneUpdate() {
   if ($("update-los")) $("update-los").onclick = () => { pywebview.api.update_installieren(); $("update-los").remove(); };
   const notizen = u.verfuegbar ? u.notizen : u.neueste_notizen;
   $("notizen-titel").textContent = u.verfuegbar ? `Neu in Version ${u.version}` : (u.neueste ? `Was ist neu in Version ${u.neueste}` : "Was ist neu");
-  $("notizen").textContent = notizen || (u.eingerichtet ? "Keine Beschreibung." : "Updates sind in dieser Version nicht eingerichtet.");
+  if (notizen) { if ($("notizen")._t !== notizen) { $("notizen")._t = notizen; $("notizen").innerHTML = notizenHtml(notizen); } }
+  else $("notizen").textContent = u.eingerichtet ? "Keine Beschreibung." : "Updates sind in dieser Version nicht eingerichtet.";
   $("u-info").textContent = u.status || "";
 }
 $("u-pruefen").onclick = () => { $("u-info").textContent = "Suche ..."; pywebview.api.update_pruefen(); };
@@ -6372,7 +6426,7 @@ const PK_BESUCHER = {
 };
 const PK_GESCHENKE = {gold: {i: "💰", t: "Ein Sack voll Gold: +50"}, leben: {i: "❤️", t: "+10 % max. Leben (dauerhaft)"}, trank: {i: "🧪", t: "Zwei zufällige Tränke"}, item: {i: "🎁", t: "Ein zufälliges episches Item"}};
 function pkSpiel(x, jetzt) {
-  const ev = x.ev, out = {runde: 0, verlauf: []}; let S = x.spieler.map(pkNeuerSpieler);
+  const ev = x.ev, out = {runde: 0, verlauf: []}; let S = x.spieler.map(pkNeuerSpieler); if ((x.v || 0) >= 28) S.forEach(p => { p.muenzen = 3; });   // 10.6.1: Start mit 3 Gold
   const geteilt = (x.v || 0) >= 6, teilen = () => { if (geteilt) { const lg = S[0].lager; S.forEach((p, i) => { p.lager = lg; p.idPre = "abc"[i]; }); } };   // 7.6: gemeinsames Inventar
   teilen();
   const famN = pkFamAnzahl(x), elEnde0 = x.t0 + 1500 + ((x.v || 0) >= 17 ? 6 * 3600e3 : PK_ELWAHL), elw = {};   // 9.8: 5 Familien, kein Zeitlimit
@@ -7571,7 +7625,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 27, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 28, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };

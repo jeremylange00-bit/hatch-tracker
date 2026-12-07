@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.6"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.6.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -713,9 +713,9 @@ class Tracker:
         exe = next((a for a in d.get("assets") or [] if (a.get("name") or "").lower().endswith(".exe")), None)
         self.update["geprueft"] = time.time()
         self.update["neueste"] = neu.lstrip("vV")
-        self.update["neueste_notizen"] = (d.get("body") or "")[:1500]
+        self.update["neueste_notizen"] = (d.get("body") or "")[:12000]
         if self._versions_tupel(neu) > self._versions_tupel(VERSION) and exe:
-            self.update.update({"verfuegbar": True, "version": neu.lstrip("vV"), "notizen": (d.get("body") or "")[:600],
+            self.update.update({"verfuegbar": True, "version": neu.lstrip("vV"), "notizen": (d.get("body") or "")[:12000],
                                 "url": exe["browser_download_url"], "status": f"Version {neu.lstrip('vV')} ist verfügbar."})
         else:
             self.update.update({"verfuegbar": False, "status": f"Du hast die neueste Version ({VERSION})."})

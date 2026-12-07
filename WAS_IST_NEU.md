@@ -1,4 +1,17 @@
-## 🆕 Was ist neu in 10.6
+## 🆕 Was ist neu in 10.6.1
+
+**❄️ Winter-Look**
+- Auf der ganzen Seite fällt im Hintergrund leise Schnee. Mit dem ❄️-Knopf oben schaltest du ihn an oder aus, der Tracker merkt sich das.
+- Die Karten auf allen Seiten haben einen einheitlichen, leicht durchscheinenden Stil mit runden Ecken.
+
+**📰 „Was ist neu“ übersichtlicher**
+- Die neueste Version steht in einem eigenen Kasten. Jedes Thema hat eine Überschrift und eine saubere Liste, ohne „##“ und „**“.
+- Frühere Versionen stehen darunter und lassen sich einzeln aufklappen.
+
+**⚔️ Pet-Kampf**
+- Man startet mit 3 statt 6 Gold (neue Räume).
+
+## Was war neu in 10.6
 
 **🏺 41 neue Relikte mit Seltenheit (neue Adventure-Räume)**
 - Relikte gibt es jetzt in vier Seltenheiten. Je seltener, desto stärker.
