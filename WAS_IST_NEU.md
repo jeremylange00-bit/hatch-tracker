@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.22.2
+## 🆕 Was ist neu in 10.23.0
+
+- **1337tracker.com – Browser-Benachrichtigungen:** Unter Einstellungen lassen sich Benachrichtigungen für eigene Hatches, für Freunde und für Ultimates und Mysterious aller Spieler einschalten, auf Wunsch mit Ton.
+
+## Was war neu in 10.22.2
 
 - **1337tracker.com:** Im Live-Laufband stehen echte Flaggen-Bilder statt Länderkürzeln.
 

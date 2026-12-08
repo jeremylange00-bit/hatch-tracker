@@ -3602,6 +3602,17 @@ HTML = r"""<!DOCTYPE html>
         <div class="web-zeile"><input id="web-freund-name" type="text" placeholder="Roblox-Name oder Roblox-ID">
           <button class="knopf" id="web-freund-plus">Hinzufügen</button></div>
         <div class="meldung" id="web-freund-meldung"></div>
+        <h2>Benachrichtigungen</h2>
+        <div class="hinweis">Der Browser meldet sich, wenn etwas Seltenes gehatcht wird – solange 1337tracker.com in einem Tab offen ist (der Tab darf im Hintergrund sein).</div>
+        <div class="web-zeile" style="align-items:center"><button class="knopf" id="wb-erlauben">Benachrichtigungen erlauben</button><span class="hinweis" id="wb-status" style="margin:0"></span></div>
+        <label style="margin-top:12px">Bei diesen Hatches</label>
+        <div class="haken" id="wb-rar"></div>
+        <div class="haken" style="margin-top:10px">
+          <label><input type="checkbox" id="wb-freunde"> auch für meine Freunde</label>
+          <label><input type="checkbox" id="wb-welt"> Ultimate &amp; Mysterious von allen Spielern (Laufband)</label>
+          <label><input type="checkbox" id="wb-ton"> mit Ton</label>
+        </div>
+        <div style="margin-top:10px"><button class="knopf grau" id="wb-test">Test-Benachrichtigung</button></div>
         <h2>Dein Konto</h2>
         <div class="hinweis" id="web-konto-info"></div>
         <div class="web-links"><a class="knopf grau" href="/konto">PowerfulStudio-Token &amp; Konto</a>
@@ -4189,7 +4200,7 @@ function lbNeu(liste) {   // liste: neueste zuerst
   const neu = liste.filter(h => !LB.gesehen.has(h.id)).reverse(); neu.forEach(h => LB.gesehen.add(h.id));
   if (LB.erst) { LB.erst = false; LB.warte.push(...neu.slice(-24)); return; }
   LB.warte.push(...neu); if (LB.warte.length > 30) LB.warte.splice(0, LB.warte.length - 30);   // bleibt nah an „jetzt“
-  const gross = neu.filter(h => h.rar === "ultimate" || h.rar === "mysterious").pop(); if (gross) lbBanner(gross);
+  const gross = neu.filter(h => h.rar === "ultimate" || h.rar === "mysterious").pop(); if (gross) { lbBanner(gross); try { wbWelt(gross); } catch (e) {} }
 }
 function lbBanner(h) {
   const band = $("live-band"); if (!band || LB.banner) return; LB.banner = true;
@@ -11503,6 +11514,50 @@ function zeichneWebEinstellungen() {
   $("web-konto-info").textContent = `Angemeldet als @${c.name || "?"}` + (c.hat_token ? " · PowerfulStudio-Token hinterlegt" : " · noch kein PowerfulStudio-Token (für Index, Teams und Stats)");
   $("web-freunde").querySelectorAll("[data-freund-weg]").forEach(b => b.onclick = async () => { b.disabled = true; await pywebview.api.freund_entfernen(b.dataset.freundWeg); await hole1(); });
 }
+// 10.23 (Web): Browser-Benachrichtigungen für seltene Hatches (eigene, Freunde, weltweit Ultimate/Mysterious)
+const WB_STD = {rar: ["ultimate", "mysterious", "supreme", "exclusive", "divine", "secret"], freunde: false, welt: true, ton: true};
+const wbEinst = () => { try { return {...WB_STD, ...JSON.parse(localStorage.getItem("web-melden") || "{}")}; } catch (e) { return {...WB_STD}; } };
+const WB = {gesehen: new Set(), erst: true, weltErst: true};
+function wbZeichnen() {
+  if (!WEB) return; const e = wbEinst(), da = "Notification" in window, p = da ? Notification.permission : "denied";
+  $("wb-status").textContent = !da ? "Dein Browser kann keine Benachrichtigungen." : p === "granted" ? "✓ Erlaubt" : p === "denied" ? "Blockiert – in den Browser-Einstellungen für 1337tracker.com erlauben." : "";
+  $("wb-erlauben").style.display = da && p === "default" ? "" : "none";
+  $("wb-rar").innerHTML = MELDE_REIHE.map(r => `<label><input type="checkbox" value="${r}" ${e.rar.includes(r) ? "checked" : ""}> <span class="r-${r}">${cap(r)}</span></label>`).join("");
+  $("wb-freunde").checked = e.freunde; $("wb-welt").checked = e.welt; $("wb-ton").checked = e.ton;
+}
+function wbSpeichern() {
+  localStorage.setItem("web-melden", JSON.stringify({rar: [...$("wb-rar").querySelectorAll("input:checked")].map(i => i.value),
+    freunde: $("wb-freunde").checked, welt: $("wb-welt").checked, ton: $("wb-ton").checked}));
+}
+function wbTon() { try { const c = new (window.AudioContext || window.webkitAudioContext)(), o = c.createOscillator(), g = c.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(880, c.currentTime); o.frequency.setValueAtTime(1320, c.currentTime + .09);
+  g.gain.setValueAtTime(.12, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .35); o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + .36); } catch (e) {} }
+function wbMelden(titel, text, bildId, schluessel) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  try { const n = new Notification(titel, {body: text, icon: bild(bildId) || "/static/favicon.svg", tag: schluessel});
+    n.onclick = () => { window.focus(); n.close(); }; if (wbEinst().ton) wbTon(); } catch (e) {}
+}
+function wbHatches() {   // nach jedem Abruf: neue Hatches der eigenen Accounts melden
+  if (!WEB || !D.config) return; const e = wbEinst(), ich = String(D.config.user_id);
+  const neu = []; Object.entries(D.hatches || {}).forEach(([uid, liste]) => (liste || []).forEach(h => {
+    const k = uid + ":" + h.id; if (WB.gesehen.has(k)) return; WB.gesehen.add(k); if (!WB.erst) neu.push([uid, h]); }));
+  WB.erst = false;
+  neu.forEach(([uid, h]) => { if (!e.rar.includes(h.rar) || (uid !== ich && !e.freunde)) return;
+    const k = D.konten.find(x => String(x.id) === uid) || {}, stufe = h.tier > 1 ? STUFE[h.tier] + " " : "";
+    wbMelden(`🔥 ${uid !== ich ? (k.anzeige || k.name) + ": " : ""}${cap(h.rar)} ${h.shiny ? "Shiny " : ""}${stufe}${h.name}`,
+      [h.chance ? "1/" + Math.round(1 / h.chance).toLocaleString("de-DE") : "", h.serial ? "Serial #" + h.serial : "", h.wert].filter(Boolean).join(" · ") || "Neuer Hatch!", h.bild, "h" + h.id); });
+}
+function wbWelt(h) {   // aus dem Laufband: Ultimate/Mysterious von allen Spielern
+  if (!WEB || !wbEinst().welt) return;
+  wbMelden(`${h.rar === "ultimate" ? "👑 ULTIMATE" : "🔮 MYSTERIOUS"}: ${h.spieler || "Anonym"}`, `${lbName(h)}${h.wert ? " · " + h.wert : ""}`, h.bild, "w" + h.id);
+}
+if (WEB) {
+  $("wb-erlauben").onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} wbZeichnen(); };
+  $("wb-test").onclick = async () => { if ("Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch (e) {} wbZeichnen(); }
+    wbMelden("🔥 Test: Supreme Galaxy Pet", "So sehen deine Benachrichtigungen aus.", null, "test"); };
+  ["wb-freunde", "wb-welt", "wb-ton"].forEach(id => $(id).onchange = wbSpeichern);
+  $("wb-rar").onchange = wbSpeichern;
+}
 if (WEB) {
   const plus = async () => { const n = $("web-freund-name").value.trim(); if (!n) return; const m = $("web-freund-meldung"); $("web-freund-plus").disabled = true; m.textContent = "Wird gesucht …";
     try { const r = await pywebview.api.freund_hinzufuegen(n); m.textContent = r.ok ? `${r.name} hinzugefügt.` : r.fehler; m.className = "meldung " + (r.ok ? "ok" : "fehler"); if (r.ok) { $("web-freund-name").value = ""; await hole1(); } }
@@ -11510,7 +11565,7 @@ if (WEB) {
   $("web-freund-plus").onclick = plus; $("web-freund-name").addEventListener("keydown", e => { if (e.key === "Enter") plus(); });
 }
 function zeichneEinstellungen() {
-  if (WEB) { zeichneWebEinstellungen(); return; }
+  if (WEB) { zeichneWebEinstellungen(); wbZeichnen(); return; }
   const c = D.config || {};
   const inGruppe = D.gruppe.some(g => g.id === c.user_id);
   $("e-konto").innerHTML = D.gruppe.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join("") +
@@ -11587,6 +11642,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (a.pets) { D.pets = a.pets; fuelleFilter(); i = true; }
     if (a.hatches) { D.hatches = a.hatches; h = true; }
     if (a.hatches && D.config) neueJackpotsPruefen();
+    if (a.hatches && WEB) wbHatches();
     if (a.index) { D.index = new Set(a.index); D.index_neu = a.index_neu || []; D.index_zeit = a.index_zeit; i = true; }
     if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
     if (a.update) { D.update = a.update; zeichneUpdate(); }
