@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.17.1
+## 🆕 Was ist neu in 10.17.2
+
+- **Goldene Tickets überall:** Das rosa Ticket-Symbol ist überall im Tracker durch ein goldenes Ticket ersetzt, passend zum Ticket oben: in der Ticket-Übersicht, im Verlauf, bei Einsätzen und Gewinnen.
+- **Titel in der Rangliste:** Wer keinen Titel ausgewählt hat oder dessen gewählter Titel noch gesperrt ist, trägt automatisch seinen höchsten Level-Titel, zum Anfang „Neuling“. So steht in der Rangliste immer ein Titel unter dem Namen statt „@Name“, und auch oben unter deinem Namen.
+
+## Was war neu in 10.17.1
 
 - Das goldene Ticket zeigt nur noch deine Ticketzahl, ohne Symbol und ohne „diese Woche“.
 - Ticket und Adventskalender behalten ihre Größe, wenn das Fenster schmaler wird.
