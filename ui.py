@@ -1470,7 +1470,9 @@ HTML = r"""<!DOCTYPE html>
   .pk-tip .tt-text .pk-fx.aus { opacity: .5; } .pk-tip .tt-text .ab { font-style: normal; color: #ffd36b; } .pk-tip .tt-text .perm { font-style: normal; font-size: 10px; padding: 1px 5px; border-radius: 6px; background: #2e9e74; color: #fff; }
   .pk-tip .tt-vorschau { margin-top: 8px; font-size: 12px; font-weight: 900; color: #ffd36b; background: rgba(0,0,0,.25); border-radius: 6px; padding: 3px; }
   .pk-tip .tt-hinweis, .pk-tip .tt-live { font-size: 11px; color: #e0c8a0; margin-top: 6px; } .pk-tip .tt-live { color: #ffd36b; font-weight: 800; }
-  .pk-tip .tt-tags { display: flex; justify-content: center; gap: 6px; margin-top: 10px; } .pk-tip .tt-tags span { font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--tc, #8a7060) 45%, #3a2b22); border: 1.5px solid var(--tc, #a88a74); color: #fff; }
+  .pk-tip .tt-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+  .pk-tip:has(.tt-tags span:nth-child(4)) { width: 340px !important; } .pk-tip:has(.tt-tags span:nth-child(7)) { width: 400px !important; }   /* 10.10.2: viele Familien passen rein */
+  .pk-tip .tt-tags:has(span:nth-child(7)) { gap: 4px; } .pk-tip .tt-tags:has(span:nth-child(7)) span { font-size: 11px !important; padding: 2px 6px !important; } .pk-tip .tt-tags span { font-size: 12px; font-weight: 900; padding: 3px 9px; border-radius: 6px; background: color-mix(in srgb, var(--tc, #8a7060) 45%, #3a2b22); border: 1.5px solid var(--tc, #a88a74); color: #fff; }
   /* Steinturm im Laden (wie im Kampf) */
   .pk-rune { display: none !important; }
   .pk-turmsaeule { position: relative; }

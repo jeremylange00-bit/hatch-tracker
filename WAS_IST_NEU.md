@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.10.1
+## 🆕 Was ist neu in 10.10.2
+
+- 🏷️ **Pet Battles – Item-Info:** Hat ein Item viele Familien (z. B. durch den Regenbogenstab), bricht die Familien-Leiste jetzt um, das Infofenster wird breiter und die Schilder bei sehr vielen Familien etwas kleiner. Alles bleibt im Fenster.
+
+## Was war neu in 10.10.1
 
 **⚔️ Duell-Modus: Best of 3 + Comeback-Paket**
 - Es gibt höchstens **3 Duelle** (Welle 10, 20, 30). Wer zuerst **2 Duelle gewinnt**, gewinnt das Spiel und bekommt beide Einsätze. Jeder hat dafür 2 ❤️.
