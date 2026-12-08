@@ -1,4 +1,11 @@
-## 🆕 Was ist neu in 10.16.3
+## 🆕 Was ist neu in 10.16.4
+
+- **Schnellerer Start:** Beim Öffnen holt der Tracker zuerst nur das Nötigste (Konten, Hatches, Rangliste) und geht sofort auf. Spiele, Pets, Bilder und Index kommen direkt danach im Hintergrund.
+- **Ladebalken bewegt sich jetzt wirklich:** Er läuft unabhängig davon, ob der Tracker gerade beschäftigt ist, und ist voll, sobald die Konten da sind.
+- **Titel unter dem Namen jetzt wirklich klein:** Eine alte Regel für die Kopfzeile hatte die Schrift auf Namensgröße gezogen. Das ist behoben.
+- **Update-Log mit Zeiten:** Das Update schreibt jetzt bei jedem Schritt die Uhrzeit nach `%TEMP%\hatchtracker_update.log` (Warten auf das alte Programm, Kopieren, Neustart, Fenster offen). So sieht man, wo es beim Update hängt.
+
+## Was war neu in 10.16.3
 
 - **Ladebalken:** Es gibt nur noch einen Balken für die Konten. Er läuft beim Warten gleichmäßig weiter und springt auf voll, sobald die Konten da sind. Dann geht der Tracker direkt auf.
 - **Titel kleiner:** Alle Titel sind überall deutlich kompakter.

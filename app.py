@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.16.3"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.16.4"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -784,6 +784,7 @@ class Tracker:
                 'set "S=%SystemRoot%\\System32"\r\n'
                 f'set "LOG={log}"\r\n'
                 'echo Update gestartet %date% %time% > "%LOG%"\r\n'
+                f'echo exe: {alt} >> "%LOG%"\r\n'
                 "set warten=0\r\n"
                 ":warte\r\n"
                 f'"%S%\\tasklist.exe" /FI "PID eq {pid}" /NH | "%S%\\find.exe" " {pid} " >nul\r\n'
@@ -796,20 +797,21 @@ class Tracker:
                 '"%S%\\ping.exe" -n 2 127.0.0.1 >nul\r\n'
                 "goto warte\r\n"
                 ":tauschen_start\r\n"
-                'echo alte exe beendet >> "%LOG%"\r\n'
+                'echo %time% alte exe beendet (gewartet: %warten%) >> "%LOG%"\r\n'
                 '"%S%\\ping.exe" -n 3 127.0.0.1 >nul\r\n'
                 "set versuche=0\r\n"
                 ":tauschen\r\n"
                 f'copy /y "{neu}" "{alt}" >nul 2>&1\r\n'
                 "if not errorlevel 1 goto fertig\r\n"
-                'echo Kopieren fehlgeschlagen >> "%LOG%"\r\n'
+                'echo %time% Kopieren fehlgeschlagen >> "%LOG%"\r\n'
                 "set /a versuche+=1\r\n"
                 'if %versuche% lss 15 ("%S%\\ping.exe" -n 2 127.0.0.1 >nul & goto tauschen)\r\n'
                 f"\"%S%\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Start-Process -FilePath '{admin}' -Verb RunAs -Wait\"\r\n"
                 ":fertig\r\n"
-                f'if exist "{neu}" (copy /y "{neu}" "{alt}" >nul 2>&1 && echo kopiert >> "%LOG%")\r\n'
+                f'if exist "{neu}" (copy /y "{neu}" "{alt}" >nul 2>&1 && echo %time% kopiert >> "%LOG%")\r\n'
                 f'del "{neu}" >nul 2>&1\r\n'
                 f'del "{admin}" >nul 2>&1\r\n'
+                'echo %time% starte neue exe >> "%LOG%"\r\n'
                 f'start "" "{alt}"\r\n'
                 'del "%~f0"\r\n'
             )
@@ -2041,8 +2043,16 @@ class Api:
     def daten(self, versionen):
         """Liefert nur, was sich seit den übergebenen Versionen geändert hat."""
         t = self._t
-        versionen = versionen or {}
+        versionen = dict(versionen or {})
         antwort = {"version": dict(t.version), "status": dict(t.status)}
+        # 10.16.4: Beim Start zuerst nur das Leichte schicken (Konten, Hatches, Rangliste ...), damit die
+        # Oberfläche sofort aufgeht. Die großen Teile kommen beim nächsten Abruf (Version -1 = noch nicht geholt).
+        leicht = versionen.pop("leicht", False)
+        if leicht:
+            _update_log("Oberfläche bereit, Konten werden geschickt")
+            for k in ("spiele", "pets", "bilder", "index", "spieler"):
+                versionen[k] = t.version.get(k)
+                antwort["version"][k] = -1
         with t.lock:
             if versionen.get("config") != t.version["config"]:
                 c = dict(t.config)
@@ -2114,7 +2124,7 @@ class Api:
             if versionen.get("update") != t.version["update"]:
                 antwort["update"] = {**t.update, "aktuell": VERSION, "eingerichtet": bool(UPDATE_REPO),
                                      "exe": bool(getattr(sys, "frozen", False))}
-        antwort["version"]["spiele_basis"] = t._sp_basis
+        antwort["version"]["spiele_basis"] = "neu" if leicht else t._sp_basis   # leicht: beim nächsten Mal alles voll schicken
         return antwort
 
     def speichere(self, eingabe):
@@ -2271,7 +2281,19 @@ def _icon_arg():
     return {"icon": icon} if kann and os.path.exists(icon) else {}
 
 
+def _update_log(text):
+    """10.16.4: Zeitstempel ins Update-Log (%TEMP%\\hatchtracker_update.log), falls gerade ein Update lief."""
+    try:
+        log = os.path.join(tempfile.gettempdir(), "hatchtracker_update.log")
+        if os.path.exists(log) and time.time() - os.path.getmtime(log) < 600:
+            with open(log, "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%H:%M:%S')} {text}\n")
+    except Exception:
+        pass
+
+
 def main():
+    _update_log(f"neue Version {VERSION} läuft (Python gestartet)")
     import webview
     from ui import HTML
     try:
@@ -2294,6 +2316,7 @@ def main():
         f.write(HTML.replace("%%LOGO%%", ""))
     tracker.fenster = webview.create_window(f"1337 Tracker {VERSION}", url=seite, js_api=Api(tracker),
                                             width=1280, height=820, min_size=(900, 600), background_color="#000000")
+    _update_log("Fenster wird geöffnet")
     webview.start(debug="--debug" in sys.argv, **_icon_arg())
 
 

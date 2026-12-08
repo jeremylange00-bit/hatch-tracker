@@ -25,10 +25,11 @@ HTML = r"""<!DOCTYPE html>
   #splash img { width: min(70vw, 900px); max-height: 60vh; object-fit: contain; opacity: 0; animation: einblenden 1s ease forwards; }
   .spl-unten { width: min(520px, 80vw); display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: einblenden .6s ease .3s forwards; }
   .spl-balken { position: relative; width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-  .spl-balken i { position: absolute; left: 0; top: 0; bottom: 0; width: 6%; border-radius: inherit; background: linear-gradient(90deg, #ff2d55, #ff8a2a, #ffd34a); box-shadow: 0 0 14px rgba(255,90,60,.8); transition: width .6s cubic-bezier(.3,1,.4,1); animation: splvor 4s ease-out forwards; }
-  .spl-balken i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent) 0 0 / 40% 100% no-repeat; animation: splglanz 1.2s linear infinite; }
-  .spl-balken i.js { animation: none; }
-  @keyframes splvor { to { width: 45%; } } @keyframes splglanz { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+  .spl-balken i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff2d55, #ff8a2a, #ffd34a); box-shadow: 0 0 14px rgba(255,90,60,.8);
+    transform-origin: 0 50%; transform: scaleX(.03); will-change: transform; animation: splvor 30s cubic-bezier(.08,.75,.25,1) forwards; }
+  .spl-balken::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); will-change: transform; animation: splglanz 1.3s linear infinite; }
+  @keyframes splvor { 0% { transform: scaleX(.03); } 15% { transform: scaleX(.45); } 40% { transform: scaleX(.72); } 100% { transform: scaleX(.95); } }
+  @keyframes splglanz { from { transform: translateX(-100%); } to { transform: translateX(340%); } }
   .spl-text { font: 700 14px system-ui, sans-serif; color: #c9cbd3; letter-spacing: .02em; min-height: 18px; }
   .spl-schritte { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font: 700 12px system-ui, sans-serif; color: #6c6f7a; }
   .spl-schritte span::before { content: "○ "; } .spl-schritte span.ok { color: #5ee08a; } .spl-schritte span.ok::before { content: "✓ "; }
@@ -2767,6 +2768,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes lvtfluss { to { background-position: 300% 0; } } @keyframes lvtglanz { 0% { transform: translateX(-200%) skewX(-20deg); } 40%, 100% { transform: translateX(450%) skewX(-20deg); } }
   @keyframes lvtpuls { 50% { box-shadow: 0 0 22px rgba(220,170,255,.9); } }
   .lvt { font-size: 10px; line-height: 14px; padding: 0 6px; border-radius: 5px; } .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 9.5px; line-height: 13px; padding: 0 6px; } .lv-p-titel .lvt { font-size: 11px; line-height: 15px; padding: 0 8px; } .lv-p-opt .lvt { font-size: 11px; margin-bottom: 2px; }
+  header .wer .lvt b { font-size: inherit; display: inline; } header .wer .lvt-x b { display: inline-block; font-size: 1.1em; }
   .lv-rt { margin-top: 2px; } .rz .unter .lvt { margin-right: 6px; vertical-align: 1px; }
   /* 10.16.2: jeder Titel mit eigener Animation – je schwerer, desto mehr */
   @keyframes lvtglow { 50% { box-shadow: 0 0 14px rgba(79,172,254,.8); } }
@@ -3513,13 +3515,13 @@ function vorZeit(iso) {
 }
 
 // ---------------- Startlogo
-// 10.16.3: Ladebalken für die Konten – läuft gleichmäßig weiter und ist voll, sobald die Konten da sind
+// 10.16.4: Ladebalken für die Konten – läuft per CSS (auch wenn die Seite gerade rechnet) und ist voll, sobald die Konten da sind
 const ladeStart = performance.now(); let ladeFertig = false;
-const ladeLauf = setInterval(() => { if (ladeFertig) return clearInterval(ladeLauf); const w = $("spl-wert"); if (!w) return clearInterval(ladeLauf);
-  const t = (performance.now() - ladeStart) / 1000; w.classList.add("js"); w.style.transition = "width .25s linear"; w.style.width = (95 - 87 * Math.exp(-t / 5)).toFixed(1) + "%"; }, 120);
 function ladeEnde(text) {
-  if (ladeFertig) return; ladeFertig = true; const s = $("splash"); if (!s) return; const w = $("spl-wert"); w.classList.add("js"); w.style.transition = "width .35s ease-out"; w.style.width = "100%"; $("spl-text").textContent = text || "Fertig!";
-  setTimeout(() => { s.classList.add("weg"); setTimeout(() => s.remove(), 750); }, Math.max(400, 1200 - (performance.now() - ladeStart)));
+  if (ladeFertig) return; ladeFertig = true; const s = $("splash"); if (!s) return; const w = $("spl-wert");
+  const jetzt = getComputedStyle(w).transform; w.style.animation = "none"; w.style.transform = jetzt; void w.offsetWidth; w.style.transition = "transform .35s ease-out"; w.style.transform = "scaleX(1)";
+  $("spl-text").textContent = text || "Fertig!";
+  setTimeout(() => { s.classList.add("weg"); setTimeout(() => s.remove(), 750); }, Math.max(400, 1000 - (performance.now() - ladeStart)));
 }
 function ladePruefen() { if (!ladeFertig && D.config) ladeEnde(); }
 setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 45000);
@@ -11175,9 +11177,11 @@ function neueJackpotsPruefen() {
 }
 
 // ---------------- Daten holen
+let holeLeicht = true;   // 10.16.4: erster Abruf nur Konten & Co., große Daten (Spiele, Pets, Bilder, Index) direkt danach
 async function hole() {
+  const leicht = holeLeicht; holeLeicht = false;
   try {
-    const a = await pywebview.api.daten(v);
+    const a = await pywebview.api.daten(leicht ? {...v, leicht: true} : v);
     v = a.version; D.status = a.status;
     let h = false, i = false, cfg = false, b = false;
     if (a.config) { D.config = a.config; D.konten = a.konten || []; D.gruppe = a.gruppe || []; cfg = true; }
@@ -11215,7 +11219,7 @@ async function hole() {
     try { ladePruefen(); } catch (e) {}
   } catch (e) { console.error(e); }
   let schnell = false; try { schnell = svLaeuftBeiMir() || pkLaeuftBeiMir(); } catch (e) {}
-  setTimeout(hole, schnell ? 700 : 2000);   // laufende Seeschlacht: Schüsse schneller abholen
+  setTimeout(hole, leicht ? 60 : schnell ? 700 : 2000);   // laufende Seeschlacht: Schüsse schneller abholen
 }
 setInterval(() => { zeichneStart(); }, 60000);
 window.addEventListener("pywebviewready", hole);
