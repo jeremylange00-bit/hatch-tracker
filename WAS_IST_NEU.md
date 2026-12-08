@@ -1,4 +1,16 @@
-## 🆕 Was ist neu in 10.16.1
+## 🆕 Was ist neu in 10.16.2
+
+- **Jeder Titel hat jetzt seine eigene Animation**, und je schwerer der Titel, desto aufwendiger:
+  - Gewöhnlich (Neuling, Abenteurer): ruhig, ohne Animation.
+  - Selten: je eine kleine Animation, zum Beispiel wippende Axt beim Baumfäller, drehendes Kleeblatt beim Glückspilz, rollende Kugeln beim Bingo-Meister, Wellen beim Kapitän.
+  - Episch: Sternenhimmel beim Sternenwanderer, Glut beim Drachentöter, Klingenblitz beim Duellkönig und mehr.
+  - Legendär: Feuerschrift mit Flammen beim Drachenfürst, Herzschlag-Leuchten beim Unsterblichen, Strudel beim Bezwinger des Abgrunds, wippende Kronen beim Hatch-König.
+  - Mythisch: Regenbogen beim Weltenformer, kreisender Rahmen mit ∞ beim Ewigen, Blitz-Rahmen beim Götterbezwinger.
+- Titel sind etwas kleiner und brechen nicht mehr um.
+- **Prestige-Rahmen** sind jetzt nur noch ein kräftiger, leuchtender Ring in der Rangfarbe, der sich ab Silber langsam dreht. Strahlen, Flammen und andere Effekte drumherum sind weg.
+- Die Statuszeile unter dem Namen („Hatches: verbunden · Index: aktuell · @…“) ist weg. Den Status findest du weiter in den Einstellungen.
+
+## Was war neu in 10.16.1
 
 - **Schwebende Insel neu gebaut:** Der Turm steht jetzt auf einer großen Felsinsel mit Grasplateau. Darunter hängen wippende Wurzeln, über die Kante stürzt ein Wasserfall, und ein kleiner Baum wiegt sich im Wind. Dazu Efeu an der Mauer, Wolken unter der Insel, schwebende Felsbrocken und Vögel.
 - **Gewitterturm:** Der Regen fällt nur noch zwischen Wolken und Turmspitze, nicht mehr über die Items. Auch der Blitz leuchtet nur noch oben.

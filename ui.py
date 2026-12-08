@@ -2702,27 +2702,16 @@ HTML = r"""<!DOCTYPE html>
   .lv-rahmen::before, .lv-rahmen::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
   .lv-ava .lv-ring, .lv-ava img.avatar, .lv-p-ava svg, .lv-p-ava img { z-index: 1; } .lv-ava .lv-abz, .lv-p-ava .lv-p-abz { z-index: 2; }
   .lvp-ring { --rm: radial-gradient(circle, transparent 0 calc(var(--ri, 80%) - 1%), #000 var(--ri, 80%) var(--ra, 96%), transparent calc(var(--ra, 96%) + 1%)); }
-  .lv-rahmen.r-eisen::before { background: conic-gradient(#6b747e, #c3cad2, #6b747e, #9aa3ad, #6b747e); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 96%, transparent 97%); }
-  .lv-rahmen.r-eisen::after { background: radial-gradient(circle closest-side, #e6ebf0 0 40%, #4a525a 60%, transparent 66%) 50% 50% / 14% 14%; -webkit-mask: radial-gradient(circle closest-side, transparent 0 79%, #000 80% 88%, transparent 89%), repeating-conic-gradient(#000 0 7deg, transparent 7deg 45deg); -webkit-mask-composite: source-in; mask-composite: intersect; background: #e6ebf0; }
-  .lv-rahmen.r-silber::before { background: conic-gradient(from var(--sk-a), #8a96a4, #ffffff 10%, #b8c2cc 20%, #8a96a4 50%, #ffffff 60%, #b8c2cc 70%, #8a96a4); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 97%, transparent 98%); animation: skkonisch 4s linear infinite; filter: drop-shadow(0 0 3px #fff); }
-  .lv-rahmen.r-gold::before { background: conic-gradient(#a87a14, #ffe58a, #c99a1e, #fff3b0, #a87a14); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 94%, transparent 95%); filter: drop-shadow(0 0 4px #f7c843); }
-  .lv-rahmen.r-gold::after { inset: -8%; background: repeating-conic-gradient(from 3deg, #f7c843 0 7deg, transparent 7deg 13deg); -webkit-mask: radial-gradient(ellipse 50% 50%, transparent 0 74%, #000 76% 92%, transparent 98%), conic-gradient(transparent 0 110deg, #000 115deg 170deg, transparent 0 190deg, #000 0 245deg, transparent 250deg); -webkit-mask-composite: source-in; mask-composite: intersect; filter: drop-shadow(0 0 2px #a87a14); }
-  .lv-rahmen.r-smaragd::before { background: conic-gradient(#0d6b45, #34d399, #0d6b45, #5ef0b0, #0d6b45); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 92%, transparent 93%); }
-  .lv-rahmen.r-smaragd::after { inset: -6%; background: repeating-conic-gradient(#34d399 0 9deg, transparent 9deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 72%, #000 76% 88%, transparent 94%); animation: skdreh 14s linear infinite; filter: drop-shadow(0 0 3px #34d399); }
-  .lv-rahmen.r-saphir::before { background: conic-gradient(#06264d, #5aa9ff, #bfe0ff, #5aa9ff, #06264d); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 96%, transparent 97%); filter: drop-shadow(0 0 4px #5aa9ff); }
-  .lv-rahmen.r-saphir::after { inset: 10%; border: 2px solid #8ac4ff; animation: lvwelle 2.4s ease-out infinite; }
-  @keyframes lvwelle { from { transform: scale(.95); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
-  .lv-rahmen.r-rubin::before { inset: -10%; background: repeating-conic-gradient(from 0deg, #ffd34a 0 4deg, #ff4d6d 8deg, transparent 12deg 24deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 62%, #000 66%, transparent 98%); animation: skdreh 6s linear infinite, lvflacker .25s ease-in-out infinite alternate; filter: blur(.6px) drop-shadow(0 0 4px #ff4d6d); }
-  .lv-rahmen.r-rubin::after { inset: -10%; background: repeating-conic-gradient(from 12deg, #ff6a1a 0 6deg, transparent 10deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 64%, #000 68%, transparent 90%); animation: skdreh 9s linear infinite reverse; opacity: .8; }
-  @keyframes lvflacker { to { opacity: .7; } }
-  .lv-rahmen.r-amethyst::before { background: conic-gradient(#2a1055, #b98cff, #2a1055, #e0ccff, #2a1055); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 94%, transparent 95%); }
-  .lv-rahmen.r-amethyst::after { inset: -14%; background: repeating-conic-gradient(from -4deg, #e9dbff 0 4deg, #9a6aff 4deg 8deg, transparent 8deg 45deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 62%, #000 64%, transparent 100%); animation: skdreh 18s linear infinite; filter: drop-shadow(0 0 4px #b98cff); }
-  .lv-rahmen.r-nebula::before { inset: -10%; background: conic-gradient(from var(--sk-a), rgba(143,155,255,.9), rgba(255,120,220,.7), rgba(90,200,255,.8), rgba(143,155,255,.9)); -webkit-mask: radial-gradient(circle closest-side, transparent 0 60%, #000 66% 80%, transparent 96%); filter: blur(2px); animation: skkonisch 6s linear infinite; }
-  .lv-rahmen.r-nebula::after { inset: -10%; background: radial-gradient(circle at 50% 4%, #fff 0 3%, transparent 4%), radial-gradient(circle at 92% 70%, #fff 0 2%, transparent 3%), radial-gradient(circle at 12% 74%, #fff 0 2.5%, transparent 3.5%); animation: skdreh 5s linear infinite; filter: drop-shadow(0 0 3px #fff); }
-  .lv-rahmen.r-sonne::before { inset: -26%; background: repeating-conic-gradient(rgba(255,200,90,.9) 0 6deg, transparent 6deg 20deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 46%, #000 50%, transparent 100%); animation: skdreh 12s linear infinite; }
-  .lv-rahmen.r-sonne::after { background: conic-gradient(#ff8a1a, #ffe08a, #ff8a1a, #fff3c4, #ff8a1a); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 96%, transparent 97%); filter: drop-shadow(0 0 6px #ffb347); }
-  .lv-rahmen.r-prisma::before { inset: -6%; background: conic-gradient(from var(--sk-a), #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 97%, transparent 98%); animation: skkonisch 3s linear infinite; filter: drop-shadow(0 0 6px #fff); }
-  .lv-rahmen.r-prisma::after { inset: -22%; background: repeating-conic-gradient(from var(--sk-a), rgba(255,255,255,.55) 0 3deg, transparent 3deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 50%, #000 54%, transparent 100%); animation: skkonisch 9s linear infinite reverse; }
+  .lv-rahmen.r-eisen::before { background: conic-gradient(#6b747e, #c3cad2, #6b747e, #9aa3ad, #6b747e); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); }
+  .lv-rahmen.r-silber::before { background: conic-gradient(from var(--sk-a), #8a96a4, #ffffff 12%, #b8c2cc 25%, #8a96a4 50%, #ffffff 62%, #b8c2cc 75%, #8a96a4); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 3px rgba(255,255,255,.6)); animation: skkonisch 8s linear infinite; }
+  .lv-rahmen.r-gold::before { background: conic-gradient(from var(--sk-a), #a87a14, #ffe58a, #c99a1e, #fff3b0, #a87a14); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 4px #f7c843); animation: skkonisch 8s linear infinite; }
+  .lv-rahmen.r-smaragd::before { background: conic-gradient(from var(--sk-a), #0d6b45, #34d399, #0d6b45, #8ff5c8, #0d6b45); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 4px #34d399); animation: skkonisch 7s linear infinite; }
+  .lv-rahmen.r-saphir::before { background: conic-gradient(from var(--sk-a), #0a3a7a, #5aa9ff, #cfe6ff, #5aa9ff, #0a3a7a); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 5px #5aa9ff); animation: skkonisch 6s linear infinite; }
+  .lv-rahmen.r-rubin::before { background: conic-gradient(from var(--sk-a), #7a0a20, #ff4d6d, #ffb0c0, #ff4d6d, #7a0a20); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 5px #ff4d6d); animation: skkonisch 6s linear infinite; }
+  .lv-rahmen.r-amethyst::before { background: conic-gradient(from var(--sk-a), #3a1a7a, #b98cff, #efe2ff, #b98cff, #3a1a7a); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 6px #b98cff); animation: skkonisch 5s linear infinite; }
+  .lv-rahmen.r-nebula::before { background: conic-gradient(from var(--sk-a), #8f9bff, #ff78dc, #5ac8ff, #8f9bff); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 6px #8f9bff); animation: skkonisch 5s linear infinite; }
+  .lv-rahmen.r-sonne::before { background: conic-gradient(from var(--sk-a), #ff8a1a, #ffe08a, #ff8a1a, #fff3c4, #ff8a1a); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 7px #ffb347); animation: skkonisch 4s linear infinite; }
+  .lv-rahmen.r-prisma::before { background: conic-gradient(from var(--sk-a), #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b); -webkit-mask: radial-gradient(circle closest-side, transparent 0 80%, #000 81% 96%, transparent 97%); filter: drop-shadow(0 0 7px rgba(255,255,255,.7)); animation: skkonisch 3s linear infinite; }
   /* 10.15: Level-Kisten */
   .lv-kpunkt { position: absolute; left: -10px; top: -8px; z-index: 3; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: linear-gradient(#ffd36b, #e0931a); color: #2a1400; font: 900 11px/20px PkRund, system-ui, sans-serif; text-align: center; box-shadow: 0 0 10px #ffb030; animation: lvkpunkt 1.2s ease-in-out infinite; white-space: nowrap; }
   @keyframes lvkpunkt { 50% { transform: scale(1.18) rotate(-8deg); } }
@@ -2762,22 +2751,69 @@ HTML = r"""<!DOCTYPE html>
   .lv-meilen::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%) 0 0 / 250% 100% no-repeat; animation: lvmeilenglanz 2.4s ease-in-out .6s infinite; pointer-events: none; }
   @keyframes lvmeilenglanz { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
   /* 10.16: Titel mit Seltenheit */
-  .lvt { position: relative; display: inline-block; padding: 1px 9px; border-radius: 7px; overflow: hidden; isolation: isolate; vertical-align: middle; line-height: 1.5; }
+  .lvt { position: relative; display: inline-block; white-space: nowrap; padding: 1px 9px; border-radius: 7px; overflow: hidden; isolation: isolate; vertical-align: middle; line-height: 1.5; }
   .lvt b { position: relative; z-index: 1; font-weight: 900; letter-spacing: .02em; }
   .lvt-g { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); } .lvt-g b { color: #e3e6ec; }
   .lvt-s { background: linear-gradient(90deg, rgba(79,172,254,.28), rgba(0,220,255,.12)); border: 1px solid rgba(110,190,255,.7); box-shadow: 0 0 8px rgba(79,172,254,.35); } .lvt-s b { color: #d4eeff; text-shadow: 0 0 8px rgba(79,172,254,.9); }
-  .lvt-e { background: linear-gradient(90deg, #4a1a9a, #9a2cd8, #d8358a, #4a1a9a) 0 0 / 300% 100%; border: 1px solid #e0b0ff; box-shadow: 0 0 10px rgba(190,90,255,.55); animation: lvtfluss 5s linear infinite; } .lvt-e b { color: #fff; text-shadow: 0 0 6px rgba(255,180,255,.8); }
+  .lvt-e { background: linear-gradient(90deg, #4a1a9a, #9a2cd8, #d8358a, #4a1a9a) 0 0 / 300% 100%; border: 1px solid #e0b0ff; box-shadow: 0 0 8px rgba(190,90,255,.45); } .lvt-e b { color: #fff; text-shadow: 0 0 6px rgba(255,180,255,.8); }
   .lvt-l { background: linear-gradient(90deg, #5a3a06, #8a5a10 50%, #5a3a06); border: 1px solid #ffd76a; box-shadow: 0 0 12px rgba(255,195,60,.6), inset 0 0 8px rgba(255,200,80,.35); }
   .lvt-l b { background: linear-gradient(90deg, #ffd34a, #fff7d0, #f7b82a, #fff7d0, #ffd34a) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: lvtfluss 2.5s linear infinite; filter: drop-shadow(0 0 4px rgba(255,200,70,.7)); }
   .lvt-l b::before { content: "✦ "; } .lvt-l b::after { content: " ✦"; }
   .lvt-m { background: linear-gradient(#150c28, #150c28) padding-box, linear-gradient(90deg, #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b) 0 0 / 300% 100% border-box; border: 2px solid transparent; box-shadow: 0 0 14px rgba(200,150,255,.6); animation: lvtfluss 3s linear infinite, lvtpuls 2.4s ease-in-out infinite; }
   .lvt-m b { background: linear-gradient(90deg, #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: lvtfluss 3s linear infinite reverse; }
   .lvt-m b::before { content: "✧ "; color: #fff; -webkit-text-fill-color: #fff; } .lvt-m b::after { content: " ✧"; color: #fff; -webkit-text-fill-color: #fff; }
-  .lvt-e::after, .lvt-l::after, .lvt-m::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-200%) skewX(-20deg); animation: lvtglanz 3.4s linear infinite; z-index: 2; pointer-events: none; }
+  .lvt-l::after, .lvt-m::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-200%) skewX(-20deg); animation: lvtglanz 3.4s linear infinite; z-index: 2; pointer-events: none; }
   .lvt-m::after { animation-duration: 2.4s; }
   @keyframes lvtfluss { to { background-position: 300% 0; } } @keyframes lvtglanz { 0% { transform: translateX(-200%) skewX(-20deg); } 40%, 100% { transform: translateX(450%) skewX(-20deg); } }
   @keyframes lvtpuls { 50% { box-shadow: 0 0 22px rgba(220,170,255,.9); } }
-  .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 11px; line-height: 16px; } .lv-p-titel .lvt { font-size: 14px; padding: 2px 12px; } .lv-p-opt .lvt { font-size: 13px; margin-bottom: 2px; }
+  .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 10px; line-height: 14px; padding: 0 7px; } .lv-p-titel .lvt { font-size: 12px; padding: 1px 10px; } .lv-p-opt .lvt { font-size: 12px; margin-bottom: 2px; }
+  /* 10.16.2: jeder Titel mit eigener Animation – je schwerer, desto mehr */
+  @keyframes lvtglow { 50% { box-shadow: 0 0 14px rgba(79,172,254,.8); } }
+  @keyframes lvtwippen { 50% { transform: translateY(-1px) rotate(-8deg); } }
+  @keyframes lvtdreh2 { to { transform: rotate(360deg); } }
+  @keyframes lvtwand { to { background-position: 40px 0, 0 0; } }
+  @keyframes lvtsterne { to { background-position: -60px 0, -60px 0, -60px 0, -60px 0, 0 0; } }
+  @keyframes lvtglut { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  @keyframes lvtblitzer { 0%, 88%, 100% { opacity: 0; } 90%, 94% { opacity: 1; } 92% { opacity: .2; } }
+  @keyframes lvtherz { 0%, 60%, 100% { box-shadow: 0 0 8px rgba(255,210,110,.5); } 10%, 30% { box-shadow: 0 0 18px rgba(255,220,130,1); } 20% { box-shadow: 0 0 10px rgba(255,210,110,.6); } }
+  @keyframes lvtfeuerschrift { to { background-position: 0 -200%; } }
+  @keyframes lvtstrom { 0%, 100% { border-color: #ffd34a; box-shadow: 0 0 10px rgba(255,211,74,.6); } 8% { border-color: #fff; box-shadow: 0 0 22px #fff, 0 0 30px #8ad0ff; } 12% { border-color: #ffd34a; } 16% { border-color: #fff; box-shadow: 0 0 18px #8ad0ff; } 22% { border-color: #ffd34a; box-shadow: 0 0 10px rgba(255,211,74,.6); } }
+  /* Gewöhnlich: keine Animation */
+  .lvt-id-abenteurer { border-color: rgba(200,170,120,.45); } .lvt-id-abenteurer b { color: #efe2c8; }
+  /* Selten: eine ruhige Animation */
+  .lvt-id-veteran { background: linear-gradient(90deg, #26364c, #3e5674); border-color: #8fb0d8; } .lvt-id-veteran b { color: #e6f0ff; text-shadow: none; }
+  .lvt-id-held { animation: lvtglow 2.6s ease-in-out infinite; }
+  .lvt-id-baumfaeller { background: linear-gradient(90deg, #3a2a18, #5a3e26); border-color: #8fd06a; box-shadow: none; } .lvt-id-baumfaeller b { color: #d4f2b8; text-shadow: none; }
+  .lvt-id-baumfaeller b::before { content: "🪓"; display: inline-block; margin-right: .3em; animation: lvtwippen 1.6s ease-in-out infinite; }
+  .lvt-id-glueckspilz { background: linear-gradient(90deg, #12381e, #1f5a2e); border-color: #6ad06a; box-shadow: 0 0 8px rgba(100,210,100,.35); } .lvt-id-glueckspilz b { color: #d8ffd0; text-shadow: 0 0 6px rgba(120,230,120,.7); }
+  .lvt-id-glueckspilz b::before { content: "🍀"; display: inline-block; margin-right: .3em; animation: lvtdreh2 6s linear infinite; }
+  .lvt-id-bingomeister { background: radial-gradient(circle, rgba(255,255,255,.22) 0 2px, transparent 2.5px) 0 0 / 10px 10px, linear-gradient(90deg, #163a6a, #1e4f8a); animation: lvtwand 3s linear infinite; }
+  .lvt-id-kapitaen { background: radial-gradient(circle at 50% 120%, #2f7ac0 0 45%, transparent 48%) 0 100% / 12px 8px repeat-x, linear-gradient(#0c2440, #12365e); border-color: #7ab8ff; animation: lvtwand 2.2s linear infinite; }
+  .lvt-id-kapitaen b::before { content: "⚓"; margin-right: .3em; }
+  /* Episch: eigene, deutliche Animation */
+  .lvt-id-legende { animation: lvtfluss 5s linear infinite; } .lvt-id-legende::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-200%) skewX(-20deg); animation: lvtglanz 4s linear infinite; z-index: 2; }
+  .lvt-id-mythos { background: linear-gradient(90deg, #1e0f3a, #2e1658); border-color: #b98cff; } .lvt-id-mythos b { background: linear-gradient(90deg, #d8c4ff, #ffffff, #b98cff, #d8c4ff) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: lvtfluss 3s linear infinite; }
+  .lvt-id-sternenwanderer { background: radial-gradient(1px 1px at 10px 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 25px 70%, #fff, transparent), radial-gradient(1px 1px at 42px 20%, #fff, transparent), radial-gradient(1px 1px at 52px 80%, #fff, transparent), linear-gradient(90deg, #0c1040, #1a1f6a); background-size: 60px 100%, 60px 100%, 60px 100%, 60px 100%, 100% 100%; border-color: #8f9bff; animation: lvtsterne 4s linear infinite; }
+  .lvt-id-drachentoeter { background: linear-gradient(90deg, #3a0806, #7a1408); border-color: #ff6a3a; box-shadow: 0 0 10px rgba(255,90,40,.5); } .lvt-id-drachentoeter b { color: #ffe0c0; text-shadow: 0 0 6px #ff6a1a; }
+  .lvt-id-drachentoeter::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: radial-gradient(ellipse at 50% 120%, rgba(255,140,40,.8), transparent 70%); animation: lvtglut .9s ease-in-out infinite; z-index: 0; }
+  .lvt-id-duellkoenig { background: linear-gradient(90deg, #3a1420, #5a2030, #3a1420); border-color: #ff8aa0; } .lvt-id-duellkoenig b::before { content: "⚔"; margin-right: .3em; color: #e6ecf2; }
+  .lvt-id-duellkoenig::after { content: ""; position: absolute; inset: 0; background: rgba(255,255,255,.75); animation: lvtblitzer 2.8s linear infinite; z-index: 2; mix-blend-mode: overlay; }
+  /* Legendär: starke Animationen */
+  .lvt-id-drachenfuerst { background: linear-gradient(90deg, #2a0602, #4a0e04 50%, #2a0602); border-color: #ff8a2a; box-shadow: 0 0 14px rgba(255,110,30,.7); }
+  .lvt-id-drachenfuerst b { background: linear-gradient(0deg, #ff3a0a, #ff8a1a, #ffe070, #ff8a1a, #ff3a0a) 0 0 / 100% 200%; -webkit-background-clip: text; background-clip: text; animation: lvtfeuerschrift 1.2s linear infinite; filter: drop-shadow(0 0 4px rgba(255,100,30,.9)); }
+  .lvt-id-drachenfuerst::before { content: ""; position: absolute; left: -10%; right: -10%; bottom: 0; height: 70%; background: radial-gradient(ellipse 18% 60% at 20% 100%, rgba(255,160,40,.85), transparent), radial-gradient(ellipse 18% 70% at 55% 100%, rgba(255,120,30,.8), transparent), radial-gradient(ellipse 18% 55% at 85% 100%, rgba(255,170,50,.8), transparent); animation: lvtglut .5s ease-in-out infinite alternate; z-index: 0; }
+  .lvt-id-unsterblich { background: linear-gradient(90deg, #fff6d8, #f0d890, #fff6d8); border-color: #fff; animation: lvtherz 1.6s ease-in-out infinite; }
+  .lvt-id-unsterblich b { background: none; -webkit-background-clip: border-box; background-clip: border-box; color: #6a4a08; filter: none; animation: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+  .lvt-id-abgrund { background: conic-gradient(from var(--sk-a), #0a0014, #4a1a8a, #0a0014, #2a0a4a, #0a0014); border-color: #8a3cff; box-shadow: 0 0 14px rgba(138,60,255,.7); animation: skkonisch 3s linear infinite; }
+  .lvt-id-abgrund b { background: linear-gradient(90deg, #e0c8ff, #ffffff, #b98cff, #e0c8ff) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; }
+  .lvt-id-hatchkoenig b::before, .lvt-id-hatchkoenig b::after { -webkit-text-fill-color: #ffd34a; color: #ffd34a; } .lvt-id-hatchkoenig b::before { content: "♛ "; display: inline-block; animation: lvtwippen 1.2s ease-in-out infinite; } .lvt-id-hatchkoenig b::after { content: " ♛"; display: inline-block; animation: lvtwippen 1.2s ease-in-out -.6s infinite; }
+  /* Mythisch: jeder ganz eigen */
+  .lvt-id-ewiger { background: linear-gradient(#08141c, #08141c) padding-box, conic-gradient(from var(--sk-a), #8af0ff, #ffffff, #2a8aa0, #8af0ff) border-box; animation: skkonisch 2.4s linear infinite, lvtpuls 2.4s ease-in-out infinite; box-shadow: 0 0 14px rgba(130,230,255,.6); }
+  .lvt-id-ewiger b { background: linear-gradient(90deg, #8af0ff, #ffffff, #c8f8ff, #8af0ff) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; }
+  .lvt-id-ewiger b::before, .lvt-id-ewiger b::after { content: "∞"; } .lvt-id-ewiger b::before { margin-right: .35em; } .lvt-id-ewiger b::after { margin-left: .35em; }
+  .lvt-id-goetterbezwinger { background: linear-gradient(90deg, #1a1408, #3a2a08, #1a1408); border: 2px solid #ffd34a; animation: lvtstrom 2.2s steps(1) infinite; }
+  .lvt-id-goetterbezwinger b { background: linear-gradient(90deg, #ffd34a, #fffbe0, #ffd34a) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; animation: lvtfluss 1.6s linear infinite; }
+  .lvt-id-goetterbezwinger b::before, .lvt-id-goetterbezwinger b::after { content: "⚡"; -webkit-text-fill-color: initial; color: #ffd34a; } .lvt-id-goetterbezwinger b::before { margin-right: .3em; } .lvt-id-goetterbezwinger b::after { margin-left: .3em; }
   /* 10.16.1: „1337“ – nur für Level 500 */
   .lvt-x { overflow: visible; padding: 0; margin: 4px 6px; border: 0; background: none; border-radius: 9px; }
   .lvt-x::before { content: ""; position: absolute; inset: -3px; border-radius: 11px; z-index: -1; background: conic-gradient(from var(--sk-a), #ff2d55, #ff8a2a, #ffd34a, #00e5ff, #7a5cff, #ff2d55); animation: skkonisch 1.6s linear infinite; }
@@ -2794,8 +2830,9 @@ HTML = r"""<!DOCTYPE html>
     90% { text-shadow: -2px 0 #ff2d55, 2px 0 #00e5ff, 0 0 12px rgba(255,255,255,.8); transform: none; } 94% { text-shadow: -6px 0 #ff2d55, 6px 0 #00e5ff, 0 0 20px #fff; transform: scale(1.06); } 96% { transform: none; } }
   .lvt-x i.f { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffd34a; box-shadow: 0 0 6px 2px #ff8a2a; z-index: 2; pointer-events: none; animation: lvtfunke 1.8s ease-out infinite; animation-delay: var(--dl); left: var(--x); bottom: 40%; }
   @keyframes lvtfunke { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -22px) scale(.3); opacity: 0; } }
-  .wer .lv-titel .lvt-x { margin: 5px 6px 5px 4px; } .lv-p-titel .lvt-x, .lv-p-opt .lvt-x { padding: 0; } .lv-p-titel .lvt-x b { font-size: 16px; } .wer .lv-titel .lvt-x b { font-size: 12px; padding: 1px 10px; }
+  .wer .lv-titel .lvt-x { margin: 4px 5px 4px 4px; padding: 0; } .lv-p-titel .lvt-x, .lv-p-opt .lvt-x { padding: 0; } .lv-p-titel .lvt-x b { font-size: 14px; } .wer .lv-titel .lvt-x b { font-size: 10px; padding: 0 8px; }
   .wer.lv-1337 #name { text-shadow: -1.5px 0 #ff2d55, 1.5px 0 #00e5ff; animation: lvtglitch 3.2s steps(1) infinite; display: inline-block; }
+  .wer #status { display: none !important; }   /* 10.16.2: Statuszeile unter dem Namen ausgeblendet (steht in den Einstellungen) */
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -10700,7 +10737,7 @@ const LV_TITEL = [   // 10.16: Seltenheit s: g gewöhnlich, s selten, e episch, 
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
 const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); if (!T) return "";
   const funken = T.s === "x" ? [12, 30, 52, 70, 88].map((x, i) => `<i class="f" style="--x:${x}%;--dx:${[-6, 4, -2, 6, -4][i]}px;--dl:${-i * .37}s"></i>`).join("") : "";
-  return `<span class="lvt lvt-${T.s}"><b>${esc(T.n)}</b>${funken}</span>`; };
+  return `<span class="lvt lvt-${T.s} lvt-id-${T.id}"><b>${esc(T.n)}</b>${funken}</span>`; };
 const LV_SKINS = [   // 10.14: alle 10 Level ein neuer Turm mit eigener Bauweise und Animation
   {id: "holz", n: "Holzturm", lv: 1}, {id: "stein", n: "Steinburg", lv: 10, info: "Fackeln"}, {id: "eis", n: "Eispalast", lv: 20, info: "Eiszapfen, Funkeln"}, {id: "gold", n: "Goldene Festung", lv: 30, info: "Wimpel, Glanz"},
   {id: "elfen", n: "Elfenbaum", lv: 40, info: "Blätterkrone, Ranken, Glühwürmchen"}, {id: "kristall", n: "Kristallspitze", lv: 50, info: "leuchtende Kristalle"}, {id: "lava", n: "Lava-Bastion", lv: 60, info: "glühende Risse, Funken"},
