@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.16.4
+## 🆕 Was ist neu in 10.16.5
+
+- **Schnellere Updates:** Bisher hat das Update gewartet, bis das alte Programm komplett aufgeräumt hatte, und erst dann die neue Version kopiert. Jetzt wird die laufende alte exe einfach zur Seite geschoben, die neue an ihren Platz gelegt und sofort gestartet. Die alte Datei löscht der Tracker danach selbst. Klappt das nicht, läuft das Update wie bisher.
+- Die exe wird ohne UPX-Packen gebaut. Dadurch startet sie schneller, und Virenscanner sind weniger misstrauisch.
+- Das Update-Log schreibt jetzt bei jedem Schritt die Uhrzeit mit.
+
+## Was war neu in 10.16.4
 
 - **Schnellerer Start:** Beim Öffnen holt der Tracker zuerst nur das Nötigste (Konten, Hatches, Rangliste) und geht sofort auf. Spiele, Pets, Bilder und Index kommen direkt danach im Hintergrund.
 - **Ladebalken bewegt sich jetzt wirklich:** Er läuft unabhängig davon, ob der Tracker gerade beschäftigt ist, und ist voll, sobald die Konten da sind.

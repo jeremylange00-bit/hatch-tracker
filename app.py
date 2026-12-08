@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.16.4"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.16.5"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -785,6 +785,30 @@ class Tracker:
                 f'set "LOG={log}"\r\n'
                 'echo Update gestartet %date% %time% > "%LOG%"\r\n'
                 f'echo exe: {alt} >> "%LOG%"\r\n'
+                # 10.16.5: nur kurz warten, bis Python (das Fenster) zu ist – nicht mehr auf das Aufräumen des Startprogramms
+                "set warten=0\r\n"
+                ":warte_py\r\n"
+                f'"%S%\\tasklist.exe" /FI "PID eq {pid}" /NH | "%S%\\find.exe" " {pid} " >nul\r\n'
+                "if errorlevel 1 goto schnell\r\n"
+                "set /a warten+=1\r\n"
+                "if %warten% geq 10 goto schnell\r\n"
+                '"%S%\\ping.exe" -n 2 127.0.0.1 >nul\r\n'
+                "goto warte_py\r\n"
+                # Schnellweg: Eine laufende exe darf man unter Windows umbenennen. Alte exe zur Seite schieben,
+                # neue an ihren Platz kopieren, sofort starten. Die alte Datei löscht die neue Version später.
+                ":schnell\r\n"
+                'echo %time% Fenster zu (gewartet: %warten%) >> "%LOG%"\r\n'
+                f'set "ALT={alt}.%RANDOM%.alt"\r\n'
+                f'move /y "{alt}" "%ALT%" >nul 2>&1\r\n'
+                "if errorlevel 1 goto langsam\r\n"
+                'echo %time% alte exe umbenannt >> "%LOG%"\r\n'
+                f'copy /y "{neu}" "{alt}" >nul 2>&1\r\n'
+                "if not errorlevel 1 goto fertig\r\n"
+                'echo %time% Kopieren fehlgeschlagen, stelle alte exe wieder her >> "%LOG%"\r\n'
+                f'move /y "%ALT%" "{alt}" >nul 2>&1\r\n'
+                # Langsamer Weg wie bisher: warten bis alles zu ist, dann überschreiben
+                ":langsam\r\n"
+                'echo %time% langsamer Weg >> "%LOG%"\r\n'
                 "set warten=0\r\n"
                 ":warte\r\n"
                 f'"%S%\\tasklist.exe" /FI "PID eq {pid}" /NH | "%S%\\find.exe" " {pid} " >nul\r\n'
@@ -798,7 +822,7 @@ class Tracker:
                 "goto warte\r\n"
                 ":tauschen_start\r\n"
                 'echo %time% alte exe beendet (gewartet: %warten%) >> "%LOG%"\r\n'
-                '"%S%\\ping.exe" -n 3 127.0.0.1 >nul\r\n'
+                '"%S%\\ping.exe" -n 2 127.0.0.1 >nul\r\n'
                 "set versuche=0\r\n"
                 ":tauschen\r\n"
                 f'copy /y "{neu}" "{alt}" >nul 2>&1\r\n'
@@ -808,7 +832,7 @@ class Tracker:
                 'if %versuche% lss 15 ("%S%\\ping.exe" -n 2 127.0.0.1 >nul & goto tauschen)\r\n'
                 f"\"%S%\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -Command \"Start-Process -FilePath '{admin}' -Verb RunAs -Wait\"\r\n"
                 ":fertig\r\n"
-                f'if exist "{neu}" (copy /y "{neu}" "{alt}" >nul 2>&1 && echo %time% kopiert >> "%LOG%")\r\n'
+                'echo %time% kopiert >> "%LOG%"\r\n'
                 f'del "{neu}" >nul 2>&1\r\n'
                 f'del "{admin}" >nul 2>&1\r\n'
                 'echo %time% starte neue exe >> "%LOG%"\r\n'
@@ -2292,8 +2316,26 @@ def _update_log(text):
         pass
 
 
+def _alte_exe_aufraeumen():
+    """10.16.5: Beim Update zur Seite geschobene alte exe-Dateien löschen (sobald das alte Programm ganz zu ist)."""
+    if not getattr(sys, "frozen", False):
+        return
+    import glob
+    for _ in range(12):
+        reste = glob.glob(sys.executable + ".*.alt")
+        for d in reste:
+            try:
+                os.remove(d)
+            except OSError:
+                pass
+        if not glob.glob(sys.executable + ".*.alt"):
+            return
+        time.sleep(10)
+
+
 def main():
     _update_log(f"neue Version {VERSION} läuft (Python gestartet)")
+    threading.Thread(target=_alte_exe_aufraeumen, daemon=True).start()
     import webview
     from ui import HTML
     try:
