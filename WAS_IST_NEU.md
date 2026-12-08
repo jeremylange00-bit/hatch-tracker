@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.22.0
+## 🆕 Was ist neu in 10.22.1
+
+- **1337tracker.com:** Sind nur ein oder zwei Accounts ausgewählt, stehen Hatches, Teams und Profile kompakt in der Mitte statt über die ganze Bildschirmbreite.
+
+## Was war neu in 10.22.0
 
 - **1337tracker.com – Rangliste für viele Spieler:** Unter dem Podest stehen alle Plätze als kompakte Zeilen. Jede Zeile zeigt das beste Pet, einen Balken im Vergleich zu Platz 1 und Pfeile für Auf- und Abstieg. Ein Klick klappt alle Hatches eines Spielers auf. Unten zeigt eine Leiste deinen eigenen Platz und wie viele Punkte dir zum nächsten fehlen.
 

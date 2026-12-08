@@ -3024,7 +3024,8 @@ HTML = r"""<!DOCTYPE html>
 
   /* 10.21.1: Account-Leiste direkt auf Hatches, Teams und Profile */
   .web-kleiste { display: none; }
-  .web .web-kleiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+  .web .web-kleiste { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 14px; }
+  .web #seite-teams > .filter, .web #seite-profile > .filter { justify-content: center; }
   .wk-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 5px; border-radius: 999px; cursor: pointer; user-select: none;
     background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-weight: 700; font-size: 13px; color: #fff;
     transition: transform .15s, background .2s, opacity .2s, border-color .2s; }
@@ -4218,6 +4219,9 @@ function lbLauf(t) {
 }
 if (WEB) requestAnimationFrame(lbLauf);
 
+// 10.22.1 (Web): Mit nur einem oder zwei Accounts nicht über die ganze Breite ziehen, sondern mittig zusammenschieben
+function webBreite(el, spalten, proSpalte) { if (!WEB || !el) return; el.style.maxWidth = spalten * proSpalte + "px"; el.style.width = "100%"; el.style.marginLeft = el.style.marginRight = "auto"; }
+
 // 10.21.1 (Web): Accounts direkt auf Hatches/Teams/Profile ein- und ausblenden oder neu hinzufügen
 const webAus = tab => { try { return new Set(JSON.parse(localStorage.getItem("web-aus-" + tab) || "[]")); } catch (e) { return new Set(); } };
 const sichtbareKonten = (tab, liste) => WEB ? liste.filter(k => !webAus(tab).has(String(k.id))) : liste;
@@ -4259,6 +4263,7 @@ function zeichneHatches(animieren) {
     return;
   }
   box.style.gridTemplateColumns = `repeat(${konten.length}, minmax(0, 1fr))`;
+  webBreite(box, konten.length, 620);
   // Spalten einmal anlegen, danach nur den Inhalt erneuern
   if (box.dataset.ids !== konten.map(k => k.id).join(",")) {
     box.dataset.ids = konten.map(k => k.id).join(",");
@@ -4334,6 +4339,7 @@ function zeichneTeams() {
     return;
   }
   box.style.gridTemplateColumns = `repeat(${konten.length}, minmax(0, 1fr))`;
+  webBreite(box, konten.length, 620);
   const zeiten = konten.map(k => D.spieler[String(k.id)].zeit).filter(Boolean);
   $("t-info").textContent = zeiten.length ? `Stand: ${zeitText(Math.min(...zeiten))} · aktualisiert sich alle 5 Minuten` : "";
   const fehlt = [];
@@ -4414,6 +4420,7 @@ function zeichneProfile() {
     }).join("")}</tr>`;
   }
   $("profil-tabelle").innerHTML = html + "</table>";
+  webBreite($("profil-tabelle"), konten.length + 1, 330);
 }
 
 // ---------------- Rangliste
