@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.7.5
+## 🆕 Was ist neu in 10.8
+
+**⚖️ Pet Battles: Abnehmender Ertrag beim Schaden**
+- Pro Sekunde zählt Schaden bis **5 % vom Leben des Monsters** voll. Alles darüber wird immer schwächer (logarithmisch): doppelt so viel Schaden bringt nur noch ein Stück mehr, zehnmal so viel etwa das Dreifache.
+- Das gilt für jeden Spieler einzeln – und für Gift, Brand, Blutung und Schock zusammen noch einmal extra.
+- **Normale Builds merken davon nichts**, sie liegen meist unter der Grenze. **Extreme Builds** töten nicht mehr in 1–2 Sekunden, sondern brauchen länger. Dadurch greift das Monster öfter an: Wer nur Schaden und keine Verteidigung hat, muss jetzt auch etwas aushalten.
+- Hinrichten zählt weiterhin voll.
+- Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.7.5
 
 **⚔️ Pet Battles: Item-Werte aktualisieren sich live im Kampf**
 - **Mehrfachauslösung** (z. B. durch das *Verlorene Fragment*) erscheint jetzt sofort als „×2, ×3 …“ auf dem Item, sobald der Bonus im Kampf dazukommt. Vorher stand das erst im Shop.
