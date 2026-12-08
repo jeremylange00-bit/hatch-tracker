@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.16.6
+## 🆕 Was ist neu in 10.17
+
+- **Neue Ticket-Anzeige oben:** Statt des lila Knopfs gibt es ein kleines goldenes Ticket mit Kerben, Abrisslinie und gelegentlichem Glanz. Darunter steht, wie viele Tickets du diese Woche dazubekommen hast. Bei neuen Tickets wackelt es kurz.
+
+## Was war neu in 10.16.6
 
 - Rangliste: Der Titel unter dem Namen fehlte seit dem schnelleren Start wieder. Die Titel kommen mit den Spieldaten, und die laden jetzt erst nach dem Öffnen. Die Rangliste aktualisiert sich jetzt, sobald die Titel da sind oder sich ändern.
 
