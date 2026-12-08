@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.14
+## 🆕 Was ist neu in 10.14.1
+
+- Der Glanz-Streifen auf den Rang-Abzeichen läuft jetzt alle 3 Sekunden komplett durch und bleibt nicht mehr am Rand hängen (betrifft alle Ränge mit Glanz, z. B. Smaragd und Saphir).
+- Auch der Glanz auf der Goldenen Festung läuft jetzt gleichmäßig durch.
+
+## Was war neu in 10.14
 
 **🏅 Alle 10 Level ein neuer Rang – mit eigener Form**
 - Bronze (Kreis) → Eisen (Quadrat, Lv 10) → Silber (Schild, 20) → Gold (Sechseck, 30) → Smaragd (Raute, 40) → Saphir (Achteck, 50) → Rubin (Stern, 60) → Amethyst (Krone, 70) → Nebula (Wappen, 80) → Sonne (Strahlenkranz, 90) → **Prisma** ab Level 100 (Regenbogen, die Form wechselt weiter, alle 100 Level ein Stern).

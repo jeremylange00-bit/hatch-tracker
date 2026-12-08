@@ -2339,8 +2339,8 @@ HTML = r"""<!DOCTYPE html>
   .lvf-sonne { clip-path: polygon(50.0% 0.0%,59.8% 13.3%,75.0% 6.7%,76.9% 23.1%,93.3% 25.0%,86.7% 40.2%,100.0% 50.0%,86.7% 59.8%,93.3% 75.0%,76.9% 76.9%,75.0% 93.3%,59.8% 86.7%,50.0% 100.0%,40.2% 86.7%,25.0% 93.3%,23.1% 76.9%,6.7% 75.0%,13.3% 59.8%,0.0% 50.0%,13.3% 40.2%,6.7% 25.0%,23.1% 23.1%,25.0% 6.7%,40.2% 13.3%) !important; }
   .lvf-raute, .lvf-stern, .lvf-sonne { letter-spacing: -.06em; }
   .lv-chip, .lv-k-abz, .lv-rb-abz, .lv-p-abz, .lv-abz { overflow: hidden; } .lv-chip, .lv-k-abz { position: relative; } .lv-rb-abz { position: relative; }
-  .lvr-glanz::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.7) 50%, transparent 62%); background-size: 260% 100%; animation: lvglanz 3.2s ease-in-out infinite; pointer-events: none; }
-  @keyframes lvglanz { 0% { background-position: 130% 0; } 55%, 100% { background-position: -130% 0; } }
+  .lvr-glanz::after { content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.75), transparent); transform: translateX(-200%) skewX(-20deg); animation: lvglanz 3s linear infinite; pointer-events: none; }
+  @keyframes lvglanz { 0% { transform: translateX(-200%) skewX(-20deg); } 35%, 100% { transform: translateX(340%) skewX(-20deg); } }
   .lvr-puls { animation: lvbadgepuls 2.2s ease-in-out infinite; } @keyframes lvbadgepuls { 50% { filter: brightness(1.3) saturate(1.2); } }
   .lvr-strahl::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255,255,255,.35) 0 9deg, transparent 9deg 30deg); animation: skdreh 8s linear infinite; pointer-events: none; }
   .lvr-funkel { background-image: radial-gradient(1.5px 1.5px at 25% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 65%, #fff, transparent), radial-gradient(1px 1px at 60% 25%, #fff, transparent) !important; }
@@ -2380,7 +2380,7 @@ HTML = r"""<!DOCTYPE html>
   .sk-wimpel.r::after { left: auto; right: 3px; clip-path: polygon(100% 0, 0 50%, 100% 100%); transform-origin: 100% 50%; animation-delay: -.5s; }
   @keyframes skwimpel { from { transform: skewY(-8deg) scaleX(1); } to { transform: skewY(8deg) scaleX(.82); } }
   .sk-glanz { top: 0; left: 0; right: 0; bottom: 10%; overflow: hidden; z-index: 2; mix-blend-mode: overlay; }
-  .sk-glanz::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 35%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); animation: skglanz 3.6s ease-in-out infinite; }
+  .sk-glanz::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 35%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); animation: skglanz 3.6s linear infinite; }
   @keyframes skglanz { 0% { left: -50%; } 60%, 100% { left: 130%; } }
   /* Elfenbaum */
   .pk-turm[data-skin="elfen"] { --sk-z1: #3f8a3a; --sk-z2: #2a5a26; --sk-r: #5a3e26; --sk-ra: #7a5a36; --sk-rb: #3e2b1c; --sk-f1: #1d2a14; --sk-f2: #121a0c; --sk-fr: #6b8f3a; --sk-dk: #121a0c; }
