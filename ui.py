@@ -2994,6 +2994,34 @@ HTML = r"""<!DOCTYPE html>
   @keyframes lbauf { from { transform: scaleY(.2); opacity: 0; } } @keyframes lbzu { to { transform: scaleY(.2); opacity: 0; } }
   @keyframes lbdreh { to { transform: rotate(360deg); } } @keyframes lbregen { to { background-position: 200% 0; } }
 
+  /* 10.22: Rangliste im Web – kompakte Zeilen */
+  .web #rang-liste { display: flex; flex-direction: column; gap: 6px; }
+  .rl-z { display: grid; grid-template-columns: 44px 40px minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(80px, 180px) 90px; align-items: center; gap: 12px;
+    padding: 8px 14px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(255,255,255,.07); cursor: pointer;
+    transition: transform .15s, border-color .15s; }
+  .rl-z.rein { animation: rlein .45s both; animation-delay: calc(var(--i, 0) * 35ms); }
+  @keyframes rlein { from { opacity: 0; transform: translateY(10px); } }
+  .rl-z:hover { transform: translateX(4px); border-color: rgba(255,255,255,.22); }
+  .rl-z.ich { border-color: #5865f2; background: linear-gradient(90deg, rgba(88,101,242,.22), var(--panel) 60%); }
+  .rl-nr { font-size: 20px; font-weight: 900; text-align: center; color: var(--grau); }
+  .rl-z.p1 .rl-nr { color: #ffd700; } .rl-z.p2 .rl-nr { color: #dfe6ee; } .rl-z.p3 .rl-nr { color: #e08a4c; }
+  .rl-ava { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.08); object-fit: cover; }
+  .rl-n { min-width: 0; } .rl-n b { font-size: 15px; } .rl-n small { display: block; color: var(--grau); font-size: 12px; margin-top: 3px; }
+  .rl-n .lvt { font-size: 10px !important; padding: 1px 7px !important; vertical-align: 1px; } .rl-n .lvt b { font-size: 10px !important; }
+  .rl-trend { font-size: 11px; font-weight: 900; margin-left: 6px; } .rl-trend.auf { color: #2ecc71; } .rl-trend.ab { color: #ed4245; }
+  .rl-best { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .rl-best .kachel { width: 44px; height: 44px; border-width: 2px; } .rl-best .kachel img { width: 36px; height: 36px; } .rl-best .kachel .wert { font-size: 11px; bottom: -7px; }
+  .rl-best > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-size: 13px; }
+  .rl-bar { height: 8px; border-radius: 6px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .rl-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #5865f2, #ff5fc8); }
+  .rl-p { text-align: right; font-weight: 900; font-size: 17px; } .rl-p small { display: block; font-size: 11px; color: var(--grau); font-weight: 600; }
+  .rl-auf { display: none; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; padding: 8px 0 4px 96px; }
+  .rl-z.auf .rl-auf { display: flex; }
+  .rl-ich { position: sticky; bottom: 12px; z-index: 5; max-width: 980px; margin: 14px auto 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
+    border-radius: 14px; background: #1b1d3a; border: 1px solid #5865f2; box-shadow: 0 8px 30px rgba(0,0,0,.6); font-weight: 700; cursor: pointer; }
+  .rl-ich .nr { font-size: 22px; font-weight: 900; color: #8f9bff; } .rl-ich .rest { margin-left: auto; color: var(--grau); font-weight: 600; }
+  .rl-ich:not(:has(.nr)) { color: var(--grau); font-weight: 600; cursor: default; }
+
   /* 10.21.1: Account-Leiste direkt auf Hatches, Teams und Profile */
   .web-kleiste { display: none; }
   .web .web-kleiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
@@ -4396,6 +4424,33 @@ function countdown(iso) {
   return `${t ? t + "T " : ""}${h}h ${String(m).padStart(2, "0")}m`;
 }
 const stufeKlasse = st => "s" + (Object.keys(STUFE).find(k => STUFE[k] === st) || 1);
+// 10.22 (Web): Rangliste mit vielen Spielern – kompakte Zeilen (Klick klappt alle Hatches auf), Auf-/Abstieg, „Du“-Leiste
+const RL = {offen: new Set(), start: null};
+function rlZeile(sp, i, platz, kacheln, alle) {
+  const uid = String(sp.uid), max = alle[0].punkte_roh || 1, vor = RL.start && RL.start[uid];
+  const trend = vor && vor !== platz ? `<span class="rl-trend ${vor > platz ? "auf" : "ab"}">${vor > platz ? "▲" : "▼"}${Math.abs(vor - platz)}</span>` : "";
+  let t = ""; try { t = lvProfil(uid).titelId; } catch (e) {}
+  const b = bild(sp.bild), name = [sp.best_shiny ? "Shiny" : "", sp.best_stufe && sp.best_stufe !== "Normal" ? sp.best_stufe : "", sp.best_name].filter(Boolean).join(" ");
+  return `<div class="rl-z p${platz} ${uid === lvIch() ? "ich" : ""} ${RL.offen.has(uid) ? "auf" : ""} ${RL.start ? "" : "rein"}" style="--i:${i}" data-rl="${esc(uid)}">
+    <div class="rl-nr">${platz}</div>${sp.avatar_url ? `<img class="rl-ava" src="${esc(sp.avatar_url)}" alt="">` : '<span class="rl-ava"></span>'}
+    <div class="rl-n"><div><b>${esc(sp.anzeige || sp.name)}</b>${lvChip(uid)}${trend}</div><small>${t ? lvTitelHTML(t) + " " : ""}${sp.gesamt} Hatches</small></div>
+    <div class="rl-best"><div class="kachel t${sp.best_tier || 1}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${sp.best_wert ? `<span class="wert">${esc(sp.best_wert)}</span>` : ""}</div>
+      <span><span class="r-${sp.best_rar}">${cap(sp.best_rar)}</span> ${esc(name)}</span></div>
+    <div class="rl-bar"><i style="width:${(100 * (sp.punkte_roh || 0) / max).toFixed(1)}%"></i></div>
+    <div class="rl-p">${esc(sp.punkte)}<small>Pkt</small></div>
+    <div class="rl-auf">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div></div>`;
+}
+function rlWebFertig(spieler, raenge) {
+  if (!RL.start) RL.start = Object.fromEntries(spieler.map((sp, i) => [String(sp.uid), raenge[i]]));
+  $("rang-liste").querySelectorAll("[data-rl]").forEach(z => z.onclick = () => { const u = z.dataset.rl; RL.offen.has(u) ? RL.offen.delete(u) : RL.offen.add(u); z.classList.toggle("auf"); });
+  let bar = $("rl-ich"); if (!bar) { bar = document.createElement("div"); bar.id = "rl-ich"; bar.className = "rl-ich"; $("rang-liste").after(bar); }
+  const ich = lvIch(), i = spieler.findIndex(sp => String(sp.uid) === ich);
+  if (i < 0) { bar.innerHTML = `<span>Du stehst noch nicht in der Rangliste – hinterleg deinen PowerfulStudio-Token unter Einstellungen → Konto und hatch etwas Seltenes.</span>`; return; }
+  const vor = spieler[i - 1];
+  bar.innerHTML = `<span class="nr">#${raenge[i]}</span><b>Du</b> · ${esc(spieler[i].punkte)} Pkt
+    <span class="rest">${vor ? `noch ${((vor.punkte_roh || 0) - (spieler[i].punkte_roh || 0)).toLocaleString("de-DE")} Pkt bis Platz ${raenge[i - 1]}` : "👑 Du bist auf Platz 1!"}</span>`;
+  bar.onclick = () => { const z = $("rang-liste").querySelector(`[data-rl="${ich}"]`); if (z) z.scrollIntoView({behavior: "smooth", block: "center"}); };
+}
 function zeichneRangliste() {
   if (!$("seite-rangliste").classList.contains("aktiv")) return;
   const R = D.rangliste || {}, daten = R.daten || {}, bel = R.belohnung || {};
@@ -4455,11 +4510,13 @@ function zeichneRangliste() {
           <div class="kz">${k.n}<small>×</small></div>
           <div class="kl">${k.st !== "Normal" ? `<span class="${stufeKlasse(k.st)}">${k.st}</span> ` : ""}<span class="r-${k.rar}">${cap(k.rar)}</span></div>
           ${k.pkt != null ? `<div class="kp">${k.pkt.toLocaleString("de-DE")} Pkt</div>` : ""}</div>`).join("");
+      if (WEB) return rlZeile(sp, i, raenge[i], kacheln, spieler);
       return `<div class="rz p${raenge[i]}"><div class="nr">${raenge[i]}</div>
         <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div><div class="unter">${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? lvTitelHTML(t) + " " : ""; })()}${sp.gesamt} Hatches</div></div>
         <div class="kacheln">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div>
         <div class="pk">${esc(sp.punkte)}<small>Punkte</small></div></div>`;
     }).join("");
+    if (WEB) rlWebFertig(spieler, raenge);
   }
   zeichneRanglistenVerlauf();
   const stufen = daten.stufen || ["Normal", "Golden", "Toxic", "Galaxy"];

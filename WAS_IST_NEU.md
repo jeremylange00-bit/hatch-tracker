@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.21.3
+## 🆕 Was ist neu in 10.22.0
+
+- **1337tracker.com – Rangliste für viele Spieler:** Unter dem Podest stehen alle Plätze als kompakte Zeilen. Jede Zeile zeigt das beste Pet, einen Balken im Vergleich zu Platz 1 und Pfeile für Auf- und Abstieg. Ein Klick klappt alle Hatches eines Spielers auf. Unten zeigt eine Leiste deinen eigenen Platz und wie viele Punkte dir zum nächsten fehlen.
+
+## Was war neu in 10.21.3
 
 - **1337tracker.com – Live-Laufband:** Das Band ist höher. Die Pet-Bilder sehen aus wie im Hatches-Tab, mit dem Wert unten mittig auf dem Bild, und neben dem Namen steht, wie lange der Hatch her ist. Das Band hält nicht mehr an, wenn die Maus darüber ist.
 
