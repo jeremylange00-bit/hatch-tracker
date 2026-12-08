@@ -51,14 +51,14 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.18.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.19"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
 # Neue Version veröffentlichen: VERSION erhöhen, exe bauen, auf GitHub ein Release mit dem Tag
 # "v1.1" anlegen und die HatchTracker.exe dort hochladen. Alle Programme finden es dann von selbst.
 UPDATE_REPO = "jeremylange00-bit/hatch-tracker"
-UPDATE_INTERVALL = 6 * 3600
+UPDATE_INTERVALL = 10 * 60   # 10.19: alle 10 Minuten nach Updates schauen (vorher 6 Stunden)
 # Rangliste: der Discord-Bot schreibt sie in ein öffentliches GitHub-Gist dieses Accounts.
 DATEN_BESITZER = UPDATE_REPO.split("/")[0] if UPDATE_REPO else ""
 RANGLISTE_INTERVALL = 120
@@ -715,6 +715,11 @@ class Tracker:
         self.update["neueste"] = neu.lstrip("vV")
         self.update["neueste_notizen"] = (d.get("body") or "")[:12000]
         if self._versions_tupel(neu) > self._versions_tupel(VERSION) and exe:
+            if self.update.get("version") != neu.lstrip("vV"):   # 10.19: Windows-Meldung, sobald eine neue Version da ist
+                try:
+                    self.melde("Update verfügbar", f"Version {neu.lstrip('vV')} ist da – der Tracker aktualisiert sich gleich selbst.")
+                except Exception:
+                    pass
             self.update.update({"verfuegbar": True, "version": neu.lstrip("vV"), "notizen": (d.get("body") or "")[:12000],
                                 "url": exe["browser_download_url"], "status": f"Version {neu.lstrip('vV')} ist verfügbar."})
         else:

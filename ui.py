@@ -2857,7 +2857,7 @@ HTML = r"""<!DOCTYPE html>
     background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--vc) 30%, transparent), transparent 70%), rgba(255,255,255,.03); border: 1px solid color-mix(in srgb, var(--vc) 45%, transparent); }
   .lv-vitrine b { color: #fff; font-size: 14px; } .lv-vitrine small { color: #9a94aa; font-size: 11px; text-align: center; }
   .lv-tz { pointer-events: none; } .lv-tz.g { zoom: .62; margin-top: 40px; } .lv-tz.k { zoom: .38; margin-top: 120px; } .lv-tplatz { height: 178px; }
-  .lv-tz .pk-slot { cursor: default; } .lv-sammel.aus *, .lv-sammel.zu:not(:hover) * { animation-play-state: paused !important; } .pk-turm.lv-mini.lv-gross .pk-zinnen { height: 10px !important; }
+  .lv-tz .pk-slot { cursor: default; } .lv-sammel:not(:hover) * { animation-play-state: paused !important; } .pk-turm.lv-mini.lv-gross .pk-zinnen { height: 10px !important; }
   .lv-ueber-r { flex: 1; min-width: 0; } .lv-ueber-r .lv-p-raster { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .lv-alb-kopf { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; } .lv-alb-kopf b { color: #fff; font-size: 14px; } .lv-alb-kopf small { color: #9a94aa; font-size: 12px; }
   .lv-alb-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; } .lv-alb-bar i { display: block; height: 100%; background: var(--lc); border-radius: 3px; }
@@ -2872,6 +2872,13 @@ HTML = r"""<!DOCTYPE html>
   .lv-album.titel .lv-sammel .lvt { font-size: 12px; }
   .lv-album.titel em.st-x { color: #ff2d55; font-weight: 900; } .lv-album.titel em.st-m { color: #ff9be6; } .lv-album.titel em.st-l { color: #ffd36b; } .lv-album.titel em.st-e { color: #d4b8ff; } .lv-album.titel em.st-s { color: #8ccaff; }
   @media (max-width: 640px) { .lv-ueber { flex-direction: column; } .lv-vitrine { flex-basis: auto; } }
+  /* 10.19: Update-Fenster */
+  .upd-fenster { position: fixed; inset: 0; z-index: 9800; display: flex; align-items: center; justify-content: center; background: rgba(5,4,10,.72); backdrop-filter: blur(3px); animation: lvein .3s; }
+  .upd-box { width: min(420px, 90vw); padding: 26px 26px 22px; border-radius: 20px; text-align: center; background: #1b1824; border: 2px solid #ffd36b; box-shadow: 0 0 50px rgba(255,200,80,.35); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .upd-icon { font-size: 40px; animation: lvkpunkt 1.4s ease-in-out infinite; } .upd-box b { font: 900 22px PkRund, TkGold, system-ui, sans-serif; } .upd-box p { margin: 0; color: #c9c4d6; font-size: 14px; line-height: 1.45; } .upd-box small { color: #ffb38a; font-size: 12px; }
+  .upd-ring { position: relative; width: 84px; height: 84px; } .upd-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; } .upd-ring circle { fill: none; stroke-width: 7; } .upd-ring .bg { stroke: rgba(255,255,255,.1); } .upd-ring .v { stroke: #ffd36b; stroke-linecap: round; transition: stroke-dashoffset 1s linear; filter: drop-shadow(0 0 5px #ffb030); }
+  .upd-ring span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 26px PkRund, TkGold, system-ui, sans-serif; }
+  .upd-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -3736,6 +3743,8 @@ function zeichneUpdate() {
      <div style="font-size:12px;opacity:.85">${u.laeuft ? "" : "Ein Klick und das Programm aktualisiert sich selbst."}</div></div>
      ${u.laeuft ? "" : '<button class="knopf" id="update-los">Jetzt aktualisieren</button>'}</div>` : "";
   if ($("update-los")) $("update-los").onclick = () => { pywebview.api.update_installieren(); $("update-los").remove(); };
+  if ($("upd-status") && u.laeuft) $("upd-status").textContent = u.status || "";
+  try { updPruefen(); } catch (e) {}
   const notizen = u.verfuegbar ? u.notizen : u.neueste_notizen;
   $("notizen-titel").textContent = u.verfuegbar ? `Neu in Version ${u.version}` : (u.neueste ? `Was ist neu in Version ${u.neueste}` : "Was ist neu");
   if (notizen) { if ($("notizen")._t !== notizen) { $("notizen")._t = notizen; $("notizen").innerHTML = notizenHtml(notizen); } }
@@ -3743,6 +3752,28 @@ function zeichneUpdate() {
   $("u-info").textContent = u.status || "";
 }
 $("u-pruefen").onclick = () => { $("u-info").textContent = "Suche ..."; pywebview.api.update_pruefen(); };
+// 10.19: Update-Fenster mit Countdown – erscheint auf jeder Seite, wartet bis kein Spiel läuft, „Später" geht nur begrenzt
+let updFenster = null, updSpaeterBis = 0, updSpaeterAnzahl = 0, updErstGesehen = 0;
+const UPD_SPAETER_MAX = 2, UPD_SPAETER_MS = 30 * 60000, UPD_COUNTDOWN = 60;
+function updBeschaeftigt() { try { return !!(radDreht || bjBeschaeftigt || ebLaeuft || crLaeuft || svLaeuftBeiMir() || pkLaeuftBeiMir()); } catch (e) { return false; } }
+function updPruefen() {
+  const u = D.update; if (!u || !u.verfuegbar || u.laeuft || !u.exe) { if (updFenster && !(u && u.laeuft)) { updFenster.remove(); updFenster = null; } return; }
+  if (!updErstGesehen) updErstGesehen = Date.now();
+  if (updFenster || Date.now() < updSpaeterBis || updBeschaeftigt()) return;
+  const pflicht = updSpaeterAnzahl >= UPD_SPAETER_MAX; let rest = UPD_COUNTDOWN;
+  const o = document.createElement("div"); o.className = "upd-fenster"; updFenster = o;
+  o.innerHTML = `<div class="upd-box"><div class="upd-icon">⬆️</div><b>Update auf Version ${esc(u.version)}</b><p>Der Tracker aktualisiert sich gleich selbst und startet neu. Das dauert nur ein paar Sekunden.</p>
+    <div class="upd-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="v" id="upd-v"/></svg><span id="upd-zahl">${rest}</span></div>
+    <div class="upd-knoepfe"><button class="knopf" id="upd-jetzt">Jetzt aktualisieren</button>${pflicht ? "" : `<button class="knopf grau" id="upd-spaeter">Später (noch ${UPD_SPAETER_MAX - updSpaeterAnzahl}×)</button>`}</div>
+    ${pflicht ? '<small>Du hast das Update schon zweimal verschoben – jetzt wird aktualisiert.</small>' : ""}</div>`;
+  document.body.appendChild(o);
+  const los = () => { clearInterval(t); o.querySelector(".upd-box").innerHTML = '<div class="upd-icon">⏳</div><b>Update wird geladen …</b><p id="upd-status">Gleich startet der Tracker neu.</p>'; try { pywebview.api.update_installieren(); } catch (e) {} };
+  const U = 2 * Math.PI * 44, v = $("upd-v"); v.style.strokeDasharray = U;
+  const t = setInterval(() => { if (updBeschaeftigt()) return; rest--; $("upd-zahl").textContent = rest; v.style.strokeDashoffset = U * (1 - rest / UPD_COUNTDOWN); if (rest <= 0) los(); }, 1000);
+  $("upd-jetzt").onclick = los;
+  if ($("upd-spaeter")) $("upd-spaeter").onclick = () => { clearInterval(t); updSpaeterAnzahl++; updSpaeterBis = Date.now() + UPD_SPAETER_MS; o.remove(); updFenster = null; };
+}
+setInterval(updPruefen, 5000);
 
 // ---------------- Hatches (Spalten + Slot-Maschine)
 function abzeichen(serial) {

@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.18.2
+## 🆕 Was ist neu in 10.19
+
+**⬆️ Updates verpasst man nicht mehr**
+- Der Tracker schaut jetzt alle 10 Minuten nach einer neuen Version. Bisher war das nur alle 6 Stunden.
+- Ist eine neue Version da, kommen eine Windows-Meldung und ein Update-Fenster mit 60-Sekunden-Countdown, egal auf welcher Seite man gerade ist. Danach aktualisiert sich der Tracker selbst und startet neu.
+- „Später“ geht zweimal, jeweils für 30 Minuten. Danach wird aktualisiert.
+- Läuft gerade ein Spiel (Pet Battles, Schiffe versenken, Egg Battle, Crash, Glücksrad, Blackjack), wartet der Countdown, bis es vorbei ist.
+
+- **Profil, Reiter „Türme“:** Die Türme bewegen sich nur noch, wenn man mit der Maus drüberfährt. Das Album geht dadurch deutlich flüssiger auf.
+
+## Was war neu in 10.18.2
 
 - Im Profil ist die Scrollleiste unsichtbar. Scrollen geht weiter mit Mausrad oder Touchpad.
 - Das Leuchten des XP-Rings um den Avatar wurde an den Rändern eckig abgeschnitten. Jetzt ist es rund, im Profil und oben in der Kopfzeile.
