@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.12
+## 🆕 Was ist neu in 10.12.1
+
+**🔁 Pet Battles: Mehrfachauslösung richtig anzeigen**
+- Die Anzeige im Laden rechnet Bedingungen jetzt genauso wie der Kampf. Vorher zeigten z. B. **Markpfeil** (pro 50 % Krit), **Seelenspalter** (pro Debuff-Art), **Klingenbuch** (nur mit 3 Dolchen), **Kriegsbogen** und **Jagdbogen** mehr Mehrfach an, als sie im Kampf wirklich hatten.
+- Liegt ein Item über +10 Mehrfach, steht in der Item-Info jetzt, wie stark es durch das Kraft-System wirklich wirkt, z. B. „Mehrfach +16 wirkt wie +15“.
+
+## Was war neu in 10.12
 
 **🛠️ Admin: Im Adventure Mode springen**
 - Im Admin-Testmenü (rotes Warndreieck) gibt es in Adventure-Räumen den Bereich **„Adventure: springen“**: Akt (1–20) und Schritt (1–11) eingeben, „Springen“ klicken.

@@ -7608,12 +7608,24 @@ function pkFxText(fx, st) {   // nur die aktuelle Stufe; noch gesperrte Fähigke
   return `<span class="pk-fx${ab ? " aus" : ""}">${ab ? `<i class="ab">Ab ${"★".repeat(ab)}:</i> ` : ""}<u>${wann}:</u> ${txt}${pro}${mal}${perm}</span>`;
 }
 // Boni vom Kampfbeginn (Nachbarn, Platz-Verstärkung) – genau wie im Kampf gerechnet
-function pkEffekt(turm, s, slots, relikte) {
+function pkEffekt(turm, s, slots, relikte, lvl) {
   const e = {gift: 0, brand: 0, krit: 0, tempo: 0, d: 0, heil: 0, schild: 0, m: 0, von: []}, it = turm[s]; if (!it || !PK_ITEMS[it.k]) return e;
   const sl = slots && slots[s]; if (sl && PK_PLATZ[sl]) { e[sl] = (e[sl] || 0) + PK_PLATZ[sl][2]; e.von.push(`${PK_PLATZ[sl][0]} Turmplatz`); }
-  const hatD = (PK_ITEMS[it.k].d || 0) + ((it.p && it.p.d) || 0) > 0, anzahl = f => turm.filter(q => q && PK_ITEMS[q.k] && pkFilter(f, {k: q.k, D: PK_ITEMS[q.k], el: pkElemente(q), pp: q.p || {}})).length;
+  const hatD = (PK_ITEMS[it.k].d || 0) + ((it.p && it.p.d) || 0) > 0, ob = q => ({k: q.k, D: PK_ITEMS[q.k], el: pkElemente(q), pp: q.p || {}}), alle = turm.map((q, i) => q && PK_ITEMS[q.k] ? {...ob(q), s: i} : null), items = alle.filter(Boolean);
+  // 10.12.1: zählt und prüft genau wie im Kampf (vorher stimmten Markpfeil, Seelenspalter, Klingenbuch, Kriegsbogen … in der Anzeige nicht)
+  const roh = (q, k) => (PK_WERT.includes(k) ? (PK_ITEMS[q.k][k] || 0) * PK_STERN[(q.st || 1) - 1] : (PK_ITEMS[q.k][k] || 0) + (k === "krit" ? .05 * ((q.st || 1) - 1) : 0)) + ((q.p && q.p[k]) || 0);
+  const anzahl = (f, q, i) => { if (f === "level") return lvl || 1; if (f === "krit50") return Math.floor(Math.min(1, roh(q, "krit")) / .5); if (f === "debuffs") return Object.keys(PK_DEBUFF).filter(k => roh(q, k) > 0).length;
+    if (f.startsWith("unikat:")) return new Set(items.filter(o => o.D.typ === f.slice(7)).map(o => o.k)).size;
+    if (f.startsWith("nbrar:")) return pkNachbarn(i).filter(j => alle[j] && alle[j].D.r === f.slice(6)).length;
+    return items.filter(o => pkFilter(f, o, alle[i])).length; };
+  const bedingung = (b, i) => { if (!b) return true; const [a, x, y, w] = b.split(":");
+    if (a === "min") return items.filter(o => pkFilter(y + ":" + w, o, alle[i])).length >= +x;
+    if (a === "unikat") return x ? new Set(items.filter(o => o.D.typ === x).map(o => o.k)).size === items.filter(o => o.D.typ === x).length : new Set(items.map(o => o.D.typ)).size === items.length;
+    if (a === "allein") return items.length === 1;
+    if (a === "nb") return pkNachbarn(i).some(j => alle[j] && alle[j].k === y);
+    return true; };
   turm.forEach((q, i) => { if (!q || !PK_ITEMS[q.k]) return; (PK_ITEMS[q.k].fx || []).forEach(fx => { if (fx.w !== "start" || !(fx.e in e)) return;
-    const st = q.st || 1; let v = fx.v[st - 1]; if (!v) return; if (fx.pro) v *= anzahl(fx.pro);
+    const st = q.st || 1; let v = fx.v[st - 1]; if (!v || !bedingung(fx.bed, i)) return; if (fx.pro) v *= anzahl(fx.pro, q, i);
     const trifft = fx.z === "selbst" ? i === s : fx.z === "nb" ? pkNachbarn(i).includes(s) : fx.z === "oben" ? s === i - 2 : fx.z === "unten" ? s === i + 2 : fx.z === "links" ? i % 2 === 1 && s === i - 1 : fx.z === "rechts" ? i % 2 === 0 && s === i + 1 : fx.z === "alle" ? true : !["turm", "monster"].includes(fx.z) ? pkFilter(fx.z, {k: it.k, D: PK_ITEMS[it.k], el: pkElemente(it), pp: it.p || {}, s}, {s: i}) : false;
     if (!trifft || (fx.e === "d" && !hatD) || (fx.zf && !pkFilter(fx.zf, {k: it.k, D: PK_ITEMS[it.k], el: pkElemente(it), pp: it.p || {}}))) return; e[fx.e] += v; if (i !== s) e.von.push(`${PK_ITEMS[q.k].n}${pkNachbarn(s).includes(i) ? ` (${pkRichtung(s, i)})` : ""}`); }); });
   if (relikte && relikte.length) { const o = {s, k: it.k, D: PK_ITEMS[it.k], st: it.st || 1, pp: it.p || {}, el: pkElemente(it), bon: {}};   // 10.7.4: Relikt-Boni auch in den Item-Infos
@@ -7688,7 +7700,7 @@ function pkTipInhalt(t) {
   let liveD = null, liveW = null, liveX = null;
   if (ort && S) {
     const uid = ort.slice(2), p = S.spieler.find(q => q.uid === uid);
-    if (p && ort.startsWith("t:") && p.turm[+s]) { it = {...p.turm[+s], st: stufe}; ef = pkEffekt(p.turm, +s, p.slots, p.relikte); }
+    if (p && ort.startsWith("t:") && p.turm[+s]) { it = {...p.turm[+s], st: stufe}; ef = pkEffekt(p.turm, +s, p.slots, p.relikte, p.level); }
     if (p && ort.startsWith("l:")) { const q = p.lager.find(q => q.id === s); if (q) it = {...q, st: stufe}; }
     if (S.phase === "kampf" && S.duelle && ort.startsWith("t:")) { const d = S.duelle.find(x => (x.uids || [x.uid]).includes(uid)), dp = d ? (d.uids || [d.uid]).indexOf(uid) : 0, jetzt = jetztS();
       if (d && jetzt >= d.start) { let n = 0, sum = 0; for (const e of d.sim.log) { if (e.t > pkSimT(d.seg, d.start, jetzt)) break; if (e.s === +s && (e.p || 0) === dp) { if (e.a === "hit") { sum += e.d; n++; } else if (e.a === "wert") { liveD = e.d; liveW = e.w || null; liveX = e; } } }
@@ -7702,10 +7714,11 @@ function pkTipInhalt(t) {
     kr > 0 && W.d > 0 ? `<span style="--nc:#ff9ad5" title="Krit">${pkUi("krit", "🎯")} ${Math.round(kr * 100)}%</span>` : "",
     D.ls ? `<span style="--nc:#e0304e" title="Lebensraub">${pkUi("ls", "🧛")} ${Math.round(D.ls * 100)}%</span>` : "", (D.lad || pp.lad) ? `<span style="--nc:#9be15d" title="Ladungen">${pkUi("lad", "🔋")} ${(D.lad || 0) + (pp.lad || 0)}</span>` : ""].filter(Boolean).join("");
   const fx = (D.fx || []).map(f => pkFxText(f, stufe)).filter(Boolean);
+  const mRoh = Math.round((D.m || 0) + (pp.m || 0) + ((ef && ef.m) || 0)), mHinweis = !lx && pkKraftAn() && mRoh > PK_KRAFT_T.m && mRoh > W.m ? `<div class="tt-hinweis">🔁 Mehrfach +${mRoh} wirkt wie +${W.m} (Kraft-System: über +${PK_KRAFT_T.m} immer schwächer)</div>` : "";   // 10.12.1
   return `<div class="tt-name">${D.n}${stufe > 1 ? ` <span class="tt-st">${pkSterne(stufe)}</span>` : ""}</div><div class="tt-rar" style="color:${PK_RAR[D.r].farbe}">${PK_RAR[D.r].name}</div>
     <div class="tt-haupt"><span>${pkUi("cd", "⏳")} ${pkZahlText(Math.round(cd * 100) / 100)}s</span>${W.d >= .5 ? `<span class="d">${pkUi("d", "⚔️")} ${pkZahlKurz(W.d)}</span>` : ""}</div>
     <div class="tt-linie"></div>${chips ? `<div class="tt-chips">${chips}</div>` : ""}
-    ${fx.length ? `<div class="tt-text">${fx.join("")}</div>` : ""}${ef && ef.von.length ? `<div class="tt-hinweis">Bonus von ${ef.von.join(", ")}</div>` : ""}${live}
+    ${fx.length ? `<div class="tt-text">${fx.join("")}</div>` : ""}${ef && ef.von.length ? `<div class="tt-hinweis">Bonus von ${ef.von.join(", ")}</div>` : ""}${mHinweis}${live}
     <div class="tt-tags"><span>${PK_TYP[D.typ][0]}</span>${pkElemente(it).filter(e => e !== "neutral").map(e => `<span style="--tc:${PK_EL[e].farbe}">${PK_EL[e].icon} ${PK_EL[e].name}</span>`).join("")}</div>${vorschau}`;
 }
 let pkTipOff = 0;
@@ -7714,7 +7727,7 @@ function pkVorschauKarte(t) {   // Karte des Items mit Vorschau-Stern neu zeichn
   const [k, st0, ort, s] = t.dataset.tip.split("|"); if (!PK_ITEMS[k]) return;
   if (!pkTipOff) { for (let e = t; e; e = e.parentElement) e._h = null; }   // 10.7.4: auch fremde Türme (Cache über mehrere Ebenen) wieder echt zeichnen
   const r = pkStand || pkRaeume().find(x => x.id === pkAnsicht), S = r && r.spiel; let it = {k, st: +st0 || 1}, ef = null;
-  if (ort && S) { const p = S.spieler.find(q => q.uid === ort.slice(2)); if (p && ort.startsWith("t:") && p.turm[+s]) { it = p.turm[+s]; ef = pkEffekt(p.turm, +s, p.slots, p.relikte); } if (p && ort.startsWith("l:")) it = p.lager.find(q => q.id === s) || it; }
+  if (ort && S) { const p = S.spieler.find(q => q.uid === ort.slice(2)); if (p && ort.startsWith("t:") && p.turm[+s]) { it = p.turm[+s]; ef = pkEffekt(p.turm, +s, p.slots, p.relikte, p.level); } if (p && ort.startsWith("l:")) it = p.lager.find(q => q.id === s) || it; }
   pkVorschauZeit = performance.now(); const neu = document.createElement("div"); neu.innerHTML = pkItemKarte({...it, st: Math.min(PK_STUFEN, (it.st || 1) + pkTipOff)}, karte.classList.contains("imturm") ? "imturm" : "", null, ef); karte.replaceWith(neu.firstElementChild);
   if (!pkTipOff && pkAnsicht) pkJetzt();
 }
@@ -8219,7 +8232,7 @@ function pkShopZeigen(r, S, neu) {
   { const mit = S.spieler.filter(q => q.uid !== ich), html = q => { const qi = S.spieler.indexOf(q), mx = pkMaxHp(q.level, q);
       return `<div class="pk-turmsaeule pk-mitsaeule"><div class="pk-turmkopf">${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[qi]}">${pkAva(q.uid)}${esc(pkName(q.uid))}</span><span class="pk-lvchip">Level ${q.level}</span><span class="pk-lvchip" title="Herzen${S.bereit && S.bereit[q.uid] ? " · bereit" : ""}">❤️${q.herzen}${S.bereit && S.bereit[q.uid] ? " ✅" : ""}</span>${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="1">▶</button>' : ""}</div>
         <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt && r.modus !== "duell" ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
-        <div class="pk-mauer pk-gleich">${q.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots, q.relikte)) : ""}</div>`).join("")}<div class="pk-tor"></div></div>
+        <div class="pk-mauer pk-gleich">${q.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots, q.relikte, q.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div>
         <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div></div>`; };
     if (pkMitWahl >= mit.length) pkMitWahl = 0; const q0 = mit[pkMitWahl];   // 9.6: ein Mitspieler-Turm, bei dreien mit Pfeilen umschalten
     pkTeil($("pk-mit-rechts"), q0 ? html(q0) : "");   // 10.7.4: sieht aus wie der eigene Turm pkTeil($("pk-mit-links"), "");
@@ -8238,10 +8251,10 @@ function pkShopZeigen(r, S, neu) {
     $("pk-meinturm").querySelectorAll(".pk-slot").forEach(sl => sl.onclick = () => pkKlick(sl.dataset.wo));
   }
   V.turm.forEach((it, i) => { const el = $("pk-meinturm").children[i];
-    if (pkTeil(el, it ? pkItemKarte(it, "", pkPfeile(V.turm, i), pkEffekt(V.turm, i, V.slots, V.relikte)) : "") && it && it.neu && !fremd) pkKlasse(el, "verschmolzen", 900);
+    if (pkTeil(el, it ? pkItemKarte(it, "", pkPfeile(V.turm, i), pkEffekt(V.turm, i, V.slots, V.relikte, V.level)) : "") && it && it.neu && !fremd) pkKlasse(el, "verschmolzen", 900);
     if (it) { el.dataset.tip = `${it.k}|${it.st || 1}|t:${V.uid}|${i}`; if (fremd) delete el.dataset.drag; else el.dataset.drag = "t" + i; } else { delete el.dataset.tip; delete el.dataset.drag; }
     if (fremd) delete el.dataset.drop; else el.dataset.drop = "t" + i;
-    el.classList.toggle("voll", !!it); el.classList.toggle("gewaehlt", pkGewaehlt === "t" + i); el.classList.toggle("pk-trankziel", !fremd && !!it && !!pkTrankZielId && it.id === pkTrankZielId); el.classList.toggle("bekommt", pkEffekt(V.turm, i, V.slots, V.relikte).von.length > 0);
+    el.classList.toggle("voll", !!it); el.classList.toggle("gewaehlt", pkGewaehlt === "t" + i); el.classList.toggle("pk-trankziel", !fremd && !!it && !!pkTrankZielId && it.id === pkTrankZielId); el.classList.toggle("bekommt", pkEffekt(V.turm, i, V.slots, V.relikte, V.level).von.length > 0);
     const sl = V.slots[i]; el.dataset.platz = sl ? PK_PLATZ[sl][0] : ""; el.title = sl ? "Verstärkter Platz: " + PK_PLATZ[sl][1] : ""; });
   // Inventar: freie Positionen, überlappend, unendlich groß
   const inh = $("pk-lager-inhalt"), da = new Set();
@@ -8580,7 +8593,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
     $("pk-tuerme").classList.toggle("mehrere", $("pk-tuerme").children.length > 1); $("pk-tuerme").querySelectorAll(".pk-fenster").forEach(f => f._h = null);
     $("pk-tuerme").querySelectorAll(".pk-nichtdran").forEach(el => { const ohne = el.classList.contains("pk-ohne"), [j, k] = ohne ? [0, 0] : el.id.slice(9).split("_").map(Number), d = S.duelle[j];
       const P = ohne ? S.spieler[+el.dataset.si] : S.spieler[(d.is || [d.i])[k]], max = ohne ? pkMaxHp(P.level, P) : (d.sim.max[k] || 1);
-      el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s]; f.classList.toggle("frei", !it); if (it) { f.innerHTML = pkItemKarte(it, "imturm", pkPfeile(P.turm, s), pkEffekt(P.turm, s, P.slots, P.relikte)); f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; } });
+      el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s]; f.classList.toggle("frei", !it); if (it) { f.innerHTML = pkItemKarte(it, "imturm", pkPfeile(P.turm, s), pkEffekt(P.turm, s, P.slots, P.relikte, P.level)); f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; } });
       el.querySelector(".pk-thp .wert").style.width = "100%"; el.querySelector(".pk-thp .spur").style.width = "100%"; el.querySelector(".pk-thp span").textContent = `${max} / ${max}`; }); }
   $("pk-tuerme").querySelectorAll(".pk-nichtdran:not(.pk-ohne)").forEach(el => { const d = S.duelle[+el.dataset.duell], fertig = jetzt >= d.ende;
     el.classList.toggle("wartet", !fertig); el.classList.toggle("sieg", fertig && d.sim.sieg); el.classList.toggle("gefallen", fertig && !d.sim.sieg);
@@ -8619,7 +8632,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   pkTeil($("pk-mmods"), pkModChips(m));   // 8.7: Stärken/Schwächen über dem Kopf des Monsters
   V.spieler.forEach((P, k) => { const el = $("pk-turm-" + k); if (!el) return;
     el.querySelectorAll(".pk-fenster").forEach((f, s) => { const it = P.turm[s], pf = pkPfeile(P.turm, s);
-      if (pkTeil(f, it ? `<span class="pk-cd"></span>${pkItemKarte(it, "imturm", pf, pkEffekt(P.turm, s, P.slots, P.relikte), c.ladAnz[k + "|" + s], c.wdAnz[k + "|" + s])}` : "")) {
+      if (pkTeil(f, it ? `<span class="pk-cd"></span>${pkItemKarte(it, "imturm", pf, pkEffekt(P.turm, s, P.slots, P.relikte, P.level), c.ladAnz[k + "|" + s], c.wdAnz[k + "|" + s])}` : "")) {
         f.classList.toggle("frei", !it); if (it) f.dataset.tip = `${it.k}|${it.st || 1}|t:${P.uid}|${s}`; else delete f.dataset.tip; } });
     const max = mx[k] || sim.max[k] || 1, w = Math.max(0, hp[k]) / max;
     el.querySelector(".pk-thp .wert").style.width = (w * 100) + "%"; el.querySelector(".pk-thp .spur").style.width = (w * 100) + "%";
@@ -8647,7 +8660,7 @@ function pkEndeZeigen(r, S) {
 let pkPvpLauf = {k: null, raf: 0, ti: [0, 0]};
 function pkPvpTurm(p, i, rechts) {
   return `<div class="pk-pvp-seite ${rechts ? "r" : ""}" style="--pf:${PK_FARBEN[i]}"><div class="pk-pvp-kopf"><span class="pk-banner-klein" style="--pf:${PK_FARBEN[i]}">${pkAva(p.uid)}${esc(pkName(p.uid))}</span><span class="pk-lvchip">Lv ${p.level}</span><span class="pk-lvchip">❤️${p.herzen}</span></div>
-    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}"><div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
+    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}"><div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte, p.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
     <div class="pk-pvp-hp"><i class="sch"></i><i class="wert"></i><span></span></div></div>`;
 }
 function pkPvpZeigen(r, S, neu) {
@@ -8822,7 +8835,7 @@ function pkAusloesen(S, e) {   // Abklingring im Fenster neu starten
   if (e.s < 0) return; const f = pkFenster(e.p, e.s); if (!f) return; pkKlasse(f, "feuert", 300);
   { const it0 = S.spieler[e.p] && S.spieler[e.p].turm[e.s], g = it0 && PK_ITEMS[it0.k] && PK_ANIM_GRUPPE[PK_ITEMS[it0.k].typ]; if (g) pkKlasse(f, "pk-a-" + g, 520); }   // 9.2: jede Itemart bewegt sich anders
   const it = S.spieler[e.p].turm[e.s], cd = f.querySelector(".pk-cd"); if (!it || !cd) return;
-  const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots, P.relikte).tempo) * pkRateBei(S.seg, jetztS()), lc = pkLiveCd.r === S.runde ? pkLiveCd.m[e.p + "|" + e.s] : undefined, dauer = lc !== undefined ? Math.max(.2, lc) / pkRateBei(S.seg, jetztS()) : Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
+  const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots, P.relikte, P.level).tempo) * pkRateBei(S.seg, jetztS()), lc = pkLiveCd.r === S.runde ? pkLiveCd.m[e.p + "|" + e.s] : undefined, dauer = lc !== undefined ? Math.max(.2, lc) / pkRateBei(S.seg, jetztS()) : Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
   try { if (cd._a) cd._a.cancel(); cd._a = cd.animate([{transform: "scaleY(0)"}, {transform: "scaleY(1)"}], {duration: dauer * 1000, easing: "linear", fill: "forwards"}); } catch (e) {}   // läuft auf der Grafikkarte
 }
 // ---- 8.9: eigene 2D-Monster (SVG, animiert: Atmen, Blinzeln, Flügel, Schwanz, Waffenhieb beim Angriff)
