@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.7.4
+## 🆕 Was ist neu in 10.7.5
+
+**⚔️ Pet Battles: Item-Werte aktualisieren sich live im Kampf**
+- **Mehrfachauslösung** (z. B. durch das *Verlorene Fragment*) erscheint jetzt sofort als „×2, ×3 …“ auf dem Item, sobald der Bonus im Kampf dazukommt. Vorher stand das erst im Shop.
+- **Abklingzeit** (z. B. durch den *Traumfänger*): Die Info und der Lade-Balken im Item-Fenster laufen jetzt sofort mit der neuen, schnelleren Zeit.
+- **Krit** wird in der Item-Info ebenfalls live angezeigt.
+- Item-Infos zeigen im Kampf von Anfang an die echten Werte inkl. Relikte und Platz-Boni.
+
+Hinweis: Das Verlorene Fragment hat auch vorher schon Mehrfachauslösung gegeben – es war nur nicht zu sehen. Es wirkt auf das Item **direkt darüber**.
+
+## Was war neu in 10.7.4
 
 **🏰 Pet Battles – Shop**
 - Der Turm deines Mitspielers sieht jetzt genauso aus wie deiner: gleiche Größe, gleiche Höhe, oben Name, Level und Herzen.

@@ -6152,7 +6152,7 @@ function pkKampf(spieler, m, seed) {
   const MF = k => 1 + ((m.mod && m.mod[k]) || 0), KM = m.uk ? 1e9 : 1, FA = m.fa || {};   // FA: Monster-Fähigkeiten (9.4)
   let rasTreffer = 0;
   const geaendert = new Set(), werteMelden = () => { for (const o of geaendert) { const w = {}; ["gift", "brand", "blut", "schock", "frost", "schild", "heil"].forEach(k => { const v = wert(o, k); if (v >= .05) w[k] = Math.round(v * 10) / 10; });
-    log.push({t, a: "wert", p: o.pi, s: o.s, d: Math.round(wert(o, "d") * 10) / 10, w}); } geaendert.clear(); };   // 8.7: Schaden der Items live im Kampf   // 8.6: KM = Krit-Obergrenze (neue Räume: keine)   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
+    log.push({t, a: "wert", p: o.pi, s: o.s, d: Math.round(wert(o, "d") * 10) / 10, w, m: Math.max(0, Math.round(wert(o, "m"))), cd: Math.round(cdVon(o) * 100) / 100, kr: Math.round(wert(o, "krit") * 1000) / 1000}); } geaendert.clear(); };   // 10.7.5: auch Mehrfach, Abklingzeit und Krit live   // 8.7: Schaden der Items live im Kampf   // 8.6: KM = Krit-Obergrenze (neue Räume: keine)   // 8.1: Anfälligkeit/Widerstand des Monsters je Schadensart   // 7.10: Gift, Brand usw. vom Vorgänger bleiben auf dem Monster
   const T = spieler.map((p, pi) => {
     const alle = p.turm.map((it, s) => { if (!it || !PK_ITEMS[it.k]) return null; const D = PK_ITEMS[it.k], st = it.st || 1, f = PK_STERN[st - 1], pp = it.p || {}, sl = p.slots && p.slots[s];
       const o = {s, pi, k: it.k, D, st, f, pp, bon: {}, neu: {}, n: 0, lad: 0, kz: {}, el: pkElemente(it), gs: 0};
@@ -6249,7 +6249,7 @@ function pkKampf(spieler, m, seed) {
       if (e === "d") { if (hatD(o)) plus(o, "d", v); }
       else if (e === "zufallsDebuff") { for (let i = 0; i < v; i++) { const ks = Object.keys(PK_DEBUFF), k = ks[Math.floor(z() * ks.length)]; plus(o, k, PK_DEBUFF[k]); } }
       else if (e === "cdProz") plus(o, "cd", v * cdVon(o));
-      else if (e === "cdPlus") o.bon.cd = (o.bon.cd || 0) - v;
+      else if (e === "cdPlus") { o.bon.cd = (o.bon.cd || 0) - v; geaendert.add(o); }
       else if (e === "cdSetzen") { const c = cdVon(o); if (c > v) plus(o, "cd", (c - v) * (1 + (o.bon.tempo || 0))); }
       else if (e === "dGleichM") plus(o, "d", v * wert(o, "m"));
       else if (e === "schildGleichM") plus(o, "schild", v * wert(o, "m") * .4);
@@ -6300,6 +6300,7 @@ function pkKampf(spieler, m, seed) {
       else if (fx.e === "kx") P.kx += v; else if (fx.e === "turmFam") o.el = [...new Set(P.items.flatMap(q => q === o ? [] : q.el))]; }));
     if (P.schild) lg({t: 0, a: "schild", p: P.pi, s: -1, n: P.schild, sch: P.schild});
     for (let i = 0; i <= P.startMal; i++) startEffekte(P, 0);
+    P.items.forEach(o => geaendert.add(o));   // 10.7.5: Startwerte (inkl. Relikte/Plätze) für die Live-Anzeige
   });
   werteMelden();
   if (m.deb) log.push({t: 0, a: "stand", gift: Math.round(M.gift), brand: Math.round(M.brand), frost: M.frost, blut: Math.round(M.blut), schock: Math.round(M.schock)});
@@ -7560,7 +7561,7 @@ function pkItemKarte(it, extra, pfeile, ef, ld, liveD) {   // Icon ohne Hintergr
   const D = PK_ITEMS[it.k], st = it.st || 1, pp = it.p || {}, rt = pkRichtungen(it.k), dh = Object.keys(pp).some(k => k !== "wert" && k !== "wertMal");
   const fams = pkElemente(it).filter(e => e !== "neutral"), W = pkKartenWerte(it, ef);
   if (liveD != null) { if (typeof liveD === "number") W.d = liveD; else { W.d = liveD.d;   // 8.7/9.5: Werte steigen schon während des Kampfes
-      W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveD.w[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } }
+      W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveD.w[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); if (liveD.m !== undefined) W.m = liveD.m; } }
   const nb = W.neben[0], ladM = Math.round((D.lad || 0) + (pp.lad || 0)), L = ld || (ladM && (D.lad || !((pkStand || {}).v >= 16)) ? [ladM, ladM] : null);   // 8.1: Ladungen (übrig / gesamt)
   return `<div class="pk-item stufe${st} ${extra || ""} ${L && L[0] <= 0 ? "ausgeladen" : ""}">${L ? `<i class="pk-lad ${L[0] <= 0 ? "pk-lad0" : ""}">${L[1] > 99 ? "∞" : L[0] + "/" + L[1]}</i>` : ""}
     ${st > 1 ? `<i class="pk-sterne">${PK_STERN_SVG.repeat(st - 1)}</i>` : ""}<span class="ic">${pkIconSVG(it.k)}</span>
@@ -7581,17 +7582,19 @@ function pkTipInhalt(t) {
   const D = PK_ITEMS[k], stufe = +st || 1;
   let it = {k, st: stufe}, ef = null, live = "";
   const vorschau = stufe > (+st0 || 1) ? `<div class="tt-vorschau">🔍 Vorschau ${pkSterne(stufe)} · Mausrad runter = zurück</div>` : (+st0 || 1) < PK_STUFEN ? '<div class="tt-hinweis">🖱️ Mausrad hoch = nächste Sterne ansehen</div>' : "";
-  let liveD = null, liveW = null;
+  let liveD = null, liveW = null, liveX = null;
   if (ort && S) {
     const uid = ort.slice(2), p = S.spieler.find(q => q.uid === uid);
     if (p && ort.startsWith("t:") && p.turm[+s]) { it = {...p.turm[+s], st: stufe}; ef = pkEffekt(p.turm, +s, p.slots, p.relikte); }
     if (p && ort.startsWith("l:")) { const q = p.lager.find(q => q.id === s); if (q) it = {...q, st: stufe}; }
     if (S.phase === "kampf" && S.duelle && ort.startsWith("t:")) { const d = S.duelle.find(x => (x.uids || [x.uid]).includes(uid)), dp = d ? (d.uids || [d.uid]).indexOf(uid) : 0, jetzt = jetztS();
-      if (d && jetzt >= d.start) { let n = 0, sum = 0; for (const e of d.sim.log) { if (e.t > pkSimT(d.seg, d.start, jetzt)) break; if (e.s === +s && (e.p || 0) === dp) { if (e.a === "hit") { sum += e.d; n++; } else if (e.a === "wert") { liveD = e.d; liveW = e.w || null; } } }
+      if (d && jetzt >= d.start) { let n = 0, sum = 0; for (const e of d.sim.log) { if (e.t > pkSimT(d.seg, d.start, jetzt)) break; if (e.s === +s && (e.p || 0) === dp) { if (e.a === "hit") { sum += e.d; n++; } else if (e.a === "wert") { liveD = e.d; liveW = e.w || null; liveX = e; } } }
         live = `<div class="tt-live">Im Kampf: ${n} Treffer · ${sum.toLocaleString("de-DE")} Schaden</div>`; } }
   }
-  const W = pkKartenWerte(it, ef), pp = it.p || {}; if (liveD !== null && stufe === (+st0 || 1)) { W.d = liveD; if (liveW) W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveW[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); } const cd = Math.max(.2, (D.cd - (pp.cd || 0) - ((ef && ef.cd) || 0)) / (1 + ((ef && ef.tempo) || 0)));
-  const kr = ((D.krit || 0) + .05 * (stufe - 1) + (pp.krit || 0) + ((ef && ef.krit) || 0));
+  const W = pkKartenWerte(it, ef), pp = it.p || {}; if (liveD !== null && stufe === (+st0 || 1)) { W.d = liveD; if (liveW) W.neben = PK_NEBEN.map(([k, i, c, n]) => ({k, i, c, n, v: liveW[k] || 0})).filter(x => x.v >= .05).sort((a, b) => b.v - a.v); }
+  const lx = liveX && stufe === (+st0 || 1) && liveX.cd !== undefined ? liveX : null; if (lx) W.m = lx.m;   // 10.7.5: Mehrfach, Abklingzeit, Krit live im Kampf
+  const cd = lx ? lx.cd : Math.max(.2, (D.cd - (pp.cd || 0) - ((ef && ef.cd) || 0)) / (1 + ((ef && ef.tempo) || 0)));
+  const kr = lx ? lx.kr : ((D.krit || 0) + .05 * (stufe - 1) + (pp.krit || 0) + ((ef && ef.krit) || 0));
   const chips = [...W.neben.map(x => `<span style="--nc:${x.c}" title="${x.n}">${pkUi(x.k, x.i)} ${pkZahlKurz(x.v)}</span>`), W.m ? `<span style="--nc:#6fd3ff" title="Multicast: löst ${W.m + 1}× pro Auslösung aus">${pkUi("m", "🔁")} +${W.m}</span>` : "",
     kr > 0 && W.d > 0 ? `<span style="--nc:#ff9ad5" title="Krit">${pkUi("krit", "🎯")} ${Math.round(kr * 100)}%</span>` : "",
     D.ls ? `<span style="--nc:#e0304e" title="Lebensraub">${pkUi("ls", "🧛")} ${Math.round(D.ls * 100)}%</span>` : "", (D.lad || pp.lad) ? `<span style="--nc:#9be15d" title="Ladungen">${pkUi("lad", "🔋")} ${(D.lad || 0) + (pp.lad || 0)}</span>` : ""].filter(Boolean).join("");
@@ -8468,7 +8471,7 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
   let {mh, msch, gift, brand, frost, blut, schock} = c, hp = [...c.hp], mx = [...(c.mx || sim.max)], sch = [...c.sch], fall = [...c.fall], gold = [...c.gold], li = c.i;
   for (; li < sim.log.length; li++) { const e = sim.log[li]; if (e.t > tS) break; const pi = e.p || 0;
     if (e.a === "lad") { c.lad[pi + "|" + e.s] = [e.r, e.m]; continue; }
-    if (e.a === "wert") { c.wd[pi + "|" + e.s] = e.w ? {d: e.d, w: e.w} : e.d; continue; }
+    if (e.a === "wert") { c.wd[pi + "|" + e.s] = e.w ? {d: e.d, w: e.w, m: e.m} : e.d; continue; }
     if (e.a === "gold" && e.ges !== undefined) gold[pi] = e.ges;
     else if (e.a === "stand" || e.a === "sammel") { if (e.goldA) e.goldA.forEach((g, k) => { gold[k] = Math.max(gold[k], g); }); else if (e.gold !== undefined) gold[0] = Math.max(gold[0], e.gold); }
     if (e.mh !== undefined) mh = e.mh; if (e.ms !== undefined) msch = e.ms;
@@ -8661,7 +8664,7 @@ function pkAusloesen(S, e) {   // Abklingring im Fenster neu starten
   if (e.s < 0) return; const f = pkFenster(e.p, e.s); if (!f) return; pkKlasse(f, "feuert", 300);
   { const it0 = S.spieler[e.p] && S.spieler[e.p].turm[e.s], g = it0 && PK_ITEMS[it0.k] && PK_ANIM_GRUPPE[PK_ITEMS[it0.k].typ]; if (g) pkKlasse(f, "pk-a-" + g, 520); }   // 9.2: jede Itemart bewegt sich anders
   const it = S.spieler[e.p].turm[e.s], cd = f.querySelector(".pk-cd"); if (!it || !cd) return;
-  const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots, P.relikte).tempo) * pkRateBei(S.seg, jetztS()), dauer = Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
+  const P = S.spieler[e.p], tempo = (1 + pkEffekt(P.turm, e.s, P.slots, P.relikte).tempo) * pkRateBei(S.seg, jetztS()), lc = pkLiveCd.r === S.runde ? pkLiveCd.m[e.p + "|" + e.s] : undefined, dauer = lc !== undefined ? Math.max(.2, lc) / pkRateBei(S.seg, jetztS()) : Math.max(.4, PK_ITEMS[it.k].cd - ((it.p && it.p.cd) || 0)) / tempo;
   try { if (cd._a) cd._a.cancel(); cd._a = cd.animate([{transform: "scaleY(0)"}, {transform: "scaleY(1)"}], {duration: dauer * 1000, easing: "linear", fill: "forwards"}); } catch (e) {}   // läuft auf der Grafikkarte
 }
 // ---- 8.9: eigene 2D-Monster (SVG, animiert: Atmen, Blinzeln, Flügel, Schwanz, Waffenhieb beim Angriff)
@@ -8939,6 +8942,7 @@ function pkFlugItem(x0, y0, x1, y1, inhalt, text, art, verz) {   // 8.1: Item-Gr
 }
 function pkTurmZiel(p) { const t = $("pk-turm-" + p), f = t && t.querySelector(".pk-fahne"); return f ? pkPos(f) : null; }
 const PK_TRANK_SPR = () => Object.keys(PK_TRAENKE).filter(k => PK_SPRITES[k]);
+let pkLiveCd = {r: -1, m: {}};   // 10.7.5: aktuelle Abklingzeit je Item im Kampf (z.B. nach Traumfänger)
 function pkEintragAbspielen(e, S) {
   const mon = $("pk-monster"), [mx, my, mw] = pkPos($("pk-m-icon"));
   if (["hit", "status", "schild", "heil", "buff", "kopie", "trank", "beute"].includes(e.a)) { const key = e.p + "|" + e.s + "|" + e.t; if (pkAnim.letzt !== key) { pkAnim.letzt = key; pkAusloesen(S, e); } }
@@ -9057,7 +9061,7 @@ function pkKampfAnimieren(r, S) {   // S = Ansicht eines Duells (ein Turm gegen 
   if (!pkAnim.los && t >= 0) { pkAnim.los = true; pkBanner("⚔️ KAMPF!", (S.team ? "Alle Türme" : esc(pkName(S.uid))) + " gegen " + esc(S.monster.name), "los"); }
   if (t >= 0) {
     let n = 0;   // pro Bild höchstens 14 Effekte zeichnen, sonst ruckelt es bei riesigem Multicast
-    while (pkAnim.idx < S.sim.log.length && S.sim.log[pkAnim.idx].t <= t) { const e = S.sim.log[pkAnim.idx++]; if (t - e.t < 1500 && e.a !== "stand" && e.a !== "sammel" && e.a !== "wert" && !(e.a === "lad" && !e.x) && (n++ < Math.max(3, Math.round(14 * pkLeistung.q)) || e.a === "monster" || e.a === "flaeche")) pkEintragAbspielen(e, S); }
+    while (pkAnim.idx < S.sim.log.length && S.sim.log[pkAnim.idx].t <= t) { const e = S.sim.log[pkAnim.idx++]; if (e.a === "wert" && e.cd !== undefined) { if (pkLiveCd.r !== S.runde) pkLiveCd = {r: S.runde, m: {}}; pkLiveCd.m[(e.p || 0) + "|" + e.s] = e.cd; } if (t - e.t < 1500 && e.a !== "stand" && e.a !== "sammel" && e.a !== "wert" && !(e.a === "lad" && !e.x) && (n++ < Math.max(3, Math.round(14 * pkLeistung.q)) || e.a === "monster" || e.a === "flaeche")) pkEintragAbspielen(e, S); }
   }
   if (!pkAnim.ende && jetzt >= S.kampfEnde) {
     pkAnim.ende = true;
