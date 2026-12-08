@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.16
+## 🆕 Was ist neu in 10.16.1
+
+- **Schwebende Insel neu gebaut:** Der Turm steht jetzt auf einer großen Felsinsel mit Grasplateau. Darunter hängen wippende Wurzeln, über die Kante stürzt ein Wasserfall, und ein kleiner Baum wiegt sich im Wind. Dazu Efeu an der Mauer, Wolken unter der Insel, schwebende Felsbrocken und Vögel.
+- **Gewitterturm:** Der Regen fällt nur noch zwischen Wolken und Turmspitze, nicht mehr über die Items. Auch der Blitz leuchtet nur noch oben.
+- **Titel „1337“ (Level 500) ist jetzt einzigartig:** Regenbogen-Rahmen, der sich dreht, pulsierende Aura, Glitch-Schrift in Rot und Cyan wie im Logo, goldene Kronen und aufsteigende Funken. Wer ihn trägt, bekommt zusätzlich einen Glitch-Effekt auf dem Namen oben links.
+
+## Was war neu in 10.16
 
 **⏳ Echter Ladebildschirm**
 - Unter dem 1337-Logo zeigt ein Ladebalken, was schon geladen ist: Oberfläche → Konten → Hatches → Spiele-Sync → Pets & Bilder. Der Text darunter sagt, worauf gerade gewartet wird.

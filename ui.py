@@ -2550,11 +2550,21 @@ HTML = r"""<!DOCTYPE html>
   .pk-turm[data-skin="insel"] { --sk-z1: #5cbf4a; --sk-z2: #2f7a2a; --sk-r: #b8b2a2; --sk-ra: #e8e2d2; --sk-rb: #7a7466; --sk-f1: #22303a; --sk-f2: #131c22; --sk-fr: #d8d0bc; --sk-dk: #4a3a24; }
   .pk-turm[data-skin="insel"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(0deg, rgba(80,180,70,.35), transparent 22%), repeating-linear-gradient(0deg, #8f8a7c 0 2px, transparent 2px 30px), repeating-linear-gradient(90deg, #8f8a7c 0 2px, transparent 2px 50px), linear-gradient(#d8d2c2, #a8a292) !important; }
   .pk-turm[data-skin="insel"] .pk-zinnen { background: radial-gradient(circle at 50% 100%, #7ae05e 0 60%, transparent 62%) 0 0 / 14px 100%, linear-gradient(#5cbf4a, #2f7a2a) !important; -webkit-mask: none; }
-  .sk-fels { bottom: calc(var(--fz) * -.68); left: 4%; right: 4%; height: calc(var(--fz) * .78); z-index: -1; animation: skschweb 4s ease-in-out infinite;
-    background: linear-gradient(#5cbf4a 0 12%, #7a5a3a 12% 30%, #5a412a 30% 60%, #3a2a1a); clip-path: polygon(0 0, 100% 0, 92% 28%, 80% 46%, 70% 70%, 58% 82%, 50% 100%, 40% 80%, 26% 66%, 14% 40%, 6% 22%); }
-  .sk-wasserfall { bottom: calc(var(--fz) * -1.5); right: 30%; width: calc(var(--fz) * .16); height: calc(var(--fz) * 1.2); z-index: -1; opacity: .85;
-    background: repeating-linear-gradient(180deg, rgba(255,255,255,.95) 0 6px, rgba(140,210,255,.8) 6px 14px); background-size: 100% 28px; animation: skwasser .5s linear infinite; -webkit-mask: linear-gradient(#000 60%, transparent); border-radius: 40%; }
-  @keyframes skwasser { to { background-position: 0 28px; } }
+  .sk-insel { left: -26%; right: -26%; bottom: calc(var(--fz) * -1.1); height: calc(var(--fz) * 1.32); z-index: -1; }
+  .sk-insel::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 26%; border-radius: 50%; z-index: 2; background: radial-gradient(ellipse at 50% 30%, #8ee870, #4fb03e 55%, #2f7a2a); box-shadow: 0 3px 0 #2a5a1e; }
+  .sk-insel b.fels { position: absolute; left: 5%; right: 5%; top: 12%; bottom: 0; background: repeating-linear-gradient(176deg, transparent 0 14%, rgba(0,0,0,.18) 14% 16%), linear-gradient(#8a6a46, #6a4e32 35%, #4a3622 70%, #2e2216);
+    clip-path: polygon(0 0, 100% 0, 96% 18%, 88% 30%, 84% 46%, 72% 58%, 66% 74%, 56% 82%, 50% 100%, 43% 84%, 32% 76%, 26% 60%, 14% 50%, 9% 32%, 3% 18%); }
+  .sk-insel b.wurzel { position: absolute; top: 20%; width: 2px; height: 34%; background: #3a2a18; border-radius: 2px; transform-origin: 50% 0; animation: skpendel 3s ease-in-out infinite alternate; }
+  .sk-insel b.wasser { position: absolute; right: 7%; top: 13%; width: calc(var(--fz) * .2); height: 125%; z-index: 1; border-radius: 30% 30% 40% 40%; background: repeating-linear-gradient(180deg, rgba(255,255,255,.95) 0 5px, rgba(130,205,255,.85) 5px 12px) 0 0 / 100% 24px; animation: skwasser .45s linear infinite; -webkit-mask: linear-gradient(#000 55%, transparent); }
+  .sk-insel b.gischt { position: absolute; right: 2%; top: 4%; width: calc(var(--fz) * .45); height: calc(var(--fz) * .22); border-radius: 50%; z-index: 3; background: radial-gradient(ellipse, rgba(255,255,255,.85), transparent 70%); animation: skhorizont 1.2s ease-in-out infinite; }
+  @keyframes skwasser { to { background-position: 0 24px; } }
+  .sk-baum { left: -16%; bottom: calc(var(--fz) * .06); width: calc(var(--fz) * .5); height: calc(var(--fz) * .75); z-index: -1; transform-origin: 50% 100%; animation: sklaub 3.4s ease-in-out infinite alternate; }
+  .sk-baum::before { content: ""; position: absolute; left: 44%; bottom: 0; width: 12%; height: 45%; background: #5a3e26; border-radius: 2px; }
+  .sk-baum::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 66%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a8f08a, #4fb03e 55%, #2a6a24); }
+  .sk-iwolke { bottom: calc(var(--fz) * var(--u, -.9)); width: calc(var(--fz) * 1.1); height: calc(var(--fz) * .5); z-index: 4; opacity: .9; animation: skwolke 10s ease-in-out infinite alternate; animation-delay: var(--dl);
+    background: radial-gradient(circle calc(var(--fz) * .17) at 25% 60%, #fff 97%, transparent), radial-gradient(circle calc(var(--fz) * .22) at 52% 48%, #fff 97%, transparent), radial-gradient(circle calc(var(--fz) * .16) at 78% 62%, #fff 97%, transparent), radial-gradient(ellipse 40% 22% at 50% 72%, #fff 97%, transparent); filter: drop-shadow(0 2px 2px rgba(80,110,160,.35)); }
+  .sk-efeu { top: 0; width: calc(var(--fz) * .14); height: var(--h, 40%); z-index: 3; transform-origin: 50% 0; animation: skranke 3.5s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse 45% 30% at 30% 50%, #5cc84a 0 90%, transparent 95%) 0 0 / 100% calc(var(--fz) * .16), linear-gradient(90deg, transparent 44%, #2f7a2a 44% 56%, transparent 56%); }
   .sk-brocken { width: calc(var(--fz) * var(--g, .3)); height: calc(var(--fz) * var(--g, .3)); z-index: var(--z, 3); background: linear-gradient(#6ad050 0 22%, #7a5a3a 22% 60%, #4a3422); clip-path: polygon(0 0, 100% 0, 80% 60%, 50% 100%, 20% 60%); animation: skschweb var(--t, 3s) ease-in-out infinite; animation-delay: var(--dl); }
   .sk-vogel { top: var(--y); width: calc(var(--fz) * .22); height: calc(var(--fz) * .1); z-index: 4; border-top: 2px solid #2a3440; border-radius: 50% 50% 0 0; animation: skvogel var(--t, 11s) linear infinite; animation-delay: var(--dl); }
   .sk-vogel::before, .sk-vogel::after { content: ""; position: absolute; top: -2px; width: 50%; height: 100%; border-top: 2px solid #2a3440; border-radius: 50% 50% 0 0; animation: skschlag .4s ease-in-out infinite alternate; }
@@ -2670,8 +2680,8 @@ HTML = r"""<!DOCTYPE html>
   .sk-blitz { left: var(--x); top: calc(var(--fz) * -1.25); width: calc(var(--fz) * .5); height: calc(var(--fz) * 1.3); z-index: 5; overflow: visible; opacity: 0; animation: skblitz var(--t, 4s) steps(1) infinite; animation-delay: var(--dl); }
   .sk-blitz path { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px #8ad0ff) drop-shadow(0 0 10px #8ad0ff); }
   @keyframes skblitz { 0%, 70%, 74%, 77%, 100% { opacity: 0; } 71%, 73%, 75%, 76% { opacity: 1; } }
-  .sk-blitzlicht { inset: -20%; z-index: 4; background: radial-gradient(ellipse at 50% 20%, rgba(210,235,255,.6), transparent 65%); mix-blend-mode: screen; opacity: 0; animation: skblitz var(--t, 4s) steps(1) infinite; animation-delay: var(--dl); }
-  .sk-regen { left: -20%; right: -20%; top: -20%; bottom: 0; z-index: 4; opacity: .5; background: repeating-linear-gradient(105deg, transparent 0 10px, rgba(180,210,255,.6) 10px 11px) 0 0 / 22px 40px; -webkit-mask: linear-gradient(transparent, #000 15%, #000 85%, transparent); animation: skregen .45s linear infinite; }
+  .sk-blitzlicht { left: -30%; right: -30%; top: calc(var(--fz) * -1.6); height: calc(var(--fz) * 1.7); z-index: -1; background: radial-gradient(ellipse at 50% 40%, rgba(210,235,255,.7), transparent 65%); opacity: 0; animation: skblitz var(--t, 4s) steps(1) infinite; animation-delay: var(--dl); }
+  .sk-regen { left: -24%; right: -24%; top: calc(var(--fz) * -1.05); height: calc(var(--fz) * .95); z-index: -1; opacity: .55; background: repeating-linear-gradient(105deg, transparent 0 10px, rgba(180,210,255,.6) 10px 11px) 0 0 / 22px 40px; -webkit-mask: linear-gradient(transparent, #000 15%, #000 85%, transparent); animation: skregen .45s linear infinite; }
   @keyframes skregen { to { background-position: -10px 40px; } }
 
   /* 250 Turm aus Licht */
@@ -2684,7 +2694,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes sksaeule { 50% { opacity: .55; transform: scaleX(.8); } }
   .pk-turm[data-skin="licht"] .sk-ring { --c1: #ffffff; --c2: #ffc34a; --c3: #ff8ad8; --d: 7px; }
   .sk-lichtfunke { bottom: 6%; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(255,240,180,.9); z-index: 4; animation: skauf var(--t, 3.6s) ease-out infinite; animation-delay: var(--dl); }
-  .pk-turm.lv-mini :is(.sk-hort, .sk-fels, .sk-wasserfall, .sk-wurzeln, .sk-nebel, .sk-regen) { display: none !important; } .pk-turm.lv-mini .sk-saeule { height: calc(var(--fz) * 2); }
+  .pk-turm.lv-mini :is(.sk-hort, .sk-insel, .sk-iwolke, .sk-baum, .sk-wurzeln, .sk-nebel, .sk-regen) { display: none !important; } .pk-turm.lv-mini .sk-saeule { height: calc(var(--fz) * 2); }
   .lv-p-skin > b, .lv-p-skin > small { position: relative; z-index: 6; }
   .pk-turm.lv-mini .sk-ring { --d: 2px !important; } .pk-turm.lv-mini .sk-blase, .pk-turm.lv-mini .sk-lichtfunke { width: 3px; height: 3px; }
   /* 10.15: Prestige-Rahmen je Rang */
@@ -2768,6 +2778,24 @@ HTML = r"""<!DOCTYPE html>
   @keyframes lvtfluss { to { background-position: 300% 0; } } @keyframes lvtglanz { 0% { transform: translateX(-200%) skewX(-20deg); } 40%, 100% { transform: translateX(450%) skewX(-20deg); } }
   @keyframes lvtpuls { 50% { box-shadow: 0 0 22px rgba(220,170,255,.9); } }
   .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 11px; line-height: 16px; } .lv-p-titel .lvt { font-size: 14px; padding: 2px 12px; } .lv-p-opt .lvt { font-size: 13px; margin-bottom: 2px; }
+  /* 10.16.1: „1337“ – nur für Level 500 */
+  .lvt-x { overflow: visible; padding: 0; margin: 4px 6px; border: 0; background: none; border-radius: 9px; }
+  .lvt-x::before { content: ""; position: absolute; inset: -3px; border-radius: 11px; z-index: -1; background: conic-gradient(from var(--sk-a), #ff2d55, #ff8a2a, #ffd34a, #00e5ff, #7a5cff, #ff2d55); animation: skkonisch 1.6s linear infinite; }
+  .lvt-x::after { content: ""; position: absolute; inset: -10px; border-radius: 16px; z-index: -2; background: conic-gradient(from var(--sk-a), #ff2d55, #ffd34a, #00e5ff, #ff2d55); filter: blur(10px); opacity: .75; animation: skkonisch 1.6s linear infinite, lvtaura 1.8s ease-in-out infinite; }
+  @keyframes lvtaura { 50% { opacity: 1; transform: scale(1.08); } }
+  .lvt-x b { display: inline-block; padding: 2px 14px; border-radius: 8px; font-family: PkRund, system-ui, sans-serif; font-size: 1.18em; letter-spacing: .22em; color: #fff;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px), radial-gradient(ellipse at 50% 120%, rgba(255,45,85,.45), transparent 60%), #07060b;
+    text-shadow: -2px 0 #ff2d55, 2px 0 #00e5ff, 0 0 12px rgba(255,255,255,.8); animation: lvtglitch 2.6s steps(1) infinite; }
+  .lvt-x b::before, .lvt-x b::after { content: "♛"; display: inline-block; letter-spacing: 0; color: #ffd34a; text-shadow: 0 0 8px #ffb030, 0 0 16px #ff8a2a; animation: lvtkrone 1.4s ease-in-out infinite alternate; }
+  .lvt-x b::before { margin-right: .5em; } .lvt-x b::after { margin-left: .3em; animation-delay: -.7s; }
+  @keyframes lvtkrone { to { transform: translateY(-2px) rotate(8deg) scale(1.15); } }
+  @keyframes lvtglitch { 0%, 100% { text-shadow: -2px 0 #ff2d55, 2px 0 #00e5ff, 0 0 12px rgba(255,255,255,.8); transform: none; }
+    86% { text-shadow: -5px 1px #ff2d55, 5px -1px #00e5ff, 0 0 18px #fff; transform: translateX(2px) skewX(-10deg); } 88% { text-shadow: 4px 0 #ff2d55, -4px 0 #00e5ff, 0 0 12px #fff; transform: translateX(-3px); }
+    90% { text-shadow: -2px 0 #ff2d55, 2px 0 #00e5ff, 0 0 12px rgba(255,255,255,.8); transform: none; } 94% { text-shadow: -6px 0 #ff2d55, 6px 0 #00e5ff, 0 0 20px #fff; transform: scale(1.06); } 96% { transform: none; } }
+  .lvt-x i.f { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffd34a; box-shadow: 0 0 6px 2px #ff8a2a; z-index: 2; pointer-events: none; animation: lvtfunke 1.8s ease-out infinite; animation-delay: var(--dl); left: var(--x); bottom: 40%; }
+  @keyframes lvtfunke { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -22px) scale(.3); opacity: 0; } }
+  .wer .lv-titel .lvt-x { margin: 5px 6px 5px 4px; } .lv-p-titel .lvt-x, .lv-p-opt .lvt-x { padding: 0; } .lv-p-titel .lvt-x b { font-size: 16px; } .wer .lv-titel .lvt-x b { font-size: 12px; padding: 1px 10px; }
+  .wer.lv-1337 #name { text-shadow: -1.5px 0 #ff2d55, 1.5px 0 #00e5ff; animation: lvtglitch 3.2s steps(1) infinite; display: inline-block; }
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -10664,13 +10692,15 @@ const LV_TITEL = [   // 10.16: Seltenheit s: g gewöhnlich, s selten, e episch, 
   {id: "sternenwanderer", n: "Sternenwanderer", info: "Level 125", s: "e", ok: a => a.l >= 125}, {id: "titan", n: "Titan", info: "Level 150", s: "l", ok: a => a.l >= 150},
   {id: "drachenfuerst", n: "Drachenfürst", info: "Level 175", s: "l", ok: a => a.l >= 175}, {id: "unsterblich", n: "Unsterblicher", info: "Level 200", s: "l", ok: a => a.l >= 200},
   {id: "weltenformer", n: "Weltenformer", info: "Level 250", s: "m", ok: a => a.l >= 250}, {id: "ewiger", n: "Der Ewige", info: "Level 300", s: "m", ok: a => a.l >= 300},
-  {id: "goetterbezwinger", n: "Götterbezwinger", info: "Level 400", s: "m", ok: a => a.l >= 400}, {id: "elite1337", n: "1337", info: "Level 500", s: "m", ok: a => a.l >= 500},
+  {id: "goetterbezwinger", n: "Götterbezwinger", info: "Level 400", s: "m", ok: a => a.l >= 400}, {id: "elite1337", n: "1337", info: "Level 500", s: "x", ok: a => a.l >= 500},
   {id: "baumfaeller", n: "Baumfäller", info: "Ersten Endboss besiegt", s: "s", ok: a => a.st.endbosse >= 1}, {id: "drachentoeter", n: "Drachentöter", info: "Endboss von Akt 3 besiegt", s: "e", ok: a => a.st.maxAkt >= 3},
   {id: "abgrund", n: "Bezwinger des Abgrunds", info: "Alle 20 Akte geschafft", s: "l", ok: a => a.st.akte20 >= 1}, {id: "duellkoenig", n: "Duellkönig", info: "3 Duelle gewonnen", s: "e", ok: a => a.st.duelle >= 3},
   {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", s: "s", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", s: "s", ok: a => a.st.bingo >= 10},
   {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", s: "s", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", s: "l", ok: a => a.st.hmonat >= 1}];
-const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch"};
-const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); return T ? `<span class="lvt lvt-${T.s}"><b>${esc(T.n)}</b></span>` : ""; };
+const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
+const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); if (!T) return "";
+  const funken = T.s === "x" ? [12, 30, 52, 70, 88].map((x, i) => `<i class="f" style="--x:${x}%;--dx:${[-6, 4, -2, 6, -4][i]}px;--dl:${-i * .37}s"></i>`).join("") : "";
+  return `<span class="lvt lvt-${T.s}"><b>${esc(T.n)}</b>${funken}</span>`; };
 const LV_SKINS = [   // 10.14: alle 10 Level ein neuer Turm mit eigener Bauweise und Animation
   {id: "holz", n: "Holzturm", lv: 1}, {id: "stein", n: "Steinburg", lv: 10, info: "Fackeln"}, {id: "eis", n: "Eispalast", lv: 20, info: "Eiszapfen, Funkeln"}, {id: "gold", n: "Goldene Festung", lv: 30, info: "Wimpel, Glanz"},
   {id: "elfen", n: "Elfenbaum", lv: 40, info: "Blätterkrone, Ranken, Glühwürmchen"}, {id: "kristall", n: "Kristallspitze", lv: 50, info: "leuchtende Kristalle"}, {id: "lava", n: "Lava-Bastion", lv: 60, info: "glühende Risse, Funken"},
@@ -10699,7 +10729,9 @@ function pkSkinDeko(sk) {   // zusätzliche Bauteile des Turm-Skins (oben = übe
   else if (sk === "geist") ganz = `<i class="sk-flacker"></i>` + n(4, i => `<i class="sk-geist" style="left:${[14, 58, 30, 70][i]}%;top:${[40, 62, 75, 30][i]}%;--dx:${[.4, -.5, .3, -.3][i]};--t:${[6, 7, 6.5, 8][i]}s;--dl:${-i * 1.7}s"></i>`) + `<i class="sk-nebel"></i>`;
   else if (sk === "drache") { oben = `<i class="sk-drachenkopf"></i><i class="sk-feuerstoss"></i>`; ganz = `<i class="sk-drachenfluegel l"></i><i class="sk-drachenfluegel r"></i><i class="sk-hort"></i>` + funkel(5, "#fff6b0"); }
   else if (sk === "wasser") { oben = `<i class="sk-giebel"></i>`; ganz = `<i class="sk-kaustik"></i><i class="sk-fisch" style="--y:22%;--c:#ff9a3a;--t:9s;--dl:-2s"></i><i class="sk-fisch" style="--y:58%;--c:#ffd34a;--t:12s;--dl:-8s;--z:-1"></i><i class="sk-fisch" style="--y:78%;--c:#ff6a8a;--t:10s;--dl:-5s"></i><i class="sk-tang l"></i><i class="sk-tang r"></i>` + n(7, i => `<i class="sk-blase" style="left:${8 + (i * 37) % 84}%;--t:${3.5 + (i % 3)}s;--dl:${(-i * .8).toFixed(1)}s"></i>`); }
-  else if (sk === "insel") ganz = `<i class="sk-fels"></i><i class="sk-wasserfall"></i><i class="sk-brocken" style="left:-22%;top:30%;--g:.32;--t:3.4s"></i><i class="sk-brocken" style="right:-20%;top:55%;--g:.24;--t:2.8s;--dl:-1s"></i><i class="sk-brocken" style="right:-26%;top:12%;--g:.18;--t:3.8s;--dl:-2s;--z:-1"></i>`
+  else if (sk === "insel") ganz = `<i class="sk-insel"><b class="fels"></b>${[22, 34, 61, 74].map((x, i) => `<b class="wurzel" style="left:${x}%;animation-delay:${-i * .7}s"></b>`).join("")}<b class="wasser"></b><b class="gischt"></b></i><i class="sk-baum"></i>`
+    + `<i class="sk-efeu" style="left:4%;--h:46%"></i><i class="sk-efeu" style="right:6%;--h:30%;animation-delay:-1.4s"></i><i class="sk-iwolke" style="left:-34%;--u:-.95"></i><i class="sk-iwolke" style="right:-30%;--u:-.7;--dl:-5s"></i>`
+    + `<i class="sk-brocken" style="left:-30%;top:22%;--g:.28;--t:3.4s"></i><i class="sk-brocken" style="right:-28%;top:40%;--g:.2;--t:2.8s;--dl:-1s"></i>`
     + `<i class="sk-vogel" style="--y:-8%;--t:11s;--dl:-3s"></i><i class="sk-vogel" style="--y:-3%;--t:13s;--dl:-9s"></i>`;
   else if (sk === "cyber") { oben = `<i class="sk-holo"><b></b></i>`; ganz = `<svg class="sk-platine" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 12 H30 V40 H48"/><path d="M97 20 H70 V62 H52 V90"/><path d="M3 78 H22 V58 H40"/><path class="p" pathLength="100" d="M3 12 H30 V40 H48"/><path class="p m" pathLength="100" d="M97 20 H70 V62 H52 V90"/><path class="p" pathLength="100" d="M3 78 H22 V58 H40" style="animation-delay:-1.2s"/></svg><i class="sk-glitch"></i>`; }
   else if (sk === "leere") ganz = `<i class="sk-portal"></i><i class="sk-portal2"></i><i class="sk-sog" style="--y:18%">${n(9, i => `<b style="--r:${1.3 + (i % 3) * .35};--g:${[.16, .1, .13][i % 3]};--dl:${(-i * .55).toFixed(2)}s;--t:4.5s;--c:${["#3a2a4a", "#6a4a8a", "#2a1a3a"][i % 3]};--w:${380 + i * 30}deg;clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%)"></b>`)}</i>`
@@ -10789,7 +10821,7 @@ function lvKopf() {
   const zeichne = x => { ring.style.strokeDashoffset = U * (1 - x.rest / x.braucht); pkTeil($("lv-abz"), `${x.rang.sterne ? `<i>${"★".repeat(Math.min(5, x.rang.sterne))}</i>` : ""}${x.l}`);
     $("lv-abz").className = "lv-abz " + lvAbzKl(x.rang); $("lv-rahmen").className = lvRahmenKl(x.rang); box.classList.toggle("prisma", !!x.rang.prisma);
     box.style.setProperty("--lc", x.rang.farbe); box.style.setProperty("--ld", x.rang.dunkel); };
-  pkTeil($("lv-titel"), P.titelId ? lvTitelHTML(P.titelId) : "");
+  pkTeil($("lv-titel"), P.titelId ? lvTitelHTML(P.titelId) : ""); { const w = $("lv-titel").closest(".wer"); if (w) w.classList.toggle("lv-1337", P.titelS === "x"); }
   pkTeil($("lv-karte"), `<div class="lv-k-kopf"><span class="lv-k-abz ${lvAbzKl(R)}">${a.l}</span><div><b>Level ${a.l}</b><small>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""}</small></div></div>
     <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP · noch ${(a.braucht - a.rest).toLocaleString("de-DE")} bis Level ${a.l + 1}</div>
     <div class="lv-k-q">${a.q.slice(0, 5).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP – spiel ein Spiel!</span></div>"}</div><div class="lv-k-hinweis">Klicken für dein Profil</div>`);
