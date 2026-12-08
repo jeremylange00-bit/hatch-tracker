@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.20.2
+## 🆕 Was ist neu in 10.20.3
+
+- **Pet Battles Adventure:** Das Spiel war nach Welle 99 zu Ende, also meist irgendwo in Akt 10, weil die Rundenzahl intern begrenzt war. Jetzt geht es bis Akt 20 weiter. Das gilt für neu erstellte Adventure-Räume, bereits laufende Räume bleiben, wie sie sind.
+
+## Was war neu in 10.20.2
 
 - Hatch des Tages und Hatch des Monats gehen jetzt nur noch nach dem Wert: Prozent-Werte (Supreme, Ultimate) stehen immer über normalen Werten (Mysterious, Divine, Secret). Innerhalb davon gewinnt der höhere Wert. Bei Gleichstand entscheidet die seltenere Chance.
 

@@ -7263,7 +7263,7 @@ function pkSpiel(x, jetzt) {
   if (!cps) { cps = []; pkCP.set(ck, cps); if (pkCP.size > 30) pkCP.delete(pkCP.keys().next().value); }
   for (let i = cps.length - 1; i >= 0; i--) { const c = cps[i]; if (c.T <= jetzt && pkEvZahl(ev, c.r) === c.n) { S = pkKlon(c.S); teilen(); out.verlauf = pkKlon(c.verlauf); if (c.ak) out.ak = pkKlon(c.ak); T = c.T; r0 = c.r; break; } }
   if (DU) { out.duell = {einsatz: x.einsatz || 0}; if (r0 === 1) S.forEach(p => { p.herzen = PK_DUELL_HERZEN; }); }   // 10.10.1: Best of 3
-  for (let r = r0; r < (DU ? 600 : 100); r++) {
+  for (let r = r0; r < (DU ? 600 : A && (x.v || 0) >= 40 ? 1500 : 100); r++) {   // 10.20.3: Adventure nicht mehr nach Runde 99 zu Ende (20 Akte brauchen mehr Runden)
     out.runde = r;
     if (r > r0 && !cps.some(c => c.r === r && c.T === T)) { cps.push({r, T, n: pkEvZahl(ev, r), S: pkKlon(S), verlauf: pkKlon(out.verlauf), ak: A ? pkKlon(out.ak) : null}); cps.sort((a, b) => a.r - b.r); if (cps.length > 4) cps.shift(); }
     const L = S.filter(p => p.lebt), beg = (x.v || 0) >= 24 && x.modus === "abenteuer" ? null : pkBegegnung(x, r), m1 = pkMonster(x, r, 1), staffel = (x.v || 0) >= 7 && !DU, mn = ((x.v || 0) === 6 || staffel) ? L.length : 1;   // nur Räume aus 7.6: Gruppenkampf
@@ -8495,7 +8495,7 @@ $("pk-eroeffnen-d").onclick = () => { const E = Math.floor(+$("pk-d-einsatz").va
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 39, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 40, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = warDuell ? "✓ Duell eröffnet – warte auf deinen Gegner." : "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
