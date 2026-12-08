@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.21.1
+## 🆕 Was ist neu in 10.21.2
+
+- **1337tracker.com – Live-Laufband:** Unter der Navigation laufen die Hatches aller Spieler durch, mit Pet-Bild, Wert, Flagge und Name. Das Band läuft gleichmäßig weiter und hält an, solange die Maus darüber ist. Kommt ein Ultimate oder Mysterious, erscheint für ein paar Sekunden ein großes Banner.
+- **1337tracker.com – Hatch des Tages und des Monats:** Gezählt werden jetzt alle Spieler, die sich auf der Webseite angemeldet haben, nicht nur deine Freunde.
+
+## Was war neu in 10.21.1
 
 - **1337tracker.com:** Auf den Seiten Hatches, Teams und Profile gibt es im Browser oben eine Account-Leiste. Dort blendest du Accounts mit einem Klick ein und aus oder fügst direkt einen neuen Roblox-Account hinzu.
 - **1337tracker.com:** „Was ist neu“ steht jetzt auch auf der Startseite der Webseite.

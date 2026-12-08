@@ -2960,6 +2960,38 @@ HTML = r"""<!DOCTYPE html>
   .web #preis, .web #belohnung-edit, .web .rverlauf, .web #lv-kpunkt, .web #u-pruefen, .web #u-info, .web #update-box, .web #update-punkt,
   .web #seite-rangliste > .hinweis:last-of-type, .web #test-hatch, .web .hticket { display: none !important; }
   .web .web-links a.knopf { display: inline-block; color: #fff; text-decoration: none; }
+  /* 10.21.2: Live-Laufband (nur Web) – Hatches aller Spieler, läuft gleichmäßig durch */
+  .live-band { display: none; }
+  .web .live-band { display: block; position: relative; height: 84px; overflow: hidden; background: rgba(8,8,16,.6); border-bottom: 1px solid rgba(255,255,255,.08); }
+  .lb-spur { position: absolute; left: 0; top: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding-left: 118px; will-change: transform; }
+  .lb-live { position: absolute; left: 0; top: 0; bottom: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 0 20px 0 18px;
+    font-weight: 900; font-size: 13px; letter-spacing: .12em; background: linear-gradient(90deg, var(--panel2, #14141f) 78%, transparent); }
+  .live-band::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 70px; z-index: 2; pointer-events: none; background: linear-gradient(90deg, transparent, var(--panel2, #14141f)); }
+  .lb-dot { width: 10px; height: 10px; border-radius: 50%; background: #ed4245; animation: lbpuls 1.4s infinite; }
+  @keyframes lbpuls { 0% { box-shadow: 0 0 0 0 rgba(237,66,69,.7); } 100% { box-shadow: 0 0 0 11px rgba(237,66,69,0); } }
+  .lb-chip { flex: none; display: flex; align-items: center; gap: 11px; height: 70px; padding: 4px 16px 4px 6px; border-radius: 14px; white-space: nowrap;
+    background: linear-gradient(90deg, color-mix(in srgb, var(--f) 16%, transparent), rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--f) 55%, transparent); }
+  .lb-pet { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 56px; }
+  .lb-img { position: relative; width: 44px; height: 44px; border-radius: 11px; border: 2px solid var(--f); background: color-mix(in srgb, var(--f) 14%, #12121c); overflow: hidden; }
+  .lb-img img { width: 100%; height: 100%; object-fit: contain; }
+  .lb-chip.sh .lb-img::after { content: "✦"; position: absolute; top: 0; right: 3px; font-size: 11px; color: #fff; text-shadow: 0 0 6px #fff; }
+  .lb-w { font-size: 11px; font-weight: 900; line-height: 1; padding: 2px 6px; border-radius: 5px; background: rgba(255,255,255,.12); }
+  .lb-txt { display: flex; flex-direction: column; gap: 3px; line-height: 1.2; }
+  .lb-o { font-size: 12px; font-weight: 600; opacity: .75; }
+  .lb-u { font-size: 14px; font-weight: 800; }
+  .lb-u .rt { color: var(--f); }
+  .lb-banner { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 18px; overflow: hidden;
+    background: var(--bb-bg); border-top: 1px solid var(--bb); border-bottom: 1px solid var(--bb); animation: lbauf .5s cubic-bezier(.2,1.3,.4,1); }
+  .lb-banner.weg { animation: lbzu .4s ease-in forwards; }
+  .lb-banner::before { content: ""; position: absolute; inset: -200%; background: repeating-conic-gradient(from 0deg at 50% 50%, var(--bb-strahl) 0 8deg, transparent 8deg 20deg); animation: lbdreh 14s linear infinite; }
+  .lb-banner > * { position: relative; }
+  .lb-banner .lb-img { width: 58px; height: 58px; border-color: var(--bb); box-shadow: 0 0 18px var(--bb); }
+  .lb-banner .t1 { font-size: 12px; font-weight: 900; letter-spacing: .2em; color: var(--bb); }
+  .lb-banner .t2 { font-size: 20px; font-weight: 900; }
+  .lb-banner .rg { background: linear-gradient(90deg,#ff4d4d,#ffb84d,#fff04d,#4dff88,#4dc3ff,#b84dff,#ff4d4d); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: lbregen 3s linear infinite; }
+  @keyframes lbauf { from { transform: scaleY(.2); opacity: 0; } } @keyframes lbzu { to { transform: scaleY(.2); opacity: 0; } }
+  @keyframes lbdreh { to { transform: rotate(360deg); } } @keyframes lbregen { to { background-position: 200% 0; } }
+
   /* 10.21.1: Account-Leiste direkt auf Hatches, Teams und Profile */
   .web-kleiste { display: none; }
   .web .web-kleiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
@@ -3011,6 +3043,7 @@ HTML = r"""<!DOCTYPE html>
     <button data-seite="einstellungen">Einstellungen</button>
   </nav>
 </header>
+<div class="live-band" id="live-band"><div class="lb-live"><i class="lb-dot"></i>LIVE</div><div class="lb-spur" id="lb-spur"></div></div>
 <main>
   <section class="seite aktiv" id="seite-start">
     <div class="start-kopf">
@@ -3765,8 +3798,9 @@ function zeichneTopHatches() {
   if (!D.konten.length) { $("top-tag").parentElement.style.display = "none"; return; }
   $("top-tag").parentElement.style.display = "";
   const monat = new Date().toLocaleDateString("de-DE", {month: "long"});
-  zeichneTopHatch("top-tag", "🏆 Hatch des Tages", "HATCH DES TAGES!", besterHatch(e => heute(e.zeit)), "Heute noch nichts Seltenes gehatcht.");
-  zeichneTopHatch("top-monat", `👑 Hatch des Monats · ${monat}`, "HATCH DES MONATS!", besterHatch(e => imMonat(e.zeit)), "Diesen Monat noch nichts Seltenes gehatcht.");
+  const webTop = k => D.top && D.top[k] ? {e: D.top[k].e, k: D.top[k].k} : null;   // Web: bester Hatch aller angemeldeten Spieler
+  zeichneTopHatch("top-tag", "🏆 Hatch des Tages", "HATCH DES TAGES!", WEB ? webTop("tag") : besterHatch(e => heute(e.zeit)), "Heute noch nichts Seltenes gehatcht.");
+  zeichneTopHatch("top-monat", `👑 Hatch des Monats · ${monat}`, "HATCH DES MONATS!", WEB ? webTop("monat") : besterHatch(e => imMonat(e.zeit)), "Diesen Monat noch nichts Seltenes gehatcht.");
 }
 
 // ---------------- 10.6.1: Schnee
@@ -4104,6 +4138,55 @@ async function rolleNeue(walze, neue) {
 }
 const ZEIGE_MAX = 150;   // so viele Hatches pro Spieler kann man runterscrollen
 let wiederholungen = 0, spaeterZeichnen = false;
+// 10.21.2 (Web): Live-Laufband. Läuft mit konstanter Geschwindigkeit (requestAnimationFrame + transform);
+// neue Hatches werden nur hinten außerhalb des sichtbaren Bereichs angehängt, nichts springt oder schiebt sich rein.
+const LB = {x: 0, tempo: 55, pause: false, banner: false, warte: [], alt: [], gesehen: new Set(), erst: true, breiten: new WeakMap(), zeit: 0};
+const lbFlagge = l => /^[A-Z]{2}$/.test(l || "") ? String.fromCodePoint(...[...l].map(c => 0x1F1A5 + c.charCodeAt(0))) : "🌍";
+const lbName = h => [h.shiny ? "Shiny" : "", h.tier > 1 ? STUFE[h.tier] : "", h.name].filter(Boolean).join(" ");
+function lbChip(h) {
+  const el = document.createElement("div"); el.className = "lb-chip" + (h.shiny ? " sh" : ""); el.style.setProperty("--f", `var(--${h.rar || "secret"})`);
+  const b = bild(h.bild);
+  el.innerHTML = `<div class="lb-pet"><div class="lb-img">${b ? `<img src="${esc(b)}" alt="">` : ""}</div>${h.wert ? `<b class="lb-w">${esc(h.wert)}</b>` : ""}</div>
+    <div class="lb-txt"><span class="lb-o">${h.spieler ? `${lbFlagge(h.land)} ${esc(h.spieler)}` : "Anonym"}</span><span class="lb-u"><span class="rt">${esc(cap(h.rar))}</span> ${esc(lbName(h))}</span></div>`;
+  el._h = h; return el;
+}
+function lbNeu(liste) {   // liste: neueste zuerst
+  const neu = liste.filter(h => !LB.gesehen.has(h.id)).reverse(); neu.forEach(h => LB.gesehen.add(h.id));
+  if (LB.erst) { LB.erst = false; LB.warte.push(...neu.slice(-24)); return; }
+  LB.warte.push(...neu); if (LB.warte.length > 30) LB.warte.splice(0, LB.warte.length - 30);   // bleibt nah an „jetzt“
+  const gross = neu.filter(h => h.rar === "ultimate" || h.rar === "mysterious").pop(); if (gross) lbBanner(gross);
+}
+function lbBanner(h) {
+  const band = $("live-band"); if (!band || LB.banner) return; LB.banner = true;
+  const ul = h.rar === "ultimate", b = bild(h.bild), d = document.createElement("div"); d.className = "lb-banner";
+  d.style.cssText = ul ? "--bb:#ffd700;--bb-bg:#1a1405;--bb-strahl:rgba(255,200,0,.18)" : "--bb:#c084fc;--bb-bg:#150b22;--bb-strahl:rgba(192,132,252,.18)";
+  const img = `<div class="lb-img">${b ? `<img src="${esc(b)}" alt="">` : ""}</div>`;
+  d.innerHTML = `${img}<div><div class="t1">${ul ? "👑 ULTIMATE GEHATCHT" : "🔮 MYSTERIOUS GEHATCHT"}</div><div class="t2">${h.spieler ? `${lbFlagge(h.land)} ${esc(h.spieler)} · ` : ""}<span class="${ul ? "rg" : ""}" style="${ul ? "" : "color:#c084fc"}">${esc(lbName(h))}</span>${h.wert ? ` <b class="lb-w" style="font-size:14px">${esc(h.wert)}</b>` : ""}</div></div>${img}`;
+  band.appendChild(d);
+  setTimeout(() => { d.classList.add("weg"); setTimeout(() => { d.remove(); LB.banner = false; }, 400); }, 7000);
+}
+function lbLauf(t) {
+  const spur = $("lb-spur"), band = $("live-band");
+  if (spur && WEB) {
+    const dt = LB.zeit ? Math.min(0.1, (t - LB.zeit) / 1000) : 0; LB.zeit = t;
+    if (!LB.pause && !LB.banner) LB.x -= LB.tempo * dt;
+    // vorne raus, was komplett links verschwunden ist (Breite wird beim Anhängen einmal gemessen)
+    let erstes = spur.firstElementChild;
+    while (erstes && -LB.x > 118 + (LB.breiten.get(erstes) || 0) + 12) {
+      LB.x += (LB.breiten.get(erstes) || 0) + 12; LB.alt.push(erstes._h); if (LB.alt.length > 40) LB.alt.shift(); erstes.remove(); erstes = spur.firstElementChild;
+    }
+    // hinten auffüllen – immer außerhalb des sichtbaren Bereichs
+    let breite = 118; for (const c of spur.children) breite += (LB.breiten.get(c) || 0) + 12;
+    while (breite + LB.x < band.clientWidth + 400) {
+      const h = LB.warte.shift() || LB.alt.shift(); if (!h) break;
+      const el = lbChip(h); spur.appendChild(el); const w = el.getBoundingClientRect().width; LB.breiten.set(el, w); breite += w + 12;
+    }
+    spur.style.transform = `translate3d(${LB.x.toFixed(2)}px,0,0)`;
+  }
+  requestAnimationFrame(lbLauf);
+}
+if (WEB) { requestAnimationFrame(lbLauf); const band = $("live-band"); band.addEventListener("mouseenter", () => LB.pause = true); band.addEventListener("mouseleave", () => LB.pause = false); }
+
 // 10.21.1 (Web): Accounts direkt auf Hatches/Teams/Profile ein- und ausblenden oder neu hinzufügen
 const webAus = tab => { try { return new Set(JSON.parse(localStorage.getItem("web-aus-" + tab) || "[]")); } catch (e) { return new Set(); } };
 const sichtbareKonten = (tab, liste) => WEB ? liste.filter(k => !webAus(tab).has(String(k.id))) : liste;
@@ -11438,6 +11521,8 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
     if (a.update) { D.update = a.update; zeichneUpdate(); }
     if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
+    if (a.top) { D.top = a.top; b = true; }
+    if (a.live) { try { lbNeu(a.live); } catch (e) { console.error(e); } }
     if (a.level) { D.level = a.level; lvCache.t = 0; try { lvTitelNeu(); lvKopf(); } catch (e) {} }
     if (a.rangliste) { D.rangliste = a.rangliste; zeichneRangliste(); }
     if (a.raeder) D.raeder = a.raeder;
