@@ -2957,10 +2957,28 @@ HTML = r"""<!DOCTYPE html>
   .nur-web { display: none !important; }
   .web .nur-web { display: block !important; }
   .web .nur-desktop, .web #kopf-tickets, .web #kopf-advent, .web nav [data-seite="spiele"], .web nav [data-seite="admin"],
-  .web #preis, .web #belohnung-edit, .web .rverlauf, .web #lv-kpunkt, .web .start-raster > .karte:first-child,
+  .web #preis, .web #belohnung-edit, .web .rverlauf, .web #lv-kpunkt, .web #u-pruefen, .web #u-info, .web #update-box, .web #update-punkt,
   .web #seite-rangliste > .hinweis:last-of-type, .web #test-hatch, .web .hticket { display: none !important; }
   .web .web-links a.knopf { display: inline-block; color: #fff; text-decoration: none; }
-  .web .start-raster { grid-template-columns: 1fr; }
+  /* 10.21.1: Account-Leiste direkt auf Hatches, Teams und Profile */
+  .web-kleiste { display: none; }
+  .web .web-kleiste { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+  .wk-chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 8px 5px 5px; border-radius: 999px; cursor: pointer; user-select: none;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); font-weight: 700; font-size: 13px; color: #fff;
+    transition: transform .15s, background .2s, opacity .2s, border-color .2s; }
+  .wk-chip:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.3); }
+  .wk-chip img, .wk-chip .wk-ava { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.1); object-fit: cover; }
+  .wk-chip.an { background: linear-gradient(135deg, rgba(88,101,242,.35), rgba(255,95,200,.22)); border-color: rgba(140,150,255,.6); }
+  .wk-chip.aus { opacity: .45; }
+  .wk-chip.aus img { filter: grayscale(1); }
+  .wk-chip small { font-weight: 500; opacity: .7; font-size: 11px; }
+  .wk-chip .wk-weg { margin-left: 2px; width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; opacity: .55; }
+  .wk-chip .wk-weg:hover { opacity: 1; background: rgba(237,66,69,.5); }
+  .wk-plus { background: rgba(255,255,255,.03); border-style: dashed; padding: 7px 14px; }
+  .wk-neu { display: inline-flex; gap: 6px; align-items: center; animation: wkein .2s ease-out; }
+  .wk-neu input { width: 210px; padding: 7px 12px; border-radius: 999px; }
+  .wk-meldung { font-size: 12px; opacity: .8; }
+  @keyframes wkein { from { opacity: 0; transform: translateX(-6px); } }
   .web-freunde { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
   .web-freund { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; }
   .web-freund img { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); }
@@ -3029,12 +3047,14 @@ HTML = r"""<!DOCTYPE html>
 
   <div id="jackpot"></div>
   <section class="seite" id="seite-hatches">
+    <div class="web-kleiste" data-tab="hatches"></div>
     <div class="test-leiste"><label><input type="checkbox" id="h-bewegung" checked> ✨ Bewegung</label>
       <button class="knopf grau" id="test-hatch" style="display:none">▶ Animation testen</button></div>
     <div class="spalten" id="spalten"></div>
   </section>
 
   <section class="seite" id="seite-teams">
+    <div class="web-kleiste" data-tab="teams"></div>
     <div class="filter" style="margin-top:0">
       <select id="t-team"></select>
       <label style="display:flex;align-items:center;gap:6px;font-weight:600"><input type="checkbox" id="t-stapeln"> Gleiche Pets stapeln</label>
@@ -3045,6 +3065,7 @@ HTML = r"""<!DOCTYPE html>
   </section>
 
   <section class="seite" id="seite-profile">
+    <div class="web-kleiste" data-tab="profile"></div>
     <div class="filter" style="margin-top:0">
       <button class="knopf grau" id="p-jetzt">Jetzt aktualisieren</button>
       <span class="hinweis" id="p-info"></span>
@@ -3854,7 +3875,7 @@ function karteHtml(e, neu) {
   const teile = [];
   if (e.egg) teile.push(`<b>${esc(e.egg)} Egg</b>`);
   const tk = hatchTickets(e);
-  if (tk != null) teile.push(`<span class="hticket">+${tk.toLocaleString("de-DE")} 🎟️</span>`);
+  if (tk != null && !WEB) teile.push(`<span class="hticket">+${tk.toLocaleString("de-DE")} 🎟️</span>`);
   teile.push(vorZeit(e.zeit));
   return `<div class="hatch b-${e.rar} ${neu ? "versteckt" : ""}" data-id="${esc(e.id)}">${e.shiny ? '<span class="schimmer"></span>' : ""}
     <div class="kachel t${e.tier}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
@@ -4083,11 +4104,40 @@ async function rolleNeue(walze, neue) {
 }
 const ZEIGE_MAX = 150;   // so viele Hatches pro Spieler kann man runterscrollen
 let wiederholungen = 0, spaeterZeichnen = false;
+// 10.21.1 (Web): Accounts direkt auf Hatches/Teams/Profile ein- und ausblenden oder neu hinzufügen
+const webAus = tab => { try { return new Set(JSON.parse(localStorage.getItem("web-aus-" + tab) || "[]")); } catch (e) { return new Set(); } };
+const sichtbareKonten = (tab, liste) => WEB ? liste.filter(k => !webAus(tab).has(String(k.id))) : liste;
+const WK_NEU_ZEICHNEN = {hatches: () => zeichneHatches(false), teams: () => zeichneTeams(), profile: () => zeichneProfile()};
+function webKontoLeiste(tab) {
+  if (!WEB) return;
+  const box = document.querySelector(`.web-kleiste[data-tab="${tab}"]`); if (!box || box.querySelector(".wk-neu input:focus")) return;
+  const aus = webAus(tab), mitDaten = tab !== "hatches";
+  const sig = JSON.stringify([D.konten.map(k => [k.id, k.avatar, k.anzeige]), [...aus], mitDaten && Object.keys(D.spieler || {})]);
+  if (box._sig === sig) return; box._sig = sig;
+  box.innerHTML = D.konten.map(k => { const id = String(k.id), an = !aus.has(id), ohne = mitDaten && !(D.spieler || {})[id];
+    return `<span class="wk-chip ${an ? "an" : "aus"}" data-wk="${id}" title="${an ? "Ausblenden" : "Einblenden"}">${k.avatar ? `<img src="${esc(k.avatar)}" alt="">` : '<i class="wk-ava"></i>'}
+      ${esc(k.anzeige || k.name)}${k.eigen ? " <small>(du)</small>" : ""}${ohne ? ' <small>· kein Token</small>' : ""}${k.eigen ? "" : `<i class="wk-weg" data-wk-weg="${id}" title="Aus deiner Liste entfernen">✕</i>`}</span>`; }).join("")
+    + `<span class="wk-chip wk-plus" data-wk-plus>＋ Account</span><span class="wk-meldung"></span>`;
+  box.querySelectorAll("[data-wk]").forEach(c => c.onclick = async e => {
+    const weg = e.target.closest("[data-wk-weg]");
+    if (weg) { e.stopPropagation(); c.style.opacity = ".3"; await pywebview.api.freund_entfernen(weg.dataset.wkWeg); box._sig = null; await hole1(); return; }
+    const a = webAus(tab); a.has(c.dataset.wk) ? a.delete(c.dataset.wk) : a.add(c.dataset.wk);
+    localStorage.setItem("web-aus-" + tab, JSON.stringify([...a])); box._sig = null; WK_NEU_ZEICHNEN[tab](); });
+  box.querySelector("[data-wk-plus]").onclick = ev => {
+    const p = ev.currentTarget; p.outerHTML = '<span class="wk-neu"><input type="text" placeholder="Roblox-Name oder ID" autocomplete="off"><button class="knopf klein">Hinzufügen</button></span>';
+    const neu = box.querySelector(".wk-neu"), inp = neu.querySelector("input"), m = box.querySelector(".wk-meldung"); inp.focus();
+    const los = async () => { const n = inp.value.trim(); if (!n) return; m.textContent = "Wird gesucht …";
+      const r = await pywebview.api.freund_hinzufuegen(n); m.textContent = r.ok ? `✓ ${r.name} hinzugefügt` : r.fehler;
+      if (r.ok) { inp.blur(); box._sig = null; await hole1(); WK_NEU_ZEICHNEN[tab](); } };
+    neu.querySelector("button").onclick = los; inp.onkeydown = e => { if (e.key === "Enter") los(); if (e.key === "Escape") { inp.blur(); box._sig = null; webKontoLeiste(tab); } };
+  };
+}
 function zeichneHatches(animieren) {
   if (!$("seite-hatches").classList.contains("aktiv")) return;
   if (wiederholungen && !animieren) { spaeterZeichnen = true; return; }
   $("seite-hatches").classList.remove("wackelt");   // laufende Animation nicht abwürgen   // neue Hatches rollen beim Öffnen der Seite rein
-  const konten = D.konten;
+  webKontoLeiste("hatches");
+  const konten = sichtbareKonten("hatches", D.konten);
   const box = $("spalten");
   if (!konten.length) {
     box.style.gridTemplateColumns = "1fr";
@@ -4161,7 +4211,8 @@ function zeitText(z) { return z ? new Date(z * 1000).toLocaleTimeString("de-DE",
 function zeichneTeams() {
   if (!$("seite-teams").classList.contains("aktiv")) return;
   const team = $("t-team").value || "default";
-  const konten = D.konten.filter(k => D.spieler[String(k.id)]);
+  webKontoLeiste("teams");
+  const konten = sichtbareKonten("teams", D.konten).filter(k => D.spieler[String(k.id)]);
   const box = $("team-spalten");
   if (!konten.length) {
     box.style.gridTemplateColumns = "1fr";
@@ -4216,7 +4267,8 @@ $("p-jetzt").onclick = () => { pywebview.api.spieler_aktualisieren(); $("p-info"
 // ---------------- Profile (Vergleich aller Accounts)
 function zeichneProfile() {
   if (!$("seite-profile").classList.contains("aktiv")) return;
-  const konten = D.konten.filter(k => D.spieler[String(k.id)]);
+  webKontoLeiste("profile");
+  const konten = sichtbareKonten("profile", D.konten).filter(k => D.spieler[String(k.id)]);
   if (!konten.length) { $("profil-tabelle").innerHTML = '<div class="leer">Die Profile werden geladen ...</div>'; return; }
   const zeiten = konten.map(k => D.spieler[String(k.id)].zeit).filter(Boolean);
   $("p-info").textContent = zeiten.length ? `Stand: ${zeitText(Math.min(...zeiten))} · 👑 = vorne` : "";

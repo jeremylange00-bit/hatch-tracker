@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.21.0
+## 🆕 Was ist neu in 10.21.1
+
+- **1337tracker.com:** Auf den Seiten Hatches, Teams und Profile gibt es im Browser oben eine Account-Leiste. Dort blendest du Accounts mit einem Klick ein und aus oder fügst direkt einen neuen Roblox-Account hinzu.
+- **1337tracker.com:** „Was ist neu“ steht jetzt auch auf der Startseite der Webseite.
+
+## Was war neu in 10.21.0
 
 - **Vorbereitung für 1337tracker.com:** Die Oberfläche hat jetzt einen Web-Modus. Damit läuft genau dieser Tracker auch im Browser auf der Webseite. Im Programm selbst ändert sich nichts.
 
