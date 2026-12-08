@@ -1,4 +1,15 @@
-## 🆕 Was ist neu in 10.9
+## 🆕 Was ist neu in 10.10
+
+**⚔️ Pet Battles: Neuer Duell-Modus**
+- In der Pet-Battles-Lobby gibt es den Knopf **⚔️ DUELL-MODUS**. Der Ersteller legt den **Einsatz pro Spieler** fest (in Tickets).
+- Ein Duell ist immer **genau 2 Spieler**. Beitreten geht nur, wenn man genug Tickets hat.
+- **Welle 1–9:** Jeder kämpft mit seinem eigenen Turm gegen die Monster. Jeder hat **sein eigenes Inventar**, Items verschicken geht nicht.
+- **Jede 10. Welle (10, 20, 30 …): Turm gegen Turm!** Beide Türme kämpfen gleichzeitig gegeneinander. Schaden trifft zuerst den Schild des Gegners, Heilung zählt mit. Nach 30 Sekunden kommt **Wut** und der Schaden steigt jede Sekunde, damit das Duell nach spätestens 60 Sekunden entschieden ist.
+- Der Verlierer eines Duells verliert **1 ❤️**. Beide starten mit **10 ❤️**. Gegen Monster verliert man im Duell-Modus keine Herzen.
+- Wer zuerst alle Herzen verliert, hat verloren: **Der Gewinner bekommt den Einsatz des Verlierers**, also beide Einsätze zusammen.
+- Im Laden sieht man immer, in welcher Welle das nächste Duell kommt.
+
+## Was war neu in 10.9
 
 **💪 Pet Battles: Das Kraft-System**
 Ab einer gewissen Höhe wachsen Werte nur noch **logarithmisch** – je mehr du hast, desto weniger bringt das nächste Stück. Synergien lohnen sich weiter, aber nichts explodiert mehr ins Unendliche.

@@ -2108,6 +2108,31 @@ HTML = r"""<!DOCTYPE html>
   .pk-lv-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--rc); margin-right: 4px; vertical-align: 0; } .pk-lv-leg b { color: var(--rc); }
 
   /* ===== 10.5: Adventure Mode ===== */
+  .pk-pvp { position: relative; height: clamp(560px, calc(100vh - 290px), 900px); border-radius: 22px; overflow: hidden; border: 1px solid var(--rand); background: #1b1420; }
+  .pk-pvp-buehne { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 200px 1fr; align-items: center; justify-items: center; padding: 20px 30px; }
+  .pk-pvp-buehne > svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .pk-pvp-seite { position: relative; z-index: 2; width: 300px; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: transform .5s, filter .6s; }
+  .pk-pvp-seite .pk-turm { width: 100%; } .pk-pvp-seite.sieg { transform: scale(1.04); filter: drop-shadow(0 0 30px #ffd36b); } .pk-pvp-seite.verloren { filter: grayscale(.8) brightness(.6); transform: rotate(-3deg) translateY(10px); }
+  .pk-pvp-wackel { animation: pkpvpwackel .22s ease-out; } @keyframes pkpvpwackel { 30% { transform: translateX(-5px) rotate(-1deg); } 70% { transform: translateX(4px) rotate(.8deg); } }
+  .pk-pvp-kopf { display: flex; gap: 8px; align-items: center; }
+  .pk-pvp-hp { position: relative; width: 100%; height: 26px; border-radius: 8px; background: #2a1a1a; border: 3px solid #000; overflow: hidden; }
+  .pk-pvp-hp .wert { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(180deg, #6ee7a8, #2f9e6a); transition: width .15s linear; }
+  .pk-pvp-hp .sch { position: absolute; right: 0; top: 0; height: 6px; background: #9fd2ff; z-index: 2; transition: width .15s linear; }
+  .pk-pvp-hp span { position: relative; z-index: 3; display: block; text-align: center; font: 900 13px/20px system-ui, sans-serif; color: #fff; text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+  .pk-pvp-mitte { z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .pk-pvp-vs { font: 900 84px/1 PkRund, system-ui, sans-serif; color: #ff5a5a; -webkit-text-stroke: 4px #000; text-shadow: 0 6px 0 #000, 0 0 30px rgba(255,80,80,.6); animation: pkpvpvs 1.6s ease-in-out infinite; }
+  @keyframes pkpvpvs { 50% { transform: scale(1.08) rotate(-3deg); } }
+  .pk-pvp-uhr { font: 900 22px PkRund, system-ui, sans-serif; color: #fff; text-align: center; text-shadow: 0 2px 0 #000; } .pk-pvp-uhr small { display: block; font-size: 14px; color: #ffb36b; }
+  .pk-pvp-zahlen { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+  .pk-pvp-zahl { position: absolute; font: 900 22px PkRund, system-ui, sans-serif; color: #ffe066; -webkit-text-stroke: 2px #000; animation: pkpvpzahl .9s ease-out forwards; }
+  .pk-pvp-zahl.krit { color: #ff5a5a; font-size: 28px; }
+  @keyframes pkpvpzahl { from { transform: translate(-50%, 0) scale(.6); opacity: 0; } 20% { transform: translate(-50%, -10px) scale(1.15); opacity: 1; } to { transform: translate(-50%, -50px) scale(1); opacity: 0; } }
+  .pk-pvp-erg { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; }
+  .pk-pvp-erg-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 26px; border-radius: 16px; background: rgba(20,12,24,.92); border: 3px solid #ffd36b; animation: pkpvpvs 1.6s ease-in-out 1; }
+  .pk-pvp-erg-box b { font: 900 28px PkRund, system-ui, sans-serif; color: #ffd36b; } .pk-pvp-erg-box small { color: #ddd; font-weight: 700; }
+  .pk-duell-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.15); }
+  .pk-duell-start { margin-top: 8px; background: linear-gradient(180deg, #ff6b6b, #b3263a) !important; color: #fff !important; box-shadow: 0 6px 0 #6e1424, 0 10px 24px rgba(0,0,0,.4) !important; }
+  .eb-tag.pk-duell-tag { background: #b3263a; color: #fff; }
   .pk-adv-start { margin-top: 10px; background: linear-gradient(180deg, #e7c98c, #b5813d) !important; color: #2a1606 !important; box-shadow: 0 6px 0 #6b4519, 0 10px 24px rgba(0,0,0,.4) !important; }
   .pk-adv-tag { background: #b5813d !important; color: #fff !important; }
   .pk-karte { position: relative; height: clamp(560px, calc(100vh - 290px), 900px); border-radius: 22px; overflow: hidden; border: 1px solid var(--rand);
@@ -2664,8 +2689,13 @@ HTML = r"""<!DOCTYPE html>
               <button class="rad-dreh pk-start" id="pk-eroeffnen">🏰 RAUM ERÖFFNEN</button>
               <button class="rad-dreh pk-start pk-adv-start" id="pk-eroeffnen-a">🗺️ ADVENTURE MODE</button>
               <div class="hinweis" style="margin:6px 0 0">Adventure Mode: Ihr wählt gemeinsam euren Weg über eine Karte – ?-Räume, Mini-Bosse, ein fliegender Glückshändler und am Ende ein großer Boss mit Relikten.</div>
+              <div class="pk-duell-box">
+                <div class="eb-opt"><span>Einsatz pro Spieler</span><div class="rad-einsatz" style="max-width:190px"><input type="number" id="pk-d-einsatz" min="1" value="10"><span>🎟️</span></div></div>
+                <button class="rad-dreh pk-start pk-duell-start" id="pk-eroeffnen-d">⚔️ DUELL-MODUS</button>
+                <div class="hinweis" style="margin:6px 0 0">Duell (genau 2 Spieler): 9 Wellen gegen Monster, jede 10. Welle Turm gegen Turm. Der Verlierer verliert 1 ❤️ – wer zuerst alle 10 verliert, verliert seinen Einsatz an den Gewinner.</div>
+              </div>
               <div class="meldung" id="pk-meldung"></div>
-              <div class="hinweis" style="margin:8px 0 0">Kostet nichts. 1–3 Spieler, der Ersteller startet.</div>
+              <div class="hinweis" style="margin:8px 0 0">Raum &amp; Adventure kosten nichts (1–3 Spieler). Der Ersteller startet.</div>
               <div class="hinweis pk-credit">Item-Grafiken: © Alibi Games (Oaken Tower) – mit freundlicher Genehmigung des Studios, nur für dieses private Fan-Projekt.</div>
             </div>
             <div class="eb-listen">
@@ -2718,6 +2748,7 @@ HTML = r"""<!DOCTYPE html>
             </div>
           </div>
           <div class="pk-karte" id="pk-karte" style="display:none"></div>
+          <div class="pk-pvp" id="pk-pvp" style="display:none"></div>
           <div class="pk-buehne" id="pk-buehne" style="display:none">
             <div class="pk-szene" id="pk-szene"></div><div class="pk-berge"></div><div class="pk-boden"></div>
             <div class="pk-duelle" id="pk-duelle"></div>
@@ -5881,12 +5912,12 @@ function pkMonsterFaehig(x, r, m, rw) { const z = zufall(x.seed + "|faehig|" + r
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
 function pkMonster(x, r, n, art, akt) { const m0 = pkMonster0(x, r, n, art, akt), rs = art === "boss" && akt && (x.v || 0) >= 20 ? 1000 + akt : r; if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, rs, m0, (x.v || 0) >= 33 ? r : undefined); if (fa) m0.fa = fa; }   // 10.7.3: Boss-Fähigkeiten nach echter Runde (vorher Panzer ~500)
   if ((x.v || 0) >= 33) m0.v33 = 1; if ((x.v || 0) >= 34) m0.v34 = 1; if ((x.v || 0) >= 35) m0.v35 = 1; if ((x.v || 0) >= 36) m0.v36 = 1; if ((x.v || 0) >= 37) m0.v37 = 1; const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
-  if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25 && !((x.v || 0) >= 36 && x.modus === "abenteuer")) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
+  if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25 && !((x.v || 0) >= 36 && (x.modus === "abenteuer" || x.modus === "duell"))) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
   return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n, art, akt) {
-  const neu36 = (x.v || 0) >= 36 && x.modus === "abenteuer";   // 10.8.1: Adventure – sanftere Kurve (+22 % Leben, +13 % Schaden pro Runde)
+  const neu36 = (x.v || 0) >= 36 && (x.modus === "abenteuer" || x.modus === "duell");   // 10.8.1: Adventure – sanftere Kurve (+22 % Leben, +13 % Schaden pro Runde)
   const kurve = (rr, st) => { let f = 1; for (let i = 2; i <= rr; i++) f *= i <= 20 ? st[0] : i <= 30 ? st[1] : i <= 50 ? st[2] : st[3]; return f; };   // 10.9: Kurve passend zum Kraft-System (wird später flacher)
-  const neu37 = (x.v || 0) >= 37 && x.modus === "abenteuer";
+  const neu37 = (x.v || 0) >= 37 && (x.modus === "abenteuer" || x.modus === "duell");
   const hp = neu37 ? 150 * kurve(r, [1.22, 1.149, 1.072, 1.02]) : 150 * Math.pow(neu36 ? 1.22 : 1.3, r - 1), dmg = neu37 ? 7 * kurve(r, [1.13, 1.08, 1.04, 1.02]) : 7 * Math.pow(neu36 ? 1.13 : 1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
   if ((x.v || 0) >= 30 && akt && art) { const A = pkAkt(akt), z = zufall(x.seed + "|aktm|" + akt + "|" + art + "|" + r);   // 10.7: Monster passend zum Gebiet
     if (art === "boss") { const [icon, name] = A.b; return {icon, name, el: A.b[3] || A.el, boss: true, gross: true, hp: Math.round(hp * 4), dmg: Math.round(dmg * 1.4), cd: 2, schild: Math.round(hp * 4 * .3)}; }
@@ -6361,6 +6392,31 @@ function pkKampf(spieler, m, seed) {
 const PK_PAUSE = 2600;   // zwischen zwei Duellen
 function pkTagEffekte(p) { pkAlleItems(p).forEach(it => { pkShopFx(p, it, "tag"); if (!(p._team || []).length) pkShopFx(p, it, "senden"); }); }   // allein: "Verschicken"-Effekte jede Runde
 const pkSendKosten = p => 1 + (p.gesendet || 0);
+// 10.10: Turm gegen Turm. Jeder Turm kämpft gegen eine Übungspuppe – Schaden, Schild und Heilung daraus werden gegeneinander verrechnet.
+const PK_PVP_MAX = 60e3, PK_PVP_WUT = 30e3;
+function pkPvp(x, A, B, r) {
+  const puppe = {icon: "🎯", name: "Übungspuppe", el: "neutral", hp: 1e15, schild: 0, dmg: 0, cd: 999, uk: 1, of: 1, ladFix: 1, v17: 1, v18: 1, v33: 1, v34: 1, v36: 1, v37: 1};
+  const sims = [A, B].map(p => pkKampf([p], {...puppe}, x.seed + "|pvp|" + r + "|" + p.uid)), N = PK_PVP_MAX / PK_DT;
+  const reihen = sims.map(sim => { const D = new Float64Array(N + 1), Sh = new Float64Array(N + 1), H = new Float64Array(N + 1); let d = 0, sh = 0, h = 0, k = 0;
+    const setz = bis => { for (; k <= Math.min(N, bis); k++) { D[k] = d; Sh[k] = sh; H[k] = h; } };
+    for (const e of sim.log) { const b = Math.ceil(e.t / PK_DT); if (b > N) break; setz(b - 1);
+      if (e.mh !== undefined) d = Math.max(d, 1e15 - e.mh);
+      if (e.a === "schild" && e.sch !== undefined) sh = Math.max(sh, e.sch); else if (e.a === "sammel" && e.schA) sh = Math.max(sh, e.schA[0]);
+      if (e.a === "heil" && e.n > 0) h += e.n; }
+    setz(N); return {D, Sh, H}; });
+  const basis = Math.round(2 * pkMonster0(x, Math.max(1, r - 1), 1).hp);   // Turm-Leben im Duell: eigenes Leben + 2× ein normales Monster dieser Welle (sonst wäre alles nach 1 Treffer vorbei)
+  const max = [A, B].map(p => pkMaxHp(p.level, p) + basis), hp = [...max], sch = [0, 0], v = [], tr = [[], []];
+  let sieger = -1, ende = N;
+  for (let k = 1; k <= N; k++) { const t = k * PK_DT, wut = t > PK_PVP_WUT ? 1 + (t - PK_PVP_WUT) / 10e3 : 1;
+    for (let j = 0; j < 2; j++) { const R = reihen[j]; sch[j] += R.Sh[k] - R.Sh[k - 1]; hp[j] = Math.min(max[j], hp[j] + R.H[k] - R.H[k - 1]); }
+    for (let j = 0; j < 2; j++) { let d = (reihen[j].D[k] - reihen[j].D[k - 1]) * wut; const o = 1 - j, weg = Math.min(sch[o], d); sch[o] -= weg; d -= weg; hp[o] -= d; }
+    if (k % 2 === 0) v.push([Math.max(0, Math.round(hp[0])), Math.max(0, Math.round(hp[1])), Math.round(sch[0]), Math.round(sch[1])]);
+    if (hp[0] <= 0 || hp[1] <= 0) { sieger = hp[0] <= 0 && hp[1] <= 0 ? (hp[0] >= hp[1] ? 0 : 1) : hp[0] <= 0 ? 1 : 0; ende = k; v.push([Math.max(0, Math.round(hp[0])), Math.max(0, Math.round(hp[1])), Math.round(sch[0]), Math.round(sch[1])]); break; } }
+  if (sieger < 0) { const q = j => (hp[j] + sch[j]) / max[j]; sieger = q(0) >= q(1) ? 0 : 1; }   // Zeit um: wer prozentual mehr übrig hat
+  const dauer = ende * PK_DT;
+  sims.forEach((sim, j) => { let n = 0; for (const e of sim.log) { if (e.t > dauer) break; if ((e.a === "hit" || e.a === "dot") && e.d > 0 && n < 500) { tr[j].push([e.t, e.s == null ? -1 : e.s, e.d, e.krit ? 1 : 0]); n++; } } });
+  return {sims, dauer, max, v, tr, sieger, zeitUm: ende >= N};
+}
 function pkSenden(p, q, d) {   // Item an einen Mitspieler schicken (wird pro Sendung teurer, jede Runde wieder ab 1)
   const f = pkFinde(p, d.von), k = pkSendKosten(p); if (!f || !q || q === p || p.muenzen < k) return;
   p.muenzen -= k; p.gesendet = (p.gesendet || 0) + 1; pkEntfernen(p, f);
@@ -6515,7 +6571,8 @@ const PK_BESUCHER = {
 const PK_GESCHENKE = {gold: {i: "💰", t: "Ein Sack voll Gold: +50"}, leben: {i: "❤️", t: "+10 % max. Leben (dauerhaft)"}, trank: {i: "🧪", t: "Zwei zufällige Tränke"}, item: {i: "🎁", t: "Ein zufälliges episches Item"}};
 function pkSpiel(x, jetzt) {
   const ev = x.ev, out = {runde: 0, verlauf: []}; let S = x.spieler.map(pkNeuerSpieler); if ((x.v || 0) >= 28) S.forEach(p => { p.muenzen = 3; });   // 10.6.1: Start mit 3 Gold
-  const geteilt = (x.v || 0) >= 6, teilen = () => { if (geteilt) { const lg = S[0].lager; S.forEach((p, i) => { p.lager = lg; p.idPre = "abc"[i]; }); } };   // 7.6: gemeinsames Inventar
+  const DU = (x.v || 0) >= 37 && x.modus === "duell";   // 10.10: Duell-Modus – 9 Wellen Monster, jede 10. Welle Turm gegen Turm
+  const geteilt = (x.v || 0) >= 6 && !DU, teilen = () => { if (geteilt) { const lg = S[0].lager; S.forEach((p, i) => { p.lager = lg; p.idPre = "abc"[i]; }); } };   // 7.6: gemeinsames Inventar
   teilen();
   const famN = pkFamAnzahl(x), elEnde0 = x.t0 + 1500 + ((x.v || 0) >= 17 ? 6 * 3600e3 : PK_ELWAHL), elw = {};   // 9.8: 5 Familien, kein Zeitlimit
   ev.filter(e => e.typ === "wahl" && e.t <= elEnde0).forEach(e => { if (elw[e.uid]) return; const l = [...new Set((e.d.e || []).filter(k => PK_WAEHLBAR.includes(k)))].slice(0, famN);
@@ -6536,10 +6593,11 @@ function pkSpiel(x, jetzt) {
   const ck = x.id + "|" + x.seed + "|" + x.t0 + "|" + x.spieler.join(","); let cps = pkCP.get(ck);
   if (!cps) { cps = []; pkCP.set(ck, cps); if (pkCP.size > 30) pkCP.delete(pkCP.keys().next().value); }
   for (let i = cps.length - 1; i >= 0; i--) { const c = cps[i]; if (c.T <= jetzt && pkEvZahl(ev, c.r) === c.n) { S = pkKlon(c.S); teilen(); out.verlauf = pkKlon(c.verlauf); if (c.ak) out.ak = pkKlon(c.ak); T = c.T; r0 = c.r; break; } }
-  for (let r = r0; r < 100; r++) {
+  if (DU) out.duell = {einsatz: x.einsatz || 0};
+  for (let r = r0; r < (DU ? 600 : 100); r++) {
     out.runde = r;
     if (r > r0 && !cps.some(c => c.r === r && c.T === T)) { cps.push({r, T, n: pkEvZahl(ev, r), S: pkKlon(S), verlauf: pkKlon(out.verlauf), ak: A ? pkKlon(out.ak) : null}); cps.sort((a, b) => a.r - b.r); if (cps.length > 4) cps.shift(); }
-    const L = S.filter(p => p.lebt), beg = (x.v || 0) >= 24 && x.modus === "abenteuer" ? null : pkBegegnung(x, r), m1 = pkMonster(x, r, 1), staffel = (x.v || 0) >= 7, mn = ((x.v || 0) === 6 || staffel) ? L.length : 1;   // nur Räume aus 7.6: Gruppenkampf
+    const L = S.filter(p => p.lebt), beg = (x.v || 0) >= 24 && x.modus === "abenteuer" ? null : pkBegegnung(x, r), m1 = pkMonster(x, r, 1), staffel = (x.v || 0) >= 7 && !DU, mn = ((x.v || 0) === 6 || staffel) ? L.length : 1;   // nur Räume aus 7.6: Gruppenkampf
     const mGruppe = m => mn > 1 ? {...m, hp: Math.round(m.hp * mn), schild: Math.round((m.schild || 0) * mn), team: mn} : m;
     let monster = mGruppe(m1);   // ein Monster für alle: Leben wächst mit der Spielerzahl
     // --- Shop (nur wer noch Herzen hat)
@@ -6553,6 +6611,7 @@ function pkSpiel(x, jetzt) {
       if (e.typ === "bereit" && e.d.aus) { delete bereit[p.uid]; return; } if (bereit[p.uid]) return;
       if (e.typ === "bereit") { bereit[p.uid] = e.t; if (L.every(q => bereit[q.uid])) zu = true; return; }
       if (e.d.a === "tempo") return;
+      if (e.d.a === "senden" && DU) return;
       if (e.d.a === "senden") pkSenden(p, L.find(q => q.uid === String(e.d.an)), e.d); else pkShopAktion(p, e.d); });
     const alle = L.every(p => bereit[p.uid]), shopEnde = alle ? Math.max(T + 1500, ...Object.values(bereit)) + 600 : ende0;
     if (A) { L.forEach(p => { p.glueckZwang = false; p.glueckNext = false; }); out.ak.glueckNext = false; }
@@ -6627,7 +6686,10 @@ function pkSpiel(x, jetzt) {
     const lauf = sim => { let rt = t, st = 0, w = 1; for (const [tt, ww] of tw) if (tt <= rt) w = ww; const seg = [[rt, 0, w]];
       for (const [tt, ww] of tw) { if (tt <= rt) continue; const bis = st + (tt - rt) * w; if (bis >= sim.dauer) break; st = bis; rt = tt; w = ww; seg.push([rt, st, w]); }
       const ende = Math.ceil(rt + (sim.dauer - st) / w); return {start: t, ende, seg}; };
-    if ((x.v || 0) === 6) { const sim = pkKampf(L, monster, x.seed + "|kampf|" + r + "|team");   // alle Türme gleichzeitig gegen dasselbe Monster
+    const pvp = DU && r % 10 === 0 && L.length === 2 ? pkPvp(x, L[0], L[1], r) : null;   // 10.10: Turm gegen Turm
+    if (pvp) { monster = {icon: "⚔️", name: "Duell", el: "neutral", boss: false, hp: 1, dmg: 0, cd: 99, pvp: true}; pvp.start = t; pvp.ende = t + pvp.dauer; pvp.is = [S.indexOf(L[0]), S.indexOf(L[1])];
+      pvp.sims.forEach((sim, j) => duelle.push({i: pvp.is[j], uid: L[j].uid, is: [pvp.is[j]], uids: [L[j].uid], start: t, ende: pvp.ende, seg: [[t, 0, 1]], sim: {...sim, sieg: pvp.sieger === j}})); t = pvp.ende + PK_PAUSE; }
+    else if ((x.v || 0) === 6) { const sim = pkKampf(L, monster, x.seed + "|kampf|" + r + "|team");   // alle Türme gleichzeitig gegen dasselbe Monster
       duelle.push({i: S.indexOf(L[0]), uid: L[0].uid, is: L.map(p => S.indexOf(p)), uids: L.map(p => p.uid), team: true, ...lauf(sim), sim}); t = duelle[duelle.length - 1].ende + PK_PAUSE; }
     else if (staffel) { let rest = monster.hp, rs = monster.schild || 0, deb = null;   // 7.8: einer nach dem anderen am selben Monster – wer fällt, übergibt das angeschlagene Monster
       const rot = (r - 1) % L.length, R = [...L.slice(rot), ...L.slice(0, rot)];   // 7.9: jede Runde fängt ein anderer an
@@ -6637,6 +6699,7 @@ function pkSpiel(x, jetzt) {
     else L.forEach(p => { const i = S.indexOf(p), sim = pkKampf([p], monster, x.seed + "|kampf|" + r + "|" + p.uid);
       duelle.push({i, uid: p.uid, is: [i], uids: [p.uid], ...lauf(sim), sim}); t = duelle[duelle.length - 1].ende + PK_PAUSE; });
     const kampfEnde = t - PK_PAUSE;
+    if (pvp && jetzt < kampfEnde + PK_NACH) { const {sims, ...pv} = pvp; return {...out, phase: "pvp", start: kampfAb, kampfStart: pvp.start, kampfEnde, ende: kampfEnde + PK_NACH, bis: kampfEnde + PK_NACH, spieler: vorher, monster, pvp: pv}; }
     if (jetzt < kampfEnde + PK_NACH) return {...out, phase: "kampf", start: kampfAb, kampfStart: duelle[0].start, kampfEnde, ende: kampfEnde + PK_NACH, bis: kampfEnde + PK_NACH, spieler: vorher, knoten, karte: A ? pkKarte(x, out.ak.akt) : null, monster, duelle};
     const leer = {items: [], hp: 0, schock: 0, gold: 0, einkommen: 0, frei: 0, traenke: 0, neu: [], platz: []};
     [...duelle, ...(duelle.ohne || []).map(si => ({is: [si], sim: {dauerhaft: [leer], schaden: [0], sieg: duelle[0].teamSieg}, teamSieg: duelle[0].teamSieg}))].forEach(d => d.is.forEach((si, j) => { const p = S[si], dh = d.sim.dauerhaft[j]; p.schaden += d.sim.schaden[j];
@@ -6652,10 +6715,13 @@ function pkSpiel(x, jetzt) {
       for (let i = 0; i < tG; i++) { const tk = pkTrankGewichtet(zt, p, (x.v || 0) >= 29 ? PK_TRANK_BUCH3 : PK_TRANK_BUCH) || pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }   // 10.0: Einfache Flüche ★★★
       for (let i = 0; i < tN; i++) { const tk = pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }
       dh.neu.forEach(k => { const kk = pkBeuteItem(p, k, zt); if (kk) { pkInsLager(p, pkNeuesItem(p, kk, 1)); p.beute.l.push(kk); } });
-      if (sieg) { p.kills++; if (monster.boss) { p.bosse++; p.tickets += A ? (monster.gross ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, out.ak.akt)] : PK_BOSS_TICKETS[0]) : PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
-      else { p.herzen -= r < 5 ? 1 : r < 10 ? 2 : 3; if (p.herzen <= 0) { p.herzen = 0; p.lebt = false; } }
+      if (sieg && !monster.pvp) { p.kills++; if (monster.boss) { p.bosse++; if (!DU) p.tickets += A ? (monster.gross ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, out.ak.akt)] : PK_BOSS_TICKETS[0]) : PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
+      else if (!DU) { p.herzen -= r < 5 ? 1 : r < 10 ? 2 : 3; if (p.herzen <= 0) { p.herzen = 0; p.lebt = false; } }
       p.letzteBeute = 8 + p.level + Math.floor(p.einkommen) + (sieg ? 3 : 0) + (sieg && monster.boss ? 10 : 0) + (A && sieg && monster.mini ? ((x.v || 0) >= 23 ? -4 : 15) : 0) + (A && sieg && monster.gross ? ((x.v || 0) >= 23 ? 10 : 40) : 0) + Math.round(dh.gold); p.letzterSieg = sieg; if (p.lebt) { p.muenzen += p.letzteBeute; pkVerschmelzen(p); } }));
     out.verlauf.push({r, monster, siege: duelle.reduce((n, d) => n + (d.sim.sieg ? d.is.length : 0), 0), von: duelle.reduce((n, d) => n + d.is.length, 0)});
+    if (pvp) { const v = S[pvp.is[1 - pvp.sieger]], g = S[pvp.is[pvp.sieger]]; g.pvpSiege = (g.pvpSiege || 0) + 1; v.herzen = Math.max(0, v.herzen - 1); if (!v.herzen) v.lebt = false;
+      out.verlauf[out.verlauf.length - 1].pvp = {sieger: g.uid};
+      if (!v.lebt) { const E = x.einsatz || 0; g.tickets += E; v.tickets -= E; return {...out, phase: "ende", start: kampfEnde + PK_NACH, spieler: S, monster, erreicht: r, sieger: g.uid, verlierer: v.uid}; } }
     if (!S.some(p => p.lebt)) return {...out, phase: "ende", start: kampfEnde + PK_NACH, spieler: S, monster, erreicht: r};
     T = kampfEnde + PK_NACH + 300;
     if (A) { const ak = out.ak, gewonnen = duelle[0].teamSieg !== undefined ? duelle[0].teamSieg : duelle.some(d => d.sim.sieg);
@@ -7433,12 +7499,12 @@ function pkRaeume() {
         const x = r[e.raum];
         if (e.typ === "erstellt") { if (x) return;
           Object.values(r).forEach(alt => { if (alt.ersteller === e.uid && alt.status === "wartet") alt.status = "ersetzt"; });
-          r[e.raum] = {id: e.raum, ersteller: e.uid, seed: e.d.seed || e.raum, spieler: [e.uid], status: "wartet", t_erstellt: e.t, erstellt: e.zeit, t0: null, ev: [], v: e.d.v || 1, modus: e.d.modus === "abenteuer" ? "abenteuer" : ""}; return; }
+          r[e.raum] = {id: e.raum, ersteller: e.uid, seed: e.d.seed || e.raum, spieler: [e.uid], status: "wartet", t_erstellt: e.t, erstellt: e.zeit, t0: null, ev: [], v: e.d.v || 1, modus: e.d.modus === "abenteuer" ? "abenteuer" : e.d.modus === "duell" ? "duell" : "", einsatz: e.d.modus === "duell" ? Math.max(1, Math.floor(+e.d.einsatz || 1)) : 0}; return; }
         if (!x) return;
         if (x.status === "wartet") {
-          if (e.typ === "beitritt" && !x.spieler.includes(e.uid) && x.spieler.length < PK_PLAETZE && e.t - x.t_erstellt < PK_ABLAUF) x.spieler.push(e.uid);
+          if (e.typ === "beitritt" && !x.spieler.includes(e.uid) && x.spieler.length < (x.modus === "duell" ? 2 : PK_PLAETZE) && e.t - x.t_erstellt < PK_ABLAUF) x.spieler.push(e.uid);
           else if (e.typ === "abbruch" && (e.uid === x.ersteller || EB_ADMINS.includes(e.uid))) x.status = "abgebrochen";
-          else if (e.typ === "start" && e.uid === x.ersteller) { x.status = "laeuft"; x.t0 = e.t; }
+          else if (e.typ === "start" && e.uid === x.ersteller && (x.modus !== "duell" || x.spieler.length === 2)) { x.status = "laeuft"; x.t0 = e.t; }
         } else if (x.status === "laeuft" && e.typ === "abbruch" && EB_ADMINS.includes(e.uid)) { x.status = "geschlossen"; x.zu = e.t; }   // 10.3: Admin schließt laufende Räume
         else if (x.status === "laeuft" && ["wahl", "kauf", "bereit"].includes(e.typ) && x.spieler.includes(e.uid)) x.ev.push(e);
       });
@@ -7678,16 +7744,18 @@ function zeichnePK() {
   pkAnsicht = null; pkVollbild(false); $("pk-lobby").style.display = ""; $("pk-arena").style.display = "none";
   const admin = EB_ADMINS.includes(ich);
   pkTeil($("pk-offen"), raeume.filter(x => x.status === "wartet").map(x => {
-    const drin = x.spieler.includes(ich), mein = x.ersteller === ich, k = [];
-    if (!drin && x.spieler.length < PK_PLAETZE) k.push(`<button class="knopf klein" data-pkrein="${x.id}">⚔️ Beitreten</button>`);
-    if (mein) k.push(`<button class="knopf klein pk-gold" data-pkstart="${x.id}">▶ Starten (${x.spieler.length}/${PK_PLAETZE})</button>`);
+    const drin = x.spieler.includes(ich), mein = x.ersteller === ich, k = [], plaetze = x.modus === "duell" ? 2 : PK_PLAETZE;
+    if (!drin && x.spieler.length < plaetze) k.push(`<button class="knopf klein" data-pkrein="${x.id}" ${x.modus === "duell" ? `data-einsatz="${x.einsatz}"` : ""}>⚔️ Beitreten${x.modus === "duell" ? ` (${x.einsatz} 🎟️)` : ""}</button>`);
+    if (mein) k.push(`<button class="knopf klein pk-gold" data-pkstart="${x.id}" ${x.modus === "duell" && x.spieler.length < 2 ? 'disabled title="Duell braucht 2 Spieler"' : ""}>▶ Starten (${x.spieler.length}/${plaetze})</button>`);
     if (mein || admin) k.push(`<button class="knopf rot klein" data-pkab="${x.id}">${mein ? "Abbrechen" : "Schließen"}</button>`);
     else if (drin) k.push('<span class="hinweis" style="margin:0">Warte auf Start ...</span>');
-    return `<div class="eb-raum ${drin ? "mein" : ""}"><div class="ava">${x.spieler.map(pkAva).join("")}${Array.from({length: PK_PLAETZE - x.spieler.length}, () => "<i>?</i>").join("")}</div>
-      <div class="info"><b>${esc(pkName(x.ersteller))}s Turm${x.modus === "abenteuer" ? '<span class="eb-tag pk-adv-tag">🗺️ Adventure</span>' : ""}<span class="eb-tag">${x.spieler.length}/${PK_PLAETZE} Spieler</span></b>
+    return `<div class="eb-raum ${drin ? "mein" : ""}"><div class="ava">${x.spieler.map(pkAva).join("")}${Array.from({length: plaetze - x.spieler.length}, () => "<i>?</i>").join("")}</div>
+      <div class="info"><b>${esc(pkName(x.ersteller))}s Turm${x.modus === "abenteuer" ? '<span class="eb-tag pk-adv-tag">🗺️ Adventure</span>' : x.modus === "duell" ? `<span class="eb-tag pk-duell-tag">⚔️ Duell · ${x.einsatz} 🎟️</span>` : ""}<span class="eb-tag">${x.spieler.length}/${plaetze} Spieler</span></b>
       <small>${x.spieler.map(pkName).map(esc).join(", ")} · ${vorZeit(x.erstellt)}</small></div><div class="eb-knoepfe">${k.join("")}</div></div>`;
   }).join("") || '<div class="hinweis">Gerade ist kein Raum offen. Eröffne einen!</div>');
-  document.querySelectorAll("[data-pkrein]").forEach(b => b.onclick = async () => { b.disabled = true; await pkEreignis(b.dataset.pkrein, "beitritt"); zeichnePK(); });
+  document.querySelectorAll("[data-pkrein]").forEach(b => b.onclick = async () => { const E = +b.dataset.einsatz || 0, g = radGuthaben() || 0;
+    if (E && g < E) { const m = $("pk-meldung"); m.className = "meldung fehler"; m.textContent = `Für dieses Duell brauchst du ${E} 🎟️ – du hast ${g}.`; return; }
+    b.disabled = true; await pkEreignis(b.dataset.pkrein, "beitritt"); zeichnePK(); });
   document.querySelectorAll("[data-pkstart]").forEach(b => b.onclick = async () => { b.disabled = true; await pkEreignis(b.dataset.pkstart, "start"); pkAnsicht = b.dataset.pkstart; zeichnePK(); });
   document.querySelectorAll("[data-pkab]").forEach(b => b.onclick = async () => { b.disabled = true; await pkEreignis(b.dataset.pkab, "abbruch"); zeichnePK(); });
   const st = {};
@@ -7702,8 +7770,8 @@ function zeichnePK() {
       <span style="color:#f5b041;font-weight:900">● LIVE</span><div><b>${x.spieler.map(pkName).map(esc).join(", ")}</b><small>Welle ${x.spiel.runde || 1} · ▶ zuschauen</small></div>${istAdmin() ? `<button class="knopf rot klein" data-pkadminab="${x.id}" title="Raum als Admin schließen" style="margin-left:auto">✕ Schließen</button>` : ""}</div>`).join("") +
     raeume.filter(x => x.status === "ende" && nachReset("turm", x.t_erstellt || x.t0 || 0)).slice(0, 20).map(x => { const p = x.spiel.spieler.find(q => q.uid === ich);
       return `<div class="rad-f" style="cursor:pointer" data-pksehen="${x.id}"><span class="pk-welle-chip">${x.spiel.erreicht}</span>
-      <div><b>${x.spieler.map(pkName).map(esc).join(", ")}</b><small>Welle ${x.spiel.erreicht} erreicht · ${x.spiel.spieler.reduce((a, q) => a + q.bosse, 0)} Bosse · ${vorZeit(new Date(x.t0).toISOString())}</small></div>
-      ${p && p.tickets ? `<span class="d" style="color:#2ecc71">+${p.tickets} 🎟️</span>` : ""}</div>`; }).join("") || '<div class="hinweis">Noch keine Spiele.</div>');
+      <div><b>${x.spieler.map(pkName).map(esc).join(x.modus === "duell" ? " ⚔️ " : ", ")}</b><small>${x.modus === "duell" && x.spiel.sieger ? `🏆 ${esc(pkName(x.spiel.sieger))} gewinnt das Duell · ` : ""}Welle ${x.spiel.erreicht} erreicht · ${x.spiel.spieler.reduce((a, q) => a + q.bosse, 0)} Bosse · ${vorZeit(new Date(x.t0).toISOString())}</small></div>
+      ${p && p.tickets ? `<span class="d" style="color:${p.tickets > 0 ? "#2ecc71" : "#ff6b6b"}">${p.tickets > 0 ? "+" : ""}${p.tickets} 🎟️</span>` : ""}</div>`; }).join("") || '<div class="hinweis">Noch keine Spiele.</div>');
   document.querySelectorAll("[data-pksehen]").forEach(el => el.onclick = () => { pkAnsicht = el.dataset.pksehen; pkAufbau = ""; zeichnePK(); });
   document.querySelectorAll("[data-pkadminab]").forEach(b => b.onclick = async ev => { ev.stopPropagation(); b.disabled = true; await pkEreignis(b.dataset.pkadminab, "abbruch"); zeichnePK(); });
 }
@@ -7718,14 +7786,18 @@ document.querySelectorAll("[data-reset]").forEach(b => b.onclick = async () => {
   if (!fehler) { const zeit = new Date().toISOString(); D.spiele = D.spiele || {}; D.spiele.admin = D.spiele.admin || {}; D.spiele.admin = {...D.spiele.admin}; teile.forEach((t, i) => D.spiele.admin["lokal-r" + Date.now() + i] = ["reset:" + t, 1, "Historie zurückgesetzt", zeit, "Admin"]); }
   m.className = "meldung " + (fehler ? "fehler" : "ok"); m.textContent = fehler || "Historie zurückgesetzt – Tickets bleiben erhalten.";
 });
-let pkModusNeu = "";
+let pkModusNeu = "", pkEinsatzNeu = 0;
 $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen").onclick(); };
+$("pk-eroeffnen-d").onclick = () => { const E = Math.floor(+$("pk-d-einsatz").value || 0), g = radGuthaben() || 0, m = $("pk-meldung");   // 10.10: Duell-Modus
+  if (E < 1) { m.className = "meldung fehler"; m.textContent = "Einsatz muss mindestens 1 🎟️ sein."; return; }
+  if (g < E) { m.className = "meldung fehler"; m.textContent = `Du hast nur ${g} 🎟️.`; return; }
+  pkModusNeu = "duell"; pkEinsatzNeu = E; $("pk-eroeffnen").onclick(); };
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 37, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 37, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
-  m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
+  m.className = "meldung ok"; m.textContent = warDuell ? "✓ Duell eröffnet – warte auf deinen Gegner." : "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
 $("pk-zurueck").onclick = () => { if (pkAnsicht) pkVerlassen.add(pkAnsicht); pkAnsicht = null; pkAufbau = ""; zeichnePK(); };
 $("pk-vollbild-knopf").onclick = () => { pkVoll = !pkVoll; pkVollbild(true); };
@@ -7735,9 +7807,9 @@ const pkHerzenHTML = n => `<span class="pk-herz">❤️</span><b>${n}</b><small>
 function pkArena(r) {
   const S = r.spiel, ich = pkIch(), p = S.spieler.find(q => q.uid === ich);
   const phaseKey = `${r.id}|${S.phase}|${S.runde}`;
-  pkTeil($("pk-welle"), S.phase === "elemente" ? "<small>START</small><b>⚔️</b>" : S.ak && S.phase !== "ende" ? `<small>AKT ${S.ak.akt}</small><b>${Math.min(PK_KARTE_SPALTEN + 1, (S.ak.weg || []).length + (["shop", "karte"].includes(S.phase) ? 1 : 0))}</b>` : `<small>${S.monster && S.monster.boss ? "👑 BOSS" : "WELLE"}</small><b>${S.phase === "ende" ? S.erreicht : S.runde}</b>`);
+  pkTeil($("pk-welle"), S.phase === "pvp" ? `<small>⚔️ DUELL</small><b>${S.runde}</b>` : S.phase === "elemente" ? "<small>START</small><b>⚔️</b>" : S.ak && S.phase !== "ende" ? `<small>AKT ${S.ak.akt}</small><b>${Math.min(PK_KARTE_SPALTEN + 1, (S.ak.weg || []).length + (["shop", "karte"].includes(S.phase) ? 1 : 0))}</b>` : `<small>${S.monster && S.monster.boss ? "👑 BOSS" : "WELLE"}</small><b>${S.phase === "ende" ? S.erreicht : S.runde}</b>`);
   {   // 7.5: alle Mitspieler oben links (Herzen, Bereit-Status, im Shop: Item hierher ziehen = schicken)
-    const ich0 = pkIch(), shop = S.phase === "shop", kosten = p ? pkSendKosten(p) : 1;
+    const ich0 = pkIch(), shop = S.phase === "shop" && r.modus !== "duell", kosten = p ? pkSendKosten(p) : 1;
     pkTeil($("pk-info"), `<div class="pk-kopfteam">${S.spieler.map((q, i) => { const andere = shop && p && q.uid !== ich0 && q.lebt && p.lebt;
       return `<span class="pk-tm ${q.lebt ? "" : "tot"} ${andere ? "sendbar" : ""} ${q.uid === ich0 ? "ich" : ""}" style="--pf:${PK_FARBEN[i]}" ${andere ? `data-drop="senden:${q.uid}" title="Item hierher ziehen = an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}>${pkAva(q.uid)}<b>${esc(pkName(q.uid))}</b>
         <small>❤️${q.herzen}</small>${!q.lebt ? "💀" : shop ? (S.bereit && S.bereit[q.uid] ? "✅" : "⏳") : ""}${andere ? `<em class="pk-send">📦 ${pkUi("gold", "🪙")}${kosten}</em>` : ""}</span>`; }).join("")}${p ? "" : '<span class="hinweis" style="margin:0">👀 Zuschauer</span>'}</div>`); }
@@ -7747,15 +7819,17 @@ function pkArena(r) {
   { const tb = $("pk-tempo"), neu = (r.v || 0) >= 11 && !!p && S.phase !== "elemente", w = neu ? pkTempoVon(r.ev, jetzt) : 1, laeuft = w;   // 8.7: Kampf-Tempo
     tb.style.display = neu ? "" : "none"; pkTeil(tb, `⏩ ${w}×${laeuft !== w ? "<small> ab nächstem Kampf</small>" : ""}`); tb.classList.toggle("an", w === 2); }
   pkTeil($("pk-phase"), S.phase === "elemente" ? ((r.v || 0) >= 17 ? "🎨 Familien & Perks wählen" : `🎨 Elemente wählen <span class="pk-uhr ${rest < 10e3 ? "knapp" : ""}">⏱ ${Math.ceil(rest / 1000)} s</span>`)
-    : S.phase === "shop" ? `🏪 Händler <span class="pk-uhr">alle klicken „Bereit“</span>`
+    : S.phase === "shop" ? `🏪 Händler <span class="pk-uhr">${r.modus === "duell" ? (S.runde % 10 === 0 ? "⚔️ Nächster Kampf: DUELL gegen deinen Gegner!" : `⚔️ Duell in Welle ${Math.ceil(S.runde / 10) * 10}`) : "alle klicken „Bereit“"}</span>`
+    : S.phase === "pvp" ? "⚔️ Turm gegen Turm"
     : S.phase === "kampf" ? (S.knoten ? `⚔️ ${({gegner: "Gegner", mini: "👑 Mini-Boss", boss: "💀 Großer Boss", frage: S.knoten.falle === "doppelt" ? "❓ Falle: zwei Monster!" : "❓ Falle: wütendes Monster!"})[S.knoten.typ] || "Duelle"}` : "⚔️ Duelle")
     : S.phase === "karte" ? "🗺️ Karte – wählt euren nächsten Schritt" : S.phase === "ereignis" ? "✨ Ereignis" : S.phase === "relikte" ? "🏺 Relikte" : S.phase === "besuch" ? "✨ Ein Besucher erscheint" : "🏁 Spiel vorbei");
   const neu = pkAufbau !== phaseKey;
   if (neu) { pkAufbau = phaseKey; pkGewaehlt = null; $("pk-elemente").style.display = S.phase === "elemente" ? "" : "none"; $("pk-shop").style.display = S.phase === "shop" ? "" : "none";
-    $("pk-buehne").style.display = S.phase === "kampf" || S.phase === "ende" ? "" : "none"; $("pk-karte").style.display = ["karte", "ereignis", "relikte", "besuch"].includes(S.phase) ? "" : "none"; }
+    $("pk-buehne").style.display = S.phase === "kampf" || S.phase === "ende" ? "" : "none"; $("pk-pvp").style.display = S.phase === "pvp" ? "" : "none"; $("pk-karte").style.display = ["karte", "ereignis", "relikte", "besuch"].includes(S.phase) ? "" : "none"; }
   if (S.phase === "elemente") pkElementeZeigen(r, S, neu);
   else if (S.phase === "shop") pkShopZeigen(r, S, neu);
   else if (["karte", "ereignis", "relikte", "besuch"].includes(S.phase)) pkKarteZeigen(r, S, neu);
+  else if (S.phase === "pvp") { pkPvpZeigen(r, S, neu); if (pkTeil($("pk-overlay"), "")) $("pk-overlay").className = "pk-overlay"; }
   else { pkBuehne(r, S, neu); if (S.phase === "ende") pkEndeZeigen(r, S); else if (pkTeil($("pk-overlay"), "")) $("pk-overlay").className = "pk-overlay"; }
   { const ichP = S.spieler && S.spieler.find(q => q.uid === pkIch()), rl = (ichP && ichP.relikte) || [], rk = r.id;
     if (pkReliktZahl.k === rk && rl.length > pkReliktZahl.n && S.phase !== "relikte") { const nid = rl[rl.length - 1]; if (PK_RELIKTE[nid]) pkBanner("🏺 RELIKT GEFUNDEN!", PK_RELIKTE[nid].n + " – " + PK_RELIKTE[nid].t, "boss"); }
@@ -8103,6 +8177,8 @@ function pkShopZeigen(r, S, neu) {
       const c = t.closest(".pk-adv-sb"), z = !c.classList.contains("zu"); c.classList.toggle("zu", z); try { localStorage.setItem("pk-karte-zu", z ? "1" : "0"); } catch (e2) {} }); }
     pkTeil($("pk-naechstes"), `<div class="pk-steckbrief pk-adv-sb ${zu ? "zu" : ""}"><div class="pk-sb-titel" title="Ein- und ausklappen">🗺️ AKT ${ak.akt || 1} · SCHRITT ${(ak.weg || []).length + 1}/${PK_KARTE_SPALTEN + 1}<span class="pk-adv-pfeil">▾</span></div>
       <div class="pk-adv-sb-bild">${pkKarteSVG(K, ak, {klein: true, boss: (() => { try { return pkMonster(r, (r.v || 0) >= 34 && ak.bossR ? ak.bossR : S.runde, 1, "boss", ak.akt); } catch (e) { return null; } })()})}</div><small>Nach dem Laden wählt ihr auf der Karte den nächsten Schritt.</small>${pos ? "" : "<small>Am Ende wartet der große Boss mit Relikten.</small>"}</div>`); }
+  else if (r.modus === "duell" && S.runde % 10 === 0) { const g = S.spieler.find(q => q.uid !== pkIch()) || S.spieler[1];   // 10.10: Duell-Welle
+    pkTeil($("pk-naechstes"), `<div class="pk-steckbrief boss pk-sb-duell"><div class="pk-sb-titel">⚔️ DUELL · WELLE ${S.runde}</div><div style="font-size:54px;line-height:1.1">⚔️</div><b>Turm gegen Turm</b><small>${g ? "gegen " + esc(pkName(g.uid)) : ""}</small><small>Verlierer: −1 ❤️</small></div>`); }
   else pkTeil($("pk-naechstes"), `<div class="pk-steckbrief ${m.boss ? "boss" : ""}" style="--mf:${PK_EL[m.el].farbe}"><div class="pk-sb-titel">${m.boss ? "👑 BOSS" : "GESUCHT"} · WELLE ${S.runde}</div>
     <div class="pk-sb-bild">${pkMonsterSVG(m)}</div><b>${esc(m.name)}</b><small>❤️ ${m.hp.toLocaleString("de-DE")}${m.schild ? ` · 🛡️ ${m.schild.toLocaleString("de-DE")}` : ""} · ⚔️ ${m.dmg} / ${pkZahlText(m.cd)} s</small>${m.schild ? '<small class="pk-sb-hinweis">Schild blockt Treffer – Gift, Brand, Blutung, Schock gehen durch</small>' : ""}
     <div class="pk-v-chips">${pkModChips(m)}</div>
@@ -8117,7 +8193,7 @@ function pkShopZeigen(r, S, neu) {
   // 7.6: Türme der Mitspieler daneben (2 Spieler: rechts, 3. Spieler: zusätzlich links) – zum Ansehen, Item draufziehen = schicken
   { const mit = S.spieler.filter(q => q.uid !== ich), html = q => { const qi = S.spieler.indexOf(q), mx = pkMaxHp(q.level, q);
       return `<div class="pk-turmsaeule pk-mitsaeule"><div class="pk-turmkopf">${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[qi]}">${pkAva(q.uid)}${esc(pkName(q.uid))}</span><span class="pk-lvchip">Level ${q.level}</span><span class="pk-lvchip" title="Herzen${S.bereit && S.bereit[q.uid] ? " · bereit" : ""}">❤️${q.herzen}${S.bereit && S.bereit[q.uid] ? " ✅" : ""}</span>${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="1">▶</button>' : ""}</div>
-        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
+        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt && r.modus !== "duell" ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
         <div class="pk-mauer pk-gleich">${q.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots, q.relikte)) : ""}</div>`).join("")}<div class="pk-tor"></div></div>
         <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div></div>`; };
     if (pkMitWahl >= mit.length) pkMitWahl = 0; const q0 = mit[pkMitWahl];   // 9.6: ein Mitspieler-Turm, bei dreien mit Pfeilen umschalten
@@ -8521,17 +8597,50 @@ function pkBuehne(r, S, neu) {   // 7.6: alle Türme eines Kampfes nebeneinander
 }
 function pkEndeZeigen(r, S) {
   const ich = pkIch(), gesamt = S.spieler.reduce((a, p) => a + p.tickets, 0);
-  if (!pkTeil($("pk-overlay"), `<div class="pk-endbox"><div class="pk-end-icon">${S.gewonnen ? "🏆" : "🏰"}</div><div class="pk-end-titel">${S.gewonnen ? "ALLE 20 AKTE GESCHAFFT – SIEG!" : S.rueckzug ? "RÜCKZUG" : "ALLE HERZEN SIND AUFGEBRAUCHT"}</div>
+  if (!pkTeil($("pk-overlay"), `<div class="pk-endbox"><div class="pk-end-icon">${S.gewonnen || S.sieger ? "🏆" : "🏰"}</div><div class="pk-end-titel">${S.sieger ? `${esc(pkName(S.sieger)).toUpperCase()} GEWINNT DAS DUELL!` : S.gewonnen ? "ALLE 20 AKTE GESCHAFFT – SIEG!" : S.rueckzug ? "RÜCKZUG" : "ALLE HERZEN SIND AUFGEBRAUCHT"}</div>
     <div class="pk-end-welle">${S.ak ? `Akt <b>${S.ak.akt}</b> · ` : ""}Welle <b>${S.erreicht}</b> erreicht</div>
     <div class="pk-end-tabelle">${S.spieler.map((p, i) => `<div class="pk-team" style="--pf:${PK_FARBEN[i]}">${pkAva(p.uid)}<div><b>${esc(pkName(p.uid))}</b>
-      <small>🏆 ${p.kills} Siege · 👑 ${p.bosse} Bosse · Lv ${p.level} · ⚔️ ${p.schaden.toLocaleString("de-DE")} Schaden · ${`<span class="pk-end-items">${p.turm.filter(Boolean).map(it => pkIconSVG(it.k)).join("")}</span>`}</small></div><span style="color:#2ecc71">${p.tickets ? "+" + p.tickets + " 🎟️" : ""}</span></div>`).join("")}</div>
-    ${gesamt ? `<div class="pk-end-beute">Gesamtbeute: ${gesamt} 🎟️</div>` : ""}
+      <small>🏆 ${p.kills} Siege · 👑 ${p.bosse} Bosse · Lv ${p.level} · ⚔️ ${p.schaden.toLocaleString("de-DE")} Schaden · ${`<span class="pk-end-items">${p.turm.filter(Boolean).map(it => pkIconSVG(it.k)).join("")}</span>`}</small></div><span style="color:${p.tickets < 0 ? "#ff6b6b" : "#2ecc71"}">${p.tickets ? (p.tickets > 0 ? "+" : "") + p.tickets + " 🎟️" : ""}</span></div>`).join("")}</div>
+    ${gesamt && !S.duell ? `<div class="pk-end-beute">Gesamtbeute: ${gesamt} 🎟️</div>` : S.duell && S.sieger ? `<div class="pk-end-beute">Einsatz: ${S.duell.einsatz} 🎟️ pro Spieler – der Gewinner bekommt beide.</div>` : ""}
     <div style="display:flex;gap:10px;justify-content:center;margin-top:18px"><button class="knopf grau" id="pk-end-ansehen">Schlachtfeld ansehen</button><button class="knopf" id="pk-end-lobby">Zur Lobby</button></div></div>`)) return;
   $("pk-overlay").className = "pk-overlay an ende";
   $("pk-end-lobby").onclick = () => { pkAnsicht = null; pkAufbau = ""; zeichnePK(); };
   $("pk-end-ansehen").onclick = () => { $("pk-overlay").className = "pk-overlay"; };
-  if (S.spieler.some(p => p.uid === ich && p.tickets)) try { radKonfetti($("pk-overlay").firstElementChild, 200); } catch (e) {}
+  if (S.spieler.some(p => p.uid === ich && p.tickets > 0)) try { radKonfetti($("pk-overlay").firstElementChild, 200); } catch (e) {}
   zeichneKopfTickets();
+}
+// ---- 10.10: Duell – Turm gegen Turm
+let pkPvpLauf = {k: null, raf: 0, ti: [0, 0]};
+function pkPvpTurm(p, i, rechts) {
+  return `<div class="pk-pvp-seite ${rechts ? "r" : ""}" style="--pf:${PK_FARBEN[i]}"><div class="pk-pvp-kopf"><span class="pk-banner-klein" style="--pf:${PK_FARBEN[i]}">${pkAva(p.uid)}${esc(pkName(p.uid))}</span><span class="pk-lvchip">Lv ${p.level}</span><span class="pk-lvchip">❤️${p.herzen}</span></div>
+    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}"><div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
+    <div class="pk-pvp-hp"><i class="sch"></i><i class="wert"></i><span></span></div></div>`;
+}
+function pkPvpZeigen(r, S, neu) {
+  const el = $("pk-pvp"), V = S.pvp; if (!V) return;
+  const A = S.spieler[V.is[0]], B = S.spieler[V.is[1]], key = r.id + "|" + S.runde;
+  if (neu || el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = `<div class="pk-pvp-buehne">${pkSzeneSVG("ruine")}${pkPvpTurm(A, V.is[0], false)}<div class="pk-pvp-mitte"><div class="pk-pvp-vs">VS</div><div class="pk-pvp-uhr" id="pk-pvp-uhr"></div></div>${pkPvpTurm(B, V.is[1], true)}<div class="pk-pvp-zahlen" id="pk-pvp-zahlen"></div><div class="pk-pvp-erg" id="pk-pvp-erg"></div></div>`;
+    pkPvpLauf.ti = [0, 0]; }
+  if (pkPvpLauf.k === key && pkPvpLauf.raf) return;
+  pkPvpLauf.k = key; cancelAnimationFrame(pkPvpLauf.raf);
+  const tick = () => {
+    if (pkPvpLauf.k !== key || !document.body.contains(el) || el.style.display === "none") { pkPvpLauf.raf = 0; return; }
+    const t = Math.max(0, Math.min(V.dauer, jetztS() - V.start)), k = Math.min(V.v.length - 1, Math.floor(t / 200)), w = V.v[k] || [V.max[0], V.max[1], 0, 0];
+    el.querySelectorAll(".pk-pvp-hp").forEach((h, j) => { const mx = V.max[j]; h.querySelector(".wert").style.width = Math.max(0, w[j] / mx * 100) + "%"; h.querySelector(".sch").style.width = Math.min(100, w[2 + j] / mx * 100) + "%";
+      h.querySelector("span").textContent = `${pkGross(w[j])} / ${pkGross(mx)}${w[2 + j] ? " 🛡️ " + pkGross(w[2 + j]) : ""}`; });
+    const uhr = $("pk-pvp-uhr"); if (uhr) uhr.innerHTML = jetztS() < V.start ? "Gleich geht's los …" : `${Math.ceil(t / 1000)} s${t > PK_PVP_WUT ? `<small>🔥 Wut ×${(1 + (t - PK_PVP_WUT) / 10e3).toFixed(1)}</small>` : ""}`;
+    const zahlen = $("pk-pvp-zahlen"); let n = 0;
+    [0, 1].forEach(j => { const L = V.tr[j]; while (pkPvpLauf.ti[j] < L.length && L[pkPvpLauf.ti[j]][0] <= t) { const [tt, sl, d, kr] = L[pkPvpLauf.ti[j]++]; if (t - tt > 600 || n++ > 6) continue;
+      const turm = $("pk-pvp-turm-" + j), f = sl >= 0 && turm ? turm.querySelectorAll(".pk-fenster")[sl] : null; if (f) pkKlasse(f, "feuert", 300);
+      const ziel = $("pk-pvp-turm-" + (1 - j)); if (ziel) pkKlasse(ziel, "pk-pvp-wackel", 220); if (!ziel || !zahlen) continue; const zb = zahlen.getBoundingClientRect(), b = ziel.getBoundingClientRect();
+      const z = document.createElement("b"); z.className = "pk-pvp-zahl" + (kr ? " krit" : ""); z.textContent = pkGross(d); z.style.left = (b.left - zb.left + b.width * (.2 + Math.random() * .6)) + "px"; z.style.top = (b.top - zb.top + b.height * (.15 + Math.random() * .5)) + "px";
+      zahlen.appendChild(z); setTimeout(() => z.remove(), 900); } });
+    const erg = $("pk-pvp-erg");
+    if (t >= V.dauer && erg && !erg.innerHTML) { const g = S.spieler[V.is[V.sieger]], v = S.spieler[V.is[1 - V.sieger]];
+      erg.innerHTML = `<div class="pk-pvp-erg-box"><b>🏆 ${esc(pkName(g.uid))} gewinnt!</b><small>${V.zeitUm ? "Zeit um – mehr Leben übrig. " : ""}${esc(pkName(v.uid))} verliert 1 ❤️ (noch ${Math.max(0, v.herzen - 1)})</small></div>`;
+      el.querySelector(".pk-pvp-seite" + (V.sieger === 1 ? ".r" : ":not(.r)")).classList.add("sieg"); el.querySelector(".pk-pvp-seite" + (V.sieger === 1 ? ":not(.r)" : ".r")).classList.add("verloren"); }
+    pkPvpLauf.raf = requestAnimationFrame(tick); };
+  pkPvpLauf.raf = requestAnimationFrame(tick);
 }
 // ---- Pet-Kampf: Kampf-Animation (läuft für alle synchron zur gemeinsamen Uhr)
 let pkFx = null;
