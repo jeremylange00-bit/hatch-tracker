@@ -1,4 +1,26 @@
-## 🆕 Was ist neu in 10.12.1
+## 🆕 Was ist neu in 10.13
+
+**⭐ Neu: Spieler-Level für den ganzen Tracker**
+- Oben links um deinen Avatar läuft jetzt ein **XP-Ring**, unten rechts sitzt dein **Rang-Abzeichen** mit deinem Level. Es gibt keine Obergrenze.
+- **Ränge** wechseln alle 25 Level: Bronze → Gold (25) → Smaragd (50) → Saphir (75) → Amethyst (100). Danach gibt es alle 100 Level einen Stern am Abzeichen.
+- **Mit der Maus drüber** siehst du Level, XP bis zum nächsten Level und deine letzten XP-Quellen. **Klick** öffnet dein Profil.
+- **Animationen:** Gewinnst du XP, fliegt „+XP“ in deinen Ring. Beim Level-Aufstieg springt das Abzeichen und es gibt Konfetti, bei einem neuen Rang ein großes Banner.
+
+**So bekommst du XP**
+- Pet Battles: Endboss 300 + 50 × Akt, Mini-Boss 60, normaler Sieg 15, Boss im normalen Modus 100, Duell gewonnen 250
+- Crash, Glücksrad, Blackjack, Egg Battles gewonnen: 20 + etwas pro Gewinn (höchstens 300 XP pro Tag aus Glücksspielen)
+- Hatch-Bingo: 100 pro Reihe
+- Schiffe versenken gewonnen: 150
+- Hatch des Tages: 200 · Hatch des Monats: 1.000
+- Erster Sieg des Tages: +100
+
+**Profilkarte:** Klick auf deinen Namen oder auf ein Level-Abzeichen (z. B. in der Rangliste) zeigt Level, Rang, Titel und Statistiken: Pet Battles, Hatches, Bingo, Glücksspiele, Tickets.
+
+**Titel:** Schalte Titel frei (z. B. *Drachentöter*, *Duellkönig*, *Bingo-Meister*, *Hatch-König*) und wähle einen im Profil aus. Er steht dann unter deinem Namen.
+
+**Turm-Skins für Pet Battles:** Holz, Stein (Lv 5), Moosstein (10), Eis (15), Gold (25), Obsidian (40), Smaragd (50), Kristall (75), Sternenlicht (100). Auswählen im Profil, alle sehen deinen Turm im neuen Look.
+
+## Was war neu in 10.12.1
 
 **🔁 Pet Battles: Mehrfachauslösung richtig anzeigen**
 - Die Anzeige im Laden rechnet Bedingungen jetzt genauso wie der Kampf. Vorher zeigten z. B. **Markpfeil** (pro 50 % Krit), **Seelenspalter** (pro Debuff-Art), **Klingenbuch** (nur mit 3 Dolchen), **Kriegsbogen** und **Jagdbogen** mehr Mehrfach an, als sie im Kampf wirklich hatten.

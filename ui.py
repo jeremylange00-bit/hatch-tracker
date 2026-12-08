@@ -1560,11 +1560,11 @@ HTML = r"""<!DOCTYPE html>
   .pk-laden .pk-ware:nth-child(2n) .pk-w-ding .pk-item .ic { animation-delay: -.9s; } .pk-laden .pk-ware:nth-child(3n) .pk-w-ding .pk-item .ic { animation-delay: -1.7s; }
   .pk-laden .pk-ware .pk-w-ding:hover .pk-item .ic { animation-play-state: paused; }
   /* 7.3 Holzturm wie bei Oaken: Holzschrank mit eckigen Fächern (Shop und Kampf gleich) */
-  .pk-turm .pk-zinnen { height: 16px !important; background: repeating-linear-gradient(90deg, #6e4a2c 0 22px, transparent 22px 34px) !important; border-bottom: 6px solid #5a3a22 !important; box-shadow: none !important; }
-  .pk-turm .pk-mauer, :is(#pk-meinturm, .pk-gleich).pk-mauer { background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 12%, transparent 88%, rgba(0,0,0,.25)), repeating-linear-gradient(0deg, #4a3020 0 3px, #5c3c26 3px 40px) !important;
-    border: 10px solid #7a5233 !important; border-image: linear-gradient(180deg, #8a5e3a, #5a3a22) 1 !important; box-shadow: inset 0 0 0 3px #2a1a0e, inset 0 0 30px rgba(0,0,0,.5), 0 6px 0 #2a1a0e !important; }
-  .pk-turm .pk-fenster, :is(#pk-meinturm, .pk-gleich) .pk-fenster.pk-slot { border-radius: 4px !important; background: linear-gradient(180deg, #3a2516, #2a1a10) !important; border: 4px solid #8a5a34 !important;
-    box-shadow: inset 0 0 0 2px #1a0f08, inset 0 6px 14px rgba(0,0,0,.6), 0 2px 0 #2a1a0e !important; }
+  .pk-turm .pk-zinnen { height: 16px !important; background: repeating-linear-gradient(90deg, var(--sk-z1, #6e4a2c) 0 22px, transparent 22px 34px) !important; border-bottom: 6px solid var(--sk-z2, #5a3a22) !important; box-shadow: none !important; }
+  .pk-turm .pk-mauer, :is(#pk-meinturm, .pk-gleich).pk-mauer { background: linear-gradient(90deg, rgba(0,0,0,.25), transparent 12%, transparent 88%, rgba(0,0,0,.25)), repeating-linear-gradient(0deg, var(--sk-m1, #4a3020) 0 3px, var(--sk-m2, #5c3c26) 3px 40px) !important;
+    border: 10px solid var(--sk-r, #7a5233) !important; border-image: linear-gradient(180deg, var(--sk-ra, #8a5e3a), var(--sk-rb, #5a3a22)) 1 !important; box-shadow: inset 0 0 0 3px var(--sk-dk, #2a1a0e), inset 0 0 30px rgba(0,0,0,.5), 0 6px 0 var(--sk-dk, #2a1a0e) !important; }
+  .pk-turm .pk-fenster, :is(#pk-meinturm, .pk-gleich) .pk-fenster.pk-slot { border-radius: 4px !important; background: linear-gradient(180deg, var(--sk-f1, #3a2516), var(--sk-f2, #2a1a10)) !important; border: 4px solid var(--sk-fr, #8a5a34) !important;
+    box-shadow: inset 0 0 0 2px #1a0f08, inset 0 6px 14px rgba(0,0,0,.6), 0 2px 0 var(--sk-dk, #2a1a0e) !important; }
   .pk-turm .pk-tor { display: none !important; }
   .pk-turm .pk-thp, .pk-turmhp { border-radius: 2px !important; border: 4px solid #4a3a2c !important; box-shadow: inset 0 0 0 2px #120d0a !important; }
   .pk-turm .pk-thp .wert, .pk-turmhp .wert { background: linear-gradient(180deg, #5fc4a2, #2f8f74) !important; }
@@ -2330,14 +2330,83 @@ HTML = r"""<!DOCTYPE html>
   .sz-wedel { animation: szwedel 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes szwedel { to { transform: skewX(6deg); } }
   .sz-blase { animation: szblase 6s linear infinite; opacity: 0; } @keyframes szblase { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-420px); opacity: 0; } }
   .sz-flocke { animation: szflocke 6s linear infinite; opacity: 0; } @keyframes szflocke { 0% { transform: translate(0, -300px); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(40px, 200px); opacity: 0; } }
+  /* 10.13: Spieler-Level */
+  .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
+  .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
+  .lv-ring { position: absolute; inset: 0; width: 56px; height: 56px; transform: rotate(-90deg); overflow: visible; }
+  .lv-ring circle { fill: none; stroke-width: 4; } .lv-ring-bg { stroke: rgba(255,255,255,.12); }
+  .lv-ring-xp { stroke: var(--lc); stroke-linecap: round; stroke-dasharray: 169.65; stroke-dashoffset: 169.65; transition: stroke-dashoffset .65s cubic-bezier(.3,1.2,.5,1), stroke .4s; filter: drop-shadow(0 0 4px var(--lc)); }
+  .lv-ava:not(.an) .lv-ring, .lv-ava:not(.an) .lv-abz { display: none; }
+  .lv-abz { position: absolute; right: -8px; bottom: -6px; min-width: 26px; height: 28px; padding: 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box;
+    background: var(--lc); color: var(--ld); font: 900 13px/1 PkRund, system-ui, sans-serif; clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); transition: background .4s; }
+  .lv-abz i { font-style: normal; font-size: 7px; line-height: 1; margin-bottom: 1px; letter-spacing: -1px; }
+  .lv-ava.puls .lv-abz { animation: lvpuls .6s cubic-bezier(.3,1.6,.5,1); } .lv-ava.puls .lv-ring { animation: lvring .7s ease-out; }
+  @keyframes lvpuls { 40% { transform: scale(1.45) rotate(-8deg); } } @keyframes lvring { 40% { transform: rotate(-90deg) scale(1.12); } }
+  .wer .lv-titel span { display: inline-block; margin: 1px 0 2px; padding: 1px 8px; border-radius: 6px; font: 800 11px/16px system-ui, sans-serif; color: #fff3d6; background: rgba(255,200,90,.16); border: 1px solid rgba(255,200,90,.35); }
+  header .wer b#name { cursor: pointer; }
+  .lv-karte { position: absolute; left: 0; top: 64px; z-index: 9000; width: 300px; padding: 14px; border-radius: 14px; background: #1d1a26; border: 2px solid var(--lc); box-shadow: 0 12px 30px rgba(0,0,0,.5);
+    opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .18s, transform .18s; }
+  .lv-ava.an:hover .lv-karte { opacity: 1; transform: none; }
+  .lv-k-kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; } .lv-k-kopf b { display: block; font: 900 18px PkRund, system-ui, sans-serif; color: #fff; } .lv-k-kopf small { color: var(--lc); font-weight: 800; }
+  .lv-k-abz, .lv-p-abz { display: flex; align-items: center; justify-content: center; width: 38px; height: 42px; background: var(--lc); color: var(--ld); font: 900 16px PkRund, system-ui, sans-serif; clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); }
+  .lv-k-bar { height: 10px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; border: 1px solid rgba(255,255,255,.1); }
+  .lv-k-bar i { display: block; height: 100%; background: var(--lc); box-shadow: 0 0 10px var(--lc); }
+  .lv-k-zahl { font-size: 12px; color: #b9b4c8; margin: 6px 0 8px; }
+  .lv-k-q > div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; padding: 4px 0; border-top: 1px solid rgba(255,255,255,.06); color: #ddd; } .lv-k-q b { color: #7ef0b0; white-space: nowrap; }
+  .lv-k-hinweis { font-size: 11px; color: #8a8598; margin-top: 8px; text-align: center; }
+  .lv-flug { position: fixed; z-index: 9500; transform: translate(-50%, -50%) scale(1.3); font: 900 26px PkRund, system-ui, sans-serif; color: #7ef0b0; -webkit-text-stroke: 2px #08311c;
+    text-shadow: 0 0 18px rgba(80,255,170,.6); pointer-events: none; transition: left .9s cubic-bezier(.5,0,.6,1), top .9s cubic-bezier(.5,0,.6,1), transform .9s, opacity .9s; }
+  .lv-flug.weg { transform: translate(-50%, -50%) scale(.5); opacity: .3; }
+  .lv-toast { position: fixed; z-index: 9400; padding: 8px 16px; border-radius: 12px; background: #1d1a26; border: 2px solid #ffd36b; box-shadow: 0 10px 30px rgba(0,0,0,.5); animation: lvtoast .5s cubic-bezier(.3,1.5,.5,1); transition: opacity .5s, transform .5s; }
+  .lv-toast b { display: block; font: 900 22px PkRund, system-ui, sans-serif; color: #ffd36b; } .lv-toast small { color: #ccc; font-weight: 700; } .lv-toast.weg { opacity: 0; transform: translateX(-20px); }
+  @keyframes lvtoast { from { transform: translateX(-30px) scale(.7); opacity: 0; } }
+  .lv-rangbanner { position: fixed; inset: 0; z-index: 9600; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle, rgba(0,0,0,.55), rgba(0,0,0,.85)); animation: lvein .4s; transition: opacity .7s; cursor: pointer; }
+  .lv-rangbanner.weg { opacity: 0; } @keyframes lvein { from { opacity: 0; } }
+  .lv-rb-innen { display: flex; flex-direction: column; align-items: center; gap: 10px; animation: lvrb .9s cubic-bezier(.3,1.5,.5,1); }
+  .lv-rb-innen small { font: 900 18px PkRund, system-ui, sans-serif; letter-spacing: 6px; color: #fff; }
+  .lv-rb-abz { display: flex; align-items: center; justify-content: center; width: 140px; height: 156px; background: var(--lc); color: var(--ld); font: 900 60px PkRund, system-ui, sans-serif; clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); filter: drop-shadow(0 0 40px var(--lc)); animation: lvdreh 1.2s ease-out; }
+  .lv-rb-innen b { font: 900 54px PkRund, system-ui, sans-serif; color: var(--lc); -webkit-text-stroke: 3px #000; text-shadow: 0 6px 0 #000, 0 0 40px var(--lc); } .lv-rb-innen em { color: #ddd; font-style: normal; font-weight: 700; }
+  @keyframes lvrb { from { transform: scale(.3); opacity: 0; } } @keyframes lvdreh { from { transform: rotateY(540deg); } }
+  .lv-chip { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 3px; margin: 0 6px; vertical-align: middle; box-sizing: border-box; cursor: pointer;
+    background: var(--lc); color: var(--ld); font: 900 11px/1 PkRund, system-ui, sans-serif; clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%); }
+  #lv-profil { position: fixed; inset: 0; z-index: 9300; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.6); }
+  #lv-profil.an { display: flex; animation: lvein .2s; }
+  .lv-p-box { position: relative; width: min(720px, 94vw); max-height: 90vh; overflow: auto; padding: 22px 24px; border-radius: 18px; background: #1b1824; border: 2px solid var(--lc); box-shadow: 0 0 60px rgba(0,0,0,.6), 0 0 30px color-mix(in srgb, var(--lc) 35%, transparent); animation: lvrb .35s cubic-bezier(.3,1.4,.5,1); }
+  .lv-p-zu { position: absolute; right: 12px; top: 12px; background: transparent; border: 0; color: #aaa; font-size: 18px; cursor: pointer; }
+  .lv-p-kopf { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; } .lv-p-kopf > div:last-child { flex: 1; min-width: 0; }
+  .lv-p-ava { position: relative; width: 100px; height: 100px; flex: none; } .lv-p-ava svg { position: absolute; inset: 0; transform: rotate(-90deg); } .lv-p-ava circle { fill: none; stroke-width: 6; } .lv-p-ava .bg { stroke: rgba(255,255,255,.1); }
+  .lv-p-ava .xp { stroke: var(--lc); stroke-linecap: round; filter: drop-shadow(0 0 6px var(--lc)); } .lv-p-ava img { position: absolute; left: 10px; top: 10px; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: #333; }
+  .lv-p-ava .lv-p-abz { position: absolute; right: -10px; bottom: -6px; }
+  .lv-p-name { font: 900 26px PkRund, system-ui, sans-serif; color: #fff; } .lv-p-titel { display: inline-block; margin: 2px 0; padding: 2px 10px; border-radius: 8px; font-weight: 800; font-size: 13px; color: #fff3d6; background: rgba(255,200,90,.16); border: 1px solid rgba(255,200,90,.35); }
+  .lv-p-rang { color: var(--lc); font-weight: 800; margin: 4px 0 8px; }
+  .lv-p-titel2 { margin: 18px 0 8px; font: 900 14px PkRund, system-ui, sans-serif; letter-spacing: 1px; color: #cfc9dc; text-transform: uppercase; }
+  .lv-p-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+  .lv-p-k { padding: 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); } .lv-p-k b { display: block; font: 900 18px PkRund, system-ui, sans-serif; color: #fff; } .lv-p-k small { color: #9a94aa; font-size: 11px; }
+  .lv-p-wahl { display: flex; flex-wrap: wrap; gap: 8px; }
+  .lv-p-opt { padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); color: #fff; font-weight: 800; cursor: pointer; text-align: left; }
+  .lv-p-opt small { display: block; font-weight: 600; font-size: 10px; color: #9a94aa; } .lv-p-opt.an { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 18%, transparent); } .lv-p-opt.zu, .lv-p-skin.zu { opacity: .45; cursor: default; }
+  .lv-p-skin { width: 96px; padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,.04); border: 2px solid rgba(255,255,255,.1); color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .lv-p-skin.an { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 15%, transparent); } .lv-p-skin b { font-size: 12px; } .lv-p-skin small { font-size: 10px; color: #9a94aa; }
+  .pk-turm.lv-mini { --fz: 22px; width: 64px; pointer-events: none; } .pk-turm.lv-mini .pk-zinnen { height: 7px !important; border-bottom-width: 3px !important; background-size: 10px 100% !important; }
+  .pk-turm.lv-mini .pk-mauer { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px !important; border-width: 4px !important; } .pk-turm.lv-mini .pk-fenster { height: 16px; border-width: 2px !important; }
+  /* Turm-Skins */
+  .pk-turm[data-skin="stein"] { --sk-z1: #7d7f86; --sk-z2: #5c5e64; --sk-m1: #4a4c52; --sk-m2: #5d6068; --sk-r: #6e7078; --sk-ra: #8a8d95; --sk-rb: #55575d; --sk-f1: #2e3036; --sk-f2: #222428; --sk-fr: #8a8d95; --sk-dk: #18191c; }
+  .pk-turm[data-skin="moos"] { --sk-z1: #5f7a4a; --sk-z2: #465c36; --sk-m1: #3f4a3a; --sk-m2: #4d5a45; --sk-r: #5c6b4a; --sk-ra: #7a9160; --sk-rb: #3f4f30; --sk-f1: #263022; --sk-f2: #1b2318; --sk-fr: #6f8f55; --sk-dk: #121a10; }
+  .pk-turm[data-skin="eis"] { --sk-z1: #9fd6f0; --sk-z2: #6fb3d6; --sk-m1: #4f8fb8; --sk-m2: #63a3cc; --sk-r: #8fd0ef; --sk-ra: #c6ecff; --sk-rb: #5c9fc8; --sk-f1: #1f3f5a; --sk-f2: #162d42; --sk-fr: #a8e2ff; --sk-dk: #0d1f30; }
+  .pk-turm[data-skin="gold"] { --sk-z1: #e0b23a; --sk-z2: #b88a1c; --sk-m1: #8a6514; --sk-m2: #a87d1c; --sk-r: #d4a52e; --sk-ra: #ffe08a; --sk-rb: #a87a14; --sk-f1: #3a2a08; --sk-f2: #2a1e05; --sk-fr: #f0c850; --sk-dk: #1e1504; }
+  .pk-turm[data-skin="obsidian"] { --sk-z1: #3a2f4a; --sk-z2: #261d33; --sk-m1: #1a1424; --sk-m2: #241b30; --sk-r: #4a3a63; --sk-ra: #8a5cff; --sk-rb: #2a1f3d; --sk-f1: #0f0a16; --sk-f2: #08050c; --sk-fr: #6f4fc4; --sk-dk: #050308; }
+  .pk-turm[data-skin="smaragd"] { --sk-z1: #2fbf7f; --sk-z2: #1d8a5a; --sk-m1: #145c3d; --sk-m2: #1a704b; --sk-r: #2aa36d; --sk-ra: #7af0b8; --sk-rb: #13603f; --sk-f1: #0a2a1c; --sk-f2: #061c13; --sk-fr: #4fe0a0; --sk-dk: #03120b; }
+  .pk-turm[data-skin="kristall"] { --sk-z1: #c9a8ff; --sk-z2: #9b7ae0; --sk-m1: #5d4a9a; --sk-m2: #6f5bb0; --sk-r: #b394ff; --sk-ra: #f0e0ff; --sk-rb: #7a5fc8; --sk-f1: #241a40; --sk-f2: #1a1230; --sk-fr: #d8c4ff; --sk-dk: #100a20; }
+  .pk-turm[data-skin="sterne"] { --sk-z1: #ffe9a8; --sk-z2: #e0c070; --sk-m1: #1c1f4a; --sk-m2: #24285c; --sk-r: #e8d08a; --sk-ra: #fff6d0; --sk-rb: #9a8540; --sk-f1: #0e1030; --sk-f2: #080a22; --sk-fr: #ffe9a8; --sk-dk: #05061a; }
+  .pk-turm[data-skin="sterne"] .pk-mauer { box-shadow: inset 0 0 0 3px var(--sk-dk), inset 0 0 30px rgba(0,0,0,.5), 0 6px 0 var(--sk-dk), 0 0 24px rgba(255,233,168,.35) !important; }
 </style>
 </head>
 <body>
 <div id="splash"><img id="splash-bild" alt=""></div>
 <canvas id="schnee"></canvas>
 <header>
-  <img class="avatar" id="avatar" alt="">
-  <div class="wer"><b id="name">1337 Tracker</b><span id="status">startet ...</span></div>
+  <div class="lv-ava" id="lv-ava" data-profil="ich"><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
+  <div class="wer"><b id="name" data-profil="ich">1337 Tracker</b><div class="lv-titel" id="lv-titel"></div><span id="status">startet ...</span></div>
   <div class="kopf-tickets" id="kopf-tickets" title="Deine Tickets – klicken für die Übersicht"></div>
   <div class="kopf-advent" id="kopf-advent" title="Adventskalender – jeden Tag Free Spins"><span class="baum">🎄</span>
     <span class="txt"><b>Adventskalender</b><small id="kopf-advent-info"></small></span><span class="punkt" id="kopf-advent-punkt"></span></div>
@@ -3589,7 +3658,7 @@ function zeichneRangliste() {
       const abst = p > 1 && top != null && sp.punkte_roh != null ? `<div class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</div>` : "";
       return `<div class="pod p${p}">
         <div class="kopf">${p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
-        <div class="pnm">${esc(sp.anzeige || sp.name)}</div>${sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""}
+        <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div>${sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""}
         <div class="ppk">${esc(sp.punkte)}<small>Pkt</small></div>
         <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}</div>${abst}
         <div class="pbest" style="border-color:${rand}">
@@ -3615,7 +3684,7 @@ function zeichneRangliste() {
           <div class="kl">${k.st !== "Normal" ? `<span class="${stufeKlasse(k.st)}">${k.st}</span> ` : ""}<span class="r-${k.rar}">${cap(k.rar)}</span></div>
           ${k.pkt != null ? `<div class="kp">${k.pkt.toLocaleString("de-DE")} Pkt</div>` : ""}</div>`).join("");
       return `<div class="rz p${raenge[i]}"><div class="nr">${raenge[i]}</div>
-        <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}</div><div class="unter">${sp.gesamt} Hatches</div></div>
+        <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div><div class="unter">${sp.gesamt} Hatches</div></div>
         <div class="kacheln">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div>
         <div class="pk">${esc(sp.punkte)}<small>Punkte</small></div></div>`;
     }).join("");
@@ -8231,7 +8300,7 @@ function pkShopZeigen(r, S, neu) {
   // 7.6: Türme der Mitspieler daneben (2 Spieler: rechts, 3. Spieler: zusätzlich links) – zum Ansehen, Item draufziehen = schicken
   { const mit = S.spieler.filter(q => q.uid !== ich), html = q => { const qi = S.spieler.indexOf(q), mx = pkMaxHp(q.level, q);
       return `<div class="pk-turmsaeule pk-mitsaeule"><div class="pk-turmkopf">${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[qi]}">${pkAva(q.uid)}${esc(pkName(q.uid))}</span><span class="pk-lvchip">Level ${q.level}</span><span class="pk-lvchip" title="Herzen${S.bereit && S.bereit[q.uid] ? " · bereit" : ""}">❤️${q.herzen}${S.bereit && S.bereit[q.uid] ? " ✅" : ""}</span>${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="1">▶</button>' : ""}</div>
-        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt && r.modus !== "duell" ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
+        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" data-skin="${pkSkin(q.uid)}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt && r.modus !== "duell" ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
         <div class="pk-mauer pk-gleich">${q.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots, q.relikte, q.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div>
         <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div></div>`; };
     if (pkMitWahl >= mit.length) pkMitWahl = 0; const q0 = mit[pkMitWahl];   // 9.6: ein Mitspieler-Turm, bei dreien mit Pfeilen umschalten
@@ -8241,6 +8310,7 @@ function pkShopZeigen(r, S, neu) {
   // Turm
   const sichtbar = S.spieler.filter(q => q.uid === ich); pkSicht = ich;   // 8.7: keine Pfeile mehr – Mitspieler-Türme stehen daneben
   const V = S.spieler.find(q => q.uid === pkSicht) || p, fremd = V.uid !== ich, vi = S.spieler.indexOf(V);
+  { const lt = $("pk-shop-links").querySelector(".pk-turm"), sk = pkSkin(V.uid); if (lt && lt.dataset.skin !== sk) lt.dataset.skin = sk; }   // 10.13: Turm-Skin
   pkTeil($("pk-turmkopf"), `${sichtbar.length > 1 ? '<button class="pk-sichtpfeil" data-sicht="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[vi]}">${pkAva(V.uid)}${fremd ? "🔭 " : ""}${esc(pkName(V.uid))}</span><span class="pk-lvchip">Level ${V.level}</span>${sichtbar.length > 1 ? '<button class="pk-sichtpfeil" data-sicht="1">▶</button>' : ""}`);
   $("pk-turmkopf").querySelectorAll("[data-sicht]").forEach(b => b.onclick = () => { const j = sichtbar.findIndex(q => q.uid === pkSicht); pkSicht = sichtbar[(j + +b.dataset.sicht + sichtbar.length) % sichtbar.length].uid; pkJetzt(); });
   pkTeil($("pk-turmhp"), `<i class="wert" style="width:100%"></i><span>${pkMaxHp(V.level, V)} / ${pkMaxHp(V.level, V)}</span>`);
@@ -8577,7 +8647,7 @@ function pkDuellJetzt(S) {   // welches Duell gerade läuft (oder als nächstes 
 }
 function pkDuellSicht(S, i) { const d = S.duelle[i], is = d.is || [d.i]; return {runde: S.runde, monster: S.monster, spieler: is.map(j => S.spieler[j]), is, team: !!d.team, sim: d.sim, kampfStart: d.start, kampfEnde: d.ende, seg: d.seg, uid: d.uid, uids: d.uids || [d.uid], nr: i, mStart: d.mStart, msStart: d.msStart, weiter: !!d.weiter, staffel: d.mStart !== undefined}; }
 function pkTurmHTML(uid, farbe, k) {
-  return `<div class="pk-turm duell" id="pk-turm-${k || 0}" style="--pf:${farbe}"><div class="pk-fahne"><span>${pkAva(uid)}${esc(pkName(uid))}</span></div><div class="pk-zinnen"></div>
+  return `<div class="pk-turm duell" id="pk-turm-${k || 0}" data-skin="${pkSkin(uid)}" style="--pf:${farbe}"><div class="pk-fahne"><span>${pkAva(uid)}${esc(pkName(uid))}</span></div><div class="pk-zinnen"></div>
     <div class="pk-mauer">${Array.from({length: PK_TURM}, (_, s) => `<div class="pk-fenster" data-s="${s}"></div>`).join("")}<div class="pk-tor"></div><div class="pk-schildglanz"></div></div>
     <div class="pk-thp"><i class="spur"></i><i class="wert"></i><i class="schild"></i><span></span></div></div>`;
 }
@@ -8660,7 +8730,7 @@ function pkEndeZeigen(r, S) {
 let pkPvpLauf = {k: null, raf: 0, ti: [0, 0]};
 function pkPvpTurm(p, i, rechts) {
   return `<div class="pk-pvp-seite ${rechts ? "r" : ""}" style="--pf:${PK_FARBEN[i]}"><div class="pk-pvp-kopf"><span class="pk-banner-klein" style="--pf:${PK_FARBEN[i]}">${pkAva(p.uid)}${esc(pkName(p.uid))}</span><span class="pk-lvchip">Lv ${p.level}</span><span class="pk-lvchip">❤️${p.herzen}</span></div>
-    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}"><div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte, p.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
+    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}" data-skin="${pkSkin(p.uid)}"><div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte, p.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
     <div class="pk-pvp-hp"><i class="sch"></i><i class="wert"></i><span></span></div></div>`;
 }
 function pkPvpZeigen(r, S, neu) {
@@ -10040,8 +10110,152 @@ function zeichneKopfTickets() {
   box.innerHTML = `<span class="ti">🎟️</span><span class="tz">${ich.gesamt.toLocaleString("de-DE")}</span><span class="tl">Tickets</span>`;
   if (kopfTicketsAlt !== null && ich.gesamt > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
   kopfTicketsAlt = ich.gesamt;
+  try { lvKopf(); } catch (e) {}
 }
 $("kopf-tickets").addEventListener("click", () => zeige("tickets"));
+// ---------------- 10.13: Spieler-Level – XP aus allen Spielen (wird wie die Tickets aus den Spieldaten berechnet)
+const LV_RAENGE = [[0, "Bronze", "#e08a4c", "#4a2108"], [25, "Gold", "#f7c843", "#4d3404"], [50, "Smaragd", "#34d399", "#053d27"], [75, "Saphir", "#5aa9ff", "#06264d"], [100, "Amethyst", "#b98cff", "#2a1055"]];
+const LV_GLUECK_TAG = 300;   // XP aus Glücksspielen pro Tag gedeckelt
+const lvBraucht = l => 100 + 48 * l;
+function lvAus(xp) { let l = 1, r = xp; while (r >= lvBraucht(l)) { r -= lvBraucht(l); l++; } return {l, rest: r, braucht: lvBraucht(l)}; }
+function lvRang(l) { let r = LV_RAENGE[0]; LV_RAENGE.forEach(x => { if (l >= x[0]) r = x; }); return {name: r[1], farbe: r[2], dunkel: r[3], sterne: Math.floor(l / 100), stufe: LV_RAENGE.indexOf(r)}; }
+const lvMs = z => { const n = typeof z === "number" ? z : new Date(z).getTime(); return isFinite(n) ? n : 0; };
+let lvCache = {t: 0, d: null};
+function lvDaten() {
+  if (lvCache.d && Date.now() - lvCache.t < 3000) return lvCache.d;
+  const A = {}, neu = () => ({xp: 0, q: [], st: {pkSpiele: 0, pkSiege: 0, endbosse: 0, minis: 0, besteWelle: 0, maxAkt: 0, duelle: 0, akte20: 0, glueck: 0, bingo: 0, schiffe: 0, htag: 0, hmonat: 0, fam: {}}, tage: new Set(), gTag: {}});
+  D.konten.forEach(k => { A[String(k.id)] = neu(); });
+  const gib = (uid, xp, t, text) => { if (!A[uid] || !(xp > 0)) return; A[uid].xp += xp; A[uid].q.push({t: lvMs(t), xp, text}); };
+  const sieg = (uid, t) => { if (A[uid] && lvMs(t)) A[uid].tage.add(new Date(lvMs(t)).toDateString()); };
+  const glueck = (uid, netto, t, spiel) => { uid = String(uid); const a = A[uid]; if (!a || !(netto > 0)) return; a.st.glueck++; sieg(uid, t);
+    const tag = new Date(lvMs(t)).toDateString(), schon = a.gTag[tag] || 0, xp = Math.max(0, Math.min(20 + Math.min(80, Math.round(netto / 5)), LV_GLUECK_TAG - schon)); a.gTag[tag] = schon + xp; gib(uid, xp, t, `${spiel} gewonnen`); };
+  // Pet Battles
+  try { [...pkRaeume(), ...pkcRaeume(), ...pkbRaeume(), ...pkaRaeume()].filter(x => x.spiel && x.t0).forEach(x => { const S = x.spiel, adv = x.modus === "abenteuer", aktDone = adv && S.ak ? S.ak.akt - 1 + (S.gewonnen ? 1 : 0) : 0;
+    (x.ev || []).forEach(e => { if (e.typ === "wahl" && e.d && Array.isArray(e.d.e) && A[e.uid]) e.d.e.slice(0, 1).forEach(f => { A[e.uid].st.fam[f] = (A[e.uid].st.fam[f] || 0) + 1; }); });
+    (S.spieler || []).forEach(p => { const a = A[p.uid]; if (!a) return; const kills = p.kills || 0, bosse = p.bosse || 0, endb = adv ? Math.min(bosse, aktDone) : 0, minis = adv ? bosse - endb : 0, normB = adv ? 0 : bosse, teile = [];
+      a.st.pkSpiele++; a.st.pkSiege += kills; a.st.besteWelle = Math.max(a.st.besteWelle, S.erreicht || S.runde || 0);
+      let xp = Math.max(0, kills - bosse) * 15 + minis * 60 + normB * 100; for (let i = 1; i <= endb; i++) xp += 300 + 50 * i;
+      if (endb) { teile.push(`${endb} Endboss${endb > 1 ? "e" : ""}`); a.st.endbosse += endb; a.st.maxAkt = Math.max(a.st.maxAkt, endb); }
+      if (minis) { teile.push(`${minis} Mini-Boss${minis > 1 ? "e" : ""}`); a.st.minis += minis; }
+      if (S.sieger && S.sieger === p.uid) { xp += 250; a.st.duelle++; teile.push("Duell gewonnen"); }
+      if (S.gewonnen) a.st.akte20++;
+      if (kills) { teile.push(`${kills} Siege`); sieg(p.uid, x.t0); }
+      gib(p.uid, xp, x.t0, `Pet Battles: ${teile.join(", ")}`); }); }); } catch (e) {}
+  // Glücksspiele (pro Tag gedeckelt)
+  try { const t = jetztS(); Object.values(crRunden()).forEach(R => Object.values(R.wetten).forEach(w => { if (w.m && t >= w.bekannt) glueck(w.uid, w.auszahlung - w.e, w.zeit, "Crash"); })); } catch (e) {}
+  try { Object.entries((D.spiele || {}).rad || {}).forEach(([uid, dr]) => Object.entries(dr).forEach(([id, [, einsatz, gewinn, zeit, frei]]) => { if (!radVersteckt.has(id)) glueck(uid, gewinn - (frei ? 0 : einsatz), zeit, "Glücksrad"); })); } catch (e) {}
+  try { const H = {}; Object.entries((D.spiele || {}).blackjack || {}).forEach(([uid, e]) => Object.values(e).forEach(([hand, einsatz, aus, art, zeit]) => { if (bjVersteckt.has(hand)) return; const h = H[uid + "|" + hand] = H[uid + "|" + hand] || {uid, n: 0, t: 0}; h.n += aus - einsatz; h.t = Math.max(h.t, lvMs(zeit)); }));
+    Object.values(H).forEach(h => glueck(h.uid, h.n, h.t, "Blackjack")); } catch (e) {}
+  try { ebRaeume().filter(r => r.status === "fertig" && jetztS() >= ebEndzeit(r)).forEach(r => Object.entries(r.netto || {}).forEach(([uid, n]) => glueck(uid, n, r.start, "Egg Battle"))); } catch (e) {}
+  // Schiffe versenken
+  try { svRaeume().forEach(x => Object.entries(x.netto || {}).forEach(([uid, n]) => { if (n > 0 && A[uid]) { A[uid].st.schiffe++; sieg(uid, x.start || x.t0); gib(uid, 150, x.start || x.t0, "Schiffe versenken gewonnen"); } })); } catch (e) {}
+  // Hatch-Bingo: 100 XP pro Reihe
+  try { const bingo = neuesterStand("bingo"), aktW = wochenStart().toISOString().slice(0, 10), live = {}; try { bingoDaten().spieler.forEach(s => { live[String(s.k.id)] = s.linien.length; }); } catch (e) {}
+    new Set([...Object.keys(bingo), aktW]).forEach(w => { const bw = (bingo[w] || {}).werte || {}; Object.keys(A).forEach(uid => { let b = bw[uid] || 0; if (w === aktW) b = Math.max(b, live[uid] || 0);
+      if (b > 0) { A[uid].st.bingo += b; gib(uid, b * 100, w, `Hatch-Bingo: ${b} Reihe${b > 1 ? "n" : ""}`); } }); }); } catch (e) {}
+  // Hatch des Tages / Monats (abgeschlossene Tage und Monate)
+  try { const tage = {}, monate = {}, heute0 = new Date().toDateString(), jm = d => d.getFullYear() * 12 + d.getMonth(), monat0 = jm(new Date());
+    D.konten.forEach(k => (D.hatches[String(k.id)] || []).forEach(e => { if (String(e.id).startsWith("test-")) return; const d = new Date(e.zeit); if (!isFinite(d)) return;
+      const a = [hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)], besser = b => !b || a[0] > b.a[0] || (a[0] === b.a[0] && (a[1] > b.a[1] || (a[1] === b.a[1] && a[2] > b.a[2])));
+      const tk = d.toDateString(), mk = jm(d);
+      if (tk !== heute0 && besser(tage[tk])) tage[tk] = {a, uid: String(k.id), t: d.getTime()};
+      if (mk < monat0 && besser(monate[mk])) monate[mk] = {a, uid: String(k.id), t: d.getTime()}; }));
+    Object.values(tage).forEach(x => { if (A[x.uid]) { A[x.uid].st.htag++; gib(x.uid, 200, x.t, "Hatch des Tages"); } });
+    Object.values(monate).forEach(x => { if (A[x.uid]) { A[x.uid].st.hmonat++; gib(x.uid, 1000, x.t, "Hatch des Monats"); } }); } catch (e) {}
+  // Erster Sieg des Tages
+  Object.entries(A).forEach(([uid, a]) => a.tage.forEach(tag => gib(uid, 100, Date.parse(tag) + 1, "Erster Sieg des Tages")));
+  Object.values(A).forEach(a => { Object.assign(a, lvAus(a.xp)); a.rang = lvRang(a.l); a.q.sort((x, y) => y.t - x.t); });
+  lvCache = {t: Date.now(), d: A}; return A;
+}
+const lvVon = uid => (lvDaten()[String(uid)] || {xp: 0, l: 1, rest: 0, braucht: lvBraucht(1), rang: lvRang(1), q: [], st: {fam: {}}});
+const lvIch = () => D.config && D.config.user_id != null ? String(D.config.user_id) : null;
+
+// Titel und Turm-Skins
+const LV_TITEL = [
+  {id: "neuling", n: "Neuling", info: "Level 1", ok: a => true}, {id: "abenteurer", n: "Abenteurer", info: "Level 10", ok: a => a.l >= 10},
+  {id: "veteran", n: "Veteran", info: "Level 25", ok: a => a.l >= 25}, {id: "held", n: "Held", info: "Level 50", ok: a => a.l >= 50},
+  {id: "legende", n: "Legende", info: "Level 75", ok: a => a.l >= 75}, {id: "mythos", n: "Mythos", info: "Level 100", ok: a => a.l >= 100},
+  {id: "baumfaeller", n: "Baumfäller", info: "Ersten Endboss besiegt", ok: a => a.st.endbosse >= 1}, {id: "drachentoeter", n: "Drachentöter", info: "Endboss von Akt 3 besiegt", ok: a => a.st.maxAkt >= 3},
+  {id: "abgrund", n: "Bezwinger des Abgrunds", info: "Alle 20 Akte geschafft", ok: a => a.st.akte20 >= 1}, {id: "duellkoenig", n: "Duellkönig", info: "3 Duelle gewonnen", ok: a => a.st.duelle >= 3},
+  {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", ok: a => a.st.bingo >= 10},
+  {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", ok: a => a.st.hmonat >= 1}];
+const LV_SKINS = [
+  {id: "holz", n: "Holz", lv: 1}, {id: "stein", n: "Stein", lv: 5}, {id: "moos", n: "Moosstein", lv: 10}, {id: "eis", n: "Eis", lv: 15}, {id: "gold", n: "Gold", lv: 25},
+  {id: "obsidian", n: "Obsidian", lv: 40}, {id: "smaragd", n: "Smaragd", lv: 50}, {id: "kristall", n: "Kristall", lv: 75}, {id: "sterne", n: "Sternenlicht", lv: 100}];
+function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pet-Battles-Log gespeichert, Raum "profil")
+  uid = String(uid); let w = {}; try { turmEvents().liste.forEach(e => { if (e.raum === "profil" && e.uid === uid && e.d && e.d.a === "profil") w = e.d; }); } catch (e) {}
+  const a = lvVon(uid), T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)), S = LV_SKINS.find(s => s.id === w.skin && a.l >= s.lv);
+  return {titel: T ? T.n : "", titelId: T ? T.id : "", skin: S ? S.id : "holz"};
+}
+const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };
+const lvChip = uid => { const a = lvVon(uid); return `<span class="lv-chip" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
+
+// Kopf oben links
+let lvAlt = null;
+function lvKopf() {
+  const uid = lvIch(), box = $("lv-ava"); if (!box) return;
+  box.classList.toggle("an", !!uid); if (!uid) return;
+  const a = lvVon(uid), R = a.rang, ring = $("lv-ring"), U = 2 * Math.PI * 27, P = lvProfil(uid);
+  box.style.setProperty("--lc", R.farbe); box.style.setProperty("--ld", R.dunkel);
+  const zeichne = x => { ring.style.strokeDashoffset = U * (1 - x.rest / x.braucht); pkTeil($("lv-abz"), `${x.rang.sterne ? `<i>${"★".repeat(Math.min(5, x.rang.sterne))}</i>` : ""}${x.l}`);
+    box.style.setProperty("--lc", x.rang.farbe); box.style.setProperty("--ld", x.rang.dunkel); };
+  pkTeil($("lv-titel"), P.titel ? `<span>${esc(P.titel)}</span>` : "");
+  pkTeil($("lv-karte"), `<div class="lv-k-kopf"><span class="lv-k-abz">${a.l}</span><div><b>Level ${a.l}</b><small>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""}</small></div></div>
+    <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP · noch ${(a.braucht - a.rest).toLocaleString("de-DE")} bis Level ${a.l + 1}</div>
+    <div class="lv-k-q">${a.q.slice(0, 5).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP – spiel ein Spiel!</span></div>"}</div><div class="lv-k-hinweis">Klicken für dein Profil</div>`);
+  if (!lvAlt || lvAlt.uid !== uid) { let gesp = null; try { gesp = JSON.parse(localStorage.getItem("lv-" + uid) || "null"); } catch (e) {}
+    lvAlt = {uid, xp: a.xp, l: a.l, stufe: R.stufe}; zeichne(a);
+    if (gesp && gesp.xp < a.xp) setTimeout(() => lvGewinn({...lvAus(gesp.xp), xp: gesp.xp, rang: lvRang(lvAus(gesp.xp).l)}, a, zeichne), 1500);   // XP seit dem letzten Start
+    try { localStorage.setItem("lv-" + uid, JSON.stringify({xp: a.xp})); } catch (e) {} return; }
+  if (a.xp > lvAlt.xp) { const vor = {...lvAus(lvAlt.xp), xp: lvAlt.xp, rang: lvRang(lvAus(lvAlt.xp).l)}; lvAlt = {uid, xp: a.xp, l: a.l, stufe: R.stufe}; lvGewinn(vor, a, zeichne);
+    try { localStorage.setItem("lv-" + uid, JSON.stringify({xp: a.xp})); } catch (e) {} }
+  else if (a.xp !== lvAlt.xp) { lvAlt = {uid, xp: a.xp, l: a.l, stufe: R.stufe}; zeichne(a); }
+}
+function lvGewinn(vor, a, zeichne) {   // „+N XP“ fliegt zum Avatar, Ring füllt sich, Level-Aufstieg mit Konfetti, neuer Rang mit Banner
+  const box = $("lv-ava"), ziel = box.getBoundingClientRect(), haupt = (document.querySelector("main") || document.body).getBoundingClientRect();
+  const f = document.createElement("div"); f.className = "lv-flug"; f.textContent = `+${(a.xp - vor.xp).toLocaleString("de-DE")} XP`;
+  f.style.left = (haupt.left + haupt.width / 2) + "px"; f.style.top = (haupt.top + Math.min(haupt.height, innerHeight) / 2) + "px"; document.body.appendChild(f);
+  requestAnimationFrame(() => { f.style.left = (ziel.left + ziel.width / 2) + "px"; f.style.top = (ziel.top + ziel.height / 2) + "px"; f.classList.add("weg"); });
+  setTimeout(() => { f.remove(); box.classList.remove("puls"); void box.offsetWidth; box.classList.add("puls");
+    if (a.l > vor.l) { const ring = $("lv-ring"), U = 2 * Math.PI * 27; ring.style.strokeDashoffset = 0;
+      setTimeout(() => { ring.style.transition = "none"; ring.style.strokeDashoffset = U; void ring.offsetWidth; ring.style.transition = ""; zeichne(a); lvAufstieg(a, vor); }, 650); }
+    else zeichne(a); }, 950);
+}
+function lvAufstieg(a, vor) {
+  const box = $("lv-ava"); try { radKonfetti(box, 90); } catch (e) {}
+  const t = document.createElement("div"); t.className = "lv-toast"; t.innerHTML = `<b>LEVEL ${a.l}!</b><small>${a.l - vor.l > 1 ? `+${a.l - vor.l} Level` : "Weiter so!"}</small>`; document.body.appendChild(t);
+  const r = box.getBoundingClientRect(); t.style.left = (r.left + 4) + "px"; t.style.top = (r.bottom + 10) + "px"; setTimeout(() => t.classList.add("weg"), 2600); setTimeout(() => t.remove(), 3200);
+  if (a.rang.stufe > vor.rang.stufe || a.rang.sterne > vor.rang.sterne) {   // neuer Rang: großer Moment
+    const o = document.createElement("div"); o.className = "lv-rangbanner"; o.style.setProperty("--lc", a.rang.farbe); o.style.setProperty("--ld", a.rang.dunkel);
+    o.innerHTML = `<div class="lv-rb-innen"><small>NEUER RANG</small><span class="lv-rb-abz">${a.l}</span><b>${a.rang.name.toUpperCase()}${a.rang.sterne ? " " + "★".repeat(Math.min(5, a.rang.sterne)) : ""}</b><em>Neue Titel und Turm-Skins im Profil!</em></div>`;
+    document.body.appendChild(o); try { radKonfetti(o.querySelector(".lv-rb-abz"), 220); } catch (e) {} o.onclick = () => o.remove(); setTimeout(() => o.classList.add("weg"), 3800); setTimeout(() => o.remove(), 4500); }
+}
+
+// Profilkarte
+function lvProfilZeigen(uid) {
+  uid = String(uid); const k = konto(uid), a = lvVon(uid), R = a.rang, P = lvProfil(uid), ich = uid === lvIch(), st = a.st;
+  let o = $("lv-profil"); if (!o) { o = document.createElement("div"); o.id = "lv-profil"; document.body.appendChild(o); o.addEventListener("mousedown", e => { if (e.target === o) o.classList.remove("an"); }); }
+  const fam = Object.entries(st.fam || {}).sort((x, y) => y[1] - x[1])[0], famT = fam && PK_EL[fam[0]] ? `${PK_EL[fam[0]].icon} ${PK_EL[fam[0]].name}` : "–";
+  let tickets = 0; try { const t = ticketStand().find(s => String(s.k.id) === uid); tickets = t ? t.gesamt : 0; } catch (e) {}
+  const hatches = (D.hatches[uid] || []).filter(e => !String(e.id).startsWith("test-")).length;
+  const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46;
+  o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
+    <div class="lv-p-kopf"><div class="lv-p-ava"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz">${a.l}</span></div>
+      <div><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titel ? `<div class="lv-p-titel">${esc(P.titel)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
+      <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</div></div></div>
+    <div class="lv-p-titel2">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle gewonnen", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
+    <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div>
+    ${ich ? `<div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${esc(t.n)}<small>${esc(t.info)}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
+    <div class="lv-p-titel2">Turm-Skin in Pet Battles</div><div class="lv-p-wahl skins">${LV_SKINS.map(s => { const ok = a.l >= s.lv; return `<button class="lv-p-skin ${P.skin === s.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvskin="${s.id}" ${ok ? "" : "disabled"}><div class="pk-turm lv-mini" data-skin="${s.id}"><div class="pk-zinnen"></div><div class="pk-mauer"><div class="pk-fenster"></div><div class="pk-fenster"></div></div></div><b>${ok ? "" : "🔒 "}${s.n}</b><small>ab Level ${s.lv}</small></button>`; }).join("")}</div>` : ""}
+    <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 8).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div></div>`;
+  o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
+  const speichern = async d => { const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
+  o.querySelectorAll("[data-lvtitel]").forEach(b => b.onclick = () => speichern({titel: b.dataset.lvtitel}));
+  o.querySelectorAll("[data-lvskin]").forEach(b => b.onclick = () => speichern({skin: b.dataset.lvskin}));
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-profil]"); if (!t) return; const uid = t.dataset.profil === "ich" ? lvIch() : t.dataset.profil; if (uid) { e.stopPropagation(); lvProfilZeigen(uid); } });
+setInterval(() => { try { lvKopf(); } catch (e) {} }, 4000);
+
 $("kopf-advent").addEventListener("click", () => { aktivesSpiel = "advent"; zeige("spiele"); });
 function zeichneKopfAdvent() {
   const box = $("kopf-advent"), jetzt = new Date(), dez = jetzt.getMonth() === 11;
