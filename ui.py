@@ -2918,6 +2918,12 @@ HTML = r"""<!DOCTYPE html>
           <button class="knopf rot" id="admin-raeume-alle" style="margin-top:12px">Alle offenen Räume schließen</button>
           <div class="meldung" id="admin-raeume-meldung"></div></div>
       </div>
+      <div class="admin-modul" id="admin-level">
+        <div class="karte"><div class="label">Level testen</div>
+          <div class="hinweis" style="margin:2px 0 12px">Nur für dich und nur auf diesem PC – deine Freunde sehen weiter dein echtes Level. So kannst du Aufstiege, Ränge, Titel und Turm-Skins ausprobieren.</div>
+          <div id="admin-level-info" style="margin-bottom:12px;font-weight:800"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knopf" data-lvplus="1">+1 Level</button><button class="knopf grau" data-lvplus="5">+5 Level</button><button class="knopf grau" data-lvplus="rang">Nächster Rang</button><button class="knopf rot" id="admin-lv-zurueck">Zurück auf mein echtes Level</button></div></div>
+      </div>
       <div class="admin-modul" id="admin-sync">
         <div class="karte"><div class="label">Abgleich der Spiele-Daten</div><div id="admin-sync-info"></div></div>
         <div class="label" style="margin:20px 0 8px" id="admin-sync-gistlabel">Dateien im Gist</div>
@@ -9920,7 +9926,19 @@ const ADMIN_MODULE = [
   {id: "tickets", name: "🎟️ Tickets vergeben", zeichne: () => zeichneAdminTickets()},
   {id: "sync", name: "🔧 Sync-Status", zeichne: () => zeichneAdminSync()},
   {id: "battles", name: "🥚 Battles", zeichne: () => zeichneAdminBattles()},
+  {id: "level", name: "⭐ Level testen", zeichne: () => zeichneAdminLevel()},
 ];
+function zeichneAdminLevel() {
+  const a = lvVon(lvIch()), plus = +(localStorage.getItem("lv-test-xp") || 0);
+  $("admin-level-info").innerHTML = `Du bist jetzt Level ${a.l} (${a.rang.name})${plus ? ` · davon ${plus.toLocaleString("de-DE")} Test-XP` : " · echtes Level"}`;
+}
+document.querySelectorAll("[data-lvplus]").forEach(b => b.onclick = () => {
+  const a = lvVon(lvIch()); let ziel = a.l + 1; if (b.dataset.lvplus === "5") ziel = a.l + 5; if (b.dataset.lvplus === "rang") ziel = Math.floor(a.l / 25) * 25 + 25;
+  let need = a.braucht - a.rest; for (let l = a.l + 1; l < ziel; l++) need += lvBraucht(l);
+  try { localStorage.setItem("lv-test-xp", String(+(localStorage.getItem("lv-test-xp") || 0) + need)); } catch (e) {}
+  lvCache.t = 0; lvKopf(); zeichneAdminLevel(); });
+$("admin-lv-zurueck").onclick = () => { try { localStorage.removeItem("lv-test-xp"); } catch (e) {} lvCache.t = 0; lvAlt = null;
+  try { localStorage.setItem("lv-" + lvIch(), JSON.stringify({xp: lvVon(lvIch()).xp})); } catch (e) {} lvKopf(); zeichneAdminLevel(); };
 let aktivesAdminModul = "tickets";
 const adminAuswahl = new Set();
 function zeichneAdmin() {
@@ -10165,6 +10183,7 @@ function lvDaten() {
     Object.values(monate).forEach(x => { if (A[x.uid]) { A[x.uid].st.hmonat++; gib(x.uid, 1000, x.t, "Hatch des Monats"); } }); } catch (e) {}
   // Erster Sieg des Tages
   Object.entries(A).forEach(([uid, a]) => a.tage.forEach(tag => gib(uid, 100, Date.parse(tag) + 1, "Erster Sieg des Tages")));
+  try { const ich = lvIch(), plus = +(localStorage.getItem("lv-test-xp") || 0); if (plus > 0 && ich && A[ich] && istAdmin()) gib(ich, plus, Date.now(), "Admin-Test"); } catch (e) {}   // 10.13.2: Admin testet Level (nur auf diesem PC)
   Object.values(A).forEach(a => { Object.assign(a, lvAus(a.xp)); a.rang = lvRang(a.l); a.q.sort((x, y) => y.t - x.t); });
   lvCache = {t: Date.now(), d: A}; return A;
 }

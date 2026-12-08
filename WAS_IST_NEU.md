@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.13.1
+## 🆕 Was ist neu in 10.13.2
+
+- 🛡️ **Admin: Level testen** – im Admin-Panel gibt es den Bereich **„⭐ Level testen“** mit *+1 Level*, *+5 Level*, *Nächster Rang* und *Zurück auf mein echtes Level*. Gilt nur für dich und nur auf deinem PC; deine Freunde sehen weiter dein echtes Level.
+
+## Was war neu in 10.13.1
 
 - ⭐ **Level-Start für alle:** Alle starten bei **Level 1**. XP gibt es nur noch für alles, was ab dem 8. Dezember, 6:30 Uhr passiert. Ältere Spiele, Testrunden und Gewinne zählen nicht.
 - Hatch-Bingo-Reihen zählen ab der nächsten Bingo-Woche.
