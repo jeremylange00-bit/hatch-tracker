@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.11
+## 🆕 Was ist neu in 10.12
+
+**🛠️ Admin: Im Adventure Mode springen**
+- Im Admin-Testmenü (rotes Warndreieck) gibt es in Adventure-Räumen den Bereich **„Adventure: springen“**: Akt (1–20) und Schritt (1–11) eingeben, „Springen“ klicken.
+- Sobald ihr den Laden verlasst, steht ihr auf der Karte des gewählten Akts an dieser Stelle. Die Felder davor sind als erledigt durchgestrichen.
+- Die Monster sind dann so stark, als wärt ihr ganz normal dorthin gekommen, inklusive Gebiets-Monster und Endboss.
+- Nach einem Sprung gibt es in diesem Raum keine Boss-Tickets (nur zum Testen).
+- Gilt für neu eröffnete Adventure-Räume.
+
+## Was war neu in 10.11
 
 **⏭ Pet Battles: Kämpfe überspringen**
 - Während eines Kampfes gibt es oben den Knopf **⏭ Überspringen**.

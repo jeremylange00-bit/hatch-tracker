@@ -2132,6 +2132,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-pvp-erg { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; }
   .pk-pvp-erg-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 26px; border-radius: 16px; background: rgba(20,12,24,.92); border: 3px solid #ffd36b; animation: pkpvpvs 1.6s ease-in-out 1; }
   .pk-pvp-erg-box b { font: 900 28px PkRund, system-ui, sans-serif; color: #ffd36b; } .pk-pvp-erg-box small { color: #ddd; font-weight: 700; }
+  .pk-ap-hinweis { display: block; font-size: 11px; opacity: .75; margin-top: 4px; line-height: 1.35; }
   .pk-skip { font-weight: 900; } .pk-skip.an { background: #3a6ea5 !important; color: #fff !important; }
   .pk-duell-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.15); }
   .pk-duell-start { margin-top: 8px; background: linear-gradient(180deg, #ff6b6b, #b3263a) !important; color: #fff !important; box-shadow: 0 6px 0 #6e1424, 0 10px 24px rgba(0,0,0,.4) !important; }
@@ -6609,15 +6610,22 @@ function pkSpiel(x, jetzt) {
       if (p.vorbote && r === p.vorbote) { p.vorbote = 0; pkInsLager(p, pkNeuesItem(p, pkZufallsItem(zufall(x.seed + "|vb|" + p.uid), p, "l"), 1)); } });
     const ende0 = T + PK_SHOP, aktionen = ev.filter(e => (e.typ === "kauf" || e.typ === "bereit") && +e.d.r === r && e.t <= Math.min(jetzt, ende0));
     const bereit = {};
-    let zu = false;   // 8.7: "bereit" lässt sich zurücknehmen, solange noch nicht alle bereit sind
+    let zu = false, sprung = null;   // 8.7: "bereit" lässt sich zurücknehmen, solange noch nicht alle bereit sind
     aktionen.forEach(e => { if (zu) return; const p = L.find(q => q.uid === e.uid); if (!p) return;
       if (e.typ === "bereit" && e.d.aus) { delete bereit[p.uid]; return; } if (bereit[p.uid]) return;
       if (e.typ === "bereit") { bereit[p.uid] = e.t; if (L.every(q => bereit[q.uid])) zu = true; return; }
       if (e.d.a === "tempo") return;
       if (e.d.a === "senden" && DU) return; if (e.d.a === "skip") return;
+      if (A && (x.v || 0) >= 39 && e.d.a === "admin" && e.d.sprung && EB_ADMINS.includes(String(e.uid))) { sprung = e.d.sprung; return; }   // 10.12: Admin springt im Adventure
       if (e.d.a === "senden") pkSenden(p, L.find(q => q.uid === String(e.d.an)), e.d); else pkShopAktion(p, e.d); });
     const alle = L.every(p => bereit[p.uid]), shopEnde = alle ? Math.max(T + 1500, ...Object.values(bereit)) + 600 : ende0;
     if (A) { L.forEach(p => { p.glueckZwang = false; p.glueckNext = false; }); out.ak.glueckNext = false; }
+    if (A && sprung) { const akt = Math.max(1, Math.min(PK_AKT_MAX || 20, Math.floor(+sprung.akt || 1))), schritt = Math.max(1, Math.min(PK_KARTE_SPALTEN + 1, Math.floor(+sprung.schritt || 1))), K2 = pkKarte(x, akt);
+      let pos = null, weg = [];
+      if (schritt > 1) { const c = schritt - 2, l = Object.values(K2.knoten).filter(k => k.c === c).sort((a, b) => String(a.id).localeCompare(String(b.id))); pos = l.length ? l[0].id : null;
+        for (let cur = pos; cur != null; ) { weg.unshift(cur); const v = K2.kanten.find(([a, b]) => b === cur); cur = v ? v[0] : null; } }
+      const erg = {}; weg.forEach(id => { erg[id] = "sieg"; });
+      out.ak = {akt, pos, weg, erg, glueckNext: false, rPlus: Math.max(1 - r, (akt - 1) * (PK_KARTE_SPALTEN + 1) + schritt - r), gesprungen: true}; }
     if (DU) L.forEach(p => { p.glueckZwang = false; p.glueckNext = false; });
     if (jetzt < shopEnde) return {...out, phase: "shop", start: T, ende: ende0, bis: shopEnde, spieler: S, monster, bereit, begegnung: beg, karte: A ? pkKarte(x, out.ak.akt) : null};
     if (!aktionen.some(e => L.some(p => p.uid === e.uid)) && r > 1) return {...out, phase: "ende", spieler: S, monster, erreicht: r - 1, rueckzug: true};
@@ -6672,11 +6680,11 @@ function pkSpiel(x, jetzt) {
             if (g === "gold") p.muenzen += 50; else if (g === "leben") p.bonusHp += Math.max(10, Math.round(pkMaxHp(p.level, p) * .1));
             else if (g === "trank") for (let i = 0; i < 2; i++) pkInsLager(p, pkNeuesItem(p, pkZufallsTrank(zp, p), 1)); else pkInsLager(p, pkNeuesItem(p, pkZufallsItem(zp, p, "e"), 1)); });
           ereignis = {typ: "geschenk", g, i: PK_GESCHENKE[g].i, titel: "Glück gehabt!", text: PK_GESCHENKE[g].t + (L.length > 1 ? " – für jeden" : "")}; }
-        else { const doppelt = zf() < .5, m = pkMonster(x, r, 1, "gegner", ak.akt);
+        else { const doppelt = zf() < .5, m = pkMonster(x, r + (ak.rPlus || 0), 1, "gegner", ak.akt);
           monster = mGruppe(doppelt ? {...m, name: "Zwei " + m.name, doppelt: true, hp: Math.round(m.hp * 2), schild: Math.round((m.schild || 0) * 2), dmg: Math.round(m.dmg * 1.25)}
             : {...m, name: "Wütender " + m.name, wuetend: true, hp: Math.round(m.hp * 1.6), schild: Math.round((m.schild || 0) * 1.6), dmg: Math.round(m.dmg * 1.3)});
           knoten = {...knoten, falle: doppelt ? "doppelt" : "stark"}; } }
-      else monster = mGruppe(pkMonster(x, knoten.typ === "boss" && (x.v || 0) >= 34 ? (ak.bossR = ak.bossR || r) : r, 1, knoten.typ, ak.akt));   // 10.7.4: Endboss wächst bei neuen Versuchen nicht mehr mit
+      else monster = mGruppe(pkMonster(x, knoten.typ === "boss" && (x.v || 0) >= 34 ? (ak.bossR = ak.bossR || r + (ak.rPlus || 0)) : r + (ak.rPlus || 0), 1, knoten.typ, ak.akt));   // 10.7.4: Endboss wächst bei neuen Versuchen nicht mehr mit
       if (ereignis) {   // kein Kampf: Ereignis zeigen, Einkommen gibt es trotzdem
         L.forEach(p => { p.letzteBeute = 8 + p.level + Math.floor(p.einkommen); p.letzterSieg = true; p.muenzen += p.letzteBeute; pkVerschmelzen(p); });
         ak.erg[gew] = "ereignis"; out.verlauf.push({r, ereignis: ereignis.typ, siege: 0, von: 0});
@@ -6728,7 +6736,7 @@ function pkSpiel(x, jetzt) {
       for (let i = 0; i < tG; i++) { const tk = pkTrankGewichtet(zt, p, (x.v || 0) >= 29 ? PK_TRANK_BUCH3 : PK_TRANK_BUCH) || pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }   // 10.0: Einfache Flüche ★★★
       for (let i = 0; i < tN; i++) { const tk = pkZufallsTrank(zt, p); pkInsLager(p, pkNeuesItem(p, tk, 1)); p.beute.l.push(tk); }
       dh.neu.forEach(k => { const kk = pkBeuteItem(p, k, zt); if (kk) { pkInsLager(p, pkNeuesItem(p, kk, 1)); p.beute.l.push(kk); } });
-      if (sieg && !monster.pvp) { p.kills++; if (monster.boss) { p.bosse++; if (!DU) p.tickets += A ? (monster.gross ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, out.ak.akt)] : PK_BOSS_TICKETS[0]) : PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
+      if (sieg && !monster.pvp) { p.kills++; if (monster.boss) { p.bosse++; if (!DU && !(A && out.ak.gesprungen)) p.tickets += A ? (monster.gross ? PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, out.ak.akt)] : PK_BOSS_TICKETS[0]) : PK_BOSS_TICKETS[Math.min(PK_BOSS_TICKETS.length - 1, r / 5 - 1)]; } }
       else if (!DU) { p.herzen -= r < 5 ? 1 : r < 10 ? 2 : 3; if (p.herzen <= 0) { p.herzen = 0; p.lebt = false; } }
       p.letzteBeute = 8 + p.level + Math.floor(p.einkommen) + (sieg ? 3 : 0) + (sieg && monster.boss ? 10 : 0) + (A && sieg && monster.mini ? ((x.v || 0) >= 23 ? -4 : 15) : 0) + (A && sieg && monster.gross ? ((x.v || 0) >= 23 ? 10 : 40) : 0) + Math.round(dh.gold); p.letzterSieg = sieg; if (p.lebt) { p.muenzen += p.letzteBeute; pkVerschmelzen(p); } }));
     out.verlauf.push({r, monster, siege: duelle.reduce((n, d) => n + (d.sim.sieg ? d.is.length : 0), 0), von: duelle.reduce((n, d) => n + d.is.length, 0)});
@@ -6758,7 +6766,7 @@ function pkSpiel(x, jetzt) {
         Lr.forEach(p => { const z0 = zu[p.uid], id = ang[z0.i]; p.muenzen -= z0.g; p.relikte = [...(p.relikte || []), id]; PK_RELIKTE[id].f(p, zufall(x.seed + "|relf|" + ak.akt + "|" + p.uid)); });
         if (jetzt < rEnde + 6000) return {...out, phase: "relikte", start: RT, ende: rEnde + 6000, bis: rEnde + 6000, spieler: S, monster, karte: pkKarte(x, ak.akt), relikte: {angebot: ang, wahl, zu}};
         if ((x.v || 0) >= 30 && ak.akt >= PK_AKT_MAX) return {...out, phase: "ende", start: rEnde + 6000, spieler: S, monster, erreicht: r, gewonnen: true};   // 10.7: alle 20 Akte geschafft
-        out.ak = {akt: ak.akt + 1, pos: null, weg: [], erg: {}, glueckNext: false}; T = rEnde + 6300; }
+        out.ak = {akt: ak.akt + 1, pos: null, weg: [], erg: {}, glueckNext: false, ...(ak.gesprungen ? {rPlus: ak.rPlus, gesprungen: true} : {})}; T = rEnde + 6300; }
     }
   }
   return {...out, phase: "ende", spieler: S, monster: pkMonster(x, 99, 1), erreicht: 99};
@@ -7809,7 +7817,7 @@ $("pk-eroeffnen-d").onclick = () => { const E = Math.floor(+$("pk-d-einsatz").va
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 38, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 39, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = warDuell ? "✓ Duell eröffnet – warte auf deinen Gegner." : "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -8505,7 +8513,11 @@ document.addEventListener("pointerup", e => {
     <div class="pk-ap-label">Items geben</div>
     <div class="pk-ap-zeile"><input type="text" id="pk-ap-suche" placeholder="Item oder Trank suchen …"></div>
     <div class="pk-ap-zeile"><span>Stufe</span>${[1, 2, 3, 4].map(n => `<button class="knopf grau klein pk-ap-st ${n === 1 ? "an" : ""}" data-apst="${n}">${n === 1 ? "–" : "★".repeat(n - 1)}</button>`).join("")}<span style="margin-left:8px">Anzahl</span><input type="number" id="pk-ap-n" value="1" min="1" max="100" style="width:64px"></div>
-    <div class="pk-ap-liste" id="pk-ap-liste"></div><div class="pk-ap-meldung" id="pk-ap-meldung"></div>`;
+    <div class="pk-ap-liste" id="pk-ap-liste"></div>
+    <div id="pk-ap-sprung"><div class="pk-ap-label">Adventure: springen</div>
+    <div class="pk-ap-zeile"><span>Akt</span><input type="number" id="pk-ap-akt" min="1" max="20" value="5" style="width:64px"><span>Schritt</span><input type="number" id="pk-ap-schritt" min="1" max="${PK_KARTE_SPALTEN + 1}" value="1" style="width:64px"><button class="knopf klein" id="pk-ap-sprung-ok">Springen</button></div>
+    <small class="pk-ap-hinweis">Wirkt, sobald ihr den Laden verlasst. Monster sind so stark wie an dieser Stelle. Nach einem Sprung gibt es keine Boss-Tickets.</small></div>
+    <div class="pk-ap-meldung" id="pk-ap-meldung"></div>`;
   document.body.appendChild(panel);
   let st = 1;
   const meld = t => { const m = $("pk-ap-meldung"); m.textContent = t; m.classList.remove("an"); void m.offsetWidth; m.classList.add("an"); };
@@ -8518,6 +8530,8 @@ document.addEventListener("pointerup", e => {
     $("pk-ap-liste").querySelectorAll("[data-apk]").forEach(b => b.onclick = async () => { const n = Math.max(1, Math.min(100, +$("pk-ap-n").value || 1)); await geben({k: b.dataset.apk, st, n}); meld(`✓ ${n}× ${b.title}${st > 1 && !pkIstTrank(b.dataset.apk) ? " " + "★".repeat(st - 1) : ""}`); });
   };
   $("pk-ap-suche").oninput = liste;
+  $("pk-ap-sprung-ok").onclick = async () => { const akt = Math.max(1, Math.min(20, +$("pk-ap-akt").value || 1)), schritt = Math.max(1, Math.min(PK_KARTE_SPALTEN + 1, +$("pk-ap-schritt").value || 1));
+    await geben({sprung: {akt, schritt}}); meld(`✓ Sprung zu Akt ${akt}, Schritt ${schritt} – klick „Zum Kampf!“`); };
   panel.querySelectorAll("[data-apst]").forEach(b => b.onclick = () => { st = +b.dataset.apst; panel.querySelectorAll("[data-apst]").forEach(x => x.classList.toggle("an", x === b)); });
   panel.querySelectorAll("[data-apgold]").forEach(b => b.onclick = async () => { await geben({gold: +b.dataset.apgold}); meld(+b.dataset.apgold < 0 ? "✓ Geld auf 0" : `✓ +${pkGross(+b.dataset.apgold)} Geld`); });
   $("pk-ap-gold-ok").onclick = async () => { const v = Math.floor(+$("pk-ap-gold").value || 0); if (!v) return; await geben({gold: v}); meld(`✓ ${v > 0 ? "+" : ""}${pkGross(v)} Geld`); };
@@ -8525,7 +8539,8 @@ document.addEventListener("pointerup", e => {
     if (an) { const r = $("pk-admin-knopf").getBoundingClientRect(); panel.style.top = r.bottom + 8 + "px"; panel.style.right = Math.max(8, innerWidth - r.right) + "px"; liste(); }
     panel.classList.toggle("an", an); if (an) $("pk-ap-suche").focus(); };
   document.addEventListener("mousedown", e => { if (panel.classList.contains("an") && !panel.contains(e.target) && !$("pk-admin-knopf").contains(e.target)) panel.classList.remove("an"); });
-  setInterval(() => { const zeig = istAdmin() && $("seite-spiele").classList.contains("aktiv") && !!pkMich(); $("pk-admin-knopf").style.display = zeig ? "" : "none"; if (!zeig) panel.classList.remove("an"); }, 700);
+  setInterval(() => { const M = pkMich(), zeig = istAdmin() && $("seite-spiele").classList.contains("aktiv") && !!M; $("pk-admin-knopf").style.display = zeig ? "" : "none"; if (!zeig) panel.classList.remove("an");
+    $("pk-ap-sprung").style.display = M && M.r.modus === "abenteuer" && (M.r.v || 0) >= 39 ? "" : "none"; }, 700);
 })();
 $("pk-reroll").oncontextmenu = e => { e.preventDefault(); if (!$("pk-reroll").disabled || pkAutoRR) pkAutoReroll(); };
 $("pk-reroll").onclick = () => { if (pkAutoRR) { pkAutoRR.stop = true; return; } pkKlasse($("pk-reroll"), "dreht", 650); $("pk-angebote").querySelectorAll(".pk-ware").forEach(w => pkKlasse(w, "wuerfel", 500)); pkAktion({a: "reroll"}); };
