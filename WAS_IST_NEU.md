@@ -1,4 +1,23 @@
-## 🆕 Was ist neu in 10.13.2
+## 🆕 Was ist neu in 10.14
+
+**🏅 Alle 10 Level ein neuer Rang – mit eigener Form**
+- Bronze (Kreis) → Eisen (Quadrat, Lv 10) → Silber (Schild, 20) → Gold (Sechseck, 30) → Smaragd (Raute, 40) → Saphir (Achteck, 50) → Rubin (Stern, 60) → Amethyst (Krone, 70) → Nebula (Wappen, 80) → Sonne (Strahlenkranz, 90) → **Prisma** ab Level 100 (Regenbogen, die Form wechselt weiter, alle 100 Level ein Stern).
+- Höhere Ränge glänzen, pulsieren oder haben drehende Strahlen. Jeder neue Rang bekommt das große Rang-Banner.
+
+**🏰 Alle 10 Level ein neuer Turm – anders gebaut und animiert**
+- **Steinburg** (Lv 10): Steinquader, große Zinnen, zwei flackernde Fackeln
+- **Eispalast** (20): Eisblöcke, spitze Zinnen, Eiszapfen, funkelnde Eiskristalle
+- **Goldene Festung** (30): Goldplatten mit Nieten, wehende Wimpel, Glanz läuft über den Turm
+- **Elfenbaum** (40): Rinde, wippende Blätterkrone, Ranken, Glühwürmchen
+- **Kristallspitze** (50): leuchtende Kristalle oben, facettierte Wände
+- **Lava-Bastion** (60): Obsidian, glühende Risse, aufsteigende Funken
+- **Arkaner Turm** (70): Spitzdach mit drehendem Stern, Bogenfenster, kreisende Runen
+- **Himmelsfeste** (80): Marmor und Gold, schlagende Flügel, ziehende Wolken
+- **Sternenturm** (90): Sternenhimmel, schaukelnder Mond, Sternschnuppen
+- **Götterturm** (100): Heiligenschein, drehende Lichtstrahlen, Regenbogen-Marmor
+- Auswahl wie bisher im Profil. Die Vorschau zeigt den Turm mit allen Bauteilen.
+
+## Was war neu in 10.13.2
 
 - 🛡️ **Admin: Level testen** – im Admin-Panel gibt es den Bereich **„⭐ Level testen“** mit *+1 Level*, *+5 Level*, *Nächster Rang* und *Zurück auf mein echtes Level*. Gilt nur für dich und nur auf deinem PC; deine Freunde sehen weiter dein echtes Level.
 

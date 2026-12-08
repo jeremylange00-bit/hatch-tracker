@@ -2330,6 +2330,125 @@ HTML = r"""<!DOCTYPE html>
   .sz-wedel { animation: szwedel 3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; } @keyframes szwedel { to { transform: skewX(6deg); } }
   .sz-blase { animation: szblase 6s linear infinite; opacity: 0; } @keyframes szblase { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-420px); opacity: 0; } }
   .sz-flocke { animation: szflocke 6s linear infinite; opacity: 0; } @keyframes szflocke { 0% { transform: translate(0, -300px); opacity: 0; } 15% { opacity: .9; } 100% { transform: translate(40px, 200px); opacity: 0; } }
+  /* 10.14: Rang-Formen (alle 10 Level) */
+  .lvf-kreis { clip-path: circle(50% at 50% 50%) !important; } .lvf-quadrat { clip-path: inset(0 round 24%) !important; }
+  .lvf-schild { clip-path: polygon(0 0, 100% 0, 100% 58%, 50% 100%, 0 58%) !important; } .lvf-sechseck { clip-path: polygon(50% 0, 100% 22%, 100% 78%, 50% 100%, 0 78%, 0 22%) !important; }
+  .lvf-raute { clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%) !important; } .lvf-achteck { clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%) !important; }
+  .lvf-stern { clip-path: polygon(50% 0, 61% 22%, 85% 15%, 78% 39%, 100% 50%, 78% 61%, 85% 85%, 61% 78%, 50% 100%, 39% 78%, 15% 85%, 22% 61%, 0 50%, 22% 39%, 15% 15%, 39% 22%) !important; }
+  .lvf-krone { clip-path: polygon(0 18%, 24% 40%, 50% 4%, 76% 40%, 100% 18%, 92% 100%, 8% 100%) !important; } .lvf-wappen { clip-path: polygon(0 0, 25% 9%, 50% 0, 75% 9%, 100% 0, 100% 62%, 50% 100%, 0 62%) !important; }
+  .lvf-sonne { clip-path: polygon(50.0% 0.0%,59.8% 13.3%,75.0% 6.7%,76.9% 23.1%,93.3% 25.0%,86.7% 40.2%,100.0% 50.0%,86.7% 59.8%,93.3% 75.0%,76.9% 76.9%,75.0% 93.3%,59.8% 86.7%,50.0% 100.0%,40.2% 86.7%,25.0% 93.3%,23.1% 76.9%,6.7% 75.0%,13.3% 59.8%,0.0% 50.0%,13.3% 40.2%,6.7% 25.0%,23.1% 23.1%,25.0% 6.7%,40.2% 13.3%) !important; }
+  .lvf-raute, .lvf-stern, .lvf-sonne { letter-spacing: -.06em; }
+  .lv-chip, .lv-k-abz, .lv-rb-abz, .lv-p-abz, .lv-abz { overflow: hidden; } .lv-chip, .lv-k-abz { position: relative; } .lv-rb-abz { position: relative; }
+  .lvr-glanz::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.7) 50%, transparent 62%); background-size: 260% 100%; animation: lvglanz 3.2s ease-in-out infinite; pointer-events: none; }
+  @keyframes lvglanz { 0% { background-position: 130% 0; } 55%, 100% { background-position: -130% 0; } }
+  .lvr-puls { animation: lvbadgepuls 2.2s ease-in-out infinite; } @keyframes lvbadgepuls { 50% { filter: brightness(1.3) saturate(1.2); } }
+  .lvr-strahl::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(rgba(255,255,255,.35) 0 9deg, transparent 9deg 30deg); animation: skdreh 8s linear infinite; pointer-events: none; }
+  .lvr-funkel { background-image: radial-gradient(1.5px 1.5px at 25% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 65%, #fff, transparent), radial-gradient(1px 1px at 60% 25%, #fff, transparent) !important; }
+  .lvr-prisma { background: linear-gradient(90deg, #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b) 0 0 / 300% 100% !important; color: #1a0b2e !important; animation: lvprisma 4s linear infinite; }
+  @keyframes lvprisma { to { background-position: 300% 0; } }
+  .lv-ava.prisma .lv-ring-xp { animation: lvhue 4s linear infinite; } @keyframes lvhue { to { filter: drop-shadow(0 0 4px var(--lc)) hue-rotate(360deg); } }
+  /* 10.14: Turm-Skins mit eigener Bauweise und Animation */
+  .pk-turm[data-skin] { isolation: isolate; } .pk-turm .pk-fahne { z-index: 4; } .pk-turmkopf { position: relative; z-index: 5; }
+  .sk-ganz { position: absolute; inset: 0; pointer-events: none; } .sk-oben { position: relative; width: 100%; height: 0; pointer-events: none; z-index: 3; flex: none; }
+  .sk-ganz > *, .sk-oben > * { position: absolute; display: block; }
+  @keyframes skdreh { to { transform: rotate(360deg); } }
+  .sk-funkel { width: calc(var(--fz) * .16); height: calc(var(--fz) * .16); background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); animation: skfunkel 2.6s ease-in-out infinite; z-index: 3; }
+  @keyframes skfunkel { 0%, 100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+  /* Steinburg */
+  .pk-turm[data-skin="stein"] { --sk-z1: #7d7f86; --sk-z2: #4a4c52; --sk-r: #6e7078; --sk-ra: #9a9da5; --sk-rb: #4f5157; --sk-f1: #2e3036; --sk-f2: #1c1d21; --sk-fr: #8a8d95; --sk-dk: #18191c; }
+  .pk-turm[data-skin="stein"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(90deg, rgba(0,0,0,.3), transparent 12%, transparent 88%, rgba(0,0,0,.3)), repeating-linear-gradient(0deg, #3b3d42 0 3px, transparent 3px 26px), repeating-linear-gradient(90deg, #3b3d42 0 3px, transparent 3px 46px), linear-gradient(#6b6e76, #555860) !important; }
+  .pk-turm[data-skin="stein"] .pk-zinnen { height: 22px !important; background: repeating-linear-gradient(90deg, var(--sk-z1) 0 28px, transparent 28px 40px) !important; }
+  .sk-fackel { top: calc(var(--fz) * .3); width: calc(var(--fz) * .08); height: calc(var(--fz) * .36); background: linear-gradient(#7a5530, #3b2614); border-radius: 2px; z-index: 3; }
+  .sk-fackel.l { left: calc(var(--fz) * -.14); } .sk-fackel.r { right: calc(var(--fz) * -.14); }
+  .sk-fackel b { position: absolute; left: 50%; bottom: 96%; width: calc(var(--fz) * .22); height: calc(var(--fz) * .32); background: radial-gradient(ellipse at 50% 78%, #fff8b0 0 18%, #ffb020 44%, #ff5a1f 68%, transparent 71%);
+    border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; filter: drop-shadow(0 0 10px #ff8a2a); transform-origin: 50% 100%; animation: skflamme .32s ease-in-out infinite alternate; }
+  .sk-fackel.r b { animation-delay: -.15s; }
+  @keyframes skflamme { from { transform: translateX(-50%) scale(1, 1) rotate(-4deg); } to { transform: translateX(-50%) scale(.82, 1.18) rotate(5deg); } }
+  /* Eispalast */
+  .pk-turm[data-skin="eis"] { --sk-z1: #cdefff; --sk-z2: #7fc3e8; --sk-r: #9fdcf7; --sk-ra: #e6f8ff; --sk-rb: #5c9fc8; --sk-f1: #1f3f5a; --sk-f2: #10263a; --sk-fr: #bfeaff; --sk-dk: #0d1f30; }
+  .pk-turm[data-skin="eis"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(135deg, rgba(255,255,255,.3), transparent 35%, transparent 70%, rgba(255,255,255,.15)), repeating-linear-gradient(0deg, rgba(255,255,255,.4) 0 2px, transparent 2px 32px), repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 2px, transparent 2px 52px), linear-gradient(#8fd0f2, #4f8fb8) !important; }
+  .pk-turm[data-skin="eis"] .pk-zinnen { height: 20px !important; background: var(--sk-z1) !important; border-bottom-color: var(--sk-z2) !important; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 18px 100%; }
+  .sk-zapfen { top: 24px; left: 6%; right: 6%; height: calc(var(--fz) * .3); display: flex !important; justify-content: space-around; }
+  .sk-zapfen b { width: calc(var(--fz) * .08); height: var(--h); background: linear-gradient(#ffffff, #9fd6f0); clip-path: polygon(0 0, 100% 0, 50% 100%); opacity: .92; animation: skzapfen 3s ease-in-out infinite; }
+  @keyframes skzapfen { 50% { opacity: .65; } }
+  /* Goldene Festung */
+  .pk-turm[data-skin="gold"] { --sk-z1: #e0b23a; --sk-z2: #8a6514; --sk-r: #d4a52e; --sk-ra: #ffe08a; --sk-rb: #a87a14; --sk-f1: #3a2a08; --sk-f2: #221804; --sk-fr: #f0c850; --sk-dk: #1e1504; }
+  .pk-turm[data-skin="gold"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(circle at 12px 12px, #fff3b0 0 2px, #6a4b0c 3px, transparent 4px) 0 0 / 44px 44px, linear-gradient(90deg, rgba(0,0,0,.25), transparent 14%, transparent 86%, rgba(0,0,0,.25)), repeating-linear-gradient(0deg, #8a6514 0 3px, #c79a2a 3px 44px) !important; }
+  .pk-turm[data-skin="gold"] .pk-zinnen { height: 20px !important; background: repeating-linear-gradient(90deg, #fff0a8 0 3px, #d4a52e 3px 21px, #fff0a8 21px 24px, transparent 24px 36px) !important; }
+  .sk-wimpel { top: calc(var(--fz) * -.58); width: 3px; height: calc(var(--fz) * .62); background: #5a4210; } .sk-wimpel.l { left: 7%; } .sk-wimpel.r { right: 7%; }
+  .sk-wimpel::after { content: ""; position: absolute; top: 0; left: 3px; width: calc(var(--fz) * .4); height: calc(var(--fz) * .24); background: linear-gradient(#ff4d4d, #b31212); clip-path: polygon(0 0, 100% 50%, 0 100%); transform-origin: 0 50%; animation: skwimpel 1.1s ease-in-out infinite alternate; }
+  .sk-wimpel.r::after { left: auto; right: 3px; clip-path: polygon(100% 0, 0 50%, 100% 100%); transform-origin: 100% 50%; animation-delay: -.5s; }
+  @keyframes skwimpel { from { transform: skewY(-8deg) scaleX(1); } to { transform: skewY(8deg) scaleX(.82); } }
+  .sk-glanz { top: 0; left: 0; right: 0; bottom: 10%; overflow: hidden; z-index: 2; mix-blend-mode: overlay; }
+  .sk-glanz::after { content: ""; position: absolute; top: -20%; bottom: -20%; width: 35%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.85), transparent); animation: skglanz 3.6s ease-in-out infinite; }
+  @keyframes skglanz { 0% { left: -50%; } 60%, 100% { left: 130%; } }
+  /* Elfenbaum */
+  .pk-turm[data-skin="elfen"] { --sk-z1: #3f8a3a; --sk-z2: #2a5a26; --sk-r: #5a3e26; --sk-ra: #7a5a36; --sk-rb: #3e2b1c; --sk-f1: #1d2a14; --sk-f2: #121a0c; --sk-fr: #6b8f3a; --sk-dk: #121a0c; }
+  .pk-turm[data-skin="elfen"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(0deg, rgba(80,170,70,.35), transparent 30%), repeating-linear-gradient(90deg, #3e2b1c 0 7px, #553c27 7px 15px, #47321f 15px 19px) !important; }
+  .sk-laub { top: calc(var(--fz) * -.42); left: -12%; right: -12%; height: calc(var(--fz) * .62); transform-origin: 50% 100%; animation: sklaub 4s ease-in-out infinite alternate; }
+  .sk-laub b { position: absolute; bottom: 0; width: 32%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #8fe07a, #2f8a3a 58%, #1d5a26); }
+  .sk-laub b:nth-child(1) { left: 0; height: 78%; } .sk-laub b:nth-child(2) { left: 17%; height: 92%; } .sk-laub b:nth-child(3) { left: 34%; height: 112%; } .sk-laub b:nth-child(4) { left: 51%; height: 92%; } .sk-laub b:nth-child(5) { left: 68%; height: 80%; }
+  @keyframes sklaub { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+  .sk-ranke { top: 6%; width: calc(var(--fz) * .16); height: 68%; z-index: 3; transform-origin: 50% 0; animation: skranke 3s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse 45% 35% at 30% 50%, #4fbf55 0 90%, transparent 95%) 0 0 / 100% calc(var(--fz) * .22), linear-gradient(90deg, transparent 44%, #2a6b2f 44% 56%, transparent 56%); }
+  .sk-ranke.l { left: calc(var(--fz) * -.05); } .sk-ranke.r { right: calc(var(--fz) * -.05); animation-delay: -1.5s; }
+  @keyframes skranke { from { transform: rotate(3deg); } to { transform: rotate(-3deg); } }
+  .sk-gluehw { width: 6px; height: 6px; border-radius: 50%; background: #fff6a0; box-shadow: 0 0 8px 3px rgba(255,240,120,.75); animation: skgluehw 5s ease-in-out infinite; z-index: 3; }
+  @keyframes skgluehw { 0%, 100% { transform: translate(0, 0); opacity: .15; } 50% { transform: translate(14px, -20px); opacity: 1; } }
+  /* Kristallspitze */
+  .pk-turm[data-skin="kristall"] { --sk-z1: #c9a8ff; --sk-z2: #7a5fc8; --sk-r: #b394ff; --sk-ra: #f0e0ff; --sk-rb: #7a5fc8; --sk-f1: #241a40; --sk-f2: #140e26; --sk-fr: #d8c4ff; --sk-dk: #100a20; }
+  .pk-turm[data-skin="kristall"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(60deg, rgba(255,255,255,.16) 25%, transparent 25% 50%, rgba(255,255,255,.08) 50% 75%, transparent 75%) 0 0 / 64px 64px, linear-gradient(#7a64c0, #3e2f75) !important; }
+  .pk-turm[data-skin="kristall"] .pk-zinnen { background: var(--sk-z1) !important; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; }
+  .sk-kristalle { top: calc(var(--fz) * -.66); left: 0; right: 0; height: calc(var(--fz) * .7); animation: skpuls 2.6s ease-in-out infinite; }
+  .sk-kristalle b { position: absolute; bottom: 0; background: linear-gradient(90deg, #f6ecff, #b394ff 50%, #5d4a9a); clip-path: polygon(50% 0, 100% 30%, 80% 100%, 20% 100%, 0 30%); }
+  .sk-kristalle .a { left: 10%; width: 22%; height: 58%; } .sk-kristalle .b { left: 37%; width: 26%; height: 100%; } .sk-kristalle .c { right: 10%; width: 22%; height: 70%; }
+  @keyframes skpuls { 0%, 100% { filter: drop-shadow(0 0 5px rgba(200,160,255,.5)); } 50% { filter: drop-shadow(0 0 18px rgba(225,195,255,1)); } }
+  /* Lava-Bastion */
+  .pk-turm[data-skin="lava"] { --sk-z1: #2a1a18; --sk-z2: #ff5a1f; --sk-r: #3a2220; --sk-ra: #ff7a2a; --sk-rb: #2a1412; --sk-f1: #1a0c0a; --sk-f2: #0c0505; --sk-fr: #b8401a; --sk-dk: #080303; }
+  .pk-turm[data-skin="lava"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse at 50% 110%, rgba(255,90,20,.45), transparent 55%), repeating-linear-gradient(0deg, #120a09 0 3px, #241614 3px 34px) !important; }
+  .pk-turm[data-skin="lava"] .pk-zinnen { background: var(--sk-z1) !important; -webkit-mask: conic-gradient(from -40deg at bottom, #0000, #000 1deg 80deg, #0000 81deg) 50% / 22px 100%; }
+  .sk-risse { inset: 5% 3%; width: 94%; height: 88%; z-index: 2; mix-blend-mode: screen; overflow: visible; }
+  .sk-risse path { fill: none; stroke: #ff7a1a; stroke-width: 2.2; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px #ff5a00); animation: skrisse 2.2s ease-in-out infinite; }
+  @keyframes skrisse { 50% { stroke: #ffe070; } }
+  .sk-glut { bottom: 12%; width: 5px; height: 5px; border-radius: 50%; background: #ffb040; box-shadow: 0 0 6px 2px #ff6a00; animation: skglut 3.2s linear infinite; z-index: 3; }
+  @keyframes skglut { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(12px, calc(var(--fz) * -2.4)); opacity: 0; } }
+  /* Arkaner Turm */
+  .pk-turm[data-skin="arkan"] { --sk-z1: #4a2f86; --sk-z2: #2a1a4f; --sk-r: #5a3a9a; --sk-ra: #a27cff; --sk-rb: #2a1a4f; --sk-f1: #1a1030; --sk-f2: #0e0820; --sk-fr: #b38cff; --sk-dk: #0a0614; }
+  .pk-turm[data-skin="arkan"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(circle at 50% 30%, rgba(190,140,255,.28), transparent 60%), repeating-linear-gradient(0deg, #24183f 0 3px, #36255e 3px 40px) !important; }
+  .pk-turm[data-skin="arkan"] :is(#pk-meinturm, .pk-mauer) .pk-fenster { border-radius: 48% 48% 6px 6px / 30% 30% 6px 6px !important; }
+  .sk-dach { top: calc(var(--fz) * -.74); left: -7%; right: -7%; height: calc(var(--fz) * .8); background: repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 2px, transparent 2px 14px), linear-gradient(90deg, #2a1a4f, #6a46b8 50%, #2a1a4f); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .sk-dachstern { top: calc(var(--fz) * -.92); left: 50%; width: calc(var(--fz) * .24); height: calc(var(--fz) * .24); margin-left: calc(var(--fz) * -.12); background: #ffe58a; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); animation: skdreh 6s linear infinite; filter: drop-shadow(0 0 6px #ffe58a); }
+  .sk-orbit { left: 50%; top: 45%; width: 0; height: 0; z-index: 3; }
+  .sk-orbit b { position: absolute; font: 900 calc(var(--fz) * .24) / 1 serif; color: #ecdcff; text-shadow: 0 0 8px #a070ff, 0 0 14px #a070ff; animation: skorbx 6s ease-in-out infinite alternate, skorby 6s ease-in-out infinite alternate; animation-delay: var(--d), calc(var(--d) - 3s); }
+  @keyframes skorbx { from { left: calc(var(--fz) * -1.35); } to { left: calc(var(--fz) * 1.15); } } @keyframes skorby { from { top: calc(var(--fz) * -.5); } to { top: calc(var(--fz) * .55); } }
+  /* Himmelsfeste */
+  .pk-turm[data-skin="himmel"] { --sk-z1: #f4f6fb; --sk-z2: #d4a52e; --sk-r: #e8d08a; --sk-ra: #fff3c4; --sk-rb: #b88a1c; --sk-f1: #2b3550; --sk-f2: #1a2238; --sk-fr: #e8c860; --sk-dk: #5a4a20; }
+  .pk-turm[data-skin="himmel"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(115deg, transparent 40%, rgba(150,160,185,.35) 41%, transparent 43%), linear-gradient(65deg, transparent 62%, rgba(150,160,185,.3) 63%, transparent 65%), linear-gradient(#f6f8fd, #d6dce9) !important; }
+  .pk-turm[data-skin="himmel"] :is(#pk-meinturm, .pk-mauer) .pk-fenster { border-radius: 48% 48% 6px 6px / 30% 30% 6px 6px !important; }
+  .pk-turm[data-skin="himmel"] .pk-zinnen { height: 20px !important; background: var(--sk-z1) !important; -webkit-mask: radial-gradient(circle at 50% 100%, #000 64%, #0000 66%) 0 0 / 26px 100%; }
+  .sk-fluegel { top: 10%; width: calc(var(--fz) * .78); height: calc(var(--fz) * 1.05); z-index: -1; background: repeating-linear-gradient(170deg, #ffffff 0 9px, #dfe8f7 9px 12px); }
+  .sk-fluegel.l { left: calc(var(--fz) * -.62); clip-path: polygon(100% 20%,70% 0%,35% 5%,0% 25%,20% 35%,5% 50%,30% 58%,15% 72%,45% 75%,40% 90%,75% 80%,100% 60%); transform-origin: 100% 40%; animation: skflug 1.8s ease-in-out infinite alternate; }
+  .sk-fluegel.r { right: calc(var(--fz) * -.62); clip-path: polygon(0% 20%,30% 0%,65% 5%,100% 25%,80% 35%,95% 50%,70% 58%,85% 72%,55% 75%,60% 90%,25% 80%,0% 60%); transform-origin: 0 40%; animation: skflugr 1.8s ease-in-out infinite alternate; }
+  @keyframes skflug { from { transform: rotate(10deg); } to { transform: rotate(-12deg); } } @keyframes skflugr { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+  .sk-wolke { bottom: 1%; width: calc(var(--fz) * .95); height: calc(var(--fz) * .34); z-index: 3; opacity: .92; animation: skwolke 9s ease-in-out infinite alternate;
+    background: radial-gradient(circle at 30% 62%, #fff 0 30%, transparent 31%), radial-gradient(circle at 55% 45%, #fff 0 36%, transparent 37%), radial-gradient(circle at 78% 64%, #fff 0 28%, transparent 29%); }
+  .sk-wolke.a { left: -28%; } .sk-wolke.b { right: -28%; animation-delay: -4.5s; } @keyframes skwolke { to { transform: translateX(calc(var(--fz) * .35)); } }
+  /* Sternenturm */
+  .pk-turm[data-skin="sterne"] { --sk-z1: #2a2f6a; --sk-z2: #ffe9a8; --sk-r: #2a2f6a; --sk-ra: #ffe9a8; --sk-rb: #3a3f8a; --sk-f1: #0e1030; --sk-f2: #05061a; --sk-fr: #8f97e0; --sk-dk: #05061a; }
+  .pk-turm[data-skin="sterne"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 70% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 42% 72%, #fff, transparent), radial-gradient(1px 1px at 86% 58%, #fff, transparent), radial-gradient(1px 1px at 12% 86%, #fff, transparent), radial-gradient(1px 1px at 60% 45%, #fff, transparent), linear-gradient(#1a2160, #070a22) !important; }
+  .sk-mond { top: calc(var(--fz) * -.5); right: 10%; width: calc(var(--fz) * .4); height: calc(var(--fz) * .4); border-radius: 50%; box-shadow: inset calc(var(--fz) * -.1) calc(var(--fz) * -.04) 0 0 #fff3c4; filter: drop-shadow(0 0 8px rgba(255,240,180,.8)); animation: skmond 5s ease-in-out infinite alternate; }
+  @keyframes skmond { to { transform: translateY(-6px) rotate(-10deg); } }
+  .sk-schnuppe { top: 5%; left: -30%; width: calc(var(--fz) * .7); height: 2px; background: linear-gradient(90deg, transparent, #fff); z-index: 3; transform: rotate(18deg); animation: skschnuppe 5s ease-in infinite; }
+  @keyframes skschnuppe { 0%, 70% { left: -30%; top: 5%; opacity: 0; } 74% { opacity: 1; } 100% { left: 110%; top: 40%; opacity: 0; } }
+  /* Götterturm */
+  .pk-turm[data-skin="goetter"] { --sk-z1: #ffe08a; --sk-z2: #d4a52e; --sk-r: #f5d36b; --sk-ra: #fffbe6; --sk-rb: #c9971e; --sk-f1: #2b2340; --sk-f2: #171226; --sk-fr: #ffe9a8; --sk-dk: #6a4b0c; }
+  .pk-turm[data-skin="goetter"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(120deg, rgba(255,140,170,.35), rgba(255,220,120,.35), rgba(120,240,170,.35), rgba(120,180,255,.35), rgba(200,150,255,.35)), linear-gradient(#fffaf0, #efe6d4) !important; }
+  .pk-turm[data-skin="goetter"] .pk-zinnen { background: var(--sk-z1) !important; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+  .sk-strahlen { left: 50%; top: 30%; width: calc(var(--fz) * 4.4); height: calc(var(--fz) * 4.4); margin: calc(var(--fz) * -2.2) 0 0 calc(var(--fz) * -2.2); z-index: -1; border-radius: 50%;
+    background: repeating-conic-gradient(rgba(255,230,150,.32) 0 8deg, transparent 8deg 24deg); -webkit-mask: radial-gradient(circle, #000 18%, transparent 66%); animation: skdreh 24s linear infinite; }
+  .sk-halo { left: 50%; top: calc(var(--fz) * -.55); width: calc(var(--fz) * 1.1); height: calc(var(--fz) * .3); margin-left: calc(var(--fz) * -.55); border-radius: 50%; border: 4px solid #ffe08a; box-shadow: 0 0 14px #ffd36b, inset 0 0 10px #ffd36b; animation: skhalo 2.6s ease-in-out infinite alternate; }
+  @keyframes skhalo { to { transform: translateY(-7px); box-shadow: 0 0 24px #ffd36b, inset 0 0 14px #ffd36b; } }
+  .pk-turm.lv-mini .sk-zapfen { top: 10px; } .pk-turm.lv-mini .sk-glut, .pk-turm.lv-mini .sk-gluehw { width: 3px; height: 3px; }
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -2386,8 +2505,9 @@ HTML = r"""<!DOCTYPE html>
   .lv-p-opt { padding: 6px 12px; border-radius: 10px; background: rgba(255,255,255,.05); border: 2px solid rgba(255,255,255,.1); color: #fff; font-weight: 800; cursor: pointer; text-align: left; }
   .lv-p-opt small { display: block; font-weight: 600; font-size: 10px; color: #9a94aa; } .lv-p-opt.an { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 18%, transparent); } .lv-p-opt.zu, .lv-p-skin.zu { opacity: .45; cursor: default; }
   .lv-p-skin { width: 96px; padding: 8px 6px; border-radius: 12px; background: rgba(255,255,255,.04); border: 2px solid rgba(255,255,255,.1); color: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .lv-p-skin { width: 132px !important; padding-top: 34px !important; } .lv-p-skin .lv-sk-info { font-size: 9px !important; line-height: 1.2; text-align: center; }
   .lv-p-skin.an { border-color: var(--lc); background: color-mix(in srgb, var(--lc) 15%, transparent); } .lv-p-skin b { font-size: 12px; } .lv-p-skin small { font-size: 10px; color: #9a94aa; }
-  .pk-turm.lv-mini { --fz: 22px; width: 64px; pointer-events: none; } .pk-turm.lv-mini .pk-zinnen { height: 7px !important; border-bottom-width: 3px !important; background-size: 10px 100% !important; }
+  .pk-turm.lv-mini { --fz: 30px; width: 84px; pointer-events: none; } .pk-turm.lv-mini .pk-zinnen { height: 7px !important; border-bottom-width: 3px !important; background-size: 10px 100% !important; }
   .pk-turm.lv-mini .pk-mauer { display: grid !important; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px !important; border-width: 4px !important; } .pk-turm.lv-mini .pk-fenster { height: 16px; border-width: 2px !important; }
   /* Turm-Skins */
   .pk-turm[data-skin="stein"] { --sk-z1: #7d7f86; --sk-z2: #5c5e64; --sk-m1: #4a4c52; --sk-m2: #5d6068; --sk-r: #6e7078; --sk-ra: #8a8d95; --sk-rb: #55575d; --sk-f1: #2e3036; --sk-f2: #222428; --sk-fr: #8a8d95; --sk-dk: #18191c; }
@@ -2798,7 +2918,7 @@ HTML = r"""<!DOCTYPE html>
               <div class="pk-mitturm" id="pk-mit-links"></div>
               <div class="pk-turmsaeule" id="pk-shop-links">
                 <div class="pk-turmkopf" id="pk-turmkopf"></div>
-                <div class="pk-turm duell pk-ladenturm"><div class="pk-zinnen"></div><div class="pk-mauer" id="pk-meinturm"></div><div class="pk-thp pk-turmhp" id="pk-turmhp"></div></div>
+                <div class="pk-turm duell pk-ladenturm"><div class="sk-ganz"></div><div class="sk-oben"></div><div class="pk-zinnen"></div><div class="pk-mauer" id="pk-meinturm"></div><div class="pk-thp pk-turmhp" id="pk-turmhp"></div></div>
               </div>
               <div class="pk-mitturm" id="pk-mit-rechts"></div>
               <div class="pk-laden" id="pk-laden" data-drop="laden">
@@ -8306,7 +8426,7 @@ function pkShopZeigen(r, S, neu) {
   // 7.6: Türme der Mitspieler daneben (2 Spieler: rechts, 3. Spieler: zusätzlich links) – zum Ansehen, Item draufziehen = schicken
   { const mit = S.spieler.filter(q => q.uid !== ich), html = q => { const qi = S.spieler.indexOf(q), mx = pkMaxHp(q.level, q);
       return `<div class="pk-turmsaeule pk-mitsaeule"><div class="pk-turmkopf">${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[qi]}">${pkAva(q.uid)}${esc(pkName(q.uid))}</span><span class="pk-lvchip">Level ${q.level}</span><span class="pk-lvchip" title="Herzen${S.bereit && S.bereit[q.uid] ? " · bereit" : ""}">❤️${q.herzen}${S.bereit && S.bereit[q.uid] ? " ✅" : ""}</span>${mit.length > 1 ? '<button class="pk-sichtpfeil" data-mw="1">▶</button>' : ""}</div>
-        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" data-skin="${pkSkin(q.uid)}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt && r.modus !== "duell" ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}><div class="pk-zinnen"></div>
+        <div class="pk-turm duell pk-ladenturm ${q.lebt ? "" : "gefallen"}" data-skin="${pkSkin(q.uid)}" style="--pf:${PK_FARBEN[qi]}" ${q.lebt && p.lebt && r.modus !== "duell" ? `data-drop="senden:${q.uid}" data-sendtext="📦 an ${esc(pkName(q.uid))} schicken (Kosten ${kosten})"` : ""}>${pkSkinDeko(pkSkin(q.uid))}<div class="pk-zinnen"></div>
         <div class="pk-mauer pk-gleich">${q.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${q.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(q.turm, s), pkEffekt(q.turm, s, q.slots, q.relikte, q.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div>
         <div class="pk-thp pk-turmhp"><i class="wert" style="width:100%"></i><span>${mx} / ${mx}</span></div></div></div>`; };
     if (pkMitWahl >= mit.length) pkMitWahl = 0; const q0 = mit[pkMitWahl];   // 9.6: ein Mitspieler-Turm, bei dreien mit Pfeilen umschalten
@@ -8316,7 +8436,8 @@ function pkShopZeigen(r, S, neu) {
   // Turm
   const sichtbar = S.spieler.filter(q => q.uid === ich); pkSicht = ich;   // 8.7: keine Pfeile mehr – Mitspieler-Türme stehen daneben
   const V = S.spieler.find(q => q.uid === pkSicht) || p, fremd = V.uid !== ich, vi = S.spieler.indexOf(V);
-  { const lt = $("pk-shop-links").querySelector(".pk-turm"), sk = pkSkin(V.uid); if (lt && lt.dataset.skin !== sk) lt.dataset.skin = sk; }   // 10.13: Turm-Skin
+  { const lt = $("pk-shop-links").querySelector(".pk-turm"), sk = pkSkin(V.uid); if (lt && lt.dataset.skin !== sk) { lt.dataset.skin = sk; const t = document.createElement("div"); t.innerHTML = pkSkinDeko(sk);
+      lt.querySelector(".sk-ganz").replaceWith(t.children[0]); lt.querySelector(".sk-oben").replaceWith(t.children[0]); } }   // 10.13/10.14: Turm-Skin mit Bauteilen
   pkTeil($("pk-turmkopf"), `${sichtbar.length > 1 ? '<button class="pk-sichtpfeil" data-sicht="-1">◀</button>' : ""}<span class="pk-banner-klein" style="--pf:${PK_FARBEN[vi]}">${pkAva(V.uid)}${fremd ? "🔭 " : ""}${esc(pkName(V.uid))}</span><span class="pk-lvchip">Level ${V.level}</span>${sichtbar.length > 1 ? '<button class="pk-sichtpfeil" data-sicht="1">▶</button>' : ""}`);
   $("pk-turmkopf").querySelectorAll("[data-sicht]").forEach(b => b.onclick = () => { const j = sichtbar.findIndex(q => q.uid === pkSicht); pkSicht = sichtbar[(j + +b.dataset.sicht + sichtbar.length) % sichtbar.length].uid; pkJetzt(); });
   pkTeil($("pk-turmhp"), `<i class="wert" style="width:100%"></i><span>${pkMaxHp(V.level, V)} / ${pkMaxHp(V.level, V)}</span>`);
@@ -8653,7 +8774,7 @@ function pkDuellJetzt(S) {   // welches Duell gerade läuft (oder als nächstes 
 }
 function pkDuellSicht(S, i) { const d = S.duelle[i], is = d.is || [d.i]; return {runde: S.runde, monster: S.monster, spieler: is.map(j => S.spieler[j]), is, team: !!d.team, sim: d.sim, kampfStart: d.start, kampfEnde: d.ende, seg: d.seg, uid: d.uid, uids: d.uids || [d.uid], nr: i, mStart: d.mStart, msStart: d.msStart, weiter: !!d.weiter, staffel: d.mStart !== undefined}; }
 function pkTurmHTML(uid, farbe, k) {
-  return `<div class="pk-turm duell" id="pk-turm-${k || 0}" data-skin="${pkSkin(uid)}" style="--pf:${farbe}"><div class="pk-fahne"><span>${pkAva(uid)}${esc(pkName(uid))}</span></div><div class="pk-zinnen"></div>
+  return `<div class="pk-turm duell" id="pk-turm-${k || 0}" data-skin="${pkSkin(uid)}" style="--pf:${farbe}"><div class="pk-fahne"><span>${pkAva(uid)}${esc(pkName(uid))}</span></div>${pkSkinDeko(pkSkin(uid))}<div class="pk-zinnen"></div>
     <div class="pk-mauer">${Array.from({length: PK_TURM}, (_, s) => `<div class="pk-fenster" data-s="${s}"></div>`).join("")}<div class="pk-tor"></div><div class="pk-schildglanz"></div></div>
     <div class="pk-thp"><i class="spur"></i><i class="wert"></i><i class="schild"></i><span></span></div></div>`;
 }
@@ -8736,7 +8857,7 @@ function pkEndeZeigen(r, S) {
 let pkPvpLauf = {k: null, raf: 0, ti: [0, 0]};
 function pkPvpTurm(p, i, rechts) {
   return `<div class="pk-pvp-seite ${rechts ? "r" : ""}" style="--pf:${PK_FARBEN[i]}"><div class="pk-pvp-kopf"><span class="pk-banner-klein" style="--pf:${PK_FARBEN[i]}">${pkAva(p.uid)}${esc(pkName(p.uid))}</span><span class="pk-lvchip">Lv ${p.level}</span><span class="pk-lvchip">❤️${p.herzen}</span></div>
-    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}" data-skin="${pkSkin(p.uid)}"><div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte, p.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
+    <div class="pk-turm duell pk-ladenturm" id="pk-pvp-turm-${rechts ? 1 : 0}" data-skin="${pkSkin(p.uid)}">${pkSkinDeko(pkSkin(p.uid))}<div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${p.turm.map((it, s) => `<div class="pk-fenster pk-slot ${it ? "voll" : "frei"}" ${it ? `data-tip="${it.k}|${it.st || 1}|t:${p.uid}|${s}"` : ""}>${it ? pkItemKarte(it, "", pkPfeile(p.turm, s), pkEffekt(p.turm, s, p.slots, p.relikte, p.level)) : ""}</div>`).join("")}<div class="pk-tor"></div></div></div>
     <div class="pk-pvp-hp"><i class="sch"></i><i class="wert"></i><span></span></div></div>`;
 }
 function pkPvpZeigen(r, S, neu) {
@@ -10137,7 +10258,14 @@ const LV_GLUECK_TAG = 300;   // XP aus Glücksspielen pro Tag gedeckelt
 const LV_START = Date.parse("2026-12-08T05:30:00Z");   // 10.13.1: alle starten bei Level 1 – nur was danach passiert, zählt
 const lvBraucht = l => 100 + 48 * l;
 function lvAus(xp) { let l = 1, r = xp; while (r >= lvBraucht(l)) { r -= lvBraucht(l); l++; } return {l, rest: r, braucht: lvBraucht(l)}; }
-function lvRang(l) { let r = LV_RAENGE[0]; LV_RAENGE.forEach(x => { if (l >= x[0]) r = x; }); return {name: r[1], farbe: r[2], dunkel: r[3], sterne: Math.floor(l / 100), stufe: LV_RAENGE.indexOf(r)}; }
+// 10.14: alle 10 Level ein neuer Rang – eigene Farbe, eigene Form, eigene Animation; ab Level 100 „Prisma“ (Regenbogen, Form wechselt weiter)
+const LV_R10 = [["Bronze", "#e08a4c", "#4a2108", "kreis", ""], ["Eisen", "#a7b1bc", "#1e252c", "quadrat", ""], ["Silber", "#e3ebf3", "#2a3440", "schild", "lvr-glanz"], ["Gold", "#f7c843", "#4d3404", "sechseck", "lvr-glanz"],
+  ["Smaragd", "#34d399", "#053d27", "raute", "lvr-glanz"], ["Saphir", "#5aa9ff", "#06264d", "achteck", "lvr-glanz lvr-puls"], ["Rubin", "#ff4d6d", "#4d0715", "stern", "lvr-glanz lvr-puls"],
+  ["Amethyst", "#b98cff", "#2a1055", "krone", "lvr-glanz lvr-puls"], ["Nebula", "#8f9bff", "#0c0f3d", "wappen", "lvr-glanz lvr-puls lvr-funkel"], ["Sonne", "#ffb347", "#4a2300", "sonne", "lvr-puls lvr-strahl"]];
+function lvRang(l) { const t = Math.floor(l / 10);
+  if (t < 10) { const [name, farbe, dunkel, form, anim] = LV_R10[t]; return {name, farbe, dunkel, form, anim, sterne: 0, stufe: t}; }
+  return {name: "Prisma", farbe: "#ffd36b", dunkel: "#1a0b2e", form: LV_R10[t % 10][3], anim: "lvr-prisma lvr-glanz", sterne: Math.floor(l / 100), stufe: t, prisma: true}; }
+const lvAbzKl = R => `lvf-${R.form} ${R.anim}`;
 const lvMs = z => { const n = typeof z === "number" ? z : new Date(z).getTime(); return isFinite(n) ? n : 0; };
 let lvCache = {t: 0, d: null};
 function lvDaten() {
@@ -10199,16 +10327,33 @@ const LV_TITEL = [
   {id: "abgrund", n: "Bezwinger des Abgrunds", info: "Alle 20 Akte geschafft", ok: a => a.st.akte20 >= 1}, {id: "duellkoenig", n: "Duellkönig", info: "3 Duelle gewonnen", ok: a => a.st.duelle >= 3},
   {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", ok: a => a.st.bingo >= 10},
   {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", ok: a => a.st.hmonat >= 1}];
-const LV_SKINS = [
-  {id: "holz", n: "Holz", lv: 1}, {id: "stein", n: "Stein", lv: 5}, {id: "moos", n: "Moosstein", lv: 10}, {id: "eis", n: "Eis", lv: 15}, {id: "gold", n: "Gold", lv: 25},
-  {id: "obsidian", n: "Obsidian", lv: 40}, {id: "smaragd", n: "Smaragd", lv: 50}, {id: "kristall", n: "Kristall", lv: 75}, {id: "sterne", n: "Sternenlicht", lv: 100}];
+const LV_SKINS = [   // 10.14: alle 10 Level ein neuer Turm mit eigener Bauweise und Animation
+  {id: "holz", n: "Holzturm", lv: 1}, {id: "stein", n: "Steinburg", lv: 10, info: "Fackeln"}, {id: "eis", n: "Eispalast", lv: 20, info: "Eiszapfen, Funkeln"}, {id: "gold", n: "Goldene Festung", lv: 30, info: "Wimpel, Glanz"},
+  {id: "elfen", n: "Elfenbaum", lv: 40, info: "Blätterkrone, Ranken, Glühwürmchen"}, {id: "kristall", n: "Kristallspitze", lv: 50, info: "leuchtende Kristalle"}, {id: "lava", n: "Lava-Bastion", lv: 60, info: "glühende Risse, Funken"},
+  {id: "arkan", n: "Arkaner Turm", lv: 70, info: "Spitzdach, kreisende Runen"}, {id: "himmel", n: "Himmelsfeste", lv: 80, info: "schlagende Flügel, Wolken"}, {id: "sterne", n: "Sternenturm", lv: 90, info: "Mond, Sternschnuppen"},
+  {id: "goetter", n: "Götterturm", lv: 100, info: "Heiligenschein, Lichtstrahlen"}];
+function pkSkinDeko(sk) {   // zusätzliche Bauteile des Turm-Skins (oben = über den Zinnen, ganz = über/hinter dem ganzen Turm)
+  const n = (k, f) => Array.from({length: k}, (_, i) => f(i)).join(""), funkel = (k, farbe) => n(k, i => `<i class="sk-funkel" style="left:${6 + (i * 31) % 86}%;top:${8 + (i * 43) % 82}%;animation-delay:${(-i * .73).toFixed(2)}s${farbe ? ";background:" + farbe : ""}"></i>`);
+  let oben = "", ganz = "";
+  if (sk === "stein") oben = `<i class="sk-fackel l"><b></b></i><i class="sk-fackel r"><b></b></i>`;
+  else if (sk === "eis") { oben = `<i class="sk-zapfen">${n(9, i => `<b style="--h:${38 + (i * 29) % 62}%"></b>`)}</i>`; ganz = funkel(7); }
+  else if (sk === "gold") { oben = `<i class="sk-wimpel l"></i><i class="sk-wimpel r"></i>`; ganz = `<i class="sk-glanz"></i>`; }
+  else if (sk === "elfen") { oben = `<i class="sk-laub">${n(5, () => "<b></b>")}</i>`; ganz = `<i class="sk-ranke l"></i><i class="sk-ranke r"></i>` + n(6, i => `<i class="sk-gluehw" style="left:${(i * 41) % 100}%;top:${15 + (i * 27) % 75}%;animation-delay:${(-i * 1.1).toFixed(1)}s"></i>`); }
+  else if (sk === "kristall") { oben = `<i class="sk-kristalle"><b class="a"></b><b class="b"></b><b class="c"></b></i>`; ganz = funkel(5, "#f0e0ff"); }
+  else if (sk === "lava") ganz = `<svg class="sk-risse" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M4 6 L7 28 L3 47 L8 69 L4 96"/><path d="M96 4 L93 26 L97 45 L92 66 L96 94"/><path d="M50 3 L52 20 L49 40 L51 60 L48 80 L50 97"/></svg>` + n(7, i => `<i class="sk-glut" style="left:${10 + (i * 37) % 80}%;animation-delay:${(-i * .6).toFixed(1)}s"></i>`);
+  else if (sk === "arkan") { oben = `<i class="sk-dach"></i><i class="sk-dachstern"></i>`; ganz = `<i class="sk-orbit">${["ᚱ", "ᛟ", "✦"].map((x, i) => `<b style="--d:${-i * 2}s">${x}</b>`).join("")}</i>`; }
+  else if (sk === "himmel") ganz = `<i class="sk-fluegel l"></i><i class="sk-fluegel r"></i><i class="sk-wolke a"></i><i class="sk-wolke b"></i>`;
+  else if (sk === "sterne") { oben = `<i class="sk-mond"></i>`; ganz = funkel(8, "#fff6d0") + `<i class="sk-schnuppe"></i>`; }
+  else if (sk === "goetter") { oben = `<i class="sk-halo"></i>`; ganz = `<i class="sk-strahlen"></i>` + funkel(6, "#fff3c4"); }
+  return `<div class="sk-ganz">${ganz}</div><div class="sk-oben">${oben}</div>`;
+}
 function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pet-Battles-Log gespeichert, Raum "profil")
   uid = String(uid); let w = {}; try { turmEvents().liste.forEach(e => { if (e.raum === "profil" && e.uid === uid && e.d && e.d.a === "profil") w = e.d; }); } catch (e) {}
   const a = lvVon(uid), T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)), S = LV_SKINS.find(s => s.id === w.skin && a.l >= s.lv);
   return {titel: T ? T.n : "", titelId: T ? T.id : "", skin: S ? S.id : "holz"};
 }
 const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };
-const lvChip = uid => { const a = lvVon(uid); return `<span class="lv-chip" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
+const lvChip = uid => { const a = lvVon(uid); return `<span class="lv-chip ${lvAbzKl(a.rang)}" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
 
 // Kopf oben links
 let lvAlt = null;
@@ -10218,9 +10363,10 @@ function lvKopf() {
   const a = lvVon(uid), R = a.rang, ring = $("lv-ring"), U = 2 * Math.PI * 27, P = lvProfil(uid);
   box.style.setProperty("--lc", R.farbe); box.style.setProperty("--ld", R.dunkel);
   const zeichne = x => { ring.style.strokeDashoffset = U * (1 - x.rest / x.braucht); pkTeil($("lv-abz"), `${x.rang.sterne ? `<i>${"★".repeat(Math.min(5, x.rang.sterne))}</i>` : ""}${x.l}`);
+    $("lv-abz").className = "lv-abz " + lvAbzKl(x.rang); box.classList.toggle("prisma", !!x.rang.prisma);
     box.style.setProperty("--lc", x.rang.farbe); box.style.setProperty("--ld", x.rang.dunkel); };
   pkTeil($("lv-titel"), P.titel ? `<span>${esc(P.titel)}</span>` : "");
-  pkTeil($("lv-karte"), `<div class="lv-k-kopf"><span class="lv-k-abz">${a.l}</span><div><b>Level ${a.l}</b><small>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""}</small></div></div>
+  pkTeil($("lv-karte"), `<div class="lv-k-kopf"><span class="lv-k-abz ${lvAbzKl(R)}">${a.l}</span><div><b>Level ${a.l}</b><small>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""}</small></div></div>
     <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP · noch ${(a.braucht - a.rest).toLocaleString("de-DE")} bis Level ${a.l + 1}</div>
     <div class="lv-k-q">${a.q.slice(0, 5).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP – spiel ein Spiel!</span></div>"}</div><div class="lv-k-hinweis">Klicken für dein Profil</div>`);
   if (!lvAlt || lvAlt.uid !== uid) { let gesp = null; try { gesp = JSON.parse(localStorage.getItem("lv-" + uid) || "null"); } catch (e) {}
@@ -10247,7 +10393,7 @@ function lvAufstieg(a, vor) {
   const r = box.getBoundingClientRect(); t.style.left = (r.left + 4) + "px"; t.style.top = (r.bottom + 10) + "px"; setTimeout(() => t.classList.add("weg"), 2600); setTimeout(() => t.remove(), 3200);
   if (a.rang.stufe > vor.rang.stufe || a.rang.sterne > vor.rang.sterne) {   // neuer Rang: großer Moment
     const o = document.createElement("div"); o.className = "lv-rangbanner"; o.style.setProperty("--lc", a.rang.farbe); o.style.setProperty("--ld", a.rang.dunkel);
-    o.innerHTML = `<div class="lv-rb-innen"><small>NEUER RANG</small><span class="lv-rb-abz">${a.l}</span><b>${a.rang.name.toUpperCase()}${a.rang.sterne ? " " + "★".repeat(Math.min(5, a.rang.sterne)) : ""}</b><em>Neue Titel und Turm-Skins im Profil!</em></div>`;
+    o.innerHTML = `<div class="lv-rb-innen"><small>NEUER RANG</small><span class="lv-rb-abz ${lvAbzKl(a.rang)}">${a.l}</span><b>${a.rang.name.toUpperCase()}${a.rang.sterne ? " " + "★".repeat(Math.min(5, a.rang.sterne)) : ""}</b><em>Neue Titel und Turm-Skins im Profil!</em></div>`;
     document.body.appendChild(o); try { radKonfetti(o.querySelector(".lv-rb-abz"), 220); } catch (e) {} o.onclick = () => o.remove(); setTimeout(() => o.classList.add("weg"), 3800); setTimeout(() => o.remove(), 4500); }
 }
 
@@ -10260,13 +10406,13 @@ function lvProfilZeigen(uid) {
   const hatches = (D.hatches[uid] || []).filter(e => !String(e.id).startsWith("test-")).length;
   const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46;
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
-    <div class="lv-p-kopf"><div class="lv-p-ava"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz">${a.l}</span></div>
+    <div class="lv-p-kopf"><div class="lv-p-ava"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
       <div><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titel ? `<div class="lv-p-titel">${esc(P.titel)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</div></div></div>
     <div class="lv-p-titel2">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle gewonnen", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
     <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div>
     ${ich ? `<div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${esc(t.n)}<small>${esc(t.info)}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
-    <div class="lv-p-titel2">Turm-Skin in Pet Battles</div><div class="lv-p-wahl skins">${LV_SKINS.map(s => { const ok = a.l >= s.lv; return `<button class="lv-p-skin ${P.skin === s.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvskin="${s.id}" ${ok ? "" : "disabled"}><div class="pk-turm lv-mini" data-skin="${s.id}"><div class="pk-zinnen"></div><div class="pk-mauer"><div class="pk-fenster"></div><div class="pk-fenster"></div></div></div><b>${ok ? "" : "🔒 "}${s.n}</b><small>ab Level ${s.lv}</small></button>`; }).join("")}</div>` : ""}
+    <div class="lv-p-titel2">Turm-Skin in Pet Battles</div><div class="lv-p-wahl skins">${LV_SKINS.map(s => { const ok = a.l >= s.lv; return `<button class="lv-p-skin ${P.skin === s.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvskin="${s.id}" ${ok ? "" : "disabled"}><div class="pk-turm lv-mini" data-skin="${s.id}">${pkSkinDeko(s.id)}<div class="pk-zinnen"></div><div class="pk-mauer"><div class="pk-fenster"></div><div class="pk-fenster"></div></div></div><b>${ok ? "" : "🔒 "}${s.n}</b><small>ab Level ${s.lv}</small>${s.info ? `<small class="lv-sk-info">${s.info}</small>` : ""}</button>`; }).join("")}</div>` : ""}
     <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 8).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
   const speichern = async d => { const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
