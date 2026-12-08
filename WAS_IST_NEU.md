@@ -1,4 +1,26 @@
-## 🆕 Was ist neu in 10.8.2
+## 🆕 Was ist neu in 10.9
+
+**💪 Pet Battles: Das Kraft-System**
+Ab einer gewissen Höhe wachsen Werte nur noch **logarithmisch** – je mehr du hast, desto weniger bringt das nächste Stück. Synergien lohnen sich weiter, aber nichts explodiert mehr ins Unendliche.
+
+| Wert | voll bis | danach z. B. |
+|---|---|---|
+| Mehrfach | ×10 | ×100 wirkt wie ×33, ×1.000 wie ×56 |
+| Schaden pro Item | 300 | 3.000 wirkt wie ~990 |
+| Gift/Brand/Blutung/Schock/Frost pro Item | 60 | 600 wirkt wie ~200 |
+| Schild/Heilung pro Item | 300 | 3.000 wirkt wie ~990 |
+| Krit | 100 % | 1.000 % wirkt wie ~330 % |
+| Gift-/Brand-/Blutungs-Ticks | 5.000 | 50.000 wirkt wie ~16.500 |
+
+- Die Item-Karten und Infos zeigen direkt die wirksamen Werte.
+- **Jedes Item kann pro Sekunde höchstens 8× zusätzlich ausgelöst werden** (durch Kugeln, Ketten usw.).
+- **Neue Monster-Kurve im Adventure Mode:** bis Runde 20 wie bisher, danach wachsen die Monster immer langsamer (+15 % → +7 % → +2 % pro Runde). So bleiben auch späte Akte schaffbar.
+
+**Getestet mit einem simulierten Lauf über 10 Akte:** Ein carhifi-Build (Blutpakt, Fluchschild, Schattenkette, Finstere Kugel, Fledermausflügel, Nachteinbruch) schafft jeden Boss, braucht aber 25–95 Sekunden statt 1 – keine One-Hits mehr. Zwei normale Builds (Feuer + Sturm mit Schild und Heilung) kommen bis etwa Akt 7. Das stärkste von 1.200 simulierten Builds liegt bei rund 250.000 Schaden pro Sekunde statt Milliarden.
+
+Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.8.2
 
 **⚖️ Pet Battles: Balancing nach 4.000 simulierten Builds**
 - **Schattenkette:** Kampfbeginn-Effekte werden pro Kampf höchstens **6×** wiederholt. Vorher konnte sich das mit Mehrfach und der Finsteren Kugel endlos hochschaukeln (im Test bis 3,5 Milliarden Schaden pro Sekunde).
