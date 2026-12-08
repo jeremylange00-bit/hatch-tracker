@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.16.5
+## 🆕 Was ist neu in 10.16.6
+
+- Rangliste: Der Titel unter dem Namen fehlte seit dem schnelleren Start wieder. Die Titel kommen mit den Spieldaten, und die laden jetzt erst nach dem Öffnen. Die Rangliste aktualisiert sich jetzt, sobald die Titel da sind oder sich ändern.
+
+## Was war neu in 10.16.5
 
 - **Schnellere Updates:** Bisher hat das Update gewartet, bis das alte Programm komplett aufgeräumt hatte, und erst dann die neue Version kopiert. Jetzt wird die laufende alte exe einfach zur Seite geschoben, die neue an ihren Platz gelegt und sofort gestartet. Die alte Datei löscht der Tracker danach selbst. Klappt das nicht, läuft das Update wie bisher.
 - Die exe wird ohne UPX-Packen gebaut. Dadurch startet sie schneller, und Virenscanner sind weniger misstrauisch.

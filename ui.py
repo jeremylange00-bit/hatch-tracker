@@ -11177,6 +11177,12 @@ function neueJackpotsPruefen() {
 }
 
 // ---------------- Daten holen
+let lvTitelSig = null;   // 10.16.6: Titel stehen in den Spieldaten -> Rangliste/Kopf neu zeichnen, sobald sie da sind oder sich ändern
+function lvTitelNeu() {
+  const uids = new Set([...D.konten.map(k => String(k.id)), ...((((D.rangliste || {}).daten || {}).spieler) || []).map(sp => String(sp.uid))]);
+  const sig = [...uids].map(u => u + ":" + lvProfil(u).titelId + ":" + lvProfil(u).skin).join(",");
+  if (sig === lvTitelSig) return; const erst = lvTitelSig === null; lvTitelSig = sig; zeichneRangliste(); lvCache.t = 0; lvKopf();
+}
 let holeLeicht = true;   // 10.16.4: erster Abruf nur Konten & Co., große Daten (Spiele, Pets, Bilder, Index) direkt danach
 async function hole() {
   const leicht = holeLeicht; holeLeicht = false;
@@ -11203,7 +11209,7 @@ async function hole() {
         if (d.voll !== undefined) n[teil] = d.voll;
         else { const t = {...(n[teil] || {}), ...(d.plus || {})}; (d.weg || []).forEach(k => delete t[k]); n[teil] = t; } }
       a.spiele = n; }
-    if (a.spiele) { D.spiele = a.spiele; try { ebPruefen(); } catch (e) {} try { svPruefen(); } catch (e) {} try { pkPruefen(); } catch (e) {} if ($("seite-spiele").classList.contains("aktiv")) zeichneSpiele();
+    if (a.spiele) { D.spiele = a.spiele; try { lvTitelNeu(); } catch (e) {} try { ebPruefen(); } catch (e) {} try { svPruefen(); } catch (e) {} try { pkPruefen(); } catch (e) {} if ($("seite-spiele").classList.contains("aktiv")) zeichneSpiele();
       if ($("seite-rangliste").classList.contains("aktiv")) zeichneRanglistenVerlauf(); }
     zeichneKopf();
     if (cfg) { zeichneEinstellungen(); h = true; i = true; $("nav-admin").style.display = D.config.darf_belohnen ? "" : "none"; }
