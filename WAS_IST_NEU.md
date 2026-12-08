@@ -1,4 +1,13 @@
-## 🆕 Was ist neu in 10.10.2
+## 🆕 Was ist neu in 10.11
+
+**⏭ Pet Battles: Kämpfe überspringen**
+- Während eines Kampfes gibt es oben den Knopf **⏭ Überspringen**.
+- Haben **alle Spieler im Raum** geklickt, springt der Kampf sofort ans Ende. Der Kampf wird trotzdem komplett ausgerechnet: Sieg, Gold, Beute, Tränke und dauerhafte Boni sind genau dieselben wie beim Zuschauen.
+- Solange noch nicht alle geklickt haben, steht dort „Warte auf alle (1/2)“ – wer zuschauen will, schaut einfach weiter.
+- Ein Kampf von rund einer Minute ist so in etwa 5 Sekunden vorbei.
+- Gilt für alle Modi (nicht für das Turm-gegen-Turm-Duell) in neu eröffneten Räumen.
+
+## Was war neu in 10.10.2
 
 - 🏷️ **Pet Battles – Item-Info:** Hat ein Item viele Familien (z. B. durch den Regenbogenstab), bricht die Familien-Leiste jetzt um, das Infofenster wird breiter und die Schilder bei sehr vielen Familien etwas kleiner. Alles bleibt im Fenster.
 

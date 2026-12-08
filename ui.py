@@ -2132,6 +2132,7 @@ HTML = r"""<!DOCTYPE html>
   .pk-pvp-erg { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 6; }
   .pk-pvp-erg-box { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 26px; border-radius: 16px; background: rgba(20,12,24,.92); border: 3px solid #ffd36b; animation: pkpvpvs 1.6s ease-in-out 1; }
   .pk-pvp-erg-box b { font: 900 28px PkRund, system-ui, sans-serif; color: #ffd36b; } .pk-pvp-erg-box small { color: #ddd; font-weight: 700; }
+  .pk-skip { font-weight: 900; } .pk-skip.an { background: #3a6ea5 !important; color: #fff !important; }
   .pk-duell-box { margin-top: 14px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,.15); }
   .pk-duell-start { margin-top: 8px; background: linear-gradient(180deg, #ff6b6b, #b3263a) !important; color: #fff !important; box-shadow: 0 6px 0 #6e1424, 0 10px 24px rgba(0,0,0,.4) !important; }
   .eb-tag.pk-duell-tag { background: #b3263a; color: #fff; }
@@ -2714,7 +2715,7 @@ HTML = r"""<!DOCTYPE html>
         </div>
         <div id="pk-arena" style="display:none"><div id="pk-skala">
           <div class="pk-kopf"><div class="pk-welle" id="pk-welle"></div><div id="pk-info"></div><div class="pk-herzen" id="pk-herzen"></div><div class="pk-relikt-leiste" id="pk-relikt-leiste"></div><div class="pk-phase" id="pk-phase"></div>
-            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-admin-knopf" id="pk-admin-knopf" title="Admin-Testmenü" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 23 21.5H1z" fill="#e8261b" stroke="#1c0606" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.5" fill="#fff"/></svg></button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
+            <div class="pk-muenzen" id="pk-muenzen"></div><button class="knopf grau klein pk-admin-knopf" id="pk-admin-knopf" title="Admin-Testmenü" style="display:none"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2.5 23 21.5H1z" fill="#e8261b" stroke="#1c0606" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9v6" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="18.3" r="1.5" fill="#fff"/></svg></button><button class="knopf grau klein pk-skip" id="pk-skip" title="Kampf überspringen – das Ergebnis wird trotzdem ausgerechnet. Alle müssen klicken." style="display:none">⏭ Überspringen</button><button class="knopf grau klein pk-tempo" id="pk-tempo" title="Kampf-Tempo für alle umschalten (wirkt sofort, auch mitten im Kampf)">⏩ 1×</button><button class="knopf grau klein" id="pk-vollbild-knopf" title="Vollbild an/aus">⛶</button><button class="knopf klein" id="pk-zurueck">Zur Lobby</button></div>
           <div class="pk-elemente" id="pk-elemente" style="display:none">
             <div class="pk-uhrbalken"><i id="pk-el-uhr"></i></div>
             <div class="pk-el-titel"><span id="pk-el-titeltext">WÄHLE DEINE FAMILIEN</span><small>Ihre Waffen tauchen bei deinem Händler auf. Neutrale Waffen ⚔️ gibt es immer.</small></div>
@@ -6613,7 +6614,7 @@ function pkSpiel(x, jetzt) {
       if (e.typ === "bereit" && e.d.aus) { delete bereit[p.uid]; return; } if (bereit[p.uid]) return;
       if (e.typ === "bereit") { bereit[p.uid] = e.t; if (L.every(q => bereit[q.uid])) zu = true; return; }
       if (e.d.a === "tempo") return;
-      if (e.d.a === "senden" && DU) return;
+      if (e.d.a === "senden" && DU) return; if (e.d.a === "skip") return;
       if (e.d.a === "senden") pkSenden(p, L.find(q => q.uid === String(e.d.an)), e.d); else pkShopAktion(p, e.d); });
     const alle = L.every(p => bereit[p.uid]), shopEnde = alle ? Math.max(T + 1500, ...Object.values(bereit)) + 600 : ende0;
     if (A) { L.forEach(p => { p.glueckZwang = false; p.glueckNext = false; }); out.ak.glueckNext = false; }
@@ -6701,9 +6702,18 @@ function pkSpiel(x, jetzt) {
       const tot = rest <= 0; duelle.forEach(d => { d.teamSieg = tot; }); duelle.ohne = L.filter(p => !duelle.some(d => d.uid === p.uid)).map(p => S.indexOf(p)); }
     else L.forEach(p => { const i = S.indexOf(p), sim = pkKampf([p], monster, x.seed + "|kampf|" + r + "|" + p.uid);
       duelle.push({i, uid: p.uid, is: [i], uids: [p.uid], ...lauf(sim), sim}); t = duelle[duelle.length - 1].ende + PK_PAUSE; });
-    const kampfEnde = t - PK_PAUSE;
+    let kampfEnde = t - PK_PAUSE, uebersprungen = false;
+    if ((x.v || 0) >= 38 && !pvp) {   // 10.11: Kampf überspringen – wenn alle lebenden Spieler klicken, läuft der Rest sofort durch (Ergebnis bleibt gleich)
+      const st = {}; ev.filter(e => e.typ === "kauf" && e.d && e.d.a === "skip" && +e.d.r === r && e.t >= duelle[0].start - PK_INTRO && e.t < kampfEnde).forEach(e => { if (L.some(p => p.uid === e.uid) && !st[e.uid]) st[e.uid] = e.t; });
+      if (L.length && L.every(p => st[p.uid])) { const sk = Math.max(duelle[0].start, ...Object.values(st)) + 200; let uhr = sk; uebersprungen = true;
+        duelle.forEach(d => { if (d.ende <= sk) { uhr = d.ende + PK_PAUSE; return; }
+          if (d.start < sk) { d.seg = [...d.seg.filter(q => q[0] < sk), [sk, pkSimT(d.seg, d.start, sk), 1e6]]; d.ende = sk + 400; }
+          else { d.start = uhr; d.seg = [[uhr, 0, 1e6]]; d.ende = uhr + 400; }
+          d.skip = true; uhr = d.ende + 300; });
+        kampfEnde = duelle[duelle.length - 1].ende; }
+      out.skip = {st, n: L.length}; }
     if (pvp && jetzt < kampfEnde + PK_NACH) { const {sims, ...pv} = pvp; return {...out, phase: "pvp", start: kampfAb, kampfStart: pvp.start, kampfEnde, ende: kampfEnde + PK_NACH, bis: kampfEnde + PK_NACH, spieler: vorher, monster, pvp: pv}; }
-    if (jetzt < kampfEnde + PK_NACH) return {...out, phase: "kampf", start: kampfAb, kampfStart: duelle[0].start, kampfEnde, ende: kampfEnde + PK_NACH, bis: kampfEnde + PK_NACH, spieler: vorher, knoten, karte: A ? pkKarte(x, out.ak.akt) : null, monster, duelle};
+    if (jetzt < kampfEnde + PK_NACH) return {...out, phase: "kampf", uebersprungen, start: kampfAb, kampfStart: duelle[0].start, kampfEnde, ende: kampfEnde + PK_NACH, bis: kampfEnde + PK_NACH, spieler: vorher, knoten, karte: A ? pkKarte(x, out.ak.akt) : null, monster, duelle};
     const leer = {items: [], hp: 0, schock: 0, gold: 0, einkommen: 0, frei: 0, traenke: 0, neu: [], platz: []};
     [...duelle, ...(duelle.ohne || []).map(si => ({is: [si], sim: {dauerhaft: [leer], schaden: [0], sieg: duelle[0].teamSieg}, teamSieg: duelle[0].teamSieg}))].forEach(d => d.is.forEach((si, j) => { const p = S[si], dh = d.sim.dauerhaft[j]; p.schaden += d.sim.schaden[j];
       const sieg = d.teamSieg !== undefined ? d.teamSieg : d.sim.sieg;
@@ -7799,7 +7809,7 @@ $("pk-eroeffnen-d").onclick = () => { const E = Math.floor(+$("pk-d-einsatz").va
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 37, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 38, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : pkModusNeu === "duell" ? {modus: "duell", einsatz: pkEinsatzNeu} : {})}); const warDuell = pkModusNeu === "duell"; pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = warDuell ? "✓ Duell eröffnet – warte auf deinen Gegner." : "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };
@@ -7820,6 +7830,9 @@ function pkArena(r) {
   pkTeil($("pk-herzen"), p && S.phase !== "elemente" ? pkHerzenHTML(p.herzen, r.modus === "duell" ? PK_DUELL_HERZEN : 0) : "");
   pkTeil($("pk-muenzen"), p && S.phase === "shop" ? `<span class="pk-muenze">${pkUi("gold", "🪙")}</span><b class="pk-g">${pkGross(p.muenzen)}</b>` : "");
   const jetzt = jetztS(), rest = Math.max(0, (S.ende || 0) - jetzt);
+  { const sb = $("pk-skip"), zeig = (r.v || 0) >= 38 && S.phase === "kampf" && !!p && p.lebt && S.skip && jetztS() < (S.kampfEnde || 0);   // 10.11: Überspringen
+    sb.style.display = zeig ? "" : "none";
+    if (zeig) { const n = Object.keys(S.skip.st).length, ich = !!S.skip.st[p.uid]; sb.classList.toggle("an", ich); pkTeil(sb, S.uebersprungen ? "⏭ Übersprungen" : ich ? `⏭ Warte auf alle (${n}/${S.skip.n})` : `⏭ Überspringen${n ? ` (${n}/${S.skip.n})` : ""}`); } }
   { const tb = $("pk-tempo"), neu = (r.v || 0) >= 11 && !!p && S.phase !== "elemente", w = neu ? pkTempoVon(r.ev, jetzt) : 1, laeuft = w;   // 8.7: Kampf-Tempo
     tb.style.display = neu ? "" : "none"; pkTeil(tb, `⏩ ${w}×${laeuft !== w ? "<small> ab nächstem Kampf</small>" : ""}`); tb.classList.toggle("an", w === 2); }
   pkTeil($("pk-phase"), S.phase === "elemente" ? ((r.v || 0) >= 17 ? "🎨 Familien & Perks wählen" : `🎨 Elemente wählen <span class="pk-uhr ${rest < 10e3 ? "knapp" : ""}">⏱ ${Math.ceil(rest / 1000)} s</span>`)
@@ -8523,6 +8536,8 @@ $("pk-stapeln").onclick = () => { pkStapeln = !pkStapeln; try { localStorage.set
 $("pk-verkaufen").onclick = () => { if (!pkGewaehlt) return; const w = pkGewaehlt; pkGewaehlt = null; pkAktion({a: "verkauf", w}); };
 $("pk-bereit").onclick = async () => { const r = pkRaeume().find(x => x.id === pkAnsicht); if (!r || !r.spiel || r.spiel.phase !== "shop") return; const war = $("pk-bereit").dataset.an === "1";
   $("pk-bereit").disabled = true; await pkSendet; await pkEreignis(r.id, "bereit", war ? {r: r.spiel.runde, aus: 1} : {r: r.spiel.runde}); pkJetzt(); };
+$("pk-skip").onclick = async () => { const r = pkRaeume().find(x => x.id === pkAnsicht); if (!r || !r.spiel || r.spiel.phase !== "kampf" || (r.v || 0) < 38) return; const S = r.spiel;
+  if (S.skip && S.skip.st[pkIch()]) return; $("pk-skip").disabled = true; await pkSendet; await pkEreignis(r.id, "kauf", {r: S.runde, a: "skip"}); $("pk-skip").disabled = false; pkJetzt(); };
 $("pk-tempo").onclick = async () => { const r = pkRaeume().find(x => x.id === pkAnsicht); if (!r || !r.spiel || (r.v || 0) < 11) return; const w = pkTempoVon(r.ev, jetztS()) === 2 ? 1 : 2;
   await pkSendet; await pkEreignis(r.id, "kauf", {r: r.spiel.runde, a: "tempo", w}); pkJetzt(); };
 const PK_HAENDLER_SPRUECHE = ["Frisch geschmiedet, frisch verkauft!", "Drei gleiche? Die verschmelze ich dir zu etwas Großem.", "Dieses Monster? Pah! Mit meinen Waffen ein Klacks.",
