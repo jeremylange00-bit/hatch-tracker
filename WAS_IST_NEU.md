@@ -1,4 +1,17 @@
-## 🆕 Was ist neu in 10.15
+## 🆕 Was ist neu in 10.16
+
+**⏳ Echter Ladebildschirm**
+- Unter dem 1337-Logo zeigt ein Ladebalken, was schon geladen ist: Oberfläche → Konten → Hatches → Spiele-Sync → Pets & Bilder. Der Text darunter sagt, worauf gerade gewartet wird.
+- Der Ladebildschirm verschwindet, sobald alles Wichtige da ist, und nicht mehr nach fester Zeit. Pets und Bilder laden im Hintergrund weiter.
+- Das Logo-GIF wird jetzt als eigene Datei geladen. Es erscheint sofort, und die Seite ist rund 0,75 MB kleiner.
+- Falls etwas hängt, geht es nach spätestens 20 Sekunden trotzdem weiter.
+
+**🏷️ Titel mit Seltenheit**
+- Alle Titel haben jetzt eine Seltenheit mit eigenem Look: Gewöhnlich (schlicht), Selten (blau leuchtend), Episch (lila, fließender Verlauf mit Glanz), Legendär (goldene Schrift mit ✦ und Glanz), Mythisch (Regenbogen-Rahmen und -Schrift, pulsierend).
+- Neue Level-Titel: Sternenwanderer (125), Titan (150), Drachenfürst (175), Unsterblicher (200), Weltenformer (250), Der Ewige (300), Götterbezwinger (400) und **1337** (500).
+- Der Titel sieht oben unter dem Namen, im Profil und in der Auswahl gleich aus. In der Auswahl steht die Seltenheit dabei.
+
+## Was war neu in 10.15
 
 **🏰 15 neue Turm-Skins bis Level 250** – jeder mit eigener Bauweise und Animation:
 - **Uhrwerkturm** (110): drehende Zahnräder, tickende Uhr, Pendel, Dampfwolken

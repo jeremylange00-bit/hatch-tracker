@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.15"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.16"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -2282,8 +2282,16 @@ def main():
     tracker.starte()
     # WebView2 nimmt per html= nur bis 2 MB an (mit Logo + Item-Grafiken sind wir drüber) -> als Datei laden
     seite = pfad("oberflaeche.html")
+    # 10.16: Logo als eigene Datei -> erscheint sofort, die Seite ist ~0,75 MB kleiner
+    try:
+        if LOGO.startswith("data:") and "," in LOGO:
+            import base64
+            with open(pfad("logo.gif"), "wb") as f:
+                f.write(base64.b64decode(LOGO.split(",", 1)[1]))
+    except Exception:
+        traceback.print_exc()
     with open(seite, "w", encoding="utf-8") as f:
-        f.write(HTML.replace("%%LOGO%%", LOGO))
+        f.write(HTML.replace("%%LOGO%%", ""))
     tracker.fenster = webview.create_window(f"1337 Tracker {VERSION}", url=seite, js_api=Api(tracker),
                                             width=1280, height=820, min_size=(900, 600), background_color="#000000")
     webview.start(debug="--debug" in sys.argv, **_icon_arg())

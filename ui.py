@@ -20,9 +20,19 @@ HTML = r"""<!DOCTYPE html>
   body { background: radial-gradient(ellipse at 50% -10%, #1d2238, var(--bg) 60%) fixed; }
   .kopf-schnee { background: none; border: 1px solid var(--rand); color: #cfe6ff; border-radius: 10px; padding: 6px 9px; cursor: pointer; font-size: 15px; } .kopf-schnee.aus { opacity: .45; }
   /* Startlogo */
-  #splash { position: fixed; inset: 0; background: #000; z-index: 100; display: flex; align-items: center;
-            justify-content: center; transition: opacity .9s ease; }
-  #splash img { width: min(70vw, 900px); opacity: 0; animation: einblenden 1s ease forwards; }
+  #splash { position: fixed; inset: 0; background: #000; z-index: 9999; display: flex; flex-direction: column; align-items: center;
+            justify-content: center; gap: 34px; transition: opacity .7s ease; }
+  #splash img { width: min(70vw, 900px); max-height: 60vh; object-fit: contain; opacity: 0; animation: einblenden 1s ease forwards; }
+  .spl-unten { width: min(520px, 80vw); display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: einblenden .6s ease .3s forwards; }
+  .spl-balken { position: relative; width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+  .spl-balken i { position: absolute; left: 0; top: 0; bottom: 0; width: 6%; border-radius: inherit; background: linear-gradient(90deg, #ff2d55, #ff8a2a, #ffd34a); box-shadow: 0 0 14px rgba(255,90,60,.8); transition: width .6s cubic-bezier(.3,1,.4,1); animation: splvor 6s cubic-bezier(.1,.7,.3,1) forwards; }
+  .spl-balken i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent) 0 0 / 40% 100% no-repeat; animation: splglanz 1.2s linear infinite; }
+  .spl-balken i.js { animation: none; }
+  @keyframes splvor { to { width: 34%; } } @keyframes splglanz { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+  .spl-text { font: 700 14px system-ui, sans-serif; color: #c9cbd3; letter-spacing: .02em; min-height: 18px; }
+  .spl-schritte { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font: 700 12px system-ui, sans-serif; color: #6c6f7a; }
+  .spl-schritte span::before { content: "○ "; } .spl-schritte span.ok { color: #5ee08a; } .spl-schritte span.ok::before { content: "✓ "; }
+  .spl-schritte span.laeuft { color: #ffd36b; } .spl-schritte span.laeuft::before { content: "◌ "; display: inline-block; animation: skdreh 1s linear infinite; }
   #splash.weg { opacity: 0; pointer-events: none; }
   @keyframes einblenden { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
 
@@ -2741,6 +2751,23 @@ HTML = r"""<!DOCTYPE html>
   .lv-meilen b { display: block; font: 900 22px PkRund, system-ui, sans-serif; color: #fff; } .lv-meilen em { display: block; font: 700 13px system-ui, sans-serif; color: #c9cbd3; font-style: normal; }
   .lv-meilen::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%) 0 0 / 250% 100% no-repeat; animation: lvmeilenglanz 2.4s ease-in-out .6s infinite; pointer-events: none; }
   @keyframes lvmeilenglanz { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
+  /* 10.16: Titel mit Seltenheit */
+  .lvt { position: relative; display: inline-block; padding: 1px 9px; border-radius: 7px; overflow: hidden; isolation: isolate; vertical-align: middle; line-height: 1.5; }
+  .lvt b { position: relative; z-index: 1; font-weight: 900; letter-spacing: .02em; }
+  .lvt-g { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); } .lvt-g b { color: #e3e6ec; }
+  .lvt-s { background: linear-gradient(90deg, rgba(79,172,254,.28), rgba(0,220,255,.12)); border: 1px solid rgba(110,190,255,.7); box-shadow: 0 0 8px rgba(79,172,254,.35); } .lvt-s b { color: #d4eeff; text-shadow: 0 0 8px rgba(79,172,254,.9); }
+  .lvt-e { background: linear-gradient(90deg, #4a1a9a, #9a2cd8, #d8358a, #4a1a9a) 0 0 / 300% 100%; border: 1px solid #e0b0ff; box-shadow: 0 0 10px rgba(190,90,255,.55); animation: lvtfluss 5s linear infinite; } .lvt-e b { color: #fff; text-shadow: 0 0 6px rgba(255,180,255,.8); }
+  .lvt-l { background: linear-gradient(90deg, #5a3a06, #8a5a10 50%, #5a3a06); border: 1px solid #ffd76a; box-shadow: 0 0 12px rgba(255,195,60,.6), inset 0 0 8px rgba(255,200,80,.35); }
+  .lvt-l b { background: linear-gradient(90deg, #ffd34a, #fff7d0, #f7b82a, #fff7d0, #ffd34a) 0 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: lvtfluss 2.5s linear infinite; filter: drop-shadow(0 0 4px rgba(255,200,70,.7)); }
+  .lvt-l b::before { content: "✦ "; } .lvt-l b::after { content: " ✦"; }
+  .lvt-m { background: linear-gradient(#150c28, #150c28) padding-box, linear-gradient(90deg, #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b) 0 0 / 300% 100% border-box; border: 2px solid transparent; box-shadow: 0 0 14px rgba(200,150,255,.6); animation: lvtfluss 3s linear infinite, lvtpuls 2.4s ease-in-out infinite; }
+  .lvt-m b { background: linear-gradient(90deg, #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: lvtfluss 3s linear infinite reverse; }
+  .lvt-m b::before { content: "✧ "; color: #fff; -webkit-text-fill-color: #fff; } .lvt-m b::after { content: " ✧"; color: #fff; -webkit-text-fill-color: #fff; }
+  .lvt-e::after, .lvt-l::after, .lvt-m::after { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); transform: translateX(-200%) skewX(-20deg); animation: lvtglanz 3.4s linear infinite; z-index: 2; pointer-events: none; }
+  .lvt-m::after { animation-duration: 2.4s; }
+  @keyframes lvtfluss { to { background-position: 300% 0; } } @keyframes lvtglanz { 0% { transform: translateX(-200%) skewX(-20deg); } 40%, 100% { transform: translateX(450%) skewX(-20deg); } }
+  @keyframes lvtpuls { 50% { box-shadow: 0 0 22px rgba(220,170,255,.9); } }
+  .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 11px; line-height: 16px; } .lv-p-titel .lvt { font-size: 14px; padding: 2px 12px; } .lv-p-opt .lvt { font-size: 13px; margin-bottom: 2px; }
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -2753,7 +2780,6 @@ HTML = r"""<!DOCTYPE html>
   .lv-abz i { font-style: normal; font-size: 7px; line-height: 1; margin-bottom: 1px; letter-spacing: -1px; }
   .lv-ava.puls .lv-abz { animation: lvpuls .6s cubic-bezier(.3,1.6,.5,1); } .lv-ava.puls .lv-ring { animation: lvring .7s ease-out; }
   @keyframes lvpuls { 40% { transform: scale(1.45) rotate(-8deg); } } @keyframes lvring { 40% { transform: rotate(-90deg) scale(1.12); } }
-  .wer .lv-titel span { display: inline-block; margin: 1px 0 2px; padding: 1px 8px; border-radius: 6px; font: 800 11px/16px system-ui, sans-serif; color: #fff3d6; background: rgba(255,200,90,.16); border: 1px solid rgba(255,200,90,.35); }
   header .wer b#name { cursor: pointer; }
   .lv-karte { position: absolute; left: 0; top: 64px; z-index: 9000; width: 300px; padding: 14px; border-radius: 14px; background: #1d1a26; border: 2px solid var(--lc); box-shadow: 0 12px 30px rgba(0,0,0,.5);
     opacity: 0; pointer-events: none; transform: translateY(-6px); transition: opacity .18s, transform .18s; }
@@ -2788,7 +2814,7 @@ HTML = r"""<!DOCTYPE html>
   .lv-p-ava { position: relative; width: 100px; height: 100px; flex: none; } .lv-p-ava svg { position: absolute; inset: 0; transform: rotate(-90deg); } .lv-p-ava circle { fill: none; stroke-width: 6; } .lv-p-ava .bg { stroke: rgba(255,255,255,.1); }
   .lv-p-ava .xp { stroke: var(--lc); stroke-linecap: round; filter: drop-shadow(0 0 6px var(--lc)); } .lv-p-ava img { position: absolute; left: 10px; top: 10px; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: #333; }
   .lv-p-ava .lv-p-abz { position: absolute; right: -10px; bottom: -6px; }
-  .lv-p-name { font: 900 26px PkRund, system-ui, sans-serif; color: #fff; } .lv-p-titel { display: inline-block; margin: 2px 0; padding: 2px 10px; border-radius: 8px; font-weight: 800; font-size: 13px; color: #fff3d6; background: rgba(255,200,90,.16); border: 1px solid rgba(255,200,90,.35); }
+  .lv-p-name { font: 900 26px PkRund, system-ui, sans-serif; color: #fff; } .lv-p-titel { display: inline-block; margin: 4px 0; }
   .lv-p-rang { color: var(--lc); font-weight: 800; margin: 4px 0 8px; }
   .lv-p-titel2 { margin: 18px 0 8px; font: 900 14px PkRund, system-ui, sans-serif; letter-spacing: 1px; color: #cfc9dc; text-transform: uppercase; }
   .lv-p-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
@@ -2814,7 +2840,8 @@ HTML = r"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<div id="splash"><img id="splash-bild" alt=""></div>
+<div id="splash"><img id="splash-bild" src="logo.gif" alt="" onerror="this.style.display='none'"><div class="spl-unten"><div class="spl-balken"><i id="spl-wert"></i></div><div class="spl-text" id="spl-text">Oberfläche wird geladen …</div>
+  <div class="spl-schritte" id="spl-schritte"><span data-s="ui" class="laeuft">Oberfläche</span><span data-s="konten">Konten</span><span data-s="hatches">Hatches</span><span data-s="spiele">Spiele-Sync</span><span data-s="pets">Pets &amp; Bilder</span></div></div></div>
 <canvas id="schnee"></canvas>
 <header>
   <div class="lv-ava" id="lv-ava" data-profil="ich"><i class="lv-rahmen" id="lv-rahmen"></i><b class="lv-kpunkt" id="lv-kpunkt" style="display:none"></b><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
@@ -3421,13 +3448,29 @@ function vorZeit(iso) {
 }
 
 // ---------------- Startlogo
-(function () {
-  const s = $("splash");
-  if (!LOGO || LOGO.startsWith("%%")) { s.remove(); return; }
-  $("splash-bild").src = LOGO;
-  setTimeout(() => s.classList.add("weg"), 3400);
-  setTimeout(() => s.remove(), 4400);
-})();
+// 10.16: echter Ladebildschirm – Balken folgt dem, was wirklich schon geladen ist
+const ladeStart = performance.now(); let ladeFertig = false;
+function ladeHaken(id, text) {
+  if (ladeFertig) return; const sp = $("spl-schritte"); if (!sp) return; const e = sp.querySelector(`[data-s="${id}"]`); if (e && !e.classList.contains("ok")) { e.classList.remove("laeuft"); e.classList.add("ok"); }
+  const offen = [...sp.children].filter(x => !x.classList.contains("ok")); if (offen[0]) offen[0].classList.add("laeuft");
+  const anteil = (sp.children.length - offen.length) / sp.children.length, w = $("spl-wert"); w.classList.add("js"); w.style.width = Math.max(34, Math.round(18 + anteil * 82)) + "%";
+  if (text) $("spl-text").textContent = text;
+}
+function ladeEnde(text) {
+  if (ladeFertig) return; ladeFertig = true; const s = $("splash"); if (!s) return; const w = $("spl-wert"); w.classList.add("js"); w.style.width = "100%"; $("spl-text").textContent = text || "Fertig!";
+  setTimeout(() => { s.classList.add("weg"); setTimeout(() => s.remove(), 750); }, Math.max(350, 1400 - (performance.now() - ladeStart)));
+}
+function ladePruefen() {   // aus hole(): was ist schon da?
+  if (ladeFertig) return;
+  if (D.config) ladeHaken("konten", "Konten geladen …");
+  if (D.config && D.hatches && Object.keys(D.hatches).length) ladeHaken("hatches", "Hatches geladen …");
+  const sy = D.sync || {}, fb = sy.modus === "firebase", spieleDa = (D.spiele && Object.keys(D.spiele).length > 0) || (fb ? !!sy.letztes || !!sy.fehler : !!D.sync);
+  if (spieleDa) ladeHaken("spiele", "Spiele synchronisiert …"); else if (fb) $("spl-text").textContent = "Spiele werden synchronisiert …";
+  if (D.pets && D.pets.length) ladeHaken("pets");
+  if (D.config && D.hatches && spieleDa) ladeEnde();
+}
+ladeHaken("ui", "Verbinde mit dem Tracker …");
+setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 20000);
 
 // ---------------- Seiten
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
@@ -10614,14 +10657,20 @@ const lvVon = uid => (lvDaten()[String(uid)] || {xp: 0, l: 1, rest: 0, braucht: 
 const lvIch = () => D.config && D.config.user_id != null ? String(D.config.user_id) : null;
 
 // Titel und Turm-Skins
-const LV_TITEL = [
-  {id: "neuling", n: "Neuling", info: "Level 1", ok: a => true}, {id: "abenteurer", n: "Abenteurer", info: "Level 10", ok: a => a.l >= 10},
-  {id: "veteran", n: "Veteran", info: "Level 25", ok: a => a.l >= 25}, {id: "held", n: "Held", info: "Level 50", ok: a => a.l >= 50},
-  {id: "legende", n: "Legende", info: "Level 75", ok: a => a.l >= 75}, {id: "mythos", n: "Mythos", info: "Level 100", ok: a => a.l >= 100},
-  {id: "baumfaeller", n: "Baumfäller", info: "Ersten Endboss besiegt", ok: a => a.st.endbosse >= 1}, {id: "drachentoeter", n: "Drachentöter", info: "Endboss von Akt 3 besiegt", ok: a => a.st.maxAkt >= 3},
-  {id: "abgrund", n: "Bezwinger des Abgrunds", info: "Alle 20 Akte geschafft", ok: a => a.st.akte20 >= 1}, {id: "duellkoenig", n: "Duellkönig", info: "3 Duelle gewonnen", ok: a => a.st.duelle >= 3},
-  {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", ok: a => a.st.bingo >= 10},
-  {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", ok: a => a.st.hmonat >= 1}];
+const LV_TITEL = [   // 10.16: Seltenheit s: g gewöhnlich, s selten, e episch, l legendär, m mythisch
+  {id: "neuling", n: "Neuling", info: "Level 1", s: "g", ok: a => true}, {id: "abenteurer", n: "Abenteurer", info: "Level 10", s: "g", ok: a => a.l >= 10},
+  {id: "veteran", n: "Veteran", info: "Level 25", s: "s", ok: a => a.l >= 25}, {id: "held", n: "Held", info: "Level 50", s: "s", ok: a => a.l >= 50},
+  {id: "legende", n: "Legende", info: "Level 75", s: "e", ok: a => a.l >= 75}, {id: "mythos", n: "Mythos", info: "Level 100", s: "e", ok: a => a.l >= 100},
+  {id: "sternenwanderer", n: "Sternenwanderer", info: "Level 125", s: "e", ok: a => a.l >= 125}, {id: "titan", n: "Titan", info: "Level 150", s: "l", ok: a => a.l >= 150},
+  {id: "drachenfuerst", n: "Drachenfürst", info: "Level 175", s: "l", ok: a => a.l >= 175}, {id: "unsterblich", n: "Unsterblicher", info: "Level 200", s: "l", ok: a => a.l >= 200},
+  {id: "weltenformer", n: "Weltenformer", info: "Level 250", s: "m", ok: a => a.l >= 250}, {id: "ewiger", n: "Der Ewige", info: "Level 300", s: "m", ok: a => a.l >= 300},
+  {id: "goetterbezwinger", n: "Götterbezwinger", info: "Level 400", s: "m", ok: a => a.l >= 400}, {id: "elite1337", n: "1337", info: "Level 500", s: "m", ok: a => a.l >= 500},
+  {id: "baumfaeller", n: "Baumfäller", info: "Ersten Endboss besiegt", s: "s", ok: a => a.st.endbosse >= 1}, {id: "drachentoeter", n: "Drachentöter", info: "Endboss von Akt 3 besiegt", s: "e", ok: a => a.st.maxAkt >= 3},
+  {id: "abgrund", n: "Bezwinger des Abgrunds", info: "Alle 20 Akte geschafft", s: "l", ok: a => a.st.akte20 >= 1}, {id: "duellkoenig", n: "Duellkönig", info: "3 Duelle gewonnen", s: "e", ok: a => a.st.duelle >= 3},
+  {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", s: "s", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", s: "s", ok: a => a.st.bingo >= 10},
+  {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", s: "s", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", s: "l", ok: a => a.st.hmonat >= 1}];
+const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch"};
+const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); return T ? `<span class="lvt lvt-${T.s}"><b>${esc(T.n)}</b></span>` : ""; };
 const LV_SKINS = [   // 10.14: alle 10 Level ein neuer Turm mit eigener Bauweise und Animation
   {id: "holz", n: "Holzturm", lv: 1}, {id: "stein", n: "Steinburg", lv: 10, info: "Fackeln"}, {id: "eis", n: "Eispalast", lv: 20, info: "Eiszapfen, Funkeln"}, {id: "gold", n: "Goldene Festung", lv: 30, info: "Wimpel, Glanz"},
   {id: "elfen", n: "Elfenbaum", lv: 40, info: "Blätterkrone, Ranken, Glühwürmchen"}, {id: "kristall", n: "Kristallspitze", lv: 50, info: "leuchtende Kristalle"}, {id: "lava", n: "Lava-Bastion", lv: 60, info: "glühende Risse, Funken"},
@@ -10672,7 +10721,7 @@ function pkSkinDeko(sk) {   // zusätzliche Bauteile des Turm-Skins (oben = übe
 function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pet-Battles-Log gespeichert, Raum "profil")
   uid = String(uid); let w = {}; try { turmEvents().liste.forEach(e => { if (e.raum === "profil" && e.uid === uid && e.d && e.d.a === "profil") w = e.d; }); } catch (e) {}
   const a = lvVon(uid), T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)), S = LV_SKINS.find(s => s.id === w.skin && a.l >= s.lv);
-  return {titel: T ? T.n : "", titelId: T ? T.id : "", skin: S ? S.id : "holz"};
+  return {titel: T ? T.n : "", titelId: T ? T.id : "", titelS: T ? T.s : "", skin: S ? S.id : "holz"};
 }
 const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };
 const lvChip = uid => { const a = lvVon(uid); return `<span class="lv-chip ${lvAbzKl(a.rang)}" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
@@ -10740,7 +10789,7 @@ function lvKopf() {
   const zeichne = x => { ring.style.strokeDashoffset = U * (1 - x.rest / x.braucht); pkTeil($("lv-abz"), `${x.rang.sterne ? `<i>${"★".repeat(Math.min(5, x.rang.sterne))}</i>` : ""}${x.l}`);
     $("lv-abz").className = "lv-abz " + lvAbzKl(x.rang); $("lv-rahmen").className = lvRahmenKl(x.rang); box.classList.toggle("prisma", !!x.rang.prisma);
     box.style.setProperty("--lc", x.rang.farbe); box.style.setProperty("--ld", x.rang.dunkel); };
-  pkTeil($("lv-titel"), P.titel ? `<span>${esc(P.titel)}</span>` : "");
+  pkTeil($("lv-titel"), P.titelId ? lvTitelHTML(P.titelId) : "");
   pkTeil($("lv-karte"), `<div class="lv-k-kopf"><span class="lv-k-abz ${lvAbzKl(R)}">${a.l}</span><div><b>Level ${a.l}</b><small>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""}</small></div></div>
     <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP · noch ${(a.braucht - a.rest).toLocaleString("de-DE")} bis Level ${a.l + 1}</div>
     <div class="lv-k-q">${a.q.slice(0, 5).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP – spiel ein Spiel!</span></div>"}</div><div class="lv-k-hinweis">Klicken für dein Profil</div>`);
@@ -10782,12 +10831,12 @@ function lvProfilZeigen(uid) {
   const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46;
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
     <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
-      <div><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titel ? `<div class="lv-p-titel">${esc(P.titel)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
+      <div><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</div></div></div>
     <div class="lv-p-titel2">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle gewonnen", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
     <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div>
     ${ich ? `<div class="lv-p-titel2">Level-Kisten <small style="opacity:.6;letter-spacing:0;font-size:11px">· alle 5 Level eine Kiste mit Tickets</small></div>${lvKistenHTML(uid, a)}
-    <div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${esc(t.n)}<small>${esc(t.info)}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
+    <div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${lvTitelHTML(t.id)}<small>${esc(t.info)} · ${LV_TSTUFE[t.s]}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
     <div class="lv-p-titel2">Turm-Skin in Pet Battles</div><div class="lv-p-wahl skins">${LV_SKINS.map(s => { const ok = a.l >= s.lv; return `<button class="lv-p-skin ${P.skin === s.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvskin="${s.id}" ${ok ? "" : "disabled"}><div class="pk-turm lv-mini" data-skin="${s.id}">${pkSkinDeko(s.id)}<div class="pk-zinnen"></div><div class="pk-mauer"><div class="pk-fenster"></div><div class="pk-fenster"></div></div></div><b>${ok ? "" : "🔒 "}${s.n}</b><small>ab Level ${s.lv}</small>${s.info ? `<small class="lv-sk-info">${s.info}</small>` : ""}</button>`; }).join("")}</div>` : ""}
     <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 8).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
@@ -11107,6 +11156,7 @@ async function hole() {
     if (i) zeichneIndex();
     if (b || cfg) { zeichneTeams(); if (cfg) zeichneProfile(); zeichneRangliste(); }
     erstesMal = false;
+    try { ladePruefen(); } catch (e) {}
   } catch (e) { console.error(e); }
   let schnell = false; try { schnell = svLaeuftBeiMir() || pkLaeuftBeiMir(); } catch (e) {}
   setTimeout(hole, schnell ? 700 : 2000);   // laufende Seeschlacht: Schüsse schneller abholen
