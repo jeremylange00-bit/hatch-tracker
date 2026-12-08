@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.16.2
+## 🆕 Was ist neu in 10.16.3
+
+- **Ladebalken:** Es gibt nur noch einen Balken für die Konten. Er läuft beim Warten gleichmäßig weiter und springt auf voll, sobald die Konten da sind. Dann geht der Tracker direkt auf.
+- **Titel kleiner:** Alle Titel sind überall deutlich kompakter.
+- **Rangliste:** Unter dem Namen steht jetzt der gewählte Titel statt „@Name“. In der Liste steht er vor der Hatch-Anzahl. Wer keinen Titel gewählt hat, behält den @Namen.
+
+## Was war neu in 10.16.2
 
 - **Jeder Titel hat jetzt seine eigene Animation**, und je schwerer der Titel, desto aufwendiger:
   - Gewöhnlich (Neuling, Abenteurer): ruhig, ohne Animation.

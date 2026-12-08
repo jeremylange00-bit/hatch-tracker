@@ -25,10 +25,10 @@ HTML = r"""<!DOCTYPE html>
   #splash img { width: min(70vw, 900px); max-height: 60vh; object-fit: contain; opacity: 0; animation: einblenden 1s ease forwards; }
   .spl-unten { width: min(520px, 80vw); display: flex; flex-direction: column; align-items: center; gap: 12px; opacity: 0; animation: einblenden .6s ease .3s forwards; }
   .spl-balken { position: relative; width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,.08); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
-  .spl-balken i { position: absolute; left: 0; top: 0; bottom: 0; width: 6%; border-radius: inherit; background: linear-gradient(90deg, #ff2d55, #ff8a2a, #ffd34a); box-shadow: 0 0 14px rgba(255,90,60,.8); transition: width .6s cubic-bezier(.3,1,.4,1); animation: splvor 6s cubic-bezier(.1,.7,.3,1) forwards; }
+  .spl-balken i { position: absolute; left: 0; top: 0; bottom: 0; width: 6%; border-radius: inherit; background: linear-gradient(90deg, #ff2d55, #ff8a2a, #ffd34a); box-shadow: 0 0 14px rgba(255,90,60,.8); transition: width .6s cubic-bezier(.3,1,.4,1); animation: splvor 4s ease-out forwards; }
   .spl-balken i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent) 0 0 / 40% 100% no-repeat; animation: splglanz 1.2s linear infinite; }
   .spl-balken i.js { animation: none; }
-  @keyframes splvor { to { width: 34%; } } @keyframes splglanz { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+  @keyframes splvor { to { width: 45%; } } @keyframes splglanz { from { background-position: -60% 0; } to { background-position: 160% 0; } }
   .spl-text { font: 700 14px system-ui, sans-serif; color: #c9cbd3; letter-spacing: .02em; min-height: 18px; }
   .spl-schritte { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font: 700 12px system-ui, sans-serif; color: #6c6f7a; }
   .spl-schritte span::before { content: "○ "; } .spl-schritte span.ok { color: #5ee08a; } .spl-schritte span.ok::before { content: "✓ "; }
@@ -2766,7 +2766,8 @@ HTML = r"""<!DOCTYPE html>
   .lvt-m::after { animation-duration: 2.4s; }
   @keyframes lvtfluss { to { background-position: 300% 0; } } @keyframes lvtglanz { 0% { transform: translateX(-200%) skewX(-20deg); } 40%, 100% { transform: translateX(450%) skewX(-20deg); } }
   @keyframes lvtpuls { 50% { box-shadow: 0 0 22px rgba(220,170,255,.9); } }
-  .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 10px; line-height: 14px; padding: 0 7px; } .lv-p-titel .lvt { font-size: 12px; padding: 1px 10px; } .lv-p-opt .lvt { font-size: 12px; margin-bottom: 2px; }
+  .lvt { font-size: 10px; line-height: 14px; padding: 0 6px; border-radius: 5px; } .wer .lv-titel .lvt { margin: 1px 0 2px; font-size: 9.5px; line-height: 13px; padding: 0 6px; } .lv-p-titel .lvt { font-size: 11px; line-height: 15px; padding: 0 8px; } .lv-p-opt .lvt { font-size: 11px; margin-bottom: 2px; }
+  .lv-rt { margin-top: 2px; } .rz .unter .lvt { margin-right: 6px; vertical-align: 1px; }
   /* 10.16.2: jeder Titel mit eigener Animation – je schwerer, desto mehr */
   @keyframes lvtglow { 50% { box-shadow: 0 0 14px rgba(79,172,254,.8); } }
   @keyframes lvtwippen { 50% { transform: translateY(-1px) rotate(-8deg); } }
@@ -2830,7 +2831,7 @@ HTML = r"""<!DOCTYPE html>
     90% { text-shadow: -2px 0 #ff2d55, 2px 0 #00e5ff, 0 0 12px rgba(255,255,255,.8); transform: none; } 94% { text-shadow: -6px 0 #ff2d55, 6px 0 #00e5ff, 0 0 20px #fff; transform: scale(1.06); } 96% { transform: none; } }
   .lvt-x i.f { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #ffd34a; box-shadow: 0 0 6px 2px #ff8a2a; z-index: 2; pointer-events: none; animation: lvtfunke 1.8s ease-out infinite; animation-delay: var(--dl); left: var(--x); bottom: 40%; }
   @keyframes lvtfunke { 0% { transform: translate(0, 0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), -22px) scale(.3); opacity: 0; } }
-  .wer .lv-titel .lvt-x { margin: 4px 5px 4px 4px; padding: 0; } .lv-p-titel .lvt-x, .lv-p-opt .lvt-x { padding: 0; } .lv-p-titel .lvt-x b { font-size: 14px; } .wer .lv-titel .lvt-x b { font-size: 10px; padding: 0 8px; }
+  .wer .lv-titel .lvt-x { margin: 4px 5px 4px 4px; padding: 0; } .lv-p-titel .lvt-x, .lv-p-opt .lvt-x { padding: 0; } .lv-p-titel .lvt-x b { font-size: 12px; } .wer .lv-titel .lvt-x b { font-size: 9.5px; padding: 0 7px; } .lvt-x b { font-size: 1.1em; padding: 1px 10px; }
   .wer.lv-1337 #name { text-shadow: -1.5px 0 #ff2d55, 1.5px 0 #00e5ff; animation: lvtglitch 3.2s steps(1) infinite; display: inline-block; }
   .wer #status { display: none !important; }   /* 10.16.2: Statuszeile unter dem Namen ausgeblendet (steht in den Einstellungen) */
   /* 10.13: Spieler-Level */
@@ -2905,8 +2906,7 @@ HTML = r"""<!DOCTYPE html>
 </style>
 </head>
 <body>
-<div id="splash"><img id="splash-bild" src="logo.gif" alt="" onerror="this.style.display='none'"><div class="spl-unten"><div class="spl-balken"><i id="spl-wert"></i></div><div class="spl-text" id="spl-text">Oberfläche wird geladen …</div>
-  <div class="spl-schritte" id="spl-schritte"><span data-s="ui" class="laeuft">Oberfläche</span><span data-s="konten">Konten</span><span data-s="hatches">Hatches</span><span data-s="spiele">Spiele-Sync</span><span data-s="pets">Pets &amp; Bilder</span></div></div></div>
+<div id="splash"><img id="splash-bild" src="logo.gif" alt="" onerror="this.style.display='none'"><div class="spl-unten"><div class="spl-balken"><i id="spl-wert"></i></div><div class="spl-text" id="spl-text">Konten werden geladen …</div></div></div>
 <canvas id="schnee"></canvas>
 <header>
   <div class="lv-ava" id="lv-ava" data-profil="ich"><i class="lv-rahmen" id="lv-rahmen"></i><b class="lv-kpunkt" id="lv-kpunkt" style="display:none"></b><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
@@ -3513,29 +3513,16 @@ function vorZeit(iso) {
 }
 
 // ---------------- Startlogo
-// 10.16: echter Ladebildschirm – Balken folgt dem, was wirklich schon geladen ist
+// 10.16.3: Ladebalken für die Konten – läuft gleichmäßig weiter und ist voll, sobald die Konten da sind
 const ladeStart = performance.now(); let ladeFertig = false;
-function ladeHaken(id, text) {
-  if (ladeFertig) return; const sp = $("spl-schritte"); if (!sp) return; const e = sp.querySelector(`[data-s="${id}"]`); if (e && !e.classList.contains("ok")) { e.classList.remove("laeuft"); e.classList.add("ok"); }
-  const offen = [...sp.children].filter(x => !x.classList.contains("ok")); if (offen[0]) offen[0].classList.add("laeuft");
-  const anteil = (sp.children.length - offen.length) / sp.children.length, w = $("spl-wert"); w.classList.add("js"); w.style.width = Math.max(34, Math.round(18 + anteil * 82)) + "%";
-  if (text) $("spl-text").textContent = text;
-}
+const ladeLauf = setInterval(() => { if (ladeFertig) return clearInterval(ladeLauf); const w = $("spl-wert"); if (!w) return clearInterval(ladeLauf);
+  const t = (performance.now() - ladeStart) / 1000; w.classList.add("js"); w.style.transition = "width .25s linear"; w.style.width = (95 - 87 * Math.exp(-t / 5)).toFixed(1) + "%"; }, 120);
 function ladeEnde(text) {
-  if (ladeFertig) return; ladeFertig = true; const s = $("splash"); if (!s) return; const w = $("spl-wert"); w.classList.add("js"); w.style.width = "100%"; $("spl-text").textContent = text || "Fertig!";
-  setTimeout(() => { s.classList.add("weg"); setTimeout(() => s.remove(), 750); }, Math.max(350, 1400 - (performance.now() - ladeStart)));
+  if (ladeFertig) return; ladeFertig = true; const s = $("splash"); if (!s) return; const w = $("spl-wert"); w.classList.add("js"); w.style.transition = "width .35s ease-out"; w.style.width = "100%"; $("spl-text").textContent = text || "Fertig!";
+  setTimeout(() => { s.classList.add("weg"); setTimeout(() => s.remove(), 750); }, Math.max(400, 1200 - (performance.now() - ladeStart)));
 }
-function ladePruefen() {   // aus hole(): was ist schon da?
-  if (ladeFertig) return;
-  if (D.config) ladeHaken("konten", "Konten geladen …");
-  if (D.config && D.hatches && Object.keys(D.hatches).length) ladeHaken("hatches", "Hatches geladen …");
-  const sy = D.sync || {}, fb = sy.modus === "firebase", spieleDa = (D.spiele && Object.keys(D.spiele).length > 0) || (fb ? !!sy.letztes || !!sy.fehler : !!D.sync);
-  if (spieleDa) ladeHaken("spiele", "Spiele synchronisiert …"); else if (fb) $("spl-text").textContent = "Spiele werden synchronisiert …";
-  if (D.pets && D.pets.length) ladeHaken("pets");
-  if (D.config && D.hatches && spieleDa) ladeEnde();
-}
-ladeHaken("ui", "Verbinde mit dem Tracker …");
-setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 20000);
+function ladePruefen() { if (!ladeFertig && D.config) ladeEnde(); }
+setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 45000);
 
 // ---------------- Seiten
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
@@ -4184,7 +4171,7 @@ function zeichneRangliste() {
       const abst = p > 1 && top != null && sp.punkte_roh != null ? `<div class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</div>` : "";
       return `<div class="pod p${p}">
         <div class="kopf">${p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
-        <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div>${sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""}
+        <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div>${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? `<div class="pat lv-rt">${lvTitelHTML(t)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""; })()}
         <div class="ppk">${esc(sp.punkte)}<small>Pkt</small></div>
         <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}</div>${abst}
         <div class="pbest" style="border-color:${rand}">
@@ -4210,7 +4197,7 @@ function zeichneRangliste() {
           <div class="kl">${k.st !== "Normal" ? `<span class="${stufeKlasse(k.st)}">${k.st}</span> ` : ""}<span class="r-${k.rar}">${cap(k.rar)}</span></div>
           ${k.pkt != null ? `<div class="kp">${k.pkt.toLocaleString("de-DE")} Pkt</div>` : ""}</div>`).join("");
       return `<div class="rz p${raenge[i]}"><div class="nr">${raenge[i]}</div>
-        <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div><div class="unter">${sp.gesamt} Hatches</div></div>
+        <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div><div class="unter">${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? lvTitelHTML(t) + " " : ""; })()}${sp.gesamt} Hatches</div></div>
         <div class="kacheln">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div>
         <div class="pk">${esc(sp.punkte)}<small>Punkte</small></div></div>`;
     }).join("");
