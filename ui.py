@@ -14,6 +14,7 @@ HTML = r"""<!DOCTYPE html>
   @font-face { font-family: "TkGold"; src: url(data:font/ttf;base64,AAEAAAAMAIAAAwBAQ09MUgAPAC0AAARIAAAAIENQQUxP18uTAAAEaAAAAB5PUy8yRUNIfQAAAUgAAABgY21hcAAe5/EAAAG4AAAAUGdseWbHmzwnAAACGAAAAW5oZWFkMg3wnAAAAMwAAAA2aGhlYQe0BAgAAAEEAAAAJGhtdHgEfgAAAAABqAAAABBsb2NhARQBZQAAAggAAAAQbWF4cAAOABoAAAEoAAAAIG5hbWWkoxuJAAADiAAAAF1wb3N06CyNDgAAA+gAAABgAAEAAAABAADMy1G8Xw889QABA+gAAAAA5z3WYgAAAADnPdZiACgAKARWAtAAAAADAAIAAAAAAAAAAQAAA4T/OAAABH4AAABQBC4AAQAAAAAAAAAAAAAAAAAAAAEAAQAAAAcAGAAGAAAAAAACAAAAAAAAAAAAAAAAAAAAAAADBH4BkAAFAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAA/Pz8/AAD/////A4T/OAAAA4QAyAAAAAAAAAAAAAAAAAAAACAAAAR+AAAAAAAAAAAAAAAAAAAAAAADAAAAAwAAABwAAwABAAAAHAADAAoAAAA0AAQAGAAAAAIAAgAAAAD//wAA//8AAQAAAAwAAAAAABwAAAAAAAAAAQAB858AAfOfAAAAAQAAAAAAHwA+AF0AcACYALcAAQAoADwEVgK8ABUAADchMjU1IjU0MzU0IyEiFRUyFRQjFRRuA6JGX19G/F5GX188RptfX5tGRptfX5tGAAABACgAPARWArwAFQAANyEyNTUiNTQzNTQjISIVFTIVFCMVFG4DokZfX0b8XkZfXzxGm19fm0ZGm19fm0YAAAEAKAAoBFYC0AAVAAA3ITI1NSI1NDM1NCMhIhUVMhUUIxUUeAOOUG5uUPxyUG5uKFCWbm6WUFCWbm6WUAAAAgB4AjAD8gJiAAMABwAAATUhFSE1MxUBpAJO/IaCAjAyMjIyAAAGAT4AbgFeAp4AAwAHAAsADwATABcAACU1MxUnNTMVJzUzFSc1MxUnNTMVJzUzFQE+ICAgICAgICAgICBuPDxkPDxkPDxkPDxkPDxkPDwAAAEAVQBpBCkCjwAVAAA3ITI1NSI1NDM1NCMhIhUVMhUUIxUUfQOEKEZGKPx8KEZGaSilRkalKCilRkalKAAAAAAAAAQANgABAAAAAAABAAYAAAABAAAAAAACAAcABgADAAEECQABAAwADQADAAEECQACAA4AGVRrR29sZFJlZ3VsYXIAVABrAEcAbwBsAGQAUgBlAGcAdQBsAGEAcgAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAECAQMBBAEFAQYBBwJ0awd0a19yYW5kCHRrX2lubmVuB3RrX2hlbGwJdGtfc3RyaWNoCXRrX2lubmVuMgAAAAEAAAAOAAAAFAADAAEAAAADAAMAAQAEAAIABQADAAAABAABAAQAAAAOAAAPh8z/O7/1/3re//8FWYzZAAA=) format("truetype"); unicode-range: U+1F39F; font-weight: 100 900; }   /* 10.17.2: goldenes Ticket statt rosa 🎟️ */
   @font-face { font-family: "PkRund"; src: url(data:font/ttf;base64,AAEAAAAMAIAAAwBAQ09MUgAPAC0AAARIAAAAIENQQUxP18uTAAAEaAAAAB5PUy8yRUNIfQAAAUgAAABgY21hcAAe5/EAAAG4AAAAUGdseWbHmzwnAAACGAAAAW5oZWFkMg3wnAAAAMwAAAA2aGhlYQe0BAgAAAEEAAAAJGhtdHgEfgAAAAABqAAAABBsb2NhARQBZQAAAggAAAAQbWF4cAAOABoAAAEoAAAAIG5hbWWkoxuJAAADiAAAAF1wb3N06CyNDgAAA+gAAABgAAEAAAABAADMy1G8Xw889QABA+gAAAAA5z3WYgAAAADnPdZiACgAKARWAtAAAAADAAIAAAAAAAAAAQAAA4T/OAAABH4AAABQBC4AAQAAAAAAAAAAAAAAAAAAAAEAAQAAAAcAGAAGAAAAAAACAAAAAAAAAAAAAAAAAAAAAAADBH4BkAAFAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAA/Pz8/AAD/////A4T/OAAAA4QAyAAAAAAAAAAAAAAAAAAAACAAAAR+AAAAAAAAAAAAAAAAAAAAAAADAAAAAwAAABwAAwABAAAAHAADAAoAAAA0AAQAGAAAAAIAAgAAAAD//wAA//8AAQAAAAwAAAAAABwAAAAAAAAAAQAB858AAfOfAAAAAQAAAAAAHwA+AF0AcACYALcAAQAoADwEVgK8ABUAADchMjU1IjU0MzU0IyEiFRUyFRQjFRRuA6JGX19G/F5GX188RptfX5tGRptfX5tGAAABACgAPARWArwAFQAANyEyNTUiNTQzNTQjISIVFTIVFCMVFG4DokZfX0b8XkZfXzxGm19fm0ZGm19fm0YAAAEAKAAoBFYC0AAVAAA3ITI1NSI1NDM1NCMhIhUVMhUUIxUUeAOOUG5uUPxyUG5uKFCWbm6WUFCWbm6WUAAAAgB4AjAD8gJiAAMABwAAATUhFSE1MxUBpAJO/IaCAjAyMjIyAAAGAT4AbgFeAp4AAwAHAAsADwATABcAACU1MxUnNTMVJzUzFSc1MxUnNTMVJzUzFQE+ICAgICAgICAgICBuPDxkPDxkPDxkPDxkPDxkPDwAAAEAVQBpBCkCjwAVAAA3ITI1NSI1NDM1NCMhIhUVMhUUIxUUfQOEKEZGKPx8KEZGaSilRkalKCilRkalKAAAAAAAAAQANgABAAAAAAABAAYAAAABAAAAAAACAAcABgADAAEECQABAAwADQADAAEECQACAA4AGVRrR29sZFJlZ3VsYXIAVABrAEcAbwBsAGQAUgBlAGcAdQBsAGEAcgAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAECAQMBBAEFAQYBBwJ0awd0a19yYW5kCHRrX2lubmVuB3RrX2hlbGwJdGtfc3RyaWNoCXRrX2lubmVuMgAAAAEAAAAOAAAAFAADAAEAAAADAAMAAQAEAAIABQADAAAABAABAAQAAAAOAAAPh8z/O7/1/3re//8FWYzZAAA=) format("truetype"); unicode-range: U+1F39F; font-weight: 100 900; }
   html, body { height: 100%; }
+  * { scrollbar-width: none; } *::-webkit-scrollbar { display: none; }   /* 10.20: Scrollleisten überall unsichtbar, Scrollen geht weiter */
   body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 "Segoe UI", TkGold, system-ui, sans-serif;
          user-select: none; overflow: hidden; display: flex; flex-direction: column; }
 
@@ -3649,12 +3650,23 @@ function hatchPunkte(e) {
   } else p = (RANG_NOTFALL[e.rar] || 0) * (e.tier || 1) / 4;
   return p * (e.shiny ? (d.shiny_faktor || 2) : 1);
 }
+// 10.20: Secret und Divine werden nach ihrem Wert verglichen (ein starkes Secret schlägt ein schwaches Divine).
+// Supreme, Mysterious, Ultimate usw. stehen weiter immer darüber.
+const WERT_SUF = ["K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "De", "Ud", "Dd", "Td", "Qad", "Qnd", "Sxd", "Spd", "Ocd", "Nod", "Vg", "UV", "DV", "TV", "QaV", "QnV", "SxV", "SpV", "OcV", "NoV", "Tg", "UTg"];
+function wertLog(w) {   // "70.4De" -> log10 des Werts (Prozent-Werte zählen nicht)
+  const m = /^([\d.]+)([A-Za-z]*)$/.exec(String(w || "").trim()); if (!m) return -1;
+  const z = parseFloat(m[1]); if (!(z > 0)) return -1; if (!m[2]) return Math.log10(z);
+  const i = WERT_SUF.indexOf(m[2]); return i < 0 ? -1 : Math.log10(z) + 3 * (i + 1);
+}
+const hatchKey = e => { const unten = e.rar === "secret" || e.rar === "divine";
+  return [unten ? 0 : 1, unten ? 0 : hatchPunkte(e), unten ? wertLog(e.wert) : 0, hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)]; };
+const hatchBesser = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
 function besterHatch(filter) {
   let best = null, bestK = null;
   D.konten.forEach(k => (D.hatches[String(k.id)] || []).forEach(e => {
     if (!filter(e) || String(e.id).startsWith("test-")) return;
-    const a = [hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)];
-    if (!best || a[0] > best.a[0] || (a[0] === best.a[0] && (a[1] > best.a[1] || (a[1] === best.a[1] && a[2] > best.a[2])))) best = {e, a}, bestK = k;
+    const a = hatchKey(e);
+    if (!best || hatchBesser(a, best.a)) best = {e, a}, bestK = k;
   }));
   return best ? {e: best.e, k: bestK} : null;
 }
@@ -10764,7 +10776,7 @@ function lvDaten() {
   // Hatch des Tages / Monats (abgeschlossene Tage und Monate)
   try { const tage = {}, monate = {}, heute0 = new Date().toDateString(), jm = d => d.getFullYear() * 12 + d.getMonth(), monat0 = jm(new Date());
     D.konten.forEach(k => (D.hatches[String(k.id)] || []).forEach(e => { if (String(e.id).startsWith("test-")) return; const d = new Date(e.zeit); if (!isFinite(d) || d.getTime() < LV_START) return;
-      const a = [hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)], besser = b => !b || a[0] > b.a[0] || (a[0] === b.a[0] && (a[1] > b.a[1] || (a[1] === b.a[1] && a[2] > b.a[2])));
+      const a = hatchKey(e), besser = b => !b || hatchBesser(a, b.a);
       const tk = d.toDateString(), mk = jm(d);
       if (tk !== heute0 && besser(tage[tk])) tage[tk] = {a, uid: String(k.id), t: d.getTime()};
       if (mk < monat0 && besser(monate[mk])) monate[mk] = {a, uid: String(k.id), t: d.getTime()}; }));

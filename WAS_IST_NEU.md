@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.19
+## 🆕 Was ist neu in 10.20
+
+- **Hatch des Tages und Hatch des Monats nach Wert:** Bei Secret und Divine zählt jetzt der Wert des Pets. Ein Secret Galaxy mit 70,4De schlägt also ein Divine mit 30,4De. Supreme, Mysterious, Ultimate und alles Seltenere stehen weiter immer darüber. Das gilt auch für die XP aus „Hatch des Tages“ und „Hatch des Monats“.
+- **Keine Scrollleisten mehr:** Die Leisten sind im ganzen Tracker unsichtbar. Scrollen geht weiter wie gewohnt mit Mausrad oder Touchpad.
+
+## Was war neu in 10.19
 
 **⬆️ Updates verpasst man nicht mehr**
 - Der Tracker schaut jetzt alle 10 Minuten nach einer neuen Version. Bisher war das nur alle 6 Stunden.
