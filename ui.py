@@ -2853,15 +2853,16 @@ HTML = r"""<!DOCTYPE html>
   .lv-tpunkt { position: absolute; top: -7px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #ed4245; color: #fff; font: 900 11px/18px system-ui, sans-serif; font-style: normal; text-align: center; box-shadow: 0 0 0 2px #1b1824; animation: lvtpunkt 1.4s ease-in-out infinite; }
   @keyframes lvtpunkt { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } }
   .lv-ueber { display: flex; gap: 16px; align-items: stretch; }
-  .lv-vitrine { flex: 0 0 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 64px 10px 14px; border-radius: 14px; overflow: hidden;
+  .lv-vitrine { flex: 0 0 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 30px 10px 14px; contain: paint; border-radius: 14px; overflow: hidden;
     background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--vc) 30%, transparent), transparent 70%), rgba(255,255,255,.03); border: 1px solid color-mix(in srgb, var(--vc) 45%, transparent); }
   .lv-vitrine b { color: #fff; font-size: 14px; } .lv-vitrine small { color: #9a94aa; font-size: 11px; text-align: center; }
-  .pk-turm.lv-mini.lv-gross { --fz: 46px; width: 128px; } .pk-turm.lv-mini.lv-gross .pk-fenster { height: 30px; } .lv-sammel .pk-turm.lv-mini .pk-fenster { height: 18px; } .pk-turm.lv-mini.lv-gross .pk-zinnen { height: 10px !important; }
+  .lv-tz { pointer-events: none; } .lv-tz.g { zoom: .62; margin-top: 40px; } .lv-tz.k { zoom: .38; margin-top: 120px; } .lv-tplatz { height: 178px; }
+  .lv-tz .pk-slot { cursor: default; } .lv-sammel.aus *, .lv-sammel.zu:not(:hover) * { animation-play-state: paused !important; } .pk-turm.lv-mini.lv-gross .pk-zinnen { height: 10px !important; }
   .lv-ueber-r { flex: 1; min-width: 0; } .lv-ueber-r .lv-p-raster { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
   .lv-alb-kopf { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; } .lv-alb-kopf b { color: #fff; font-size: 14px; } .lv-alb-kopf small { color: #9a94aa; font-size: 12px; }
   .lv-alb-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; } .lv-alb-bar i { display: block; height: 100%; background: var(--lc); border-radius: 3px; }
   .lv-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
-  .lv-sammel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 38px 8px 10px; border-radius: 12px; border: 2px solid var(--kr, rgba(255,255,255,.15)); background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--kr, #888) 16%, transparent), transparent 70%), #211e2a; color: #fff; cursor: pointer; overflow: hidden; transition: transform .15s; }
+  .lv-sammel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 8px 10px; contain: paint; border-radius: 12px; border: 2px solid var(--kr, rgba(255,255,255,.15)); background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--kr, #888) 16%, transparent), transparent 70%), #211e2a; color: #fff; cursor: pointer; overflow: hidden; transition: transform .15s; }
   .lv-sammel:hover:not(.zu) { transform: translateY(-2px); } .lv-sammel b { font-size: 13px; position: relative; z-index: 6; } .lv-sammel small { font-size: 11px; color: var(--kr, #cfcbe0); font-weight: 800; position: relative; z-index: 6; }
   .lv-sammel em { font-style: normal; font-size: 10px; color: #9a94aa; text-align: center; line-height: 1.25; position: relative; z-index: 6; }
   .lv-sammel.an { box-shadow: 0 0 0 2px #fff, 0 0 20px color-mix(in srgb, var(--kr, #fff) 60%, transparent); cursor: default; } .lv-sammel.an small { color: #5ee08a; }
@@ -10917,7 +10918,7 @@ function lvAufstieg(a, vor) {
 }
 
 // Profilkarte
-let lvProfilReiter = "uebersicht";   // 10.18: Profil mit Reitern
+let lvProfilReiter = "uebersicht", lvAlbumLauf = 0, lvAlbumBeob = null;   // 10.18: Profil mit Reitern
 function lvProfilZeigen(uid, reiter) {
   uid = String(uid); const k = konto(uid), a = lvVon(uid), R = a.rang, P = lvProfil(uid), ich = uid === lvIch(), st = a.st;
   if (reiter) lvProfilReiter = reiter; if (!ich) lvProfilReiter = "uebersicht";
@@ -10926,7 +10927,8 @@ function lvProfilZeigen(uid, reiter) {
   let tickets = 0; try { const t = ticketStand().find(s => String(s.k.id) === uid); tickets = t ? t.gesamt : 0; } catch (e) {}
   const hatches = (D.hatches[uid] || []).filter(e => !String(e.id).startsWith("test-")).length;
   const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46, fehlt = a.braucht - a.rest;
-  const turm = (sk, gross) => `<div class="pk-turm lv-mini ${gross ? "lv-gross" : ""}" data-skin="${sk}">${pkSkinDeko(sk)}<div class="pk-zinnen"></div><div class="pk-mauer">${'<div class="pk-fenster"></div>'.repeat(gross ? 6 : 4)}</div></div>`;
+  // 10.18.1: echter Pet-Battles-Turm, nur verkleinert (zoom) – sieht genauso aus wie im Spiel
+  const turm = (sk, gross) => `<div class="lv-tz ${gross ? "g" : "k"}"><div class="pk-turm duell pk-ladenturm" data-skin="${sk}" style="--fz:84px">${pkSkinDeko(sk)}<div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${'<div class="pk-fenster pk-slot"></div>'.repeat(4)}</div></div></div>`;
   const skinsOk = LV_SKINS.filter(s => a.l >= s.lv).length, titelOk = LV_TITEL.filter(t => t.ok(a)).length, kistenZu = ich ? lvKistenZu(uid) : 0, S = LV_SKINS.find(s => s.id === P.skin) || LV_SKINS[0];
   const reiterK = (id, txt, extra = "") => `<button class="lv-tab ${lvProfilReiter === id ? "an" : ""}" data-lvtab="${id}">${txt}${extra}</button>`;
   let inhalt = "";
@@ -10939,7 +10941,7 @@ function lvProfilZeigen(uid, reiter) {
   } else if (lvProfilReiter === "tuerme") {
     inhalt = `<div class="lv-alb-kopf"><b>${skinsOk} von ${LV_SKINS.length} Türmen gesammelt</b><div class="lv-alb-bar"><i style="width:${skinsOk / LV_SKINS.length * 100}%"></i></div></div>
       <div class="lv-album">${LV_SKINS.map(s => { const ok = a.l >= s.lv, an = P.skin === s.id, RR = lvRang(s.lv);
-        return `<button class="lv-sammel ${ok ? "" : "zu"} ${an ? "an" : ""}" style="--kr:${RR.farbe}" ${ok && !an ? `data-lvskin="${s.id}"` : ""} title="${esc(s.info || "")}">${turm(s.id)}<b>${esc(s.n)}</b><small>${an ? "✓ ausgewählt" : ok ? "Auswählen" : `🔒 ab Level ${s.lv}`}</small><em>${esc(s.info || "")}</em></button>`; }).join("")}</div>`;
+        return `<button class="lv-sammel ${ok ? "" : "zu"} ${an ? "an" : ""}" style="--kr:${RR.farbe}" ${ok && !an ? `data-lvskin="${s.id}"` : ""} title="${esc(s.info || "")}"><div class="lv-tplatz" data-sk="${s.id}"></div><b>${esc(s.n)}</b><small>${an ? "✓ ausgewählt" : ok ? "Auswählen" : `🔒 ab Level ${s.lv}`}</small><em>${esc(s.info || "")}</em></button>`; }).join("")}</div>`;
   } else if (lvProfilReiter === "titel") {
     inhalt = `<div class="lv-alb-kopf"><b>${titelOk} von ${LV_TITEL.length} Titeln freigeschaltet</b><div class="lv-alb-bar"><i style="width:${titelOk / LV_TITEL.length * 100}%"></i></div></div>
       <div class="lv-album titel">${LV_TITEL.map(t => { const ok = t.ok(a), an = P.titelId === t.id;
@@ -10955,6 +10957,12 @@ function lvProfilZeigen(uid, reiter) {
     <div class="lv-reiter">${inhalt}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
   o.querySelectorAll("[data-lvtab]").forEach(b => b.onclick = () => lvProfilZeigen(uid, b.dataset.lvtab));
+  // 10.18.1: Türme im Album stückweise einsetzen (Reiter geht sofort auf) und nur sichtbare animieren
+  const plaetze = [...o.querySelectorAll(".lv-tplatz")], lauf = ++lvAlbumLauf;
+  const fuellen = () => { if (lauf !== lvAlbumLauf) return; plaetze.splice(0, 3).forEach(p => p.outerHTML = turm(p.dataset.sk)); if (plaetze.length) requestAnimationFrame(fuellen); };
+  if (plaetze.length) requestAnimationFrame(fuellen);
+  try { if (lvAlbumBeob) lvAlbumBeob.disconnect(); lvAlbumBeob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("aus", !e.isIntersecting)), {root: o.querySelector(".lv-p-box")});
+    o.querySelectorAll(".lv-sammel").forEach(k => lvAlbumBeob.observe(k)); } catch (e) {}
   const speichern = async d => { const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
   o.querySelectorAll("[data-lvtitel]").forEach(b => b.onclick = () => speichern({titel: b.dataset.lvtitel}));
   o.querySelectorAll("[data-lvskin]").forEach(b => b.onclick = () => speichern({skin: b.dataset.lvskin}));

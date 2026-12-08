@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.18
+## 🆕 Was ist neu in 10.18.1
+
+- Die Türme im Profil sehen jetzt genauso aus wie in Pet Battles. Es ist derselbe Turm, nur verkleinert, statt einer zusammengedrückten Mini-Version.
+- **Reiter „Türme“ ruckelt nicht mehr:** Die Türme werden nach und nach eingesetzt, sodass der Reiter sofort aufgeht. Animiert werden nur die Türme, die gerade zu sehen sind. Gesperrte Türme bewegen sich, sobald man mit der Maus drüberfährt.
+
+## Was war neu in 10.18
 
 **👤 Neues Profil mit Reitern**
 - **Übersicht:** Dein aktueller Turm steht groß und animiert in einer Vitrine, daneben deine Werte. Unter dem XP-Balken steht jetzt deutlich, wie viel XP dir noch bis zum nächsten Level fehlen.
