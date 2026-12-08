@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.13
+## 🆕 Was ist neu in 10.13.1
+
+- ⭐ **Level-Start für alle:** Alle starten bei **Level 1**. XP gibt es nur noch für alles, was ab dem 8. Dezember, 6:30 Uhr passiert. Ältere Spiele, Testrunden und Gewinne zählen nicht.
+- Hatch-Bingo-Reihen zählen ab der nächsten Bingo-Woche.
+
+## Was war neu in 10.13
 
 **⭐ Neu: Spieler-Level für den ganzen Tracker**
 - Oben links um deinen Avatar läuft jetzt ein **XP-Ring**, unten rechts sitzt dein **Rang-Abzeichen** mit deinem Level. Es gibt keine Obergrenze.

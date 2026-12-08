@@ -10116,6 +10116,7 @@ $("kopf-tickets").addEventListener("click", () => zeige("tickets"));
 // ---------------- 10.13: Spieler-Level – XP aus allen Spielen (wird wie die Tickets aus den Spieldaten berechnet)
 const LV_RAENGE = [[0, "Bronze", "#e08a4c", "#4a2108"], [25, "Gold", "#f7c843", "#4d3404"], [50, "Smaragd", "#34d399", "#053d27"], [75, "Saphir", "#5aa9ff", "#06264d"], [100, "Amethyst", "#b98cff", "#2a1055"]];
 const LV_GLUECK_TAG = 300;   // XP aus Glücksspielen pro Tag gedeckelt
+const LV_START = Date.parse("2026-12-08T05:30:00Z");   // 10.13.1: alle starten bei Level 1 – nur was danach passiert, zählt
 const lvBraucht = l => 100 + 48 * l;
 function lvAus(xp) { let l = 1, r = xp; while (r >= lvBraucht(l)) { r -= lvBraucht(l); l++; } return {l, rest: r, braucht: lvBraucht(l)}; }
 function lvRang(l) { let r = LV_RAENGE[0]; LV_RAENGE.forEach(x => { if (l >= x[0]) r = x; }); return {name: r[1], farbe: r[2], dunkel: r[3], sterne: Math.floor(l / 100), stufe: LV_RAENGE.indexOf(r)}; }
@@ -10127,10 +10128,10 @@ function lvDaten() {
   D.konten.forEach(k => { A[String(k.id)] = neu(); });
   const gib = (uid, xp, t, text) => { if (!A[uid] || !(xp > 0)) return; A[uid].xp += xp; A[uid].q.push({t: lvMs(t), xp, text}); };
   const sieg = (uid, t) => { if (A[uid] && lvMs(t)) A[uid].tage.add(new Date(lvMs(t)).toDateString()); };
-  const glueck = (uid, netto, t, spiel) => { uid = String(uid); const a = A[uid]; if (!a || !(netto > 0)) return; a.st.glueck++; sieg(uid, t);
+  const glueck = (uid, netto, t, spiel) => { uid = String(uid); const a = A[uid]; if (!a || !(netto > 0) || lvMs(t) < LV_START) return; a.st.glueck++; sieg(uid, t);
     const tag = new Date(lvMs(t)).toDateString(), schon = a.gTag[tag] || 0, xp = Math.max(0, Math.min(20 + Math.min(80, Math.round(netto / 5)), LV_GLUECK_TAG - schon)); a.gTag[tag] = schon + xp; gib(uid, xp, t, `${spiel} gewonnen`); };
   // Pet Battles
-  try { [...pkRaeume(), ...pkcRaeume(), ...pkbRaeume(), ...pkaRaeume()].filter(x => x.spiel && x.t0).forEach(x => { const S = x.spiel, adv = x.modus === "abenteuer", aktDone = adv && S.ak ? S.ak.akt - 1 + (S.gewonnen ? 1 : 0) : 0;
+  try { [...pkRaeume(), ...pkcRaeume(), ...pkbRaeume(), ...pkaRaeume()].filter(x => x.spiel && x.t0 && x.t0 >= LV_START).forEach(x => { const S = x.spiel, adv = x.modus === "abenteuer", aktDone = adv && S.ak ? S.ak.akt - 1 + (S.gewonnen ? 1 : 0) : 0;
     (x.ev || []).forEach(e => { if (e.typ === "wahl" && e.d && Array.isArray(e.d.e) && A[e.uid]) e.d.e.slice(0, 1).forEach(f => { A[e.uid].st.fam[f] = (A[e.uid].st.fam[f] || 0) + 1; }); });
     (S.spieler || []).forEach(p => { const a = A[p.uid]; if (!a) return; const kills = p.kills || 0, bosse = p.bosse || 0, endb = adv ? Math.min(bosse, aktDone) : 0, minis = adv ? bosse - endb : 0, normB = adv ? 0 : bosse, teile = [];
       a.st.pkSpiele++; a.st.pkSiege += kills; a.st.besteWelle = Math.max(a.st.besteWelle, S.erreicht || S.runde || 0);
@@ -10148,14 +10149,14 @@ function lvDaten() {
     Object.values(H).forEach(h => glueck(h.uid, h.n, h.t, "Blackjack")); } catch (e) {}
   try { ebRaeume().filter(r => r.status === "fertig" && jetztS() >= ebEndzeit(r)).forEach(r => Object.entries(r.netto || {}).forEach(([uid, n]) => glueck(uid, n, r.start, "Egg Battle"))); } catch (e) {}
   // Schiffe versenken
-  try { svRaeume().forEach(x => Object.entries(x.netto || {}).forEach(([uid, n]) => { if (n > 0 && A[uid]) { A[uid].st.schiffe++; sieg(uid, x.start || x.t0); gib(uid, 150, x.start || x.t0, "Schiffe versenken gewonnen"); } })); } catch (e) {}
+  try { svRaeume().filter(x => lvMs(x.start || x.t0) >= LV_START).forEach(x => Object.entries(x.netto || {}).forEach(([uid, n]) => { if (n > 0 && A[uid]) { A[uid].st.schiffe++; sieg(uid, x.start || x.t0); gib(uid, 150, x.start || x.t0, "Schiffe versenken gewonnen"); } })); } catch (e) {}
   // Hatch-Bingo: 100 XP pro Reihe
   try { const bingo = neuesterStand("bingo"), aktW = wochenStart().toISOString().slice(0, 10), live = {}; try { bingoDaten().spieler.forEach(s => { live[String(s.k.id)] = s.linien.length; }); } catch (e) {}
-    new Set([...Object.keys(bingo), aktW]).forEach(w => { const bw = (bingo[w] || {}).werte || {}; Object.keys(A).forEach(uid => { let b = bw[uid] || 0; if (w === aktW) b = Math.max(b, live[uid] || 0);
+    new Set([...Object.keys(bingo), aktW]).forEach(w => { if (Date.parse(w) < LV_START) return; const bw = (bingo[w] || {}).werte || {}; Object.keys(A).forEach(uid => { let b = bw[uid] || 0; if (w === aktW) b = Math.max(b, live[uid] || 0);
       if (b > 0) { A[uid].st.bingo += b; gib(uid, b * 100, w, `Hatch-Bingo: ${b} Reihe${b > 1 ? "n" : ""}`); } }); }); } catch (e) {}
   // Hatch des Tages / Monats (abgeschlossene Tage und Monate)
   try { const tage = {}, monate = {}, heute0 = new Date().toDateString(), jm = d => d.getFullYear() * 12 + d.getMonth(), monat0 = jm(new Date());
-    D.konten.forEach(k => (D.hatches[String(k.id)] || []).forEach(e => { if (String(e.id).startsWith("test-")) return; const d = new Date(e.zeit); if (!isFinite(d)) return;
+    D.konten.forEach(k => (D.hatches[String(k.id)] || []).forEach(e => { if (String(e.id).startsWith("test-")) return; const d = new Date(e.zeit); if (!isFinite(d) || d.getTime() < LV_START) return;
       const a = [hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)], besser = b => !b || a[0] > b.a[0] || (a[0] === b.a[0] && (a[1] > b.a[1] || (a[1] === b.a[1] && a[2] > b.a[2])));
       const tk = d.toDateString(), mk = jm(d);
       if (tk !== heute0 && besser(tage[tk])) tage[tk] = {a, uid: String(k.id), t: d.getTime()};
