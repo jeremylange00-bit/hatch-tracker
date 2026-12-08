@@ -1,4 +1,12 @@
-## 🆕 Was ist neu in 10.17.2
+## 🆕 Was ist neu in 10.18
+
+**👤 Neues Profil mit Reitern**
+- **Übersicht:** Dein aktueller Turm steht groß und animiert in einer Vitrine, daneben deine Werte. Unter dem XP-Balken steht jetzt deutlich, wie viel XP dir noch bis zum nächsten Level fehlen.
+- **Türme:** Ein Sammelalbum mit allen 26 Türmen als Karten, der Rahmen in der Farbe des Rangs, ab dem es den Turm gibt. Oben steht, wie viele du schon gesammelt hast. Ein Klick wählt den Turm aus, gesperrte Türme sind grau mit Level-Angabe.
+- **Titel:** Ebenfalls als Album, mit Seltenheit und Bedingung, zum Beispiel „🔒 Level 150“.
+- **Kisten:** Alle Level-Kisten. Wartet eine Kiste aufs Öffnen, zeigt der Reiter einen roten Punkt mit der Anzahl. Ein Klick auf das 🎁 am Avatar oben öffnet direkt die Kisten.
+
+## Was war neu in 10.17.2
 
 - **Goldene Tickets überall:** Das rosa Ticket-Symbol ist überall im Tracker durch ein goldenes Ticket ersetzt, passend zum Ticket oben: in der Ticket-Übersicht, im Verlauf, bei Einsätzen und Gewinnen.
 - **Titel in der Rangliste:** Wer keinen Titel ausgewählt hat oder dessen gewählter Titel noch gesperrt ist, trägt automatisch seinen höchsten Level-Titel, zum Anfang „Neuling“. So steht in der Rangliste immer ein Titel unter dem Namen statt „@Name“, und auch oben unter deinem Namen.

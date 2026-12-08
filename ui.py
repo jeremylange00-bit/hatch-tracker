@@ -2843,6 +2843,34 @@ HTML = r"""<!DOCTYPE html>
   .wer .lv-titel .lvt-x { margin: 4px 5px 4px 4px; padding: 0; } .lv-p-titel .lvt-x, .lv-p-opt .lvt-x { padding: 0; } .lv-p-titel .lvt-x b { font-size: 12px; } .wer .lv-titel .lvt-x b { font-size: 9.5px; padding: 0 7px; } .lvt-x b { font-size: 1.1em; padding: 1px 10px; }
   .wer.lv-1337 #name { text-shadow: -1.5px 0 #ff2d55, 1.5px 0 #00e5ff; animation: lvtglitch 3.2s steps(1) infinite; display: inline-block; }
   .wer #status { display: none !important; }   /* 10.16.2: Statuszeile unter dem Namen ausgeblendet (steht in den Einstellungen) */
+  /* 10.18: Profil mit Reitern, Turm-Vitrine und Sammelalbum */
+  .lv-p-box { width: min(820px, 94vw) !important; height: min(820px, 90vh); box-sizing: border-box; }
+  .lv-k-zahl { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .lv-fehlt { color: var(--lc); font-weight: 900; font-size: 13px; }
+  .lv-tabs { display: flex; gap: 6px; margin: 16px 0 14px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .lv-tab { position: relative; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: #b9b4c8; font: 800 13px system-ui, sans-serif; cursor: pointer; }
+  .lv-tab:hover { color: #fff; border-color: rgba(255,255,255,.25); } .lv-tab.an { color: #fff; background: color-mix(in srgb, var(--lc) 22%, #231f2e); border-color: var(--lc); }
+  .lv-tz { font-size: 11px; opacity: .65; margin-left: 3px; }
+  .lv-tpunkt { position: absolute; top: -7px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px; background: #ed4245; color: #fff; font: 900 11px/18px system-ui, sans-serif; font-style: normal; text-align: center; box-shadow: 0 0 0 2px #1b1824; animation: lvtpunkt 1.4s ease-in-out infinite; }
+  @keyframes lvtpunkt { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } }
+  .lv-ueber { display: flex; gap: 16px; align-items: stretch; }
+  .lv-vitrine { flex: 0 0 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 64px 10px 14px; border-radius: 14px; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--vc) 30%, transparent), transparent 70%), rgba(255,255,255,.03); border: 1px solid color-mix(in srgb, var(--vc) 45%, transparent); }
+  .lv-vitrine b { color: #fff; font-size: 14px; } .lv-vitrine small { color: #9a94aa; font-size: 11px; text-align: center; }
+  .pk-turm.lv-mini.lv-gross { --fz: 46px; width: 128px; } .pk-turm.lv-mini.lv-gross .pk-fenster { height: 30px; } .lv-sammel .pk-turm.lv-mini .pk-fenster { height: 18px; } .pk-turm.lv-mini.lv-gross .pk-zinnen { height: 10px !important; }
+  .lv-ueber-r { flex: 1; min-width: 0; } .lv-ueber-r .lv-p-raster { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .lv-alb-kopf { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; } .lv-alb-kopf b { color: #fff; font-size: 14px; } .lv-alb-kopf small { color: #9a94aa; font-size: 12px; }
+  .lv-alb-bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; } .lv-alb-bar i { display: block; height: 100%; background: var(--lc); border-radius: 3px; }
+  .lv-album { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .lv-sammel { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 38px 8px 10px; border-radius: 12px; border: 2px solid var(--kr, rgba(255,255,255,.15)); background: radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--kr, #888) 16%, transparent), transparent 70%), #211e2a; color: #fff; cursor: pointer; overflow: hidden; transition: transform .15s; }
+  .lv-sammel:hover:not(.zu) { transform: translateY(-2px); } .lv-sammel b { font-size: 13px; position: relative; z-index: 6; } .lv-sammel small { font-size: 11px; color: var(--kr, #cfcbe0); font-weight: 800; position: relative; z-index: 6; }
+  .lv-sammel em { font-style: normal; font-size: 10px; color: #9a94aa; text-align: center; line-height: 1.25; position: relative; z-index: 6; }
+  .lv-sammel.an { box-shadow: 0 0 0 2px #fff, 0 0 20px color-mix(in srgb, var(--kr, #fff) 60%, transparent); cursor: default; } .lv-sammel.an small { color: #5ee08a; }
+  .lv-sammel.zu { cursor: default; } .lv-sammel.zu .pk-turm, .lv-sammel.zu .lvt { filter: grayscale(1) brightness(.6); } .lv-sammel.zu b, .lv-sammel.zu em { opacity: .55; }
+  .lv-album.titel { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } .lv-album.titel .lv-sammel { padding: 16px 8px 10px; gap: 8px; }
+  .lvk-t-g { --kr: #8a8f99; } .lvk-t-s { --kr: #4facfe; } .lvk-t-e { --kr: #b98cff; } .lvk-t-l { --kr: #ffc34a; } .lvk-t-m { --kr: #ff6bd6; } .lvk-t-x { --kr: #ff2d55; }
+  .lv-album.titel .lv-sammel .lvt { font-size: 12px; }
+  .lv-album.titel em.st-x { color: #ff2d55; font-weight: 900; } .lv-album.titel em.st-m { color: #ff9be6; } .lv-album.titel em.st-l { color: #ffd36b; } .lv-album.titel em.st-e { color: #d4b8ff; } .lv-album.titel em.st-s { color: #8ccaff; }
+  @media (max-width: 640px) { .lv-ueber { flex-direction: column; } .lv-vitrine { flex-basis: auto; } }
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -2918,7 +2946,7 @@ HTML = r"""<!DOCTYPE html>
 <div id="splash"><img id="splash-bild" src="logo.gif" alt="" onerror="this.style.display='none'"><div class="spl-unten"><div class="spl-balken"><i id="spl-wert"></i></div><div class="spl-text" id="spl-text">Konten werden geladen …</div></div></div>
 <canvas id="schnee"></canvas>
 <header>
-  <div class="lv-ava" id="lv-ava" data-profil="ich"><i class="lv-rahmen" id="lv-rahmen"></i><b class="lv-kpunkt" id="lv-kpunkt" style="display:none"></b><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
+  <div class="lv-ava" id="lv-ava" data-profil="ich"><i class="lv-rahmen" id="lv-rahmen"></i><b class="lv-kpunkt" id="lv-kpunkt" style="display:none" onclick="event.stopPropagation(); lvProfilZeigen(lvIch(), 'kisten')"></b><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
   <div class="wer"><b id="name" data-profil="ich">1337 Tracker</b><div class="lv-titel" id="lv-titel"></div><span id="status">startet ...</span></div>
   <div class="kopf-tickets" id="kopf-tickets" title="Deine Tickets – klicken für die Übersicht"></div>
   <div class="kopf-advent" id="kopf-advent" title="Adventskalender – jeden Tag Free Spins"><span class="baum">🎄</span>
@@ -10889,24 +10917,44 @@ function lvAufstieg(a, vor) {
 }
 
 // Profilkarte
-function lvProfilZeigen(uid) {
+let lvProfilReiter = "uebersicht";   // 10.18: Profil mit Reitern
+function lvProfilZeigen(uid, reiter) {
   uid = String(uid); const k = konto(uid), a = lvVon(uid), R = a.rang, P = lvProfil(uid), ich = uid === lvIch(), st = a.st;
+  if (reiter) lvProfilReiter = reiter; if (!ich) lvProfilReiter = "uebersicht";
   let o = $("lv-profil"); if (!o) { o = document.createElement("div"); o.id = "lv-profil"; document.body.appendChild(o); o.addEventListener("mousedown", e => { if (e.target === o) o.classList.remove("an"); }); }
   const fam = Object.entries(st.fam || {}).sort((x, y) => y[1] - x[1])[0], famT = fam && PK_EL[fam[0]] ? `${PK_EL[fam[0]].icon} ${PK_EL[fam[0]].name}` : "–";
   let tickets = 0; try { const t = ticketStand().find(s => String(s.k.id) === uid); tickets = t ? t.gesamt : 0; } catch (e) {}
   const hatches = (D.hatches[uid] || []).filter(e => !String(e.id).startsWith("test-")).length;
-  const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46;
+  const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46, fehlt = a.braucht - a.rest;
+  const turm = (sk, gross) => `<div class="pk-turm lv-mini ${gross ? "lv-gross" : ""}" data-skin="${sk}">${pkSkinDeko(sk)}<div class="pk-zinnen"></div><div class="pk-mauer">${'<div class="pk-fenster"></div>'.repeat(gross ? 6 : 4)}</div></div>`;
+  const skinsOk = LV_SKINS.filter(s => a.l >= s.lv).length, titelOk = LV_TITEL.filter(t => t.ok(a)).length, kistenZu = ich ? lvKistenZu(uid) : 0, S = LV_SKINS.find(s => s.id === P.skin) || LV_SKINS[0];
+  const reiterK = (id, txt, extra = "") => `<button class="lv-tab ${lvProfilReiter === id ? "an" : ""}" data-lvtab="${id}">${txt}${extra}</button>`;
+  let inhalt = "";
+  if (lvProfilReiter === "uebersicht") {
+    const naechster = LV_SKINS.find(s => s.lv > a.l);
+    inhalt = `<div class="lv-ueber"><div class="lv-vitrine" style="--vc:${lvRang(S.lv).farbe}">${turm(S.id, true)}<b>${esc(S.n)}</b><small>${naechster ? `Nächster Turm: ${esc(naechster.n)} ab Level ${naechster.lv}` : "Alle Türme gesammelt"}</small></div>
+      <div class="lv-ueber-r"><div class="lv-p-titel2" style="margin-top:0">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
+      <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div></div></div>
+      <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 6).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div>`;
+  } else if (lvProfilReiter === "tuerme") {
+    inhalt = `<div class="lv-alb-kopf"><b>${skinsOk} von ${LV_SKINS.length} Türmen gesammelt</b><div class="lv-alb-bar"><i style="width:${skinsOk / LV_SKINS.length * 100}%"></i></div></div>
+      <div class="lv-album">${LV_SKINS.map(s => { const ok = a.l >= s.lv, an = P.skin === s.id, RR = lvRang(s.lv);
+        return `<button class="lv-sammel ${ok ? "" : "zu"} ${an ? "an" : ""}" style="--kr:${RR.farbe}" ${ok && !an ? `data-lvskin="${s.id}"` : ""} title="${esc(s.info || "")}">${turm(s.id)}<b>${esc(s.n)}</b><small>${an ? "✓ ausgewählt" : ok ? "Auswählen" : `🔒 ab Level ${s.lv}`}</small><em>${esc(s.info || "")}</em></button>`; }).join("")}</div>`;
+  } else if (lvProfilReiter === "titel") {
+    inhalt = `<div class="lv-alb-kopf"><b>${titelOk} von ${LV_TITEL.length} Titeln freigeschaltet</b><div class="lv-alb-bar"><i style="width:${titelOk / LV_TITEL.length * 100}%"></i></div></div>
+      <div class="lv-album titel">${LV_TITEL.map(t => { const ok = t.ok(a), an = P.titelId === t.id;
+        return `<button class="lv-sammel lvk-t-${t.s} ${ok ? "" : "zu"} ${an ? "an" : ""}" ${ok && !an ? `data-lvtitel="${t.id}"` : ""}>${lvTitelHTML(t.id)}<small>${an ? "✓ ausgewählt" : ok ? "Auswählen" : "🔒 " + esc(t.info)}</small><em class="st-${t.s}">${LV_TSTUFE[t.s]}${ok ? " · " + esc(t.info) : ""}</em></button>`; }).join("")}</div>`;
+  } else if (lvProfilReiter === "kisten") {
+    inhalt = `<div class="lv-alb-kopf"><b>Level-Kisten</b><small>Alle 5 Level eine Kiste mit Tickets · alle 50 Level eine Meilenstein-Kiste</small></div>${lvKistenHTML(uid, a)}`;
+  }
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
     <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
-      <div><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
-      <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</div></div></div>
-    <div class="lv-p-titel2">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle gewonnen", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
-    <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div>
-    ${ich ? `<div class="lv-p-titel2">Level-Kisten <small style="opacity:.6;letter-spacing:0;font-size:11px">· alle 5 Level eine Kiste mit Tickets</small></div>${lvKistenHTML(uid, a)}
-    <div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${lvTitelHTML(t.id)}<small>${esc(t.info)} · ${LV_TSTUFE[t.s]}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
-    <div class="lv-p-titel2">Turm-Skin in Pet Battles</div><div class="lv-p-wahl skins">${LV_SKINS.map(s => { const ok = a.l >= s.lv; return `<button class="lv-p-skin ${P.skin === s.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvskin="${s.id}" ${ok ? "" : "disabled"}><div class="pk-turm lv-mini" data-skin="${s.id}">${pkSkinDeko(s.id)}<div class="pk-zinnen"></div><div class="pk-mauer"><div class="pk-fenster"></div><div class="pk-fenster"></div></div></div><b>${ok ? "" : "🔒 "}${s.n}</b><small>ab Level ${s.lv}</small>${s.info ? `<small class="lv-sk-info">${s.info}</small>` : ""}</button>`; }).join("")}</div>` : ""}
-    <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 8).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div></div>`;
+      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
+      <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl"><b class="lv-fehlt">Noch ${fehlt.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</b><span>${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP</span></div></div></div>
+    ${ich ? `<div class="lv-tabs">${reiterK("uebersicht", "Übersicht")}${reiterK("tuerme", "Türme", ` <span class="lv-tz">${skinsOk}/${LV_SKINS.length}</span>`)}${reiterK("titel", "Titel", ` <span class="lv-tz">${titelOk}/${LV_TITEL.length}</span>`)}${reiterK("kisten", "Kisten", kistenZu ? `<i class="lv-tpunkt">${kistenZu}</i>` : "")}</div>` : ""}
+    <div class="lv-reiter">${inhalt}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
+  o.querySelectorAll("[data-lvtab]").forEach(b => b.onclick = () => lvProfilZeigen(uid, b.dataset.lvtab));
   const speichern = async d => { const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
   o.querySelectorAll("[data-lvtitel]").forEach(b => b.onclick = () => speichern({titel: b.dataset.lvtitel}));
   o.querySelectorAll("[data-lvskin]").forEach(b => b.onclick = () => speichern({skin: b.dataset.lvskin}));
