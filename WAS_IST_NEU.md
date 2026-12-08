@@ -1,4 +1,14 @@
-## 🆕 Was ist neu in 10.8.1
+## 🆕 Was ist neu in 10.8.2
+
+**⚖️ Pet Battles: Balancing nach 4.000 simulierten Builds**
+- **Schattenkette:** Kampfbeginn-Effekte werden pro Kampf höchstens **6×** wiederholt. Vorher konnte sich das mit Mehrfach und der Finsteren Kugel endlos hochschaukeln (im Test bis 3,5 Milliarden Schaden pro Sekunde).
+- **Ketten-Effekte** (z. B. Klingenblatt, Kälteschuss, Tausend Schnitte, Glibber) lösen jetzt **einmal pro Auslösung** aus, nicht mehr bei jedem einzelnen Mehrfach-Treffer, und höchstens 3 Glieder tief. Zwei Klingenblätter haben sich vorher gegenseitig millionenfach angestoßen.
+- **Natternring** ★★★/★★★★: +4 / +6 Gift dauerhaft pro Auslösung (vorher +8 / +10).
+- **Elfenkugel**: +1 / +2 / +3 / +4 Mehrfach (vorher bis +5).
+
+Normale Builds sind nicht betroffen – der Durchschnitt bleibt gleich, nur die extremen Ausreißer sind weg. Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.8.1
 
 **⚖️ Pet Battles: großes Balancing (Adventure Mode)**
 

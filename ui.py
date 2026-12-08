@@ -5614,7 +5614,7 @@ const PK_ITEMS = {
   dusk_shield: {n: "Dämmerschild", el: "dunkel", typ: "schild", r: "s", cd: 2.6, schild: 12, fx: [{w: "start", z: "turm", e: "schildJetzt", v: [40.0, 80.0, 0.0, 0.0]}, {w: "start", z: "turm", e: "schildProz", v: [0.0, 0.0, 0.2, 0.2]}, {w: "ausl", z: "turm", e: "schildProz", v: [0.0, 0.0, 0.0, 0.2]}]},
   eclipse: {n: "Sonnenfinsternis", el: "dunkel", typ: "dolch", r: "s", cd: 2.8, d: 9, fx: [{w: "start", z: "selbst", e: "d", v: [1.8, 3.6, 7.2, 0.0], p: 1, pro: "el:dunkel"}, {w: "start", z: "el:dunkel", e: "d", v: [0.0, 0.0, 0.0, 13.5], p: 4}]},
   elven_shield: {n: "Elfenschild", el: "elfen", typ: "schild", r: "g", cd: 3.4, gift: 1, schild: 6, fx: [{w: "tag", z: "selbst", e: "gift", v: [0.0, 0.0, 4.0, 10.0], p: 1}]},
-  elvish_orb: {n: "Elfenkugel", el: "elfen", typ: "kugel", r: "e", cd: 13.0, fx: [{w: "ausl", z: "oben", e: "m", v: [1, 2, 4, 5], p: 1, zf: "el:elfen"}, {w: "ausl", z: "oben", e: "ausl", v: [0, 0, 0, 1], zf: "el:elfen"}]},
+  elvish_orb: {n: "Elfenkugel", el: "elfen", typ: "kugel", r: "e", cd: 13.0, fx: [{w: "ausl", z: "oben", e: "m", v: [1, 2, 3, 4], vOld: [1, 2, 4, 5], p: 1, zf: "el:elfen"}, {w: "ausl", z: "oben", e: "ausl", v: [0, 0, 0, 1], zf: "el:elfen"}]},
   emerald_sword: {n: "Smaragdschwert", el: "kristall", typ: "schwert", r: "l", cd: 2.3, d: 18, blut: 4.0, fx: [{w: "start", z: "el:kristall", e: "blut", v: [0.45, 0.9, 1.8, 0.0]}, {w: "start", z: "el:kristall", e: "blut", v: [0.0, 0.0, 0.0, 1.8], p: 4}]},
   enchanted_deck: {n: "Zauberdeck", el: "neutral", typ: "magie", r: "l", cd: 4.0, sp: 1, lad: 6.0, fx: [{w: "ausl", z: "turm", e: "neu:@typ:karte", v: [1, 2, 3, 4]}, {w: "ausl", z: "typ:karte", e: "d", v: [1.35, 2.7, 5.4, 11.25], p: 1}]},
   executioner: {n: "Henkersbeil", el: "dunkel", typ: "axt", r: "e", cd: 2.8, d: 22, krit: 0.4, fx: [{w: "immer", z: "monster", e: "hinrichten", v: [0.15, 0.2, 0.25, 0.4]}]},
@@ -5740,7 +5740,7 @@ const PK_ITEMS = {
   turnbound_ring: {n: "Wendering", el: "neutral", typ: "ring", r: "e", cd: 3.4, d: 9, m: 1.0, fx: [{w: "passiv", z: "selbst", e: "turmFam", v: [1, 1, 1, 1]}, {w: "tag", z: "selbst", e: "d", v: [0.0, 2.25, 4.5, 9.0], p: 2}, {w: "tag", z: "selbst", e: "m", v: [0, 0, 0, 2], p: 4}]},
   twilight_s_edge: {n: "Zwielichtklinge", el: "dunkel", typ: "schwert", r: "g", cd: 4.9, d: 20, fx: [{w: "start", z: "selbst", e: "d", v: [3.15, 6.3, 12.6, 45.0], p: 1}]},
   two_of_diamonds: {n: "Karo-Zwei", el: "neutral", typ: "karte", r: "g", cd: 1.6, sp: 1, d: 2, schild: 12, fx: [{w: "ausl", z: "selbst", e: "schild", v: [0.4, 0.8, 1.6, 0.0], pro: "unikat:karte"}, {w: "ausl", z: "selbst", e: "schild", v: [0.0, 0.0, 0.0, 0.8], p: 4, pro: "unikat:karte"}]},
-  venom_ring: {n: "Natternring", el: "elfen", typ: "ring", r: "l", cd: 4.8, gift: 2, fx: [{w: "ausl", z: "selbst", e: "gift", v: [0.5, 1.0, 0.0, 0.0], p: 1, pro: "hat:gift"}, {w: "ausl", z: "selbst", e: "gift", v: [0.0, 0.0, 8.0, 10.0], p: 3}, {w: "start", z: "selbst", e: "dbx", v: [0, 0, 0, 1]}]},
+  venom_ring: {n: "Natternring", el: "elfen", typ: "ring", r: "l", cd: 4.8, gift: 2, fx: [{w: "ausl", z: "selbst", e: "gift", v: [0.5, 1.0, 0.0, 0.0], p: 1, pro: "hat:gift"}, {w: "ausl", z: "selbst", e: "gift", v: [0.0, 0.0, 4.0, 6.0], vOld: [0.0, 0.0, 8.0, 10.0], p: 3}, {w: "start", z: "selbst", e: "dbx", v: [0, 0, 0, 1]}]},
   venomstrike: {n: "Giftstoß", el: "neutral", typ: "bogen", r: "e", cd: 3.8, d: 4, gift: 2, m: 3.0, fx: [{w: "giftTick", z: "selbst", e: "gift", v: [0.0, 0.0, 0.5, 1.5], p: 3}]},
   vlado_s_mirror: {n: "Vlados Spiegel", el: "vampir", typ: "schild", r: "e", cd: 2.7, schild: 10, fx: [{w: "ausl", z: "k:dread", e: "ausl", v: [1, 2, 3, 4]}, {w: "ausl", z: "k:dread", e: "d", v: [0.0, 0.0, 0.9, 4.5], p: 3}]},
   void_stinger: {n: "Leerenstachel", el: "arkan", typ: "schwert", r: "l", cd: 2.5, d: 20, gift: 1, brand: 1, blut: 2.0, fx: [{w: "debuff", z: "selbst", e: "d", v: [0.45, 0.9, 1.8, 2.25], p: 1}, {w: "debuff", z: "selbst", e: "zufallsDebuff", v: [0, 0, 0, 1], p: 4}]},
@@ -6205,7 +6205,7 @@ function pkKampf(spieler, m, seed) {
   const schildPlus = (P, q, n, tiefe) => { n = Math.round(n); if (n <= 0) return; P.schild += n; lg({t, a: "schild", p: P.pi, s: q ? q.s : -1, n, sch: P.schild}); ereignis(P, "schild", n, q, tiefe); };
   function startEffekte(P, tiefe) { P.items.forEach(o => (o.D.fx || []).forEach((fx, fi) => { if (fx.w === "start") wirken(P, o, fx, tiefe, null, fi); })); }
   function wirken(P, q, fx, tiefe, menge, fi) {
-    let v = (!m.v33 && fx.vAlt || fx.v)[q.st - 1]; if (!v || tiefe > 7 || budget > bmax()) return; budget++; arbeit++;
+    let v = (!m.v33 && fx.vAlt || !m.v36 && fx.vOld || fx.v)[q.st - 1]; if (!v || tiefe > 7 || budget > bmax()) return; budget++; arbeit++;
     if (fx.w === "kette" || fx.w === "jedeKette") { if (fx.n) { q.kz[fi] = (q.kz[fi] || 0) + 1; if (q.kz[fi] % fx.n) return; } }
     if (!bedingung(P, q, fx.bed)) return;
     if (fx.ch && z() >= fx.ch) return;
@@ -6235,7 +6235,7 @@ function pkKampf(spieler, m, seed) {
       else if (e === "schaden") treffe(P, q, v, {});
       else if (e === "schadenAusKrit") treffe(P, q, v * Math.min(KM, wert(q, "krit")) * 100 * .45, {});
       else if (e === "ruestung") { const weg = Math.round(M.schild * Math.min(1, v / 100)); if (weg) { M.schild -= weg; lg({t, a: "status", p: P.pi, s: q.s, art: "schildbruch", n: weg, ges: M.schild, ms: M.schild}); } }
-      else if (e === "startNochmal") { startWdh++; for (let i = 0; i < v && budget <= bmax(); i++) startEffekte(P, tiefe + 1); startWdh--; }
+      else if (e === "startNochmal") { startWdh++; for (let i = 0; i < v && budget <= bmax(); i++) { if (m.v36 && (P.startWdhZ = (P.startWdhZ || 0) + 1) > 6) break; startEffekte(P, tiefe + 1); } startWdh--; }   // 10.8.2: höchstens 6 Wiederholungen pro Kampf
       return;
     }
     const zl = ziele(P, q, fx); if (!zl.length) return;
@@ -6292,7 +6292,7 @@ function pkKampf(spieler, m, seed) {
       const hl = Math.round(wert(o, "heil") * bf); if (hl > 0) { P.hp = Math.min(P.max, P.hp + hl); lg({t, a: "heil", p: P.pi, s: o.s, n: hl, th: P.hp}); ereignis(P, "heil", hl, o, tiefe); }
       if (M.hp <= 0) return;
       (o.D.fx || []).forEach((fx, fi) => { if (fx.w === "ausl" || (fx.w === "jede" && o.n % fx.n === 0) || (fx.w === "erst" && o.n <= (fx.n || 1))) wirken(P, o, fx, tiefe, null, fi); });
-      for (const q of P.items) if (q !== o) (q.D.fx || []).forEach((fx, fi) => { if (fx.w === "kette" && pkFilter(fx.f, o, q)) wirken(P, q, fx, tiefe + 1, null, fi); });
+      if (!m.v36 || (w === 0 && tiefe < 4)) for (const q of P.items) if (q !== o) (q.D.fx || []).forEach((fx, fi) => { if (fx.w === "kette" && pkFilter(fx.f, o, q)) wirken(P, q, fx, tiefe + 1, null, fi); });   // 10.8.2: Ketten-Effekte einmal pro Auslösung (nicht pro Mehrfach-Treffer), max. 3 Glieder
       if (M.hp <= 0) return;
     }
   }
@@ -7256,7 +7256,7 @@ function pkKampf(spieler, m, seed) {
   const ereignis = (P, art, menge, quelle, tiefe) => { if (!menge) return;
     for (const o of P.items) for (const fx of o.D.fx || []) if (fx.w === art && !(fx.e === "ausl" && o === quelle)) wirken(P, o, fx, tiefe + 1, menge); };
   function wirken(P, q, fx, tiefe, menge) {
-    let v = (fx.vAlt || fx.v)[q.st - 1]; if (!v || tiefe > 6 || budget > 4000 || ++arbeit > 2e6) return;
+    let v = (fx.vAlt || fx.vOld || fx.v)[q.st - 1]; if (!v || tiefe > 6 || budget > 4000 || ++arbeit > 2e6) return;
     if (fx.pro) v *= P.items.filter(o => pkFilter(fx.pro, o)).length;
     if (fx.mal && menge) v = v * menge;
     const perm = fx.p && q.st >= fx.p, e = fx.e;
