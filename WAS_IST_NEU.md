@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.18.1
+## 🆕 Was ist neu in 10.18.2
+
+- Im Profil ist die Scrollleiste unsichtbar. Scrollen geht weiter mit Mausrad oder Touchpad.
+- Das Leuchten des XP-Rings um den Avatar wurde an den Rändern eckig abgeschnitten. Jetzt ist es rund, im Profil und oben in der Kopfzeile.
+
+## Was war neu in 10.18.1
 
 - Die Türme im Profil sehen jetzt genauso aus wie in Pet Battles. Es ist derselbe Turm, nur verkleinert, statt einer zusammengedrückten Mini-Version.
 - **Reiter „Türme“ ruckelt nicht mehr:** Die Türme werden nach und nach eingesetzt, sodass der Reiter sofort aufgeht. Animiert werden nur die Türme, die gerade zu sehen sind. Gesperrte Türme bewegen sich, sobald man mit der Maus drüberfährt.

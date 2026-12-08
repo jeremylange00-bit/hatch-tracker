@@ -2918,6 +2918,8 @@ HTML = r"""<!DOCTYPE html>
   .lv-p-ava { position: relative; width: 100px; height: 100px; flex: none; } .lv-p-ava svg { position: absolute; inset: 0; transform: rotate(-90deg); } .lv-p-ava circle { fill: none; stroke-width: 6; } .lv-p-ava .bg { stroke: rgba(255,255,255,.1); }
   .lv-p-ava .xp { stroke: var(--lc); stroke-linecap: round; filter: drop-shadow(0 0 6px var(--lc)); } .lv-p-ava img { position: absolute; left: 10px; top: 10px; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; background: #333; }
   .lv-p-ava .lv-p-abz { position: absolute; right: -10px; bottom: -6px; }
+  .lv-p-ava svg, .lv-ava .lv-ring { overflow: visible; }   /* 10.18.2: Leuchten am Ring nicht mehr eckig abschneiden */
+  .lv-p-box { scrollbar-width: none; } .lv-p-box::-webkit-scrollbar { display: none; }
   .lv-p-name { font: 900 26px PkRund, TkGold, system-ui, sans-serif; color: #fff; } .lv-p-titel { display: inline-block; margin: 4px 0; }
   .lv-p-rang { color: var(--lc); font-weight: 800; margin: 4px 0 8px; }
   .lv-p-titel2 { margin: 18px 0 8px; font: 900 14px PkRund, TkGold, system-ui, sans-serif; letter-spacing: 1px; color: #cfc9dc; text-transform: uppercase; }
