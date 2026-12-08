@@ -1,4 +1,34 @@
-## 🆕 Was ist neu in 10.14.2
+## 🆕 Was ist neu in 10.15
+
+**🏰 15 neue Turm-Skins bis Level 250** – jeder mit eigener Bauweise und Animation:
+- **Uhrwerkturm** (110): drehende Zahnräder, tickende Uhr, Pendel, Dampfwolken
+- **Geisterturm** (120): Geister schweben aus dem Turm, Nebel, flackerndes Licht
+- **Drachenhort** (130): Drachenkopf, der Feuer speit, Drachenflügel, Goldschatz
+- **Unterwasser-Tempel** (140): Fische schwimmen vorbei (auch hinter dem Turm), Blasen, Seetang, Lichtspiel wie unter Wasser
+- **Schwebende Insel** (150): Turm auf einer schwebenden Felsinsel mit Wasserfall, Felsbrocken und Vögeln
+- **Cyber-Turm** (160): Neon-Leiterbahnen mit Lichtimpulsen, Glitch-Effekt, Hologramm
+- **Leerentor** (170): drehendes Portal hinter dem Turm, das Trümmer verschlingt
+- **Phönixturm** (180): Flammenflügel, Flammenkamm, regelmäßig ein Wiedergeburts-Feuerring
+- **Weltenbaum** (190): riesige Krone, die durch die Jahreszeiten wechselt (Blüten, Sommer, Herbst, Schnee), Wurzeln
+- **Schwarzes Loch** (200): Ereignishorizont mit Akkretionsscheibe, die vor und hinter dem Turm kreist, Sterne werden hineingezogen
+- **Kristall-Kathedrale** (210): Kristalltürme, drehende Rosette, Buntglas-Fenster in wechselnden Farben, Lichtkegel
+- **Pagode** (220): drei geschwungene Dächer, schwingende Laternen, Kirschblüten
+- **Galaxie-Spirale** (230): drehende Galaxie hinter dem Turm, Planeten kreisen um den Turm
+- **Gewitterturm** (240): Gewitterwolken, Blitzeinschläge mit Lichtblitz, Regen, Tesla-Spule
+- **Turm aus Licht** (250): Lichtsäule in den Himmel, zwei kreisende Lichtringe, Regenbogen-Wand
+
+**🖼️ Prestige-Rahmen** um den Avatar – je Rang ein eigener Rahmen: Eisen mit Nieten, Silber mit Glanz, Gold mit Lorbeer, Smaragd-Blätter, Saphir-Wellen, Rubin-Flammen, Amethyst-Kristalle, Nebula mit kreisenden Sternen, Sonnenstrahlen und Prisma-Regenbogen. Zu sehen oben links, im Profil und im Meilenstein-Banner.
+
+**🎁 Level-Kisten** – alle 5 Level eine Kiste mit Tickets. Oben am Avatar zeigt ein 🎁, wie viele Kisten warten; geöffnet wird im Profil mit Animation.
+- Seltenheit: Gewöhnlich, Selten (×2), Episch (×4), Legendär (×10). Alle 50 Level eine Meilenstein-Kiste, mindestens Episch.
+- Der Inhalt steht pro Spieler und Level fest. Die Tickets erscheinen in der Ticket-Übersicht als „🎁 Level-Kisten“.
+
+**📣 Meilenstein-Banner** – erreicht ein Mitspieler Level 50, 100, 150 …, bekommen alle ein Banner mit Rahmen, Abzeichen und Konfetti. Klick öffnet sein Profil.
+
+- Ticket-Verlauf: Die Pet-Kampf-Spalte zeigt wieder die richtigen Zahlen.
+- Admin „⭐ Level testen“: neu „+50 Level“ und „Meilenstein-Banner testen“, „Nächster Rang“ springt jetzt zum nächsten 10er-Rang. Im Test geöffnete Kisten zählen nicht als Tickets.
+
+## Was war neu in 10.14.2
 
 - Rang-Abzeichen passen sich ihrer Form an: Raute, Stern, Sonne, Krone, Schild und Wappen sind jetzt größer, damit die Zahl nicht mehr am Rand klebt. Bei der Krone sitzt die Zahl tiefer im Körper statt in den Zacken.
 - Bei der Sonne laufen die Strahlen jetzt hinter der Zahl statt darüber.

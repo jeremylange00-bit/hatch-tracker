@@ -2451,6 +2451,296 @@ HTML = r"""<!DOCTYPE html>
   .sk-halo { left: 50%; top: calc(var(--fz) * -.55); width: calc(var(--fz) * 1.1); height: calc(var(--fz) * .3); margin-left: calc(var(--fz) * -.55); border-radius: 50%; border: 4px solid #ffe08a; box-shadow: 0 0 14px #ffd36b, inset 0 0 10px #ffd36b; animation: skhalo 2.6s ease-in-out infinite alternate; }
   @keyframes skhalo { to { transform: translateY(-7px); box-shadow: 0 0 24px #ffd36b, inset 0 0 14px #ffd36b; } }
   .pk-turm.lv-mini .sk-zapfen { top: 10px; } .pk-turm.lv-mini .sk-glut, .pk-turm.lv-mini .sk-gluehw { width: 3px; height: 3px; }
+  /* 10.15: Turm-Skins 110–250 */
+  @property --sk-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @property --sk-fr { syntax: "<color>"; inherits: true; initial-value: #8a5a34; }
+  @keyframes skschweb { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(calc(var(--fz) * -.08)); } }
+  @keyframes skkonisch { to { --sk-a: 360deg; } }
+  .sk-ring { left: 50%; top: var(--y, 40%); width: calc(var(--fz) * var(--b, 2.9)); height: calc(var(--fz) * var(--h, .62)); margin-left: calc(var(--fz) * var(--b, 2.9) / -2); border-radius: 50%;
+    background: conic-gradient(from var(--sk-a), var(--c1) 0 8%, var(--c2) 22%, var(--c3) 45%, var(--c2) 70%, var(--c1)); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--d, 5px)), #000 calc(100% - var(--d, 5px) + 1px), #000 99%, transparent 100%);
+    animation: skkonisch var(--t, 3s) linear infinite; filter: drop-shadow(0 0 6px var(--c2)); }
+  .sk-ring.hinten { clip-path: inset(0 0 50% 0); z-index: -1; opacity: .7; } .sk-ring.vorne { clip-path: inset(50% 0 0 0); z-index: 4; }
+  @keyframes sksog { from { transform: rotate(0) translateX(calc(var(--fz) * var(--r, 1.6))) scale(1); opacity: 0; } 15% { opacity: 1; } to { transform: rotate(var(--w, 420deg)) translateX(0) scale(0); opacity: 0; } }
+  .sk-sog { left: 50%; top: var(--y, 20%); width: 0; height: 0; z-index: -1; }
+  .sk-sog b { position: absolute; width: calc(var(--fz) * var(--g, .12)); height: calc(var(--fz) * var(--g, .12)); margin: calc(var(--fz) * var(--g, .12) / -2); background: var(--c, #fff); animation: sksog var(--t, 4s) cubic-bezier(.4, 0, .9, .6) infinite; animation-delay: var(--dl); }
+  @keyframes skfall { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(calc(var(--fz) * var(--dx, .5)), calc(var(--fz) * 3.2)) rotate(540deg); opacity: 0; } }
+  @keyframes skauf { 0% { transform: translate(0, 0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(var(--fz) * var(--dx, .2)), calc(var(--fz) * -2.6)) scale(1.2); opacity: 0; } }
+
+  /* 110 Uhrwerkturm */
+  .pk-turm[data-skin="uhrwerk"] { --sk-z1: #b5762e; --sk-z2: #5e3a12; --sk-r: #9a6224; --sk-ra: #e0a45a; --sk-rb: #5e3a12; --sk-f1: #2a1c10; --sk-f2: #170f08; --sk-fr: #d49a48; --sk-dk: #2a1a08; }
+  .pk-turm[data-skin="uhrwerk"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(circle at 8px 8px, #f2c47a 0 2px, #5e3a12 3px, transparent 4px) 0 0 / 38px 38px, repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 2px, transparent 2px 38px), linear-gradient(160deg, #8a5524, #b5762e 45%, #6e4218) !important; }
+  .pk-turm[data-skin="uhrwerk"] .pk-zinnen { height: 18px !important; background: var(--sk-z1) !important; -webkit-mask: linear-gradient(#000 0 0) bottom / 100% 40% no-repeat, repeating-linear-gradient(90deg, #000 0 10px, #0000 10px 18px); }
+  .sk-zahnrad { width: calc(var(--fz) * var(--g)); height: calc(var(--fz) * var(--g)); border-radius: 50%; z-index: var(--z, 3); animation: skdreh var(--t, 6s) linear infinite var(--rv, normal);
+    background: radial-gradient(circle, #2a1a08 0 11%, #f0bc70 12% 17%, #d49a48 18% 40%, #8a5a20 41% 44%, #d49a48 45% 60%, transparent 61%), repeating-conic-gradient(#c88a3a 0 15deg, transparent 15deg 30deg);
+    -webkit-mask: radial-gradient(circle, #000 0 72%, transparent 73%); filter: drop-shadow(0 2px 0 #3a2208); }
+  .sk-uhr { left: 50%; top: calc(var(--fz) * -.78); width: calc(var(--fz) * .66); height: calc(var(--fz) * .66); margin-left: calc(var(--fz) * -.33); border-radius: 50%; background: radial-gradient(circle, #fff6e0 0 62%, #b5762e 63% 72%, #5e3a12 73%); box-shadow: 0 0 12px rgba(255,200,120,.5); }
+  .sk-uhr::before, .sk-uhr::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 3px; margin-left: -1.5px; background: #2a1a08; border-radius: 2px; transform-origin: 50% 100%; }
+  .sk-uhr::before { height: 26%; animation: skdreh 24s linear infinite; } .sk-uhr::after { height: 36%; width: 2px; animation: skdreh 2s steps(60) infinite; background: #b3261e; }
+  .sk-pendel { top: calc(var(--fz) * .25); width: 3px; height: calc(var(--fz) * 1.1); background: linear-gradient(#e0a45a, #8a5a20); transform-origin: 50% 0; animation: skpendel 1.4s ease-in-out infinite alternate; z-index: 3; }
+  .sk-pendel.l { left: calc(var(--fz) * -.2); } .sk-pendel.r { right: calc(var(--fz) * -.2); animation-delay: -1.4s; }
+  .sk-pendel::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--fz) * -.12); width: calc(var(--fz) * .26); height: calc(var(--fz) * .26); margin-left: calc(var(--fz) * -.13); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff0c0, #d49a48 50%, #6e4218); }
+  @keyframes skpendel { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+  .sk-dampf { width: calc(var(--fz) * .3); height: calc(var(--fz) * .3); border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.75), rgba(255,255,255,0) 70%); animation: skdampf 3s ease-out infinite; z-index: 3; }
+  @keyframes skdampf { 0% { transform: translate(0, 0) scale(.4); opacity: 0; } 20% { opacity: .9; } 100% { transform: translate(calc(var(--fz) * var(--dx, .1)), calc(var(--fz) * -1.1)) scale(1.8); opacity: 0; } }
+
+  /* 120 Geisterturm */
+  .pk-turm[data-skin="geist"] { --sk-z1: #4a6670; --sk-z2: #26363c; --sk-r: #3c565e; --sk-ra: #7fb8b0; --sk-rb: #26363c; --sk-f1: #0c1a1c; --sk-f2: #050c0d; --sk-fr: #6ad8c0; --sk-dk: #0a1214; }
+  .pk-turm[data-skin="geist"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse at 50% 100%, rgba(120,255,210,.28), transparent 60%), repeating-linear-gradient(0deg, #1c2a2e 0 3px, #2e4248 3px 32px), linear-gradient(#34494f, #1a2629) !important; opacity: .93; }
+  .pk-turm[data-skin="geist"] .pk-zinnen { -webkit-mask: linear-gradient(90deg, #000 0 14%, #0000 0 20%, #000 0 34%, #0000 0 42%, #000 0 50%, #0000 0 56%, #000 0 76%, #0000 0 82%, #000 0), linear-gradient(#0000 0 30%, #000 0); }
+  .sk-flacker { inset: 0; z-index: 2; background: radial-gradient(ellipse at 50% 40%, rgba(160,255,220,.22), transparent 70%); animation: skflacker 4.2s steps(1) infinite; mix-blend-mode: screen; }
+  @keyframes skflacker { 0%, 100% { opacity: .2; } 8% { opacity: 1; } 10% { opacity: .1; } 12% { opacity: .9; } 30% { opacity: .3; } 61% { opacity: 1; } 63% { opacity: .2; } }
+  .sk-geist { width: calc(var(--fz) * .38); height: calc(var(--fz) * .48); z-index: 4; animation: skgeist var(--t, 6s) ease-in-out infinite; animation-delay: var(--dl);
+    background: radial-gradient(circle at 34% 34%, #0a1a1c 0 7%, transparent 8%), radial-gradient(circle at 66% 34%, #0a1a1c 0 7%, transparent 8%), radial-gradient(ellipse at 50% 56%, #0a1a1c 0 6%, transparent 7%), linear-gradient(rgba(230,255,250,.95), rgba(170,240,225,.75));
+    border-radius: 50% 50% 0 0 / 55% 55% 0 0; -webkit-mask: linear-gradient(#000 0 0) top / 100% 82% no-repeat, radial-gradient(circle at 50% 0, #000 70%, #0000 72%) bottom / 33.4% 20% repeat-x; filter: drop-shadow(0 0 8px rgba(140,255,220,.9)); }
+  @keyframes skgeist { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 15% { opacity: .9; } 50% { transform: translate(calc(var(--fz) * var(--dx, .4)), calc(var(--fz) * -.7)) scale(1) rotate(-6deg); } 85% { opacity: .8; } 100% { transform: translate(calc(var(--fz) * var(--dx, .4) * -.4), calc(var(--fz) * -1.6)) scale(.8) rotate(6deg); opacity: 0; } }
+  .sk-nebel { bottom: -2%; left: -25%; right: -25%; height: calc(var(--fz) * .55); z-index: 4; filter: blur(6px); opacity: .7; animation: sknebel 7s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse 30% 60% at 20% 60%, rgba(200,255,240,.7), transparent), radial-gradient(ellipse 30% 55% at 55% 55%, rgba(200,255,240,.6), transparent), radial-gradient(ellipse 30% 60% at 85% 65%, rgba(200,255,240,.65), transparent); }
+  @keyframes sknebel { to { transform: translateX(calc(var(--fz) * .3)); opacity: .45; } }
+
+  /* 130 Drachenhort */
+  .pk-turm[data-skin="drache"] { --sk-z1: #6a1a14; --sk-z2: #2e0806; --sk-r: #5a1410; --sk-ra: #c23a22; --sk-rb: #2e0806; --sk-f1: #1c0606; --sk-f2: #0e0303; --sk-fr: #d4a52e; --sk-dk: #160403; }
+  .pk-turm[data-skin="drache"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(circle at 50% 0, transparent 0 58%, rgba(0,0,0,.45) 60% 66%, transparent 68%) 0 0 / 24px 16px, radial-gradient(circle at 50% 0, transparent 0 58%, rgba(0,0,0,.45) 60% 66%, transparent 68%) 12px 8px / 24px 16px, linear-gradient(#a52a1c, #5a120c) !important; }
+  .pk-turm[data-skin="drache"] .pk-zinnen { background: #3a0c08 !important; -webkit-mask: conic-gradient(from -30deg at bottom, #0000, #000 1deg 59deg, #0000 60deg) 50% / 16px 100%; }
+  .sk-drachenfluegel { top: -6%; width: calc(var(--fz) * .95); height: calc(var(--fz) * 1.35); z-index: -1; background: repeating-linear-gradient(var(--wd, 60deg), #3a0806 0 3px, #8a1a12 3px 26px), #8a1a12; }
+  .sk-drachenfluegel.l { left: calc(var(--fz) * -.8); --wd: 120deg; clip-path: polygon(100% 30%, 60% 0, 45% 10%, 30% 4%, 0 18%, 12% 40%, 0 58%, 22% 64%, 10% 86%, 42% 80%, 55% 100%, 100% 65%); transform-origin: 100% 40%; animation: skflug 2.4s ease-in-out infinite alternate; }
+  .sk-drachenfluegel.r { right: calc(var(--fz) * -.8); clip-path: polygon(0 30%, 40% 0, 55% 10%, 70% 4%, 100% 18%, 88% 40%, 100% 58%, 78% 64%, 90% 86%, 58% 80%, 45% 100%, 0 65%); transform-origin: 0 40%; animation: skflugr 2.4s ease-in-out infinite alternate; }
+  .sk-drachenkopf { top: calc(var(--fz) * -.82); left: 50%; width: calc(var(--fz) * 1.1); height: calc(var(--fz) * .72); margin-left: calc(var(--fz) * -.55); transform-origin: 30% 100%; animation: skatem 3.2s ease-in-out infinite; }
+  .sk-drachenkopf::before { content: ""; position: absolute; inset: 0; background: linear-gradient(170deg, #c23a22, #6a1410); clip-path: polygon(8% 100%, 0 55%, 12% 30%, 6% 0, 26% 22%, 44% 18%, 52% 0, 58% 24%, 78% 30%, 100% 44%, 100% 58%, 70% 62%, 92% 72%, 66% 78%, 40% 80%, 30% 100%); }
+  .sk-drachenkopf::after { content: ""; position: absolute; left: 50%; top: 36%; width: 10%; height: 13%; border-radius: 50%; background: radial-gradient(circle, #000 0 20%, #ffe14a 26%, #ff9a1a); box-shadow: 0 0 10px #ffd34a; animation: skauge 4s steps(1) infinite; }
+  @keyframes skauge { 0%, 92% { transform: scaleY(1); } 94% { transform: scaleY(.1); } }
+  @keyframes skatem { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(-3deg) scale(1.04); } }
+  .sk-feuerstoss { top: calc(var(--fz) * -.48); left: calc(50% + var(--fz) * .5); width: calc(var(--fz) * 1.5); height: calc(var(--fz) * .5); z-index: 5; transform-origin: 0 50%; transform: scaleX(0);
+    background: radial-gradient(ellipse at 0 50%, #fffbe0 0 10%, #ffd34a 22%, #ff6a1a 48%, rgba(200,30,10,.6) 70%, transparent 72%); clip-path: polygon(0 40%, 100% 0, 85% 50%, 100% 100%, 0 60%); filter: blur(1px); animation: skfeuer 5s ease-out infinite; }
+  @keyframes skfeuer { 0%, 70% { transform: scaleX(0); opacity: 0; } 74% { transform: scaleX(.6); opacity: 1; } 86% { transform: scaleX(1) scaleY(1.2); opacity: 1; } 96%, 100% { transform: scaleX(1.1) scaleY(1.5); opacity: 0; } }
+  .sk-hort { bottom: calc(var(--fz) * -.42); left: -16%; right: -16%; height: calc(var(--fz) * .55); z-index: -1; border-radius: 50% 50% 8px 8px / 100% 100% 8px 8px;
+    background: radial-gradient(circle at 20% 40%, #fff6b0 0 3%, transparent 4%), radial-gradient(circle at 62% 28%, #fff6b0 0 3%, transparent 4%), radial-gradient(circle at 80% 60%, #fff6b0 0 2.5%, transparent 3.5%), radial-gradient(circle, #e8b030 0 4%, #a87a14 5% 6%, transparent 7%) 0 0 / 14px 10px, linear-gradient(#ffd34a, #b8861a); }
+
+  /* 140 Unterwasser-Tempel */
+  .pk-turm[data-skin="wasser"] { --sk-z1: #bfe9e4; --sk-z2: #4aa8a0; --sk-r: #7cc8c0; --sk-ra: #d8fff8; --sk-rb: #3a8a84; --sk-f1: #0a2c38; --sk-f2: #051a22; --sk-fr: #9ff0e4; --sk-dk: #062028; }
+  .pk-turm[data-skin="wasser"] :is(#pk-meinturm, .pk-mauer) { background: repeating-linear-gradient(90deg, rgba(255,255,255,.14) 0 6px, transparent 6px 30px, rgba(0,0,0,.1) 30px 34px, transparent 34px 46px), linear-gradient(#5fbab2, #1e6670) !important; }
+  .pk-turm[data-skin="wasser"] :is(#pk-meinturm, .pk-mauer) .pk-fenster { border-radius: 48% 48% 6px 6px / 30% 30% 6px 6px !important; }
+  .sk-giebel { top: calc(var(--fz) * -.5); left: -6%; right: -6%; height: calc(var(--fz) * .54); background: linear-gradient(#e8fffa, #8fd6cc); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .sk-giebel::after { content: ""; position: absolute; left: 50%; top: 42%; width: calc(var(--fz) * .34); height: calc(var(--fz) * .26); margin-left: calc(var(--fz) * -.17); border-radius: 50% 50% 8% 8% / 100% 100% 8% 8%; background: repeating-conic-gradient(from -90deg at 50% 100%, #ffb0c0 0 12deg, #ffe0e8 12deg 24deg); }
+  .sk-kaustik { inset: 0; z-index: 2; mix-blend-mode: screen; opacity: .45; animation: skkaustik 6s linear infinite;
+    background: radial-gradient(ellipse 18px 8px at 30% 40%, rgba(255,255,255,.8), transparent), radial-gradient(ellipse 14px 6px at 75% 20%, rgba(255,255,255,.7), transparent), radial-gradient(ellipse 20px 7px at 55% 75%, rgba(255,255,255,.7), transparent); background-size: 70px 60px; }
+  @keyframes skkaustik { to { background-position: 70px 60px, -70px 60px, 140px -60px; } }
+  .sk-blase { bottom: 8%; width: calc(var(--fz) * .12); height: calc(var(--fz) * .12); border-radius: 50%; border: 1.5px solid rgba(220,255,255,.9); background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.8) 0 18%, transparent 22%); z-index: 4; animation: skblase var(--t, 4s) ease-in infinite; animation-delay: var(--dl); }
+  @keyframes skblase { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(calc(var(--fz) * .12), calc(var(--fz) * -1.3)); } 100% { transform: translate(calc(var(--fz) * -.06), calc(var(--fz) * -2.8)) scale(1.2); opacity: 0; } }
+  .sk-fisch { top: var(--y); width: calc(var(--fz) * .5); height: calc(var(--fz) * .26); z-index: var(--z, 4); animation: skfisch var(--t, 9s) linear infinite; animation-delay: var(--dl); }
+  .sk-fisch::before { content: ""; position: absolute; left: 28%; top: 0; width: 72%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 76% 38%, #111 0 7%, #fff 8% 13%, transparent 14%), linear-gradient(var(--c, #ff9a3a), color-mix(in srgb, var(--c, #ff9a3a) 55%, #000)); }
+  .sk-fisch::after { content: ""; position: absolute; left: 0; top: 10%; width: 34%; height: 80%; background: color-mix(in srgb, var(--c, #ff9a3a) 80%, #000); clip-path: polygon(100% 50%, 0 0, 20% 50%, 0 100%); transform-origin: 100% 50%; animation: skflosse .35s ease-in-out infinite alternate; }
+  @keyframes skflosse { to { transform: scaleY(.6); } }
+  @keyframes skfisch { 0% { left: -40%; transform: translateY(0); } 50% { transform: translateY(calc(var(--fz) * -.15)); } 100% { left: 120%; transform: translateY(0); } }
+  .sk-tang { bottom: 0; width: calc(var(--fz) * .22); height: calc(var(--fz) * 1.2); z-index: 4; transform-origin: 50% 100%; animation: sktang 2.6s ease-in-out infinite alternate;
+    background: radial-gradient(ellipse 40% 12% at 30% 20%, #3fbf6a 90%, transparent) 0 0 / 100% 25%, radial-gradient(ellipse 40% 12% at 70% 60%, #2fa85a 90%, transparent) 0 0 / 100% 25%, linear-gradient(90deg, transparent 42%, #1f7a3a 42% 58%, transparent 58%); }
+  .sk-tang.l { left: calc(var(--fz) * -.14); } .sk-tang.r { right: calc(var(--fz) * -.14); animation-delay: -1.3s; height: calc(var(--fz) * .9); }
+  @keyframes sktang { from { transform: skewX(8deg); } to { transform: skewX(-8deg); } }
+
+  /* 150 Schwebende Insel */
+  .pk-turm[data-skin="insel"] { --sk-z1: #5cbf4a; --sk-z2: #2f7a2a; --sk-r: #b8b2a2; --sk-ra: #e8e2d2; --sk-rb: #7a7466; --sk-f1: #22303a; --sk-f2: #131c22; --sk-fr: #d8d0bc; --sk-dk: #4a3a24; }
+  .pk-turm[data-skin="insel"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(0deg, rgba(80,180,70,.35), transparent 22%), repeating-linear-gradient(0deg, #8f8a7c 0 2px, transparent 2px 30px), repeating-linear-gradient(90deg, #8f8a7c 0 2px, transparent 2px 50px), linear-gradient(#d8d2c2, #a8a292) !important; }
+  .pk-turm[data-skin="insel"] .pk-zinnen { background: radial-gradient(circle at 50% 100%, #7ae05e 0 60%, transparent 62%) 0 0 / 14px 100%, linear-gradient(#5cbf4a, #2f7a2a) !important; -webkit-mask: none; }
+  .sk-fels { bottom: calc(var(--fz) * -.68); left: 4%; right: 4%; height: calc(var(--fz) * .78); z-index: -1; animation: skschweb 4s ease-in-out infinite;
+    background: linear-gradient(#5cbf4a 0 12%, #7a5a3a 12% 30%, #5a412a 30% 60%, #3a2a1a); clip-path: polygon(0 0, 100% 0, 92% 28%, 80% 46%, 70% 70%, 58% 82%, 50% 100%, 40% 80%, 26% 66%, 14% 40%, 6% 22%); }
+  .sk-wasserfall { bottom: calc(var(--fz) * -1.5); right: 30%; width: calc(var(--fz) * .16); height: calc(var(--fz) * 1.2); z-index: -1; opacity: .85;
+    background: repeating-linear-gradient(180deg, rgba(255,255,255,.95) 0 6px, rgba(140,210,255,.8) 6px 14px); background-size: 100% 28px; animation: skwasser .5s linear infinite; -webkit-mask: linear-gradient(#000 60%, transparent); border-radius: 40%; }
+  @keyframes skwasser { to { background-position: 0 28px; } }
+  .sk-brocken { width: calc(var(--fz) * var(--g, .3)); height: calc(var(--fz) * var(--g, .3)); z-index: var(--z, 3); background: linear-gradient(#6ad050 0 22%, #7a5a3a 22% 60%, #4a3422); clip-path: polygon(0 0, 100% 0, 80% 60%, 50% 100%, 20% 60%); animation: skschweb var(--t, 3s) ease-in-out infinite; animation-delay: var(--dl); }
+  .sk-vogel { top: var(--y); width: calc(var(--fz) * .22); height: calc(var(--fz) * .1); z-index: 4; border-top: 2px solid #2a3440; border-radius: 50% 50% 0 0; animation: skvogel var(--t, 11s) linear infinite; animation-delay: var(--dl); }
+  .sk-vogel::before, .sk-vogel::after { content: ""; position: absolute; top: -2px; width: 50%; height: 100%; border-top: 2px solid #2a3440; border-radius: 50% 50% 0 0; animation: skschlag .4s ease-in-out infinite alternate; }
+  .sk-vogel::before { left: -40%; transform-origin: 100% 0; } .sk-vogel::after { right: -40%; transform-origin: 0 0; }
+  @keyframes skschlag { to { transform: rotate(var(--sr, 25deg)) scaleY(.6); } } @keyframes skvogel { from { left: -30%; } to { left: 120%; } }
+
+  /* 160 Cyber-Turm */
+  .pk-turm[data-skin="cyber"] { --sk-z1: #12182e; --sk-z2: #00e5ff; --sk-r: #12182e; --sk-ra: #00e5ff; --sk-rb: #ff2bd6; --sk-f1: #050814; --sk-f2: #02030a; --sk-fr: #00e5ff; --sk-dk: #02030a; }
+  .pk-turm[data-skin="cyber"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(rgba(0,229,255,.08) 1px, transparent 1px) 0 0 / 100% 14px, linear-gradient(90deg, rgba(0,229,255,.08) 1px, transparent 1px) 0 0 / 14px 100%, linear-gradient(#0e1430, #05070f) !important; }
+  .pk-turm[data-skin="cyber"] .pk-mauer, .pk-turm[data-skin="cyber"] #pk-meinturm { box-shadow: inset 0 0 0 3px #000, inset 0 0 30px rgba(0,229,255,.25), 0 0 18px rgba(0,229,255,.45), 0 0 30px rgba(255,43,214,.25) !important; }
+  .pk-turm[data-skin="cyber"] .pk-fenster { box-shadow: 0 0 10px rgba(0,229,255,.6), inset 0 0 12px rgba(0,229,255,.25) !important; }
+  .pk-turm[data-skin="cyber"] .pk-zinnen { background: linear-gradient(90deg, #ff2bd6, #00e5ff, #ff2bd6) 0 0 / 200% 100% !important; height: 8px !important; animation: skneon 3s linear infinite; }
+  @keyframes skneon { to { background-position: 200% 0; } }
+  .sk-platine { inset: 3%; width: 94%; height: 94%; z-index: 2; overflow: visible; }
+  .sk-platine path { fill: none; stroke: rgba(0,229,255,.25); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .sk-platine path.p { stroke: #00e5ff; stroke-width: 2.5; stroke-dasharray: 8 92; filter: drop-shadow(0 0 4px #00e5ff); animation: skpuls2 2.4s linear infinite; }
+  .sk-platine path.p.m { stroke: #ff2bd6; filter: drop-shadow(0 0 4px #ff2bd6); animation-duration: 3.1s; }
+  @keyframes skpuls2 { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+  .sk-glitch { inset: 0; z-index: 4; pointer-events: none; animation: skglitch 5s steps(1) infinite; opacity: 0; }
+  .sk-glitch::before, .sk-glitch::after { content: ""; position: absolute; left: -4%; right: -4%; height: 9%; background: rgba(0,229,255,.55); mix-blend-mode: screen; }
+  .sk-glitch::before { top: 22%; transform: translateX(-6px); } .sk-glitch::after { top: 64%; height: 6%; background: rgba(255,43,214,.6); transform: translateX(8px); }
+  @keyframes skglitch { 0%, 80%, 84%, 100% { opacity: 0; } 81% { opacity: 1; transform: translateX(4px); } 82% { opacity: .6; transform: translateX(-6px) skewX(10deg); } 83% { opacity: 1; transform: translateX(2px); } }
+  .sk-holo { left: 50%; top: calc(var(--fz) * -1.05); width: calc(var(--fz) * .6); height: calc(var(--fz) * .6); margin-left: calc(var(--fz) * -.3); perspective: 200px; }
+  .sk-holo::before { content: ""; position: absolute; left: -20%; right: -20%; top: 40%; height: calc(var(--fz) * .75); background: linear-gradient(rgba(0,229,255,0), rgba(0,229,255,.35)); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+  .sk-holo b { position: absolute; inset: 0; border: 2px solid #00e5ff; background: repeating-linear-gradient(0deg, rgba(0,229,255,.25) 0 2px, transparent 2px 5px); clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 0 6px #00e5ff); animation: skholo 3s linear infinite; }
+  @keyframes skholo { 0% { transform: rotateY(0) translateY(0); } 50% { transform: rotateY(180deg) translateY(-4px); } 100% { transform: rotateY(360deg) translateY(0); } }
+
+  /* 170 Leerentor */
+  .pk-turm[data-skin="leere"] { --sk-z1: #1a0a2e; --sk-z2: #b14cff; --sk-r: #1a0a2e; --sk-ra: #b14cff; --sk-rb: #3a0a6e; --sk-f1: #08020f; --sk-f2: #030007; --sk-fr: #8a3cff; --sk-dk: #030007; }
+  .pk-turm[data-skin="leere"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse at 50% 0, rgba(177,76,255,.35), transparent 60%), linear-gradient(115deg, transparent 30%, rgba(177,76,255,.18) 31% 32%, transparent 33%), linear-gradient(#170828, #07020d) !important; }
+  .pk-turm[data-skin="leere"] .pk-zinnen { background: #24103e !important; -webkit-mask: conic-gradient(from -20deg at bottom, #0000, #000 1deg 39deg, #0000 40deg) 50% / 12px 100%; }
+  .sk-portal { left: 50%; top: 18%; width: calc(var(--fz) * 3.2); height: calc(var(--fz) * 3.2); margin: calc(var(--fz) * -1.6) 0 0 calc(var(--fz) * -1.6); z-index: -1; border-radius: 50%;
+    background: radial-gradient(circle, #000 0 16%, transparent 30%), repeating-conic-gradient(from 0deg, #b14cff 0 6deg, #3a0a6e 10deg, #0a0014 22deg, #6a1ab8 30deg); -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%); animation: skdreh 5s linear infinite; filter: blur(.5px) saturate(1.3); }
+  .sk-portal2 { left: 50%; top: 18%; width: calc(var(--fz) * 2.2); height: calc(var(--fz) * 2.2); margin: calc(var(--fz) * -1.1) 0 0 calc(var(--fz) * -1.1); z-index: -1; border-radius: 50%; border: 3px solid rgba(220,160,255,.8); box-shadow: 0 0 20px #b14cff, inset 0 0 20px #b14cff; animation: skportalpuls 2.6s ease-in-out infinite; }
+  @keyframes skportalpuls { 50% { transform: scale(1.08); opacity: .6; } }
+
+  /* 180 Phönixturm */
+  .pk-turm[data-skin="phoenix"] { --sk-z1: #ff7a1a; --sk-z2: #8a1a06; --sk-r: #b8340e; --sk-ra: #ffb030; --sk-rb: #6a1204; --sk-f1: #2a0c04; --sk-f2: #140602; --sk-fr: #ffb030; --sk-dk: #200802; }
+  .pk-turm[data-skin="phoenix"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse at 50% 110%, rgba(255,200,60,.5), transparent 55%), repeating-linear-gradient(0deg, #4a1406 0 3px, #7a2208 3px 36px) !important; }
+  .pk-turm[data-skin="phoenix"] .pk-zinnen { height: 22px !important; background: linear-gradient(0deg, #ff3a0a, #ffb030 60%, #fff3a0) 0 0 / 100% 200% !important; -webkit-mask: radial-gradient(ellipse 50% 100% at 50% 100%, #000 96%, #0000) 0 0 / 14px 100%; animation: skflammenzinne .6s ease-in-out infinite alternate; }
+  @keyframes skflammenzinne { to { background-position: 0 100%; transform: scaleY(1.15); transform-origin: 50% 100%; } }
+  .sk-flammenfluegel { top: 0; width: calc(var(--fz) * .95); height: calc(var(--fz) * 1.25); z-index: -1; background: linear-gradient(var(--wd, 300deg), #fff3a0, #ffb030 25%, #ff5a1a 55%, rgba(180,20,0,.2)) 0 0 / 160% 160%; filter: drop-shadow(0 0 12px #ff7a1a); animation: skflug 1.3s ease-in-out infinite alternate, skflackern 0.5s ease-in-out infinite alternate; }
+  .sk-flammenfluegel.l { left: calc(var(--fz) * -.82); clip-path: polygon(100% 22%, 72% 0, 52% 12%, 30% 2%, 0 10%, 18% 26%, 0 40%, 24% 48%, 6% 64%, 34% 66%, 22% 86%, 54% 78%, 62% 100%, 100% 62%); transform-origin: 100% 40%; }
+  .sk-flammenfluegel.r { right: calc(var(--fz) * -.82); --wd: 60deg; clip-path: polygon(0 22%, 28% 0, 48% 12%, 70% 2%, 100% 10%, 82% 26%, 100% 40%, 76% 48%, 94% 64%, 66% 66%, 78% 86%, 46% 78%, 38% 100%, 0 62%); transform-origin: 0 40%; animation: skflugr 1.3s ease-in-out infinite alternate, skflackern 0.5s ease-in-out infinite alternate; }
+  @keyframes skflackern { to { background-position: 100% 100%; } }
+  .sk-kamm { left: 50%; top: calc(var(--fz) * -.25); width: 0; height: 0; }
+  .sk-kamm b { position: absolute; bottom: 0; width: calc(var(--fz) * .3); height: calc(var(--fz) * var(--h, .6)); margin-left: calc(var(--fz) * -.15); transform: rotate(var(--r)) ; transform-origin: 50% 100%;
+    background: radial-gradient(ellipse at 50% 80%, #fffbe0 0 16%, #ffd34a 34%, #ff6a1a 60%, transparent 64%); border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%; animation: skkamm .3s ease-in-out infinite alternate; animation-delay: var(--dl); filter: drop-shadow(0 0 8px #ff8a2a); }
+  @keyframes skkamm { to { transform: rotate(var(--r)) scale(.85, 1.15); } }
+  .sk-feuerring { left: 50%; top: 50%; width: calc(var(--fz) * 1); height: calc(var(--fz) * 1); margin: calc(var(--fz) * -.5) 0 0 calc(var(--fz) * -.5); border-radius: 50%; z-index: 5; border: 4px solid #ffb030; box-shadow: 0 0 20px #ff6a1a, inset 0 0 20px #ff6a1a; animation: skwiedergeburt 7s ease-out infinite; opacity: 0; }
+  @keyframes skwiedergeburt { 0%, 80% { transform: scale(.2); opacity: 0; } 82% { opacity: 1; } 100% { transform: scale(3.4); opacity: 0; } }
+
+  /* 190 Weltenbaum */
+  .pk-turm[data-skin="welt"] { --sk-z1: #4a3220; --sk-z2: #2a1c10; --sk-r: #5a3e26; --sk-ra: #8a6a46; --sk-rb: #3e2b1c; --sk-f1: #1a1a0e; --sk-f2: #0e0e06; --sk-fr: #9a7a4a; --sk-dk: #1a1208; }
+  .pk-turm[data-skin="welt"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse 12px 30px at 30% 40%, rgba(0,0,0,.35), transparent), radial-gradient(ellipse 10px 26px at 72% 70%, rgba(0,0,0,.3), transparent), repeating-linear-gradient(92deg, #3e2b1c 0 6px, #5e4228 6px 13px, #4a3420 13px 18px) !important; }
+  .pk-turm[data-skin="welt"] .pk-zinnen { -webkit-mask: none; height: 10px !important; }
+  .sk-saison { animation: sksaison 24s linear infinite; }
+  @keyframes sksaison { 0%, 20% { color: #ffa8c8; } 25%, 45% { color: #48c04a; } 50%, 70% { color: #ff8a2a; } 75%, 95% { color: #f2f6ff; } 100% { color: #ffa8c8; } }
+  .sk-krone2 { top: calc(var(--fz) * -.62); left: -16%; right: -16%; height: calc(var(--fz) * .78); transform-origin: 50% 100%; animation: sklaub 5s ease-in-out infinite alternate, sksaison 24s linear infinite; }
+  .sk-krone2 b { position: absolute; bottom: var(--u, 0); left: var(--x); width: var(--w, 36%); height: var(--hh, 80%); border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, currentColor 55%, #fff), currentColor 52%, color-mix(in srgb, currentColor 55%, #000)); box-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  .sk-wurzeln { left: -14%; bottom: -6%; width: 128%; height: 34%; z-index: 4; overflow: visible; }
+  .sk-wurzeln path { fill: none; stroke: #4a3220; stroke-width: 5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .sk-teilchen { width: calc(var(--fz) * .12); height: calc(var(--fz) * .09); border-radius: 60% 0 60% 0; background: currentColor; z-index: 4; animation: skfall var(--t, 5s) linear infinite, sksaison 24s linear infinite; animation-delay: var(--dl), 0s; }
+
+  /* 200 Schwarzes Loch */
+  .pk-turm[data-skin="loch"] { --sk-z1: #1a1010; --sk-z2: #ff8a2a; --sk-r: #1a1418; --sk-ra: #ffb060; --sk-rb: #3a1a0a; --sk-f1: #050305; --sk-f2: #000; --sk-fr: #ff9a3a; --sk-dk: #000; }
+  .pk-turm[data-skin="loch"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse at 50% -10%, rgba(255,150,60,.4), transparent 55%), radial-gradient(1px 1px at 20% 60%, #fff, transparent), radial-gradient(1px 1px at 80% 30%, #fff, transparent), radial-gradient(1px 1px at 60% 85%, #fff, transparent), linear-gradient(#120a10, #030203) !important; }
+  .sk-horizont { left: 50%; top: calc(var(--fz) * -1.25); width: calc(var(--fz) * 1.1); height: calc(var(--fz) * 1.1); margin-left: calc(var(--fz) * -.55); border-radius: 50%; z-index: -1; background: radial-gradient(circle, #000 0 58%, #ffe0a0 62%, #ff8a2a 66%, rgba(255,80,20,.3) 72%, transparent 76%); animation: skhorizont 3s ease-in-out infinite; }
+  @keyframes skhorizont { 50% { filter: brightness(1.35); transform: scale(1.04); } }
+  .pk-turm[data-skin="loch"] .sk-ring { --c1: #fff4d0; --c2: #ff8a2a; --c3: #6a1a0a; }
+
+  /* 210 Kristall-Kathedrale */
+  .pk-turm[data-skin="kathedrale"] { --sk-z1: #eef6ff; --sk-z2: #9fb8e0; --sk-r: #cfe0f8; --sk-ra: #ffffff; --sk-rb: #8aa4cc; --sk-f1: #141c34; --sk-f2: #0a1020; --sk-dk: #4a5a80; animation: skbuntglas 6s linear infinite; }
+  @keyframes skbuntglas { 0%, 100% { --sk-fr: #ff4d6d; } 20% { --sk-fr: #ffc34a; } 40% { --sk-fr: #4ade80; } 60% { --sk-fr: #38bdf8; } 80% { --sk-fr: #b98cff; } }
+  .pk-turm[data-skin="kathedrale"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(60deg, rgba(255,255,255,.35) 25%, transparent 25% 50%, rgba(180,210,255,.2) 50% 75%, transparent 75%) 0 0 / 46px 46px, linear-gradient(#e6f0ff, #a8bde0) !important; }
+  .pk-turm[data-skin="kathedrale"] :is(#pk-meinturm, .pk-mauer) .pk-fenster { border-radius: 50% 50% 6px 6px / 34% 34% 6px 6px !important; box-shadow: 0 0 12px var(--sk-fr), inset 0 0 12px color-mix(in srgb, var(--sk-fr) 50%, transparent) !important; }
+  .pk-turm[data-skin="kathedrale"] .pk-zinnen { background: var(--sk-z1) !important; -webkit-mask: conic-gradient(from -30deg at bottom, #0000, #000 1deg 59deg, #0000 60deg) 50% / 12px 100%; }
+  .sk-spitzen { top: calc(var(--fz) * -1.3); left: -4%; right: -4%; height: calc(var(--fz) * 1.34); }
+  .sk-spitzen b { position: absolute; bottom: 0; left: var(--x); width: var(--w); height: var(--h); background: linear-gradient(90deg, #a8bde0, #ffffff 45%, #c8d8f2); clip-path: polygon(50% 0, 100% 100%, 0 100%); filter: drop-shadow(0 0 6px rgba(200,220,255,.7)); }
+  .sk-rosette { left: 50%; top: calc(var(--fz) * -.62); width: calc(var(--fz) * .5); height: calc(var(--fz) * .5); margin-left: calc(var(--fz) * -.25); border-radius: 50%; border: 3px solid #fff; background: repeating-conic-gradient(#ff4d6d 0 30deg, #ffc34a 0 60deg, #4ade80 0 90deg, #38bdf8 0 120deg, #b98cff 0 150deg, #fff 0 180deg); box-shadow: 0 0 14px rgba(255,255,255,.9); animation: skdreh 10s linear infinite; }
+  .sk-kegel { top: 4%; width: calc(var(--fz) * .5); height: 88%; left: var(--x); z-index: 3; background: linear-gradient(rgba(255,255,255,.4), transparent); transform: skewX(-14deg); mix-blend-mode: screen; animation: skkegel 5s ease-in-out infinite; animation-delay: var(--dl); }
+  @keyframes skkegel { 0%, 100% { opacity: .15; } 50% { opacity: .65; } }
+
+  /* 220 Pagode */
+  .pk-turm[data-skin="pagode"] { --sk-z1: #b3261e; --sk-z2: #f2c14e; --sk-r: #9a1f18; --sk-ra: #e04a3a; --sk-rb: #5e100c; --sk-f1: #2a0c0a; --sk-f2: #160504; --sk-fr: #f2c14e; --sk-dk: #3a0806; }
+  .pk-turm[data-skin="pagode"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(transparent 0 46%, #f2c14e 46% 49%, #6a140e 49% 51%, transparent 51%), repeating-linear-gradient(90deg, rgba(0,0,0,.18) 0 4px, transparent 4px 54px), linear-gradient(#c22e22, #84160e) !important; }
+  .pk-turm[data-skin="pagode"] .pk-zinnen { height: 8px !important; background: #f2c14e !important; -webkit-mask: none; }
+  .sk-pdach { left: 50%; top: var(--y); width: var(--w); height: calc(var(--fz) * .36); transform: translateX(-50%); background: linear-gradient(#2a6a5a, #164038); clip-path: polygon(0 100%, 6% 62%, 22% 40%, 36% 6%, 64% 6%, 78% 40%, 94% 62%, 100% 100%, 88% 86%, 12% 86%); }
+  .sk-pdach::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: 10%; height: 10%; background: #f2c14e; }
+  .sk-pdach.k { height: calc(var(--fz) * .5); clip-path: polygon(0 100%, 14% 72%, 42% 10%, 50% 0, 58% 10%, 86% 72%, 100% 100%, 90% 88%, 10% 88%); }
+  .sk-laterne { top: calc(var(--fz) * .05); width: calc(var(--fz) * .26); height: calc(var(--fz) * .36); z-index: 4; transform-origin: 50% calc(var(--fz) * -.25); animation: skpendel 2.2s ease-in-out infinite alternate; border-radius: 40%;
+    background: repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 2px, transparent 2px 7px), radial-gradient(circle, #ffe08a, #ff3a2a 70%); box-shadow: 0 0 16px rgba(255,120,60,.85); }
+  .sk-laterne::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 1px; height: calc(var(--fz) * .25); background: #2a0c0a; }
+  .sk-laterne.l { left: calc(var(--fz) * -.24); } .sk-laterne.r { right: calc(var(--fz) * -.24); animation-delay: -1.1s; }
+  .sk-bluete { width: calc(var(--fz) * .1); height: calc(var(--fz) * .08); border-radius: 60% 0 60% 0; background: #ffc0d8; z-index: 4; animation: skfall var(--t, 6s) linear infinite; animation-delay: var(--dl); }
+
+  /* 230 Galaxie */
+  .pk-turm[data-skin="galaxie"] { --sk-z1: #2a1a5a; --sk-z2: #e0c8ff; --sk-r: #2a1a5a; --sk-ra: #a98cff; --sk-rb: #1a0a3a; --sk-f1: #0a0620; --sk-f2: #040212; --sk-fr: #c8b0ff; --sk-dk: #040212; }
+  .pk-turm[data-skin="galaxie"] :is(#pk-meinturm, .pk-mauer) { background: radial-gradient(ellipse at 25% 30%, rgba(255,90,200,.35), transparent 50%), radial-gradient(ellipse at 75% 70%, rgba(60,160,255,.35), transparent 50%), radial-gradient(1px 1px at 40% 50%, #fff, transparent), radial-gradient(1px 1px at 70% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 15% 80%, #fff, transparent), linear-gradient(#1a0e40, #07041a) !important; }
+  .sk-galaxie { left: 50%; top: 30%; width: calc(var(--fz) * 4.8); height: calc(var(--fz) * 4.8); margin: calc(var(--fz) * -2.4) 0 0 calc(var(--fz) * -2.4); z-index: -1; border-radius: 50%; animation: skdreh 40s linear infinite;
+    background: radial-gradient(circle, #fff 0 3%, rgba(255,220,255,.8) 6%, transparent 16%), conic-gradient(from 0deg, rgba(170,120,255,.55), transparent 12%, rgba(90,160,255,.5) 25%, transparent 37%, rgba(255,110,200,.5) 50%, transparent 62%, rgba(120,200,255,.5) 75%, transparent 87%, rgba(170,120,255,.55));
+    -webkit-mask: radial-gradient(circle, #000 14%, rgba(0,0,0,.85) 42%, transparent 70%); filter: blur(1.5px) saturate(1.4) brightness(1.3); }
+  .sk-orbit.sk-planeten b { border-radius: 50%; font-size: 0 !important; width: calc(var(--fz) * var(--g, .24)); height: calc(var(--fz) * var(--g, .24)); background: radial-gradient(circle at 35% 30%, #fff, var(--c) 45%, color-mix(in srgb, var(--c) 40%, #000)); text-shadow: none !important; }
+  .sk-orbit.sk-planeten b.ring::after { content: ""; position: absolute; left: -45%; right: -45%; top: 40%; height: 20%; border-radius: 50%; border: 2px solid rgba(255,230,180,.85); transform: rotate(-18deg); }
+
+  /* 240 Gewitterturm */
+  .pk-turm[data-skin="gewitter"] { --sk-z1: #3a4658; --sk-z2: #8ad0ff; --sk-r: #3a4658; --sk-ra: #7a8aa0; --sk-rb: #1e2632; --sk-f1: #0c1220; --sk-f2: #060a12; --sk-fr: #8ad0ff; --sk-dk: #0a0e16; }
+  .pk-turm[data-skin="gewitter"] :is(#pk-meinturm, .pk-mauer) { background: repeating-linear-gradient(0deg, #1e2632 0 3px, transparent 3px 34px), repeating-linear-gradient(90deg, rgba(138,208,255,.12) 0 2px, transparent 2px 40px), linear-gradient(#4a5668, #232b38) !important; }
+  .sk-wolkendach { top: calc(var(--fz) * -1.3); left: -30%; right: -30%; height: calc(var(--fz) * .8); z-index: 4; animation: sknebel 8s ease-in-out infinite alternate; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5));
+    background: radial-gradient(circle calc(var(--fz) * .22) at 12% 66%, #3a4252 98%, transparent), radial-gradient(circle calc(var(--fz) * .3) at 30% 50%, #4a5262 98%, transparent), radial-gradient(circle calc(var(--fz) * .34) at 50% 52%, #3e4656 98%, transparent), radial-gradient(circle calc(var(--fz) * .28) at 70% 46%, #4a5262 98%, transparent), radial-gradient(circle calc(var(--fz) * .22) at 88% 64%, #3a4252 98%, transparent), radial-gradient(circle calc(var(--fz) * .26) at 40% 74%, #353d4c 98%, transparent), radial-gradient(circle calc(var(--fz) * .26) at 60% 74%, #353d4c 98%, transparent), radial-gradient(circle calc(var(--fz) * .22) at 22% 78%, #353d4c 98%, transparent), radial-gradient(circle calc(var(--fz) * .22) at 78% 78%, #353d4c 98%, transparent); }
+  .sk-spule { left: 50%; top: calc(var(--fz) * -.7); width: calc(var(--fz) * .22); height: calc(var(--fz) * .72); margin-left: calc(var(--fz) * -.11); background: repeating-linear-gradient(0deg, #c88a3a 0 3px, #6a4a20 3px 5px); border-radius: 3px; }
+  .sk-spule::after { content: ""; position: absolute; left: 50%; top: calc(var(--fz) * -.16); width: calc(var(--fz) * .3); height: calc(var(--fz) * .3); margin-left: calc(var(--fz) * -.15); border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff, #8ad0ff 50%, #2a5a8a); box-shadow: 0 0 14px #8ad0ff; animation: skhorizont 1s ease-in-out infinite; }
+  .sk-blitz { left: var(--x); top: calc(var(--fz) * -1.25); width: calc(var(--fz) * .5); height: calc(var(--fz) * 1.3); z-index: 5; overflow: visible; opacity: 0; animation: skblitz var(--t, 4s) steps(1) infinite; animation-delay: var(--dl); }
+  .sk-blitz path { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px #8ad0ff) drop-shadow(0 0 10px #8ad0ff); }
+  @keyframes skblitz { 0%, 70%, 74%, 77%, 100% { opacity: 0; } 71%, 73%, 75%, 76% { opacity: 1; } }
+  .sk-blitzlicht { inset: -20%; z-index: 4; background: radial-gradient(ellipse at 50% 20%, rgba(210,235,255,.6), transparent 65%); mix-blend-mode: screen; opacity: 0; animation: skblitz var(--t, 4s) steps(1) infinite; animation-delay: var(--dl); }
+  .sk-regen { left: -20%; right: -20%; top: -20%; bottom: 0; z-index: 4; opacity: .5; background: repeating-linear-gradient(105deg, transparent 0 10px, rgba(180,210,255,.6) 10px 11px) 0 0 / 22px 40px; -webkit-mask: linear-gradient(transparent, #000 15%, #000 85%, transparent); animation: skregen .45s linear infinite; }
+  @keyframes skregen { to { background-position: -10px 40px; } }
+
+  /* 250 Turm aus Licht */
+  .pk-turm[data-skin="licht"] { --sk-z1: #ffffff; --sk-z2: #ffe9a8; --sk-r: #fffaf0; --sk-ra: #ffffff; --sk-rb: #ffe0a0; --sk-f1: #2a2440; --sk-f2: #171226; --sk-fr: #ffffff; --sk-dk: #d8c080; }
+  .pk-turm[data-skin="licht"] :is(#pk-meinturm, .pk-mauer) { background: linear-gradient(120deg, rgba(255,140,170,.4), rgba(255,220,120,.4), rgba(120,240,170,.4), rgba(120,180,255,.4), rgba(200,150,255,.4), rgba(255,140,170,.4)) 0 0 / 300% 100%, linear-gradient(#ffffff, #f4eee0) !important; animation: sklichtwand 6s linear infinite; }
+  @keyframes sklichtwand { to { background-position: 300% 0, 0 0; } }
+  .pk-turm[data-skin="licht"] .pk-mauer, .pk-turm[data-skin="licht"] #pk-meinturm { box-shadow: inset 0 0 0 3px #fff, inset 0 0 30px rgba(255,240,200,.8), 0 0 30px rgba(255,240,200,.9), 0 0 60px rgba(255,220,150,.5) !important; }
+  .pk-turm[data-skin="licht"] .pk-zinnen { background: #fff !important; box-shadow: 0 0 16px #fff !important; -webkit-mask: radial-gradient(circle at 50% 100%, #000 64%, #0000 66%) 0 0 / 20px 100%; }
+  .sk-saeule { left: 50%; bottom: 96%; width: calc(var(--fz) * .9); height: calc(var(--fz) * 3.4); margin-left: calc(var(--fz) * -.45); z-index: -1; background: linear-gradient(0deg, rgba(255,250,220,.95), rgba(255,240,200,.35) 60%, transparent); -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); animation: sksaeule 2.4s ease-in-out infinite; }
+  @keyframes sksaeule { 50% { opacity: .55; transform: scaleX(.8); } }
+  .pk-turm[data-skin="licht"] .sk-ring { --c1: #ffffff; --c2: #ffc34a; --c3: #ff8ad8; --d: 7px; }
+  .sk-lichtfunke { bottom: 6%; width: 5px; height: 5px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 3px rgba(255,240,180,.9); z-index: 4; animation: skauf var(--t, 3.6s) ease-out infinite; animation-delay: var(--dl); }
+  .pk-turm.lv-mini :is(.sk-hort, .sk-fels, .sk-wasserfall, .sk-wurzeln, .sk-nebel, .sk-regen) { display: none !important; } .pk-turm.lv-mini .sk-saeule { height: calc(var(--fz) * 2); }
+  .lv-p-skin > b, .lv-p-skin > small { position: relative; z-index: 6; }
+  .pk-turm.lv-mini .sk-ring { --d: 2px !important; } .pk-turm.lv-mini .sk-blase, .pk-turm.lv-mini .sk-lichtfunke { width: 3px; height: 3px; }
+  /* 10.15: Prestige-Rahmen je Rang */
+  .lv-rahmen { position: absolute; inset: -16%; pointer-events: none; z-index: 0; border-radius: 50%; }
+  .lv-rahmen::before, .lv-rahmen::after { content: ""; position: absolute; inset: 0; border-radius: 50%; }
+  .lv-ava .lv-ring, .lv-ava img.avatar, .lv-p-ava svg, .lv-p-ava img { z-index: 1; } .lv-ava .lv-abz, .lv-p-ava .lv-p-abz { z-index: 2; }
+  .lvp-ring { --rm: radial-gradient(circle, transparent 0 calc(var(--ri, 80%) - 1%), #000 var(--ri, 80%) var(--ra, 96%), transparent calc(var(--ra, 96%) + 1%)); }
+  .lv-rahmen.r-eisen::before { background: conic-gradient(#6b747e, #c3cad2, #6b747e, #9aa3ad, #6b747e); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 96%, transparent 97%); }
+  .lv-rahmen.r-eisen::after { background: radial-gradient(circle closest-side, #e6ebf0 0 40%, #4a525a 60%, transparent 66%) 50% 50% / 14% 14%; -webkit-mask: radial-gradient(circle closest-side, transparent 0 79%, #000 80% 88%, transparent 89%), repeating-conic-gradient(#000 0 7deg, transparent 7deg 45deg); -webkit-mask-composite: source-in; mask-composite: intersect; background: #e6ebf0; }
+  .lv-rahmen.r-silber::before { background: conic-gradient(from var(--sk-a), #8a96a4, #ffffff 10%, #b8c2cc 20%, #8a96a4 50%, #ffffff 60%, #b8c2cc 70%, #8a96a4); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 97%, transparent 98%); animation: skkonisch 4s linear infinite; filter: drop-shadow(0 0 3px #fff); }
+  .lv-rahmen.r-gold::before { background: conic-gradient(#a87a14, #ffe58a, #c99a1e, #fff3b0, #a87a14); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 94%, transparent 95%); filter: drop-shadow(0 0 4px #f7c843); }
+  .lv-rahmen.r-gold::after { inset: -8%; background: repeating-conic-gradient(from 3deg, #f7c843 0 7deg, transparent 7deg 13deg); -webkit-mask: radial-gradient(ellipse 50% 50%, transparent 0 74%, #000 76% 92%, transparent 98%), conic-gradient(transparent 0 110deg, #000 115deg 170deg, transparent 0 190deg, #000 0 245deg, transparent 250deg); -webkit-mask-composite: source-in; mask-composite: intersect; filter: drop-shadow(0 0 2px #a87a14); }
+  .lv-rahmen.r-smaragd::before { background: conic-gradient(#0d6b45, #34d399, #0d6b45, #5ef0b0, #0d6b45); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 92%, transparent 93%); }
+  .lv-rahmen.r-smaragd::after { inset: -6%; background: repeating-conic-gradient(#34d399 0 9deg, transparent 9deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 72%, #000 76% 88%, transparent 94%); animation: skdreh 14s linear infinite; filter: drop-shadow(0 0 3px #34d399); }
+  .lv-rahmen.r-saphir::before { background: conic-gradient(#06264d, #5aa9ff, #bfe0ff, #5aa9ff, #06264d); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 96%, transparent 97%); filter: drop-shadow(0 0 4px #5aa9ff); }
+  .lv-rahmen.r-saphir::after { inset: 10%; border: 2px solid #8ac4ff; animation: lvwelle 2.4s ease-out infinite; }
+  @keyframes lvwelle { from { transform: scale(.95); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+  .lv-rahmen.r-rubin::before { inset: -10%; background: repeating-conic-gradient(from 0deg, #ffd34a 0 4deg, #ff4d6d 8deg, transparent 12deg 24deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 62%, #000 66%, transparent 98%); animation: skdreh 6s linear infinite, lvflacker .25s ease-in-out infinite alternate; filter: blur(.6px) drop-shadow(0 0 4px #ff4d6d); }
+  .lv-rahmen.r-rubin::after { inset: -10%; background: repeating-conic-gradient(from 12deg, #ff6a1a 0 6deg, transparent 10deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 64%, #000 68%, transparent 90%); animation: skdreh 9s linear infinite reverse; opacity: .8; }
+  @keyframes lvflacker { to { opacity: .7; } }
+  .lv-rahmen.r-amethyst::before { background: conic-gradient(#2a1055, #b98cff, #2a1055, #e0ccff, #2a1055); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 94%, transparent 95%); }
+  .lv-rahmen.r-amethyst::after { inset: -14%; background: repeating-conic-gradient(from -4deg, #e9dbff 0 4deg, #9a6aff 4deg 8deg, transparent 8deg 45deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 62%, #000 64%, transparent 100%); animation: skdreh 18s linear infinite; filter: drop-shadow(0 0 4px #b98cff); }
+  .lv-rahmen.r-nebula::before { inset: -10%; background: conic-gradient(from var(--sk-a), rgba(143,155,255,.9), rgba(255,120,220,.7), rgba(90,200,255,.8), rgba(143,155,255,.9)); -webkit-mask: radial-gradient(circle closest-side, transparent 0 60%, #000 66% 80%, transparent 96%); filter: blur(2px); animation: skkonisch 6s linear infinite; }
+  .lv-rahmen.r-nebula::after { inset: -10%; background: radial-gradient(circle at 50% 4%, #fff 0 3%, transparent 4%), radial-gradient(circle at 92% 70%, #fff 0 2%, transparent 3%), radial-gradient(circle at 12% 74%, #fff 0 2.5%, transparent 3.5%); animation: skdreh 5s linear infinite; filter: drop-shadow(0 0 3px #fff); }
+  .lv-rahmen.r-sonne::before { inset: -26%; background: repeating-conic-gradient(rgba(255,200,90,.9) 0 6deg, transparent 6deg 20deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 46%, #000 50%, transparent 100%); animation: skdreh 12s linear infinite; }
+  .lv-rahmen.r-sonne::after { background: conic-gradient(#ff8a1a, #ffe08a, #ff8a1a, #fff3c4, #ff8a1a); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 96%, transparent 97%); filter: drop-shadow(0 0 6px #ffb347); }
+  .lv-rahmen.r-prisma::before { inset: -6%; background: conic-gradient(from var(--sk-a), #ff6b8b, #ffc371, #5ef0a0, #4facfe, #b98cff, #ff6b8b); -webkit-mask: radial-gradient(circle closest-side, transparent 0 81%, #000 82% 97%, transparent 98%); animation: skkonisch 3s linear infinite; filter: drop-shadow(0 0 6px #fff); }
+  .lv-rahmen.r-prisma::after { inset: -22%; background: repeating-conic-gradient(from var(--sk-a), rgba(255,255,255,.55) 0 3deg, transparent 3deg 30deg); -webkit-mask: radial-gradient(circle closest-side, transparent 0 50%, #000 54%, transparent 100%); animation: skkonisch 9s linear infinite reverse; }
+  /* 10.15: Level-Kisten */
+  .lv-kpunkt { position: absolute; left: -10px; top: -8px; z-index: 3; min-width: 20px; height: 20px; padding: 0 5px; box-sizing: border-box; border-radius: 10px; background: linear-gradient(#ffd36b, #e0931a); color: #2a1400; font: 900 11px/20px PkRund, system-ui, sans-serif; text-align: center; box-shadow: 0 0 10px #ffb030; animation: lvkpunkt 1.2s ease-in-out infinite; white-space: nowrap; }
+  @keyframes lvkpunkt { 50% { transform: scale(1.18) rotate(-8deg); } }
+  .lvk-raster { display: flex; flex-wrap: wrap; gap: 10px; }
+  .lvk-fach { width: 92px; padding: 8px 4px 6px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: flex; flex-direction: column; align-items: center; gap: 4px; font: 800 11px system-ui, sans-serif; color: #c9cbd3; cursor: default; transition: transform .2s; }
+  .lvk-fach b { font-size: 12px; color: #fff; } .lvk-fach small { font-size: 10px; color: var(--kc); font-weight: 900; text-align: center; }
+  .lvk-fach.zu { opacity: .45; } .lvk-fach.bereit { cursor: pointer; border-color: #ffd36b; box-shadow: 0 0 14px rgba(255,211,107,.35); } .lvk-fach.bereit small { color: #ffd36b; } .lvk-fach.bereit:hover { transform: translateY(-2px); }
+  .lvk-kiste { --kc: #c89a5a; position: relative; width: 54px; height: 44px; }
+  .lvk-kiste::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; border-radius: 4px; background: linear-gradient(90deg, transparent 44%, var(--kc) 44% 56%, transparent 56%), linear-gradient(#8a5a2a, #5a3614); border: 3px solid var(--kc); box-sizing: border-box; }
+  .lvk-kiste::after { content: ""; position: absolute; left: -2px; right: -2px; top: 0; height: 44%; border-radius: 12px 12px 3px 3px; background: linear-gradient(90deg, transparent 44%, var(--kc) 44% 56%, transparent 56%), linear-gradient(#a8743a, #6e4418); border: 3px solid var(--kc); box-sizing: border-box; transform-origin: 10% 100%; transition: transform .4s; }
+  .lvk-fach.bereit .lvk-kiste { animation: lvkwackel 1.6s ease-in-out infinite; } .lvk-fach.offen .lvk-kiste::after { transform: rotate(-28deg) translate(-2px, -4px); }
+  @keyframes lvkwackel { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-6deg); } 80% { transform: rotate(6deg); } 85% { transform: rotate(-4deg); } 90% { transform: rotate(3deg); } }
+  .lvk-gross { position: fixed; inset: 0; z-index: 9700; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: radial-gradient(circle, rgba(10,8,16,.88), rgba(0,0,0,.96)); animation: lvein .3s; cursor: pointer; transition: opacity .6s; overflow: hidden; }
+  .lvk-gross.weg { opacity: 0; }
+  .lvk-gross .lvk-kiste { width: 190px; height: 156px; margin-top: 30px; animation: lvkschuettel .9s ease-in-out 2; }
+  .lvk-gross .lvk-kiste::before { border-width: 7px; border-radius: 10px; } .lvk-gross .lvk-kiste::after { border-width: 7px; border-radius: 40px 40px 8px 8px; left: -6px; right: -6px; }
+  @keyframes lvkschuettel { 0%, 100% { transform: rotate(0) scale(1); } 20% { transform: rotate(-7deg) scale(1.04); } 40% { transform: rotate(7deg) scale(1.06); } 60% { transform: rotate(-5deg) scale(1.08); } 80% { transform: rotate(4deg) scale(1.1); } }
+  .lvk-gross.auf .lvk-kiste { animation: lvkplopp .5s cubic-bezier(.3,1.6,.5,1); filter: drop-shadow(0 0 30px var(--kc)); } .lvk-gross.auf .lvk-kiste::after { transform: translate(-10px, -26px) rotate(-22deg); }
+  @keyframes lvkplopp { 40% { transform: scale(1.18); } }
+  .lvk-strahl { position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--kc) 55%, transparent) 0 8deg, transparent 8deg 22deg); -webkit-mask: radial-gradient(circle closest-side, #000 10%, transparent 100%); opacity: 0; transition: opacity .5s; pointer-events: none; animation: skdreh 14s linear infinite; }
+  .lvk-gross.auf .lvk-strahl { opacity: 1; }
+  .lvk-preis { position: relative; text-align: center; opacity: 0; transform: translateY(30px) scale(.6); transition: all .5s cubic-bezier(.3,1.6,.5,1) .15s; }
+  .lvk-gross.auf .lvk-preis { opacity: 1; transform: none; }
+  .lvk-preis small { display: block; font: 900 15px system-ui, sans-serif; letter-spacing: .2em; color: var(--kc); text-shadow: 0 0 14px var(--kc); }
+  .lvk-preis b { display: block; font: 900 64px/1.05 PkRund, system-ui, sans-serif; color: #fff; text-shadow: 0 0 24px var(--kc), 0 4px 0 rgba(0,0,0,.4); }
+  .lvk-preis em { display: block; font: 700 13px system-ui, sans-serif; color: #b9bcc6; font-style: normal; margin-top: 6px; }
+  .lvk-titel { position: relative; font: 900 22px PkRund, system-ui, sans-serif; color: #fff; letter-spacing: .06em; margin-bottom: 36px; }
+  /* 10.15: Meilenstein-Banner */
+  .lv-meilen { position: fixed; left: 50%; top: 18px; z-index: 9650; display: flex; align-items: center; gap: 18px; padding: 14px 28px 14px 22px; border-radius: 22px; transform: translateX(-50%);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--lc) 35%, #15121d), #15121d 70%); border: 2px solid var(--lc); box-shadow: 0 0 40px color-mix(in srgb, var(--lc) 55%, transparent), 0 16px 40px rgba(0,0,0,.6); animation: lvmeilenein .7s cubic-bezier(.3,1.5,.5,1); transition: opacity .6s, transform .6s; cursor: pointer; }
+  .lv-meilen.weg { opacity: 0; transform: translate(-50%, -40px); }
+  @keyframes lvmeilenein { from { transform: translate(-50%, -120px) scale(.7); opacity: 0; } }
+  .lv-meilen .lv-p-ava { width: 74px; height: 74px; } .lv-meilen .lv-p-ava img { left: 7px; top: 7px; width: 60px; height: 60px; }
+  .lv-meilen .lv-p-abz { width: calc(30px * var(--ag, 1)); height: calc(33px * var(--ag, 1)); font-size: 13px; }
+  .lv-meilen small { display: block; font: 900 11px system-ui, sans-serif; letter-spacing: .22em; color: var(--lc); }
+  .lv-meilen b { display: block; font: 900 22px PkRund, system-ui, sans-serif; color: #fff; } .lv-meilen em { display: block; font: 700 13px system-ui, sans-serif; color: #c9cbd3; font-style: normal; }
+  .lv-meilen::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 40%, rgba(255,255,255,.22) 50%, transparent 60%) 0 0 / 250% 100% no-repeat; animation: lvmeilenglanz 2.4s ease-in-out .6s infinite; pointer-events: none; }
+  @keyframes lvmeilenglanz { 0% { background-position: 130% 0; } 60%, 100% { background-position: -130% 0; } }
   /* 10.13: Spieler-Level */
   .lv-ava { position: relative; width: 56px; height: 56px; flex: none; cursor: pointer; --lc: #e08a4c; --ld: #4a2108; }
   .lv-ava img.avatar { position: absolute; left: 6px; top: 6px; width: 44px !important; height: 44px !important; }
@@ -2527,7 +2817,7 @@ HTML = r"""<!DOCTYPE html>
 <div id="splash"><img id="splash-bild" alt=""></div>
 <canvas id="schnee"></canvas>
 <header>
-  <div class="lv-ava" id="lv-ava" data-profil="ich"><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
+  <div class="lv-ava" id="lv-ava" data-profil="ich"><i class="lv-rahmen" id="lv-rahmen"></i><b class="lv-kpunkt" id="lv-kpunkt" style="display:none"></b><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
   <div class="wer"><b id="name" data-profil="ich">1337 Tracker</b><div class="lv-titel" id="lv-titel"></div><span id="status">startet ...</span></div>
   <div class="kopf-tickets" id="kopf-tickets" title="Deine Tickets – klicken für die Übersicht"></div>
   <div class="kopf-advent" id="kopf-advent" title="Adventskalender – jeden Tag Free Spins"><span class="baum">🎄</span>
@@ -3044,7 +3334,7 @@ HTML = r"""<!DOCTYPE html>
         <div class="karte"><div class="label">Level testen</div>
           <div class="hinweis" style="margin:2px 0 12px">Nur für dich und nur auf diesem PC – deine Freunde sehen weiter dein echtes Level. So kannst du Aufstiege, Ränge, Titel und Turm-Skins ausprobieren.</div>
           <div id="admin-level-info" style="margin-bottom:12px;font-weight:800"></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knopf" data-lvplus="1">+1 Level</button><button class="knopf grau" data-lvplus="5">+5 Level</button><button class="knopf grau" data-lvplus="rang">Nächster Rang</button><button class="knopf rot" id="admin-lv-zurueck">Zurück auf mein echtes Level</button></div></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="knopf" data-lvplus="1">+1 Level</button><button class="knopf grau" data-lvplus="5">+5 Level</button><button class="knopf grau" data-lvplus="rang">Nächster Rang</button><button class="knopf grau" data-lvplus="50">+50 Level</button><button class="knopf grau" id="admin-lv-meilen">Meilenstein-Banner testen</button><button class="knopf rot" id="admin-lv-zurueck">Zurück auf mein echtes Level</button></div></div>
       </div>
       <div class="admin-modul" id="admin-sync">
         <div class="karte"><div class="label">Abgleich der Spiele-Daten</div><div id="admin-sync-info"></div></div>
@@ -10056,12 +10346,13 @@ function zeichneAdminLevel() {
   $("admin-level-info").innerHTML = `Du bist jetzt Level ${a.l} (${a.rang.name})${plus ? ` · davon ${plus.toLocaleString("de-DE")} Test-XP` : " · echtes Level"}`;
 }
 document.querySelectorAll("[data-lvplus]").forEach(b => b.onclick = () => {
-  const a = lvVon(lvIch()); let ziel = a.l + 1; if (b.dataset.lvplus === "5") ziel = a.l + 5; if (b.dataset.lvplus === "rang") ziel = Math.floor(a.l / 25) * 25 + 25;
+  const a = lvVon(lvIch()); let ziel = a.l + 1; if (b.dataset.lvplus === "5") ziel = a.l + 5; if (b.dataset.lvplus === "rang") ziel = Math.floor(a.l / 10) * 10 + 10; if (b.dataset.lvplus === "50") ziel = a.l + 50;
   let need = a.braucht - a.rest; for (let l = a.l + 1; l < ziel; l++) need += lvBraucht(l);
   try { localStorage.setItem("lv-test-xp", String(+(localStorage.getItem("lv-test-xp") || 0) + need)); } catch (e) {}
   lvCache.t = 0; lvKopf(); zeichneAdminLevel(); });
 $("admin-lv-zurueck").onclick = () => { try { localStorage.removeItem("lv-test-xp"); } catch (e) {} lvCache.t = 0; lvAlt = null;
   try { localStorage.setItem("lv-" + lvIch(), JSON.stringify({xp: lvVon(lvIch()).xp})); } catch (e) {} lvKopf(); zeichneAdminLevel(); };
+$("admin-lv-meilen").onclick = () => { const k = D.konten.find(k => String(k.id) !== lvIch()) || D.konten[0]; if (k) lvMeilenZeigen(k.id, 100); };
 let aktivesAdminModul = "tickets";
 const adminAuswahl = new Set();
 function zeichneAdmin() {
@@ -10220,9 +10511,10 @@ function ticketStand() {
   const pkWoche = {};
   try { [...pkRaeume(), ...pkcRaeume(), ...pkbRaeume(), ...pkaRaeume()].filter(x => x.spiel).forEach(x => x.spiel.spieler.forEach(p => { if (!p.tickets) return;
     const wk = wocheAb(new Date(x.t0)).toISOString().slice(0, 10); ((pkWoche[wk] = pkWoche[wk] || {})[p.uid] = (pkWoche[wk][p.uid] || 0) + p.tickets); })); } catch (e) {}
-  const wochen = [...new Set([...Object.keys(rang), ...Object.keys(bingo), ...Object.keys(radWoche), ...Object.keys(adminWoche), ...Object.keys(bjWoche), ...Object.keys(ebWoche), ...Object.keys(crWoche), ...Object.keys(svWoche), ...Object.keys(pkWoche), aktWoche])].sort().reverse();
+  let lvWoche = {}; try { lvWoche = lvKistenTickets(); } catch (e) {}   // 10.15: Level-Kisten
+  const wochen = [...new Set([...Object.keys(rang), ...Object.keys(bingo), ...Object.keys(radWoche), ...Object.keys(adminWoche), ...Object.keys(bjWoche), ...Object.keys(ebWoche), ...Object.keys(crWoche), ...Object.keys(svWoche), ...Object.keys(pkWoche), ...Object.keys(lvWoche), aktWoche])].sort().reverse();
   const spieler = {};
-  D.konten.forEach(k => spieler[String(k.id)] = {k, gesamt: 0, hatch: 0, bingo: 0, rad: 0, admin: 0, bj: 0, eb: 0, cr: 0, sv: 0, pk: 0, diese: 0, wochen: []});
+  D.konten.forEach(k => spieler[String(k.id)] = {k, gesamt: 0, hatch: 0, bingo: 0, rad: 0, admin: 0, bj: 0, eb: 0, cr: 0, sv: 0, pk: 0, lv: 0, diese: 0, wochen: []});
   wochen.forEach(w => {
     const rw = (rang[w] || {}).werte || {}, bw = (bingo[w] || {}).werte || {};
     Object.values(spieler).forEach(s => {
@@ -10230,12 +10522,12 @@ function ticketStand() {
       let h = (rw[uid] || [0])[0] || 0, b = bw[uid] || 0;
       if (w === aktWoche) { h = Math.max(h, liveR[uid] || 0); b = Math.max(b, liveB[uid] || 0); }
       const bt = b * BINGO_TICKETS, rt = (radWoche[w] || {})[uid] || 0, at = (adminWoche[w] || {})[uid] || 0, jt = (bjWoche[w] || {})[uid] || 0;
-      const et = (ebWoche[w] || {})[uid] || 0, ct = (crWoche[w] || {})[uid] || 0, st = (svWoche[w] || {})[uid] || 0, kt = (pkWoche[w] || {})[uid] || 0;
-      if (!h && !bt && !rt && !at && !jt && !et && !ct && !st && !kt) return;
-      const summe = h + bt + rt + at + jt + et + ct + st + kt; s.pk += kt;
+      const et = (ebWoche[w] || {})[uid] || 0, ct = (crWoche[w] || {})[uid] || 0, st = (svWoche[w] || {})[uid] || 0, kt = (pkWoche[w] || {})[uid] || 0, vt = (lvWoche[w] || {})[uid] || 0;
+      if (!h && !bt && !rt && !at && !jt && !et && !ct && !st && !kt && !vt) return;
+      const summe = h + bt + rt + at + jt + et + ct + st + kt + vt; s.pk += kt; s.lv += vt;
       s.hatch += h; s.bingo += bt; s.rad += rt; s.admin += at; s.bj += jt; s.eb += et; s.cr += ct; s.sv += st; s.gesamt += summe;
       if (w === aktWoche) s.diese = summe;
-      s.wochen.push({w, h, b: bt, r: rt, a: at, j: jt, e: et, c: ct, s: st, k: kt});
+      s.wochen.push({w, h, b: bt, r: rt, a: at, j: jt, e: et, c: ct, s: st, k: kt, v: vt});
     });
   });
   return Object.values(spieler).sort((a, b) => b.gesamt - a.gesamt);
@@ -10268,6 +10560,7 @@ function lvRang(l) { const t = Math.floor(l / 10);
   if (t < 10) { const [name, farbe, dunkel, form, anim] = LV_R10[t]; return {name, farbe, dunkel, form, anim, sterne: 0, stufe: t}; }
   return {name: "Prisma", farbe: "#ffd36b", dunkel: "#1a0b2e", form: LV_R10[t % 10][3], anim: "lvr-prisma lvr-glanz", sterne: Math.floor(l / 100), stufe: t, prisma: true}; }
 const lvAbzKl = R => `lvf-${R.form} ${R.anim}`;
+const lvRahmenKl = R => "lv-rahmen r-" + R.name.toLowerCase();   // 10.15: Prestige-Rahmen je Rang
 const lvMs = z => { const n = typeof z === "number" ? z : new Date(z).getTime(); return isFinite(n) ? n : 0; };
 let lvCache = {t: 0, d: null};
 function lvDaten() {
@@ -10333,7 +10626,12 @@ const LV_SKINS = [   // 10.14: alle 10 Level ein neuer Turm mit eigener Bauweise
   {id: "holz", n: "Holzturm", lv: 1}, {id: "stein", n: "Steinburg", lv: 10, info: "Fackeln"}, {id: "eis", n: "Eispalast", lv: 20, info: "Eiszapfen, Funkeln"}, {id: "gold", n: "Goldene Festung", lv: 30, info: "Wimpel, Glanz"},
   {id: "elfen", n: "Elfenbaum", lv: 40, info: "Blätterkrone, Ranken, Glühwürmchen"}, {id: "kristall", n: "Kristallspitze", lv: 50, info: "leuchtende Kristalle"}, {id: "lava", n: "Lava-Bastion", lv: 60, info: "glühende Risse, Funken"},
   {id: "arkan", n: "Arkaner Turm", lv: 70, info: "Spitzdach, kreisende Runen"}, {id: "himmel", n: "Himmelsfeste", lv: 80, info: "schlagende Flügel, Wolken"}, {id: "sterne", n: "Sternenturm", lv: 90, info: "Mond, Sternschnuppen"},
-  {id: "goetter", n: "Götterturm", lv: 100, info: "Heiligenschein, Lichtstrahlen"}];
+  {id: "goetter", n: "Götterturm", lv: 100, info: "Heiligenschein, Lichtstrahlen"},
+  {id: "uhrwerk", n: "Uhrwerkturm", lv: 110, info: "Zahnräder, Pendel, Dampf"}, {id: "geist", n: "Geisterturm", lv: 120, info: "Geister, Nebel, Flackern"}, {id: "drache", n: "Drachenhort", lv: 130, info: "Drachenkopf mit Feueratem, Flügel, Goldschatz"},
+  {id: "wasser", n: "Unterwasser-Tempel", lv: 140, info: "Fische, Blasen, Seetang, Lichtspiel"}, {id: "insel", n: "Schwebende Insel", lv: 150, info: "Felsinsel, Wasserfall, Vögel"}, {id: "cyber", n: "Cyber-Turm", lv: 160, info: "Neon-Leiterbahnen, Glitch, Hologramm"},
+  {id: "leere", n: "Leerentor", lv: 170, info: "Portal, das Trümmer verschlingt"}, {id: "phoenix", n: "Phönixturm", lv: 180, info: "Flammenflügel, Wiedergeburt"}, {id: "welt", n: "Weltenbaum", lv: 190, info: "Jahreszeiten wechseln, Wurzeln"},
+  {id: "loch", n: "Schwarzes Loch", lv: 200, info: "Ereignishorizont, Akkretionsscheibe"}, {id: "kathedrale", n: "Kristall-Kathedrale", lv: 210, info: "Buntglas, Rosette, Lichtkegel"}, {id: "pagode", n: "Pagode", lv: 220, info: "Laternen, Kirschblüten"},
+  {id: "galaxie", n: "Galaxie-Spirale", lv: 230, info: "drehende Galaxie, kreisende Planeten"}, {id: "gewitter", n: "Gewitterturm", lv: 240, info: "Blitze, Regen, Tesla-Spule"}, {id: "licht", n: "Turm aus Licht", lv: 250, info: "Lichtsäule, kreisende Lichtringe"}];
 function pkSkinDeko(sk) {   // zusätzliche Bauteile des Turm-Skins (oben = über den Zinnen, ganz = über/hinter dem ganzen Turm)
   const n = (k, f) => Array.from({length: k}, (_, i) => f(i)).join(""), funkel = (k, farbe) => n(k, i => `<i class="sk-funkel" style="left:${6 + (i * 31) % 86}%;top:${8 + (i * 43) % 82}%;animation-delay:${(-i * .73).toFixed(2)}s${farbe ? ";background:" + farbe : ""}"></i>`);
   let oben = "", ganz = "";
@@ -10347,6 +10645,28 @@ function pkSkinDeko(sk) {   // zusätzliche Bauteile des Turm-Skins (oben = übe
   else if (sk === "himmel") ganz = `<i class="sk-fluegel l"></i><i class="sk-fluegel r"></i><i class="sk-wolke a"></i><i class="sk-wolke b"></i>`;
   else if (sk === "sterne") { oben = `<i class="sk-mond"></i>`; ganz = funkel(8, "#fff6d0") + `<i class="sk-schnuppe"></i>`; }
   else if (sk === "goetter") { oben = `<i class="sk-halo"></i>`; ganz = `<i class="sk-strahlen"></i>` + funkel(6, "#fff3c4"); }
+  else if (sk === "uhrwerk") { oben = `<i class="sk-uhr"></i><i class="sk-zahnrad" style="--g:.62;left:-4%;top:calc(var(--fz) * -.5)"></i><i class="sk-zahnrad" style="--g:.44;right:-2%;top:calc(var(--fz) * -.4);--rv:reverse;--t:4.3s"></i>` + n(3, i => `<i class="sk-dampf" style="left:${[8, 46, 80][i]}%;top:calc(var(--fz) * -.3);--dx:${[-.2, .05, .25][i]};animation-delay:${-i}s"></i>`);
+    ganz = `<i class="sk-pendel l"></i><i class="sk-zahnrad" style="--g:.5;right:calc(var(--fz) * -.26);top:42%;--t:5s;--rv:reverse;--z:-1"></i><i class="sk-zahnrad" style="--g:.34;right:calc(var(--fz) * -.2);top:64%;--t:3.4s;--z:-1"></i>`; }
+  else if (sk === "geist") ganz = `<i class="sk-flacker"></i>` + n(4, i => `<i class="sk-geist" style="left:${[14, 58, 30, 70][i]}%;top:${[40, 62, 75, 30][i]}%;--dx:${[.4, -.5, .3, -.3][i]};--t:${[6, 7, 6.5, 8][i]}s;--dl:${-i * 1.7}s"></i>`) + `<i class="sk-nebel"></i>`;
+  else if (sk === "drache") { oben = `<i class="sk-drachenkopf"></i><i class="sk-feuerstoss"></i>`; ganz = `<i class="sk-drachenfluegel l"></i><i class="sk-drachenfluegel r"></i><i class="sk-hort"></i>` + funkel(5, "#fff6b0"); }
+  else if (sk === "wasser") { oben = `<i class="sk-giebel"></i>`; ganz = `<i class="sk-kaustik"></i><i class="sk-fisch" style="--y:22%;--c:#ff9a3a;--t:9s;--dl:-2s"></i><i class="sk-fisch" style="--y:58%;--c:#ffd34a;--t:12s;--dl:-8s;--z:-1"></i><i class="sk-fisch" style="--y:78%;--c:#ff6a8a;--t:10s;--dl:-5s"></i><i class="sk-tang l"></i><i class="sk-tang r"></i>` + n(7, i => `<i class="sk-blase" style="left:${8 + (i * 37) % 84}%;--t:${3.5 + (i % 3)}s;--dl:${(-i * .8).toFixed(1)}s"></i>`); }
+  else if (sk === "insel") ganz = `<i class="sk-fels"></i><i class="sk-wasserfall"></i><i class="sk-brocken" style="left:-22%;top:30%;--g:.32;--t:3.4s"></i><i class="sk-brocken" style="right:-20%;top:55%;--g:.24;--t:2.8s;--dl:-1s"></i><i class="sk-brocken" style="right:-26%;top:12%;--g:.18;--t:3.8s;--dl:-2s;--z:-1"></i>`
+    + `<i class="sk-vogel" style="--y:-8%;--t:11s;--dl:-3s"></i><i class="sk-vogel" style="--y:-3%;--t:13s;--dl:-9s"></i>`;
+  else if (sk === "cyber") { oben = `<i class="sk-holo"><b></b></i>`; ganz = `<svg class="sk-platine" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 12 H30 V40 H48"/><path d="M97 20 H70 V62 H52 V90"/><path d="M3 78 H22 V58 H40"/><path class="p" pathLength="100" d="M3 12 H30 V40 H48"/><path class="p m" pathLength="100" d="M97 20 H70 V62 H52 V90"/><path class="p" pathLength="100" d="M3 78 H22 V58 H40" style="animation-delay:-1.2s"/></svg><i class="sk-glitch"></i>`; }
+  else if (sk === "leere") ganz = `<i class="sk-portal"></i><i class="sk-portal2"></i><i class="sk-sog" style="--y:18%">${n(9, i => `<b style="--r:${1.3 + (i % 3) * .35};--g:${[.16, .1, .13][i % 3]};--dl:${(-i * .55).toFixed(2)}s;--t:4.5s;--c:${["#3a2a4a", "#6a4a8a", "#2a1a3a"][i % 3]};--w:${380 + i * 30}deg;clip-path:polygon(50% 0,100% 40%,70% 100%,0 70%)"></b>`)}</i>`
+    + `<svg class="sk-risse" viewBox="0 0 100 100" preserveAspectRatio="none" style="filter:hue-rotate(230deg)"><path d="M6 8 L10 30 L5 52 L9 80"/><path d="M94 12 L90 40 L95 66 L91 92"/></svg>`;
+  else if (sk === "phoenix") { oben = `<i class="sk-kamm">${n(3, i => `<b style="--r:${[-28, 0, 28][i]}deg;--h:${[.5, .8, .5][i]};--dl:${-i * .1}s"></b>`)}</i>`; ganz = `<i class="sk-flammenfluegel l"></i><i class="sk-flammenfluegel r"></i><i class="sk-feuerring"></i>` + n(8, i => `<i class="sk-glut" style="left:${6 + (i * 37) % 88}%;animation-delay:${(-i * .45).toFixed(2)}s"></i>`); }
+  else if (sk === "welt") { oben = `<i class="sk-krone2">${[[0, 0, 34, 70], [14, 26, 36, 86], [33, 40, 36, 110], [52, 22, 36, 90], [68, 0, 34, 72], [24, 0, 30, 60], [50, 0, 28, 62]].map(([x, u, w, h]) => `<b style="--x:${x}%;--u:${u}%;--w:${w}%;--hh:${h}%"></b>`).join("")}</i>`;
+    ganz = `<svg class="sk-wurzeln" viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M16 0 C 12 12, 4 16, 0 28"/><path d="M22 0 C 22 14, 14 22, 10 30"/><path d="M84 0 C 88 12, 96 16, 100 28"/><path d="M78 0 C 80 16, 88 22, 92 30"/><path d="M50 0 C 48 14, 52 22, 46 30"/></svg>`
+      + `<i class="sk-saison" style="position:absolute;inset:0">${n(8, i => `<i class="sk-teilchen" style="position:absolute;left:${(i * 29) % 110 - 10}%;top:${-30 + (i * 13) % 20}%;--dx:${[.4, -.3, .6, -.5][i % 4]};--t:${5 + i % 3}s;--dl:${(-i * .9).toFixed(1)}s"></i>`)}</i>`; }
+  else if (sk === "loch") { oben = `<i class="sk-horizont"></i>`; ganz = `<i class="sk-ring hinten" style="--y:calc(var(--fz) * -1.02);--b:3;--h:.62;--d:8px;--t:2.2s"></i><i class="sk-ring vorne" style="--y:calc(var(--fz) * -1.02);--b:3;--h:.62;--d:8px;--t:2.2s"></i><i class="sk-sog" style="--y:calc(var(--fz) * -.7)">${n(8, i => `<b style="--r:${1.6 + (i % 3) * .4};--g:.06;--dl:${(-i * .5).toFixed(1)}s;--t:4s;--c:#fff;border-radius:50%;box-shadow:0 0 6px #fff"></b>`)}</i>`; }
+  else if (sk === "kathedrale") { oben = `<i class="sk-spitzen">${[[0, 14, 62], [16, 16, 82], [36, 28, 100], [68, 16, 82], [86, 14, 62]].map(([x, w, h]) => `<b style="--x:${x}%;--w:${w}%;--h:${h}%"></b>`).join("")}</i><i class="sk-rosette"></i>`; ganz = n(3, i => `<i class="sk-kegel" style="--x:${[8, 40, 70][i]}%;--dl:${-i * 1.6}s"></i>`) + funkel(6, "#ffffff"); }
+  else if (sk === "pagode") { oben = `<i class="sk-pdach" style="--y:calc(var(--fz) * -.34);--w:122%"></i><i class="sk-pdach" style="--y:calc(var(--fz) * -.66);--w:92%"></i><i class="sk-pdach k" style="--y:calc(var(--fz) * -1.12);--w:62%"></i><i class="sk-laterne l"></i><i class="sk-laterne r"></i>`;
+    ganz = n(9, i => `<i class="sk-bluete" style="left:${(i * 31) % 110 - 10}%;top:${-40 + (i * 17) % 30}%;--dx:${[.5, -.4, .3, -.6][i % 4]};--t:${5 + i % 4}s;--dl:${(-i * .8).toFixed(1)}s"></i>`); }
+  else if (sk === "galaxie") ganz = `<i class="sk-galaxie"></i><i class="sk-orbit sk-planeten">${[["#ff9a5a", 30, .26, ""], ["#5ab0ff", 55, .2, ""], ["#e8c87a", 42, .32, "ring"], ["#b98cff", 70, .16, ""]].map(([c, y, g, k], i) => `<b class="${k}" style="--d:${-i * 1.875}s;--y:${y}%;--c:${c};--g:${g}"></b>`).join("")}</i>` + funkel(6, "#e0d0ff");
+  else if (sk === "gewitter") { oben = `<i class="sk-spule"></i>`; ganz = `<i class="sk-wolkendach"></i><i class="sk-regen"></i>` + [["10%", "4s", "0s"], ["62%", "5.5s", "-2.2s"]].map(([x, t, d]) => `<svg class="sk-blitz" viewBox="0 0 20 60" preserveAspectRatio="none" style="--x:${x};--t:${t};--dl:${d}"><path d="M12 0 L6 22 L12 24 L4 46 L9 47 L2 60"/></svg><i class="sk-blitzlicht" style="--t:${t};--dl:${d}"></i>`).join(""); }
+  else if (sk === "licht") ganz = `<i class="sk-saeule"></i><i class="sk-ring hinten" style="--y:8%;--b:3;--h:.6;--t:2.6s"></i><i class="sk-ring vorne" style="--y:8%;--b:3;--h:.6;--t:2.6s"></i><i class="sk-ring hinten" style="--y:62%;--b:2.6;--h:.5;--t:3.4s"></i><i class="sk-ring vorne" style="--y:62%;--b:2.6;--h:.5;--t:3.4s"></i>`
+    + n(9, i => `<i class="sk-lichtfunke" style="left:${(i * 23) % 100}%;--dx:${[.2, -.2, .1][i % 3]};--t:${3 + i % 3}s;--dl:${(-i * .5).toFixed(1)}s"></i>`) + funkel(5, "#fff6d0");
   return `<div class="sk-ganz">${ganz}</div><div class="sk-oben">${oben}</div>`;
 }
 function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pet-Battles-Log gespeichert, Raum "profil")
@@ -10357,15 +10677,68 @@ function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pe
 const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };
 const lvChip = uid => { const a = lvVon(uid); return `<span class="lv-chip ${lvAbzKl(a.rang)}" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
 
+// 10.15: Level-Kisten (alle 5 Level) und Meilenstein-Banner
+const LV_KISTEN = [{n: "Gewöhnlich", c: "#c8ccd4", m: 1}, {n: "Selten", c: "#4facfe", m: 2}, {n: "Episch", c: "#b98cff", m: 4}, {n: "Legendär", c: "#ffc34a", m: 10}];
+const lvHash = t => { let h = 2166136261; for (const c of t) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 100000) / 100000; };
+function lvKisteInhalt(uid, l) {   // fest pro Spieler und Level (kein Neu-Würfeln möglich)
+  const u = lvHash(uid + ":kiste:" + l); let st = u < .01 ? 3 : u < .08 ? 2 : u < .3 ? 1 : 0; if (l % 50 === 0) st = Math.max(st, 2);
+  return {stufe: st, art: LV_KISTEN[st], tickets: (15 + 3 * Math.floor(l / 10)) * LV_KISTEN[st].m};
+}
+const lvTestKisten = {};   // Admin-Test: geöffnete Kisten nur im Speicher, zählen nicht als Tickets
+const lvKisteTest = () => { try { return +(localStorage.getItem("lv-test-xp") || 0) > 0; } catch (e) { return false; } };
+function lvKistenOffen(uid, mitTest) {   // Level -> Zeitpunkt, an dem die Kiste geöffnet wurde
+  uid = String(uid); const m = {}; try { turmEvents().liste.forEach(e => { if (e.raum === "profil" && e.uid === uid && e.d && e.d.a === "kiste" && e.d.l % 5 === 0 && !(e.d.l in m)) m[e.d.l] = e.t; }); } catch (e) {}
+  if (mitTest !== false && uid === lvIch() && lvKisteTest()) Object.assign(m, lvTestKisten); return m;
+}
+function lvKistenTickets() {   // für ticketStand: Woche -> uid -> Tickets
+  const w = {}; D.konten.forEach(k => { const uid = String(k.id), offen = lvKistenOffen(uid, false); if (!Object.keys(offen).length) return; const l = lvVon(uid).l;
+    Object.entries(offen).forEach(([lv, t]) => { if (+lv > l) return; const wk = wocheAb(new Date(t)).toISOString().slice(0, 10); ((w[wk] = w[wk] || {})[uid] = (w[wk][uid] || 0) + lvKisteInhalt(uid, +lv).tickets); }); });
+  return w;
+}
+const lvKistenZu = uid => { const l = lvVon(uid).l, offen = lvKistenOffen(uid); let n = 0; for (let k = 5; k <= l; k += 5) if (!(k in offen)) n++; return n; };
+function lvKistenHTML(uid, a) {
+  const offen = lvKistenOffen(uid), alle = []; for (let k = 5; k <= a.l + 5; k += 5) alle.push(k);
+  const zu = alle.filter(k => k <= a.l && !(k in offen)), auf = alle.filter(k => k in offen).reverse().slice(0, 12), naechste = alle.filter(k => k > a.l).slice(0, 1);
+  const fach = (k, typ) => { const I = lvKisteInhalt(uid, k); return `<div class="lvk-fach ${typ}" ${typ === "bereit" ? `data-lvkiste="${k}"` : ""} style="--kc:${typ === "offen" ? I.art.c : "#c89a5a"}"><div class="lvk-kiste"></div><b>Level ${k}</b><small>${typ === "offen" ? `${I.art.n} · ${I.tickets} 🎟️` : typ === "bereit" ? "Öffnen!" : "🔒 noch zu"}</small></div>`; };
+  return `<div class="lvk-raster">${zu.map(k => fach(k, "bereit")).join("")}${naechste.map(k => fach(k, "zu")).join("")}${auf.map(k => fach(k, "offen")).join("")}</div>`;
+}
+async function lvKisteOeffnen(uid, l) {
+  const I = lvKisteInhalt(uid, l), o = document.createElement("div"); o.className = "lvk-gross"; o.style.setProperty("--kc", I.art.c);
+  o.innerHTML = `<div class="lvk-strahl"></div><div class="lvk-titel">LEVEL-KISTE ${l}</div><div class="lvk-kiste" style="--kc:${I.art.c}"></div><div class="lvk-preis"><small>${I.art.n.toUpperCase()}</small><b>+${I.tickets} 🎟️</b><em>${l % 50 === 0 ? "Meilenstein-Kiste · " : ""}${lvKisteTest() ? "Test – zählt nicht" : "Tickets wurden gutgeschrieben"}</em></div>`;
+  document.body.appendChild(o);
+  if (lvKisteTest()) lvTestKisten[l] = Date.now(); else { try { await pkEreignis("profil", "kauf", {a: "kiste", l}); } catch (e) {} }
+  setTimeout(() => { o.classList.add("auf"); try { radKonfetti(o.querySelector(".lvk-kiste"), 60 + I.stufe * 70); } catch (e) {} }, 1850);
+  const zu = () => { if (o.classList.contains("weg")) return; o.classList.add("weg"); setTimeout(() => o.remove(), 600); lvCache.t = 0; lvKopf(); if ($("lv-profil") && $("lv-profil").classList.contains("an")) lvProfilZeigen(uid); try { zeichneKopfTickets(); } catch (e) {} };
+  setTimeout(() => o.onclick = zu, 2200); setTimeout(() => { if (o.isConnected) zu(); }, 7000);
+}
+let lvMeilenSchlange = [], lvMeilenLaeuft = false;
+function lvMeilenZeigen(uid, l) {
+  lvMeilenSchlange.push([String(uid), l]); if (lvMeilenLaeuft) return; lvMeilenLaeuft = true;
+  const naechster = () => { const x = lvMeilenSchlange.shift(); if (!x) { lvMeilenLaeuft = false; return; } const [u, lv] = x, k = konto(u) || {}, R = lvRang(lv);
+    const o = document.createElement("div"); o.className = "lv-meilen"; o.style.setProperty("--lc", R.farbe); o.style.setProperty("--ld", R.dunkel); o.dataset.profil = u;
+    o.innerHTML = `<div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${lv}</span></div><div><small>MEILENSTEIN</small><b>${esc(k.anzeige || k.name || u)} hat Level ${lv} erreicht!</b><em>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · Klick für das Profil</em></div>`;
+    document.body.appendChild(o); try { radKonfetti(o.querySelector(".lv-p-ava"), 120); } catch (e) {}
+    setTimeout(() => o.classList.add("weg"), 6500); setTimeout(() => { o.remove(); naechster(); }, 7100); };
+  naechster();
+}
+function lvMeilenPruefen() {   // jeder sieht, wenn ein Mitspieler Level 50, 100, 150 … erreicht
+  let gesehen = null; try { gesehen = JSON.parse(localStorage.getItem("lv-meilen") || "null"); } catch (e) {}
+  const erst = !gesehen; gesehen = gesehen || {}; let neu = false;
+  D.konten.forEach(k => { const uid = String(k.id); if (uid === lvIch()) return; const m = Math.floor(lvVon(uid).l / 50) * 50;
+    if (m >= 50 && m > (gesehen[uid] || 0)) { if (!erst) lvMeilenZeigen(uid, m); gesehen[uid] = m; neu = true; } });
+  if (neu || erst) try { localStorage.setItem("lv-meilen", JSON.stringify(gesehen)); } catch (e) {}
+}
 // Kopf oben links
 let lvAlt = null;
 function lvKopf() {
   const uid = lvIch(), box = $("lv-ava"); if (!box) return;
   box.classList.toggle("an", !!uid); if (!uid) return;
+  try { const n = lvKistenZu(uid), p = $("lv-kpunkt"); p.textContent = "🎁" + n; p.style.display = n ? "" : "none"; p.title = `${n} Level-Kiste${n > 1 ? "n" : ""} zum Öffnen`; } catch (e) {}
+  try { lvMeilenPruefen(); } catch (e) {}
   const a = lvVon(uid), R = a.rang, ring = $("lv-ring"), U = 2 * Math.PI * 27, P = lvProfil(uid);
   box.style.setProperty("--lc", R.farbe); box.style.setProperty("--ld", R.dunkel);
   const zeichne = x => { ring.style.strokeDashoffset = U * (1 - x.rest / x.braucht); pkTeil($("lv-abz"), `${x.rang.sterne ? `<i>${"★".repeat(Math.min(5, x.rang.sterne))}</i>` : ""}${x.l}`);
-    $("lv-abz").className = "lv-abz " + lvAbzKl(x.rang); box.classList.toggle("prisma", !!x.rang.prisma);
+    $("lv-abz").className = "lv-abz " + lvAbzKl(x.rang); $("lv-rahmen").className = lvRahmenKl(x.rang); box.classList.toggle("prisma", !!x.rang.prisma);
     box.style.setProperty("--lc", x.rang.farbe); box.style.setProperty("--ld", x.rang.dunkel); };
   pkTeil($("lv-titel"), P.titel ? `<span>${esc(P.titel)}</span>` : "");
   pkTeil($("lv-karte"), `<div class="lv-k-kopf"><span class="lv-k-abz ${lvAbzKl(R)}">${a.l}</span><div><b>Level ${a.l}</b><small>${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""}</small></div></div>
@@ -10408,18 +10781,20 @@ function lvProfilZeigen(uid) {
   const hatches = (D.hatches[uid] || []).filter(e => !String(e.id).startsWith("test-")).length;
   const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46;
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
-    <div class="lv-p-kopf"><div class="lv-p-ava"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
+    <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
       <div><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titel ? `<div class="lv-p-titel">${esc(P.titel)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl">${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</div></div></div>
     <div class="lv-p-titel2">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle gewonnen", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
     <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div>
-    ${ich ? `<div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${esc(t.n)}<small>${esc(t.info)}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
+    ${ich ? `<div class="lv-p-titel2">Level-Kisten <small style="opacity:.6;letter-spacing:0;font-size:11px">· alle 5 Level eine Kiste mit Tickets</small></div>${lvKistenHTML(uid, a)}
+    <div class="lv-p-titel2">Titel</div><div class="lv-p-wahl">${LV_TITEL.map(t => { const ok = t.ok(a); return `<button class="lv-p-opt ${P.titelId === t.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvtitel="${t.id}" ${ok ? "" : "disabled"} title="${esc(t.info)}">${ok ? "" : "🔒 "}${esc(t.n)}<small>${esc(t.info)}</small></button>`; }).join("")}<button class="lv-p-opt ${P.titelId ? "" : "an"}" data-lvtitel="">Kein Titel<small>&nbsp;</small></button></div>
     <div class="lv-p-titel2">Turm-Skin in Pet Battles</div><div class="lv-p-wahl skins">${LV_SKINS.map(s => { const ok = a.l >= s.lv; return `<button class="lv-p-skin ${P.skin === s.id ? "an" : ""} ${ok ? "" : "zu"}" data-lvskin="${s.id}" ${ok ? "" : "disabled"}><div class="pk-turm lv-mini" data-skin="${s.id}">${pkSkinDeko(s.id)}<div class="pk-zinnen"></div><div class="pk-mauer"><div class="pk-fenster"></div><div class="pk-fenster"></div></div></div><b>${ok ? "" : "🔒 "}${s.n}</b><small>ab Level ${s.lv}</small>${s.info ? `<small class="lv-sk-info">${s.info}</small>` : ""}</button>`; }).join("")}</div>` : ""}
     <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 8).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
   const speichern = async d => { const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
   o.querySelectorAll("[data-lvtitel]").forEach(b => b.onclick = () => speichern({titel: b.dataset.lvtitel}));
   o.querySelectorAll("[data-lvskin]").forEach(b => b.onclick = () => speichern({skin: b.dataset.lvskin}));
+  o.querySelectorAll("[data-lvkiste]").forEach(b => b.onclick = () => { const l = +b.dataset.lvkiste; b.removeAttribute("data-lvkiste"); b.classList.remove("bereit"); lvKisteOeffnen(uid, l); });
 }
 document.addEventListener("click", e => { const t = e.target.closest("[data-profil]"); if (!t) return; const uid = t.dataset.profil === "ich" ? lvIch() : t.dataset.profil; if (uid) { e.stopPropagation(); lvProfilZeigen(uid); } });
 setInterval(() => { try { lvKopf(); } catch (e) {} }, 4000);
@@ -10460,19 +10835,20 @@ function zeichneTickets() {
     </div>`;
   }).join("") : '<div class="leer">Wähle zuerst deinen Account.</div>';
   const zeilen = [];
-  liste.forEach(s => s.wochen.forEach(x => zeilen.push({...x, k: s.k})));
-  const summe = z => z.h + z.b + z.r + z.a + z.j + z.e + z.c + z.s + z.k;
+  liste.forEach(s => s.wochen.forEach(x => zeilen.push({...x, konto: s.k})));
+  const summe = z => z.h + z.b + z.r + z.a + z.j + z.e + z.c + z.s + z.k + (z.v || 0);
   zeilen.sort((a, b) => b.w.localeCompare(a.w) || summe(b) - summe(a));
   const aktWoche = wochenStart().toISOString().slice(0, 10);
-  $("tickets-verlauf").innerHTML = zeilen.length ? `<table class="vergleich"><tr><th>Woche ab</th><th>Spieler</th><th>🥚 Hatches</th><th>🎱 Bingo</th><th>🎡 Glücksrad</th><th>🃏 Blackjack</th><th>🥚 Battles</th><th>🚀 Crash</th><th>⚓ Schiffe</th><th>⚔️ Pet-Kampf</th><th>🛡️ Admin</th><th>Tickets</th></tr>
+  $("tickets-verlauf").innerHTML = zeilen.length ? `<table class="vergleich"><tr><th>Woche ab</th><th>Spieler</th><th>🥚 Hatches</th><th>🎱 Bingo</th><th>🎡 Glücksrad</th><th>🃏 Blackjack</th><th>🥚 Battles</th><th>🚀 Crash</th><th>⚓ Schiffe</th><th>⚔️ Pet-Kampf</th><th>🎁 Level-Kisten</th><th>🛡️ Admin</th><th>Tickets</th></tr>
     ${zeilen.map(z => `<tr><td>${new Date(z.w).toLocaleDateString("de-DE")}${z.w === aktWoche ? " <small style='color:#2ecc71'>(läuft)</small>" : ""}</td>
-      <td>${esc(z.k.anzeige || z.k.name)}</td><td>${z.h.toLocaleString("de-DE")}</td><td>${z.b}</td>
+      <td>${esc(z.konto.anzeige || z.konto.name)}</td><td>${z.h.toLocaleString("de-DE")}</td><td>${z.b}</td>
       <td style="color:${z.r < 0 ? "#ed4245" : z.r > 0 ? "#2ecc71" : "inherit"}">${z.r ? vz(z.r) : "0"}</td>
       <td style="color:${z.j < 0 ? "#ed4245" : z.j > 0 ? "#2ecc71" : "inherit"}">${z.j ? vz(z.j) : "0"}</td>
       <td style="color:${z.e < 0 ? "#ed4245" : z.e > 0 ? "#2ecc71" : "inherit"}">${z.e ? vz(z.e) : "0"}</td>
       <td style="color:${z.c < 0 ? "#ed4245" : z.c > 0 ? "#2ecc71" : "inherit"}">${z.c ? vz(z.c) : "0"}</td>
       <td style="color:${z.s < 0 ? "#ed4245" : z.s > 0 ? "#2ecc71" : "inherit"}">${z.s ? vz(z.s) : "0"}</td>
       <td style="color:${z.k > 0 ? "#2ecc71" : "inherit"}">${z.k ? vz(z.k) : "0"}</td>
+      <td style="color:${z.v > 0 ? "#2ecc71" : "inherit"}">${z.v ? vz(z.v) : "0"}</td>
       <td class="${z.a ? "tk-admin" : ""}">${z.a ? vz(z.a) : "0"}</td>
       <td><b style="color:${summe(z) < 0 ? "#ed4245" : "#c4b5fd"}">${vz(summe(z))}</b></td></tr>`).join("")}</table>`
     : '<div class="hinweis">Noch keine Tickets verdient. Jeder Hatch zählt!</div>';
