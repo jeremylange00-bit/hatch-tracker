@@ -537,7 +537,7 @@ HTML = r"""<!DOCTYPE html>
   .bfeld .bwer { position: relative; z-index: 2; font-size: 10px; color: var(--grau); margin-top: 3px; font-weight: 700; }
 
   /* 10.17: goldenes Ticket statt lila Knopf */
-  .kopf-tickets { display: none; position: relative; align-items: center; gap: 7px; margin-left: 16px; height: 30px; padding: 0 12px 0 10px; box-sizing: border-box;
+  .kopf-tickets { display: none; position: relative; flex: none; min-width: 52px; justify-content: center; align-items: center; gap: 7px; margin-left: 16px; height: 30px; padding: 0 15px; box-sizing: border-box;
     border-radius: 5px; cursor: pointer; white-space: nowrap; overflow: hidden; color: #4a2f00; font-weight: 900;
     background: linear-gradient(135deg, #ffe08a, #f2bf3a 45%, #d99a1c); filter: drop-shadow(0 2px 6px rgba(240,180,50,.35));
     -webkit-mask: radial-gradient(circle 6px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; transition: transform .15s; }
@@ -546,9 +546,9 @@ HTML = r"""<!DOCTYPE html>
   .kopf-tickets::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-150%) skewX(-20deg); animation: ktglanz 5s linear infinite; pointer-events: none; }
   @keyframes ktglanz { 0% { transform: translateX(-150%) skewX(-20deg); } 25%, 100% { transform: translateX(450%) skewX(-20deg); } }
   .kopf-tickets .ki { font-size: 14px; line-height: 1; } .kopf-tickets .ks { align-self: stretch; margin: 5px 0; border-left: 1.5px dashed rgba(90,55,0,.55); }
-  .kopf-tickets .kz { display: flex; flex-direction: column; line-height: 1; } .kopf-tickets .kz b { font-size: 14px; font-variant-numeric: tabular-nums; }
+  .kopf-tickets .kz { font-size: 15px; line-height: 1; font-variant-numeric: tabular-nums; }
   .kopf-tickets .kz small { font-size: 8.5px; font-weight: 800; color: #6b4800; letter-spacing: .02em; margin-top: 1px; }
-  .kopf-advent { display: none; position: relative; align-items: center; gap: 8px; margin-left: 10px; padding: 5px 16px 5px 10px; border-radius: 999px;
+  .kopf-advent { display: none; position: relative; flex: none; align-items: center; gap: 8px; margin-left: 10px; padding: 5px 16px 5px 10px; border-radius: 999px;
     cursor: pointer; white-space: nowrap; overflow: visible; border: 2px solid #e8c547;
     background: linear-gradient(100deg, #8b1c2c 0%, #b8323f 30%, #1f6b3a 70%, #145230 100%); box-shadow: 0 0 16px rgba(232,197,71,.3);
     transition: transform .15s; }
@@ -10642,7 +10642,7 @@ function zeichneKopfTickets() {
   const ich = D.config && D.config.user_id != null ? ticketStand().find(s => String(s.k.id) === String(D.config.user_id)) : null;
   box.classList.toggle("an", !!ich);
   if (!ich) return;
-  box.innerHTML = `<span class="ki">🎟️</span><span class="ks"></span><span class="kz"><b>${ich.gesamt.toLocaleString("de-DE")}</b><small>${ich.diese ? `${ich.diese > 0 ? "+" : "−"}${Math.abs(ich.diese).toLocaleString("de-DE")} diese Woche` : "Tickets"}</small></span>`;
+  box.innerHTML = `<span class="kz">${ich.gesamt.toLocaleString("de-DE")}</span>`; box.title = `${ich.gesamt.toLocaleString("de-DE")} Tickets – klicken für die Übersicht`;
   if (kopfTicketsAlt !== null && ich.gesamt > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
   kopfTicketsAlt = ich.gesamt;
   try { lvKopf(); } catch (e) {}

@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.17
+## 🆕 Was ist neu in 10.17.1
+
+- Das goldene Ticket zeigt nur noch deine Ticketzahl, ohne Symbol und ohne „diese Woche“.
+- Ticket und Adventskalender behalten ihre Größe, wenn das Fenster schmaler wird.
+
+## Was war neu in 10.17
 
 - **Neue Ticket-Anzeige oben:** Statt des lila Knopfs gibt es ein kleines goldenes Ticket mit Kerben, Abrisslinie und gelegentlichem Glanz. Darunter steht, wie viele Tickets du diese Woche dazubekommen hast. Bei neuen Tickets wackelt es kurz.
 
