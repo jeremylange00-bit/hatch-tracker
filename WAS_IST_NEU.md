@@ -1,4 +1,10 @@
-## 🆕 Was ist neu in 10.14.1
+## 🆕 Was ist neu in 10.14.2
+
+- Rang-Abzeichen passen sich ihrer Form an: Raute, Stern, Sonne, Krone, Schild und Wappen sind jetzt größer, damit die Zahl nicht mehr am Rand klebt. Bei der Krone sitzt die Zahl tiefer im Körper statt in den Zacken.
+- Bei der Sonne laufen die Strahlen jetzt hinter der Zahl statt darüber.
+- **Arkaner Turm:** Die Runen fliegen jetzt richtig um den Turm herum – vorne groß und leuchtend vorbei, hinten kleiner und verschwommen hinter dem Turm entlang, und auf der anderen Seite kommen sie wieder raus. Jetzt mit vier Runen.
+
+## Was war neu in 10.14.1
 
 - Der Glanz-Streifen auf den Rang-Abzeichen läuft jetzt alle 3 Sekunden komplett durch und bleibt nicht mehr am Rand hängen (betrifft alle Ränge mit Glanz, z. B. Smaragd und Saphir).
 - Auch der Glanz auf der Goldenen Festung läuft jetzt gleichmäßig durch.
