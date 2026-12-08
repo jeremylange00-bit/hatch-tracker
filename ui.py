@@ -3650,17 +3650,16 @@ function hatchPunkte(e) {
   } else p = (RANG_NOTFALL[e.rar] || 0) * (e.tier || 1) / 4;
   return p * (e.shiny ? (d.shiny_faktor || 2) : 1);
 }
-// 10.20: Secret und Divine werden nach ihrem Wert verglichen (ein starkes Secret schlägt ein schwaches Divine).
-// Supreme, Mysterious, Ultimate usw. stehen weiter immer darüber.
+// 10.20.2: Hatch des Tages/Monats nur nach Wert: Prozent-Werte (Supreme, Ultimate) immer über normalen Werten,
+// innerhalb davon nach der Höhe des Werts. Bei Gleichstand die seltenere Chance, dann die kleinere Serial.
 const WERT_SUF = ["K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "De", "Ud", "Dd", "Td", "Qad", "Qnd", "Sxd", "Spd", "Ocd", "Nod", "Vg", "UV", "DV", "TV", "QaV", "QnV", "SxV", "SpV", "OcV", "NoV", "Tg", "UTg"];
-function wertLog(w) {   // "70.4De" -> log10 des Werts (Prozent-Werte zählen nicht)
+function wertLog(w) {   // "70.4De" -> log10 des Werts
   const m = /^([\d.]+)([A-Za-z]*)$/.exec(String(w || "").trim()); if (!m) return -1;
   const z = parseFloat(m[1]); if (!(z > 0)) return -1; if (!m[2]) return Math.log10(z);
   const i = WERT_SUF.indexOf(m[2]); return i < 0 ? -1 : Math.log10(z) + 3 * (i + 1);
 }
-// 10.20.1: Pets mit Prozent-Wert stehen immer über Pets mit normalem Wert
-const hatchKey = e => { const unten = e.rar === "secret" || e.rar === "divine", pz = /%\s*$/.test(String(e.wert || ""));
-  return [pz ? 1 : 0, unten ? 0 : 1, unten ? 0 : hatchPunkte(e), pz ? parseFloat(e.wert) || 0 : wertLog(e.wert), hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)]; };
+const hatchKey = e => { const w = String(e.wert || ""), pz = /%\s*$/.test(w) || e.rar === "supreme" || e.rar === "ultimate";
+  return [pz ? 1 : 0, pz ? parseFloat(w) || 0 : wertLog(w), -(e.chance || 1), -(e.serial || 1e12)]; };
 const hatchBesser = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
 function besterHatch(filter) {
   let best = null, bestK = null;

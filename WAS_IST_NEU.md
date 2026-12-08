@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.20.1
+## 🆕 Was ist neu in 10.20.2
+
+- Hatch des Tages und Hatch des Monats gehen jetzt nur noch nach dem Wert: Prozent-Werte (Supreme, Ultimate) stehen immer über normalen Werten (Mysterious, Divine, Secret). Innerhalb davon gewinnt der höhere Wert. Bei Gleichstand entscheidet die seltenere Chance.
+
+## Was war neu in 10.20.1
 
 - Hatch des Tages und Hatch des Monats: Pets mit Prozent-Wert (zum Beispiel Supremes) stehen jetzt immer über Pets mit normalem Wert, egal ob das Secret oder Divine Normal, Golden, Toxic oder Galaxy ist. Unter den Prozent-Pets entscheidet zuerst die Seltenheit, dann der Prozentwert.
 
