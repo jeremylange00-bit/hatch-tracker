@@ -2996,6 +2996,71 @@ HTML = r"""<!DOCTYPE html>
   @keyframes lbauf { from { transform: scaleY(.2); opacity: 0; } } @keyframes lbzu { to { transform: scaleY(.2); opacity: 0; } }
   @keyframes lbdreh { to { transform: rotate(360deg); } } @keyframes lbregen { to { background-position: 200% 0; } }
 
+  /* 10.24: Clans (nur Web) */
+  .nur-web-knopf { display: none !important; } .web nav .nur-web-knopf { display: inline-block !important; }
+  @property --wc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .web-clan { display: none; }
+  .web .web-clan.da { position: relative; display: flex; align-items: center; gap: 12px; margin-left: 18px; padding: 6px 16px 6px 6px; border-radius: 18px;
+    cursor: pointer; isolation: isolate; background: radial-gradient(circle at 0% 50%, rgba(255,150,60,.35), transparent 60%), #17131f; transition: transform .2s; }
+  .web .web-clan.da:hover { transform: translateY(-2px) scale(1.02); }
+  .web-clan::before { content: ""; position: absolute; inset: -2px; border-radius: 20px; padding: 2px; z-index: -1;
+    background: conic-gradient(from var(--wc-a), #ff8a3d, #ffd36b, #ff5fc8, #8f7bff, #46d3ff, #ff8a3d);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    animation: wcdreh 4s linear infinite; filter: drop-shadow(0 0 6px rgba(255,160,80,.7)); }
+  .web-clan::after { content: ""; position: absolute; inset: 0; border-radius: 18px; z-index: -1; pointer-events: none;
+    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%); background-size: 250% 100%; animation: wcglanz 4.5s ease-in-out infinite; }
+  @keyframes wcdreh { to { --wc-a: 360deg; } }
+  @keyframes wcglanz { 0%, 55% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+  .wc-logo { position: relative; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; overflow: hidden; flex: none;
+    font-weight: 900; font-size: 13px; color: #1a1000; background: linear-gradient(135deg, #ffd36b, #ff8a3d); animation: wcschweb 3s ease-in-out infinite;
+    box-shadow: 0 0 16px rgba(255,170,60,.65); }
+  .wc-logo img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes wcschweb { 50% { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 0 24px rgba(255,170,60,.9); } }
+  .wc-text b { display: block; font-size: 16px; font-weight: 900; letter-spacing: .02em;
+    background: linear-gradient(90deg, #ffe29a, #ffb347, #ff7ad6, #ffe29a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: wcfarbe 6s linear infinite; }
+  @keyframes wcfarbe { to { background-position: 200% 0; } }
+  .wc-text small { font-size: 12px; color: var(--grau); font-weight: 700; white-space: nowrap; }
+  .wc-text small .p { color: #fff; } .wc-auf { color: #2ecc71; font-weight: 900; } .wc-ab { color: #ed4245; font-weight: 900; }
+  .wc-krone { position: absolute; top: -9px; left: 26px; font-size: 15px; animation: wcschweb 2.4s ease-in-out infinite; }
+  .wc-mini { display: flex; flex-direction: column; align-items: center; padding: 0 12px; border-left: 1px solid rgba(255,255,255,.1); }
+  .wc-mini b { font-size: 16px; font-weight: 900; } .wc-mini small { font-size: 10px; color: var(--grau); letter-spacing: .1em; font-weight: 800; }
+  .wc-mini.puls b { animation: wcpuls .8s ease-out; } @keyframes wcpuls { 40% { transform: scale(1.35); color: #ffd36b; } }
+  .cl-seite { max-width: 1180px; margin: 0 auto; }
+  .cl-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
+  .cl-liste { display: flex; flex-direction: column; gap: 6px; }
+  .cl-z { display: grid; grid-template-columns: 50px 50px minmax(0, 1.5fr) 100px 110px minmax(80px, 1fr) 60px; align-items: center; gap: 14px;
+    padding: 9px 16px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(255,255,255,.07); cursor: pointer; transition: transform .15s, border-color .15s; }
+  .cl-z:hover { transform: translateX(4px); border-color: rgba(255,255,255,.22); }
+  .cl-z.meiner { border-color: #ff9f43; background: linear-gradient(90deg, rgba(255,159,67,.18), var(--panel) 55%); }
+  .cl-z.rein { animation: rlein .45s both; animation-delay: calc(var(--i, 0) * 25ms); }
+  .cl-z .nr { font-size: 20px; font-weight: 900; text-align: center; color: var(--grau); }
+  .cl-z.p1 .nr { color: #ffd700; } .cl-z.p2 .nr { color: #dfe6ee; } .cl-z.p3 .nr { color: #e08a4c; }
+  .cl-z .wc-logo { width: 44px; height: 44px; animation: none; box-shadow: none; }
+  .cl-z .n b { font-size: 16px; } .cl-z .n small { display: block; color: var(--grau); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cl-z .w { text-align: center; } .cl-z .w b { display: block; font-size: 15px; } .cl-z .w small { font-size: 11px; color: var(--grau); }
+  .cl-bar { height: 8px; border-radius: 6px; background: rgba(255,255,255,.07); overflow: hidden; } .cl-bar i { display: block; height: 100%; background: linear-gradient(90deg, #ff8a3d, #ffd36b); }
+  .cl-tr { font-weight: 900; font-size: 13px; text-align: right; color: var(--grau); } .cl-tr.auf { color: #2ecc71; } .cl-tr.ab { color: #ed4245; }
+  .cl-zurueck { margin-bottom: 12px; }
+  .cl-held { position: relative; display: flex; align-items: center; gap: 22px; padding: 24px; border-radius: 18px; overflow: hidden; flex-wrap: wrap;
+    border: 2px solid #ff9f43; background: radial-gradient(circle at 10% 50%, rgba(255,159,67,.35), transparent 55%), var(--panel); }
+  .cl-held::before { content: ""; position: absolute; inset: -60%; background: repeating-conic-gradient(from 0deg at 12% 50%, rgba(255,180,80,.12) 0 6deg, transparent 6deg 18deg); animation: lbdreh 20s linear infinite; }
+  .cl-held > * { position: relative; }
+  .cl-held .wc-logo { width: 96px; height: 96px; font-size: 26px; border-radius: 22px; }
+  .cl-held h1 { margin: 0; font-size: 34px; } .cl-held p { margin: 4px 0 0; color: var(--grau); }
+  .cl-stats { display: flex; gap: 12px; margin-left: auto; flex-wrap: wrap; }
+  .cl-stat { min-width: 104px; padding: 10px 14px; border-radius: 12px; background: rgba(0,0,0,.35); text-align: center; }
+  .cl-stat b { display: block; font-size: 22px; } .cl-stat small { color: var(--grau); font-size: 11px; letter-spacing: .06em; }
+  .cl-raster { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .cl-m { display: grid; grid-template-columns: 28px 34px minmax(0, 1fr) 110px; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid rgba(255,255,255,.06); }
+  .cl-m .ava { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,.1); object-fit: cover; }
+  .cl-m .rk { font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 5px; background: rgba(255,190,80,.2); color: #ffc46b; margin-left: 6px; }
+  .cl-m .bb { height: 6px; border-radius: 4px; background: rgba(255,255,255,.07); margin-top: 4px; overflow: hidden; } .cl-m .bb i { display: block; height: 100%; background: #5865f2; }
+  .cl-m .r { text-align: right; font-weight: 800; font-size: 13px; } .cl-m .r small { display: block; font-weight: 500; color: var(--grau); font-size: 11px; }
+  .cl-h { display: flex; align-items: center; gap: 12px; padding: 7px 2px; border-top: 1px solid rgba(255,255,255,.06); }
+  .cl-h .kachel.lb-k { width: 50px; height: 50px; margin: 0 0 4px; } .cl-h .kachel.lb-k img { width: 40px; height: 40px; }
+  .cl-h div { font-size: 13px; font-weight: 700; } .cl-h small { display: block; color: var(--grau); font-weight: 500; }
+  @media (max-width: 1100px) { .cl-raster { grid-template-columns: 1fr; } .cl-z { grid-template-columns: 40px 44px minmax(0, 1fr) 90px 60px; } .cl-z .cl-bar, .cl-z .w.h { display: none; } }
+
   /* 10.22: Rangliste im Web – kompakte Zeilen */
   .web #rang-liste { display: flex; flex-direction: column; gap: 6px; }
   .rl-z { display: grid; grid-template-columns: 44px 40px minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(80px, 180px) 90px; align-items: center; gap: 12px;
@@ -3061,6 +3126,7 @@ HTML = r"""<!DOCTYPE html>
 <header>
   <div class="lv-ava" id="lv-ava" data-profil="ich"><i class="lv-rahmen" id="lv-rahmen"></i><b class="lv-kpunkt" id="lv-kpunkt" style="display:none" onclick="event.stopPropagation(); lvProfilZeigen(lvIch(), 'kisten')"></b><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" id="lv-ring" cx="28" cy="28" r="27"/></svg><img class="avatar" id="avatar" alt=""><span class="lv-abz" id="lv-abz"></span><div class="lv-karte" id="lv-karte"></div></div>
   <div class="wer"><b id="name" data-profil="ich">1337 Tracker</b><div class="lv-titel" id="lv-titel"></div><span id="status">startet ...</span></div>
+  <div class="web-clan" id="web-clan" title="Dein Clan"></div>
   <div class="kopf-tickets" id="kopf-tickets" title="Deine Tickets – klicken für die Übersicht"></div>
   <div class="kopf-advent" id="kopf-advent" title="Adventskalender – jeden Tag Free Spins"><span class="baum">🎄</span>
     <span class="txt"><b>Adventskalender</b><small id="kopf-advent-info"></small></span><span class="punkt" id="kopf-advent-punkt"></span></div>
@@ -3071,6 +3137,7 @@ HTML = r"""<!DOCTYPE html>
     <button data-seite="profile">Profile</button>
     <button data-seite="rangliste">Rangliste</button>
     <button data-seite="spiele">Spiele</button>
+    <button data-seite="clans" class="nur-web-knopf">Clans</button>
     <button data-seite="index">Index</button>
     <button data-seite="admin" id="nav-admin" style="display:none">🛡️ Admin</button>
     <button data-seite="einstellungen">Einstellungen</button>
@@ -3511,6 +3578,8 @@ HTML = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="seite" id="seite-clans"><div id="clan-inhalt"></div></section>
+
   <section class="seite" id="seite-index">
     <div class="balken-reihe" id="index-balken"></div>
     <h2>Zuletzt neu im Index</h2>
@@ -3709,7 +3778,8 @@ setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 45000);
 
 // ---------------- Seiten
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  if (b.dataset.seite === "spiele" && aktivesSpiel === "advent") aktivesSpiel = "bingo";   // "Spiele" führt zu den Spielen, nicht zum Kalender
+  if (b.dataset.seite === "spiele" && aktivesSpiel === "advent") aktivesSpiel = "bingo";
+  if (b.dataset.seite === "clans" && typeof CL !== "undefined") { CL.id = null; CL.daten = null; }   // "Spiele" führt zu den Spielen, nicht zum Kalender
   zeige(b.dataset.seite);
 });
 function zeige(name) {
@@ -3720,6 +3790,7 @@ function zeige(name) {
   setTimeout(zeichneKopfAdvent, 0);
   document.querySelectorAll(".seite").forEach(s => s.classList.toggle("aktiv", s.id === "seite-" + name));
   if (name === "index") zeichneIndex();
+  if (name === "clans") zeichneClans();
   if (name === "hatches") zeichneHatches(true);
   if (name === "teams") zeichneTeams();
   if (name === "profile") zeichneProfile();
@@ -4445,6 +4516,60 @@ function countdown(iso) {
   return `${t ? t + "T " : ""}${h}h ${String(m).padStart(2, "0")}m`;
 }
 const stufeKlasse = st => "s" + (Object.keys(STUFE).find(k => STUFE[k] === st) || 1);
+// 10.24 (Web): Clans – Chip im Kopf, Top-Clans, Clan-Seite (Daten: offizielle Clan-API + unser Hatch-Feed)
+const CL = {id: null, daten: null, rein: true, alt: {}};
+const clZahl = n => n == null ? "–" : n >= 1e4 ? (n / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1}) + "K" : n.toLocaleString("de-DE");
+const clLogo = c => `<span class="wc-logo">${c.bild ? `<img src="${esc(c.bild)}" alt="">` : esc((c.tag || "?").slice(0, 4))}</span>`;
+const clTrend = t => t ? `<span class="${t > 0 ? "wc-auf" : "wc-ab"}">${t > 0 ? "▲" : "▼"}${Math.abs(t)}</span>` : "";
+function zeichneClanChip() {
+  const box = $("web-clan"); if (!WEB || !box) return; const c = D.clans && D.clans.mein;
+  box.classList.toggle("da", !!c); if (!c) { box.innerHTML = ""; return; }
+  const werte = {score: c.score, mitglieder: c.mitglieder, heute: c.heute};
+  box.innerHTML = `${c.platz && c.platz <= 3 ? '<span class="wc-krone">👑</span>' : ""}${clLogo(c)}
+    <div class="wc-text"><b>[${esc(c.tag)}]</b><small>${c.platz ? `Clan · Platz <span class="p">#${c.platz}</span> ${clTrend(c.trend)}` : `Clan · Level ${c.level ?? "–"}`}</small></div>
+    ${c.score != null ? `<div class="wc-mini" data-w="score"><b>${clZahl(c.score)}</b><small>SCORE</small></div>` : ""}
+    <div class="wc-mini" data-w="mitglieder"><b>${c.mitglieder}</b><small>MITGLIEDER</small></div>
+    <div class="wc-mini" data-w="heute"><b>${c.heute}</b><small>HATCHES HEUTE</small></div>`;
+  Object.entries(werte).forEach(([k, v]) => { if (CL.alt[k] !== undefined && CL.alt[k] !== v) { const el = box.querySelector(`[data-w="${k}"]`); if (el) el.classList.add("puls"); } });
+  CL.alt = werte;
+  box.onclick = () => { CL.id = c.id; zeige("clans"); };
+}
+function zeichneClans() {
+  const box = $("clan-inhalt"); if (!box) return;
+  if (CL.id) return clDetail(CL.id);
+  const top = (D.clans && D.clans.top) || [], mein = D.clans && D.clans.mein, max = top.length ? top[0].score || 1 : 1, min = top.length ? top[top.length - 1].score || 0 : 0;
+  box.innerHTML = `<div class="cl-seite"><div class="cl-kopf"><div><div class="rang-titel">TOP CLANS</div><div class="rang-unter">Offizielle Clan-Rangliste von PowerfulStudio · alle 5 Minuten aktuell</div></div>
+      <input id="cl-suche" placeholder="Clan-Tag suchen …" style="width:240px"></div>
+    <div class="cl-liste">${top.length ? top.map((c, i) => `<div class="cl-z p${c.platz} ${mein && mein.id === c.id ? "meiner" : ""} ${CL.rein ? "rein" : ""}" style="--i:${i}" data-clan="${esc(c.id)}" data-tag="${esc((c.tag || "").toLowerCase())}">
+        <div class="nr">${c.platz}</div>${clLogo(c)}<div class="n"><b>[${esc(c.tag || "?")}]</b><small>${c.level != null ? `Level ${c.level} · ${c.mitglieder} Mitglieder` : "wird geladen …"}${c.beschreibung ? " · " + esc(c.beschreibung) : ""}</small></div>
+        <div class="w"><b>${clZahl(c.score)}</b><small>Score</small></div><div class="w h"><b>${c.heute}</b><small>Hatches heute</small></div>
+        <div class="cl-bar"><i style="width:${Math.max(4, ((c.score - min) / ((max - min) || 1)) * 100).toFixed(1)}%"></i></div>
+        <div class="cl-tr ${c.trend > 0 ? "auf" : c.trend < 0 ? "ab" : ""}">${c.trend ? (c.trend > 0 ? "▲" : "▼") + Math.abs(c.trend) : "–"}</div></div>`).join("")
+      : '<div class="leer">Die Clan-Rangliste wird geladen …</div>'}</div></div>`;
+  CL.rein = false;
+  box.querySelectorAll("[data-clan]").forEach(z => z.onclick = () => { CL.id = z.dataset.clan; clDetail(CL.id); window.scrollTo(0, 0); });
+  $("cl-suche").oninput = e => { const q = e.target.value.trim().toLowerCase(); box.querySelectorAll("[data-tag]").forEach(z => z.style.display = !q || z.dataset.tag.includes(q) ? "" : "none"); };
+}
+async function clDetail(id) {
+  const box = $("clan-inhalt");
+  if (!CL.daten || CL.daten.id !== id) box.innerHTML = '<div class="cl-seite"><div class="leer">Clan wird geladen …</div></div>';
+  let d = null; try { d = await pywebview.api.clan_details(id); } catch (e) {}
+  if (CL.id !== id) return;
+  if (!d) { box.innerHTML = '<div class="cl-seite"><button class="knopf grau cl-zurueck" id="cl-zur">← Alle Clans</button><div class="leer">Diesen Clan kennen wir noch nicht – versuch es gleich nochmal.</div></div>'; $("cl-zur").onclick = () => { CL.id = null; CL.daten = null; zeichneClans(); }; return; }
+  CL.daten = d; const maxB = Math.max(1, ...d.mitglieder.map(m => m.beitrag || 0));
+  box.innerHTML = `<div class="cl-seite"><button class="knopf grau cl-zurueck" id="cl-zur">← Alle Clans</button>
+    <div class="cl-held">${clLogo(d)}<div><h1>[${esc(d.tag)}]</h1><p>${d.beschreibung ? "„" + esc(d.beschreibung) + "“" : ""}${d.erstellt ? (d.beschreibung ? " · " : "") + "gegründet " + new Date(d.erstellt).toLocaleDateString("de-DE", {month: "2-digit", year: "numeric"}) : ""}</p></div>
+      <div class="cl-stats"><div class="cl-stat"><b>${d.platz ? "#" + d.platz : "–"}</b><small>WELTWEIT</small></div><div class="cl-stat"><b>${clZahl(d.score)}</b><small>SCORE</small></div>
+        <div class="cl-stat"><b>${d.level ?? "–"}</b><small>LEVEL</small></div><div class="cl-stat"><b>${d.mitglieder.length}</b><small>MITGLIEDER</small></div></div></div>
+    <div class="cl-raster"><div class="karte"><div class="label">Mitglieder${d.waehrung ? " · " + esc(cap(d.waehrung)) : ""}</div>${d.mitglieder.map((m, i) => `<div class="cl-m"><b style="color:var(--grau)">${i + 1}</b>
+        ${m.avatar ? `<img class="ava" src="${esc(m.avatar)}" alt="">` : '<span class="ava"></span>'}<div><b>${esc(m.name)}</b>${m.leader ? '<span class="rk">Leader</span>' : ""}<div class="bb"><i style="width:${((m.beitrag || 0) / maxB * 100).toFixed(1)}%"></i></div></div>
+        <div class="r">${esc(m.beitrag_text)}<small>Rebirths ${esc(m.rebirths)}</small></div></div>`).join("")}</div>
+      <div><div class="karte"><div class="label">🔴 Hatches des Clans · live</div>${d.hatches.length ? d.hatches.map(h => `<div class="cl-h">${lbKachel(h)}<div><span class="r-${h.rar}">${esc(cap(h.rar))}</span> ${esc(lbName(h))}<small>${esc(h.spieler)} · ${vorZeit(h.zeit * 1000)}</small></div></div>`).join("") : '<div class="hinweis">Noch keine Hatches von Mitgliedern gesehen.</div>'}</div>
+        <div class="karte" style="margin-top:14px"><div class="label">Clan-Hatch der Woche</div>${d.woche ? `<div class="cl-h">${lbKachel(d.woche)}<div style="font-size:16px"><span class="r-${d.woche.rar}">${esc(cap(d.woche.rar))}</span> ${esc(lbName(d.woche))}<small>${esc(d.woche.spieler)} · ${vorZeit(d.woche.zeit * 1000)}</small></div></div>` : '<div class="hinweis">Diese Woche noch nichts.</div>'}</div></div></div></div>`;
+  $("cl-zur").onclick = () => { CL.id = null; CL.daten = null; zeichneClans(); };
+}
+setInterval(() => { if (WEB && CL.id && $("seite-clans").classList.contains("aktiv") && !document.hidden) clDetail(CL.id); }, 60000);
+
 // 10.22 (Web): Rangliste mit vielen Spielern – kompakte Zeilen (Klick klappt alle Hatches auf), Auf-/Abstieg, „Du“-Leiste
 const RL = {offen: new Set(), start: null};
 function rlZeile(sp, i, platz, kacheln, alle) {
@@ -11648,6 +11773,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (a.update) { D.update = a.update; zeichneUpdate(); }
     if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
     if (a.top) { D.top = a.top; b = true; }
+    if (a.clans) { D.clans = a.clans; try { zeichneClanChip(); if ($("seite-clans").classList.contains("aktiv") && !CL.id) zeichneClans(); } catch (e) { console.error(e); } }
     if (a.live) { try { lbNeu(a.live); } catch (e) { console.error(e); } }
     if (a.level) { D.level = a.level; lvCache.t = 0; try { lvTitelNeu(); lvKopf(); } catch (e) {} }
     if (a.rangliste) { D.rangliste = a.rangliste; zeichneRangliste(); }

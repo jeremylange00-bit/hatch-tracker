@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.23.0
+## 🆕 Was ist neu in 10.24.0
+
+- **1337tracker.com – Clans:** Im Header steht dein Clan mit animiertem Rahmen, Platz, Score und den Hatches des Clans von heute. Dazu kommen der neue Tab „Clans“ mit der offiziellen Top-Clan-Rangliste und eine Seite für jeden Clan mit Mitgliedern und Live-Hatches.
+
+## Was war neu in 10.23.0
 
 - **1337tracker.com – Browser-Benachrichtigungen:** Unter Einstellungen lassen sich Benachrichtigungen für eigene Hatches, für Freunde und für Ultimates und Mysterious aller Spieler einschalten, auf Wunsch mit Ton.
 
