@@ -5880,11 +5880,12 @@ function pkMonsterFaehig(x, r, m, rw) { const z = zufall(x.seed + "|faehig|" + r
   const n = m.boss ? (r >= 15 ? 2 : 1) : r >= 15 ? 1 : r >= 6 && z() < .4 ? 1 : 0, fa = {};
   l.slice(0, n).forEach(k => { fa[k] = k === "dornen" ? Math.max(1, Math.round(m.dmg * .04)) : k === "panzer" ? Math.round(2 + r * .5) : k === "anpassung" ? .01 : 60; }); return n ? fa : null; }
 function pkMonster(x, r, n, art, akt) { const m0 = pkMonster0(x, r, n, art, akt), rs = art === "boss" && akt && (x.v || 0) >= 20 ? 1000 + akt : r; if ((x.v || 0) >= 14) { const fa = pkMonsterFaehig(x, rs, m0, (x.v || 0) >= 33 ? r : undefined); if (fa) m0.fa = fa; }   // 10.7.3: Boss-Fähigkeiten nach echter Runde (vorher Panzer ~500)
-  if ((x.v || 0) >= 33) m0.v33 = 1; if ((x.v || 0) >= 34) m0.v34 = 1; if ((x.v || 0) >= 35) m0.v35 = 1; const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
-  if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
+  if ((x.v || 0) >= 33) m0.v33 = 1; if ((x.v || 0) >= 34) m0.v34 = 1; if ((x.v || 0) >= 35) m0.v35 = 1; if ((x.v || 0) >= 36) m0.v36 = 1; const m = m0; if ((x.v || 0) >= 9) m.mod = pkMonsterMods(x, rs, m.boss); if ((x.v || 0) >= 10) m.uk = 1; if ((x.v || 0) >= 11) m.of = 1; if ((x.v || 0) >= 16) m.ladFix = 1;
+  if ((x.v || 0) >= 18) m.v18 = 1; if ((x.v || 0) >= 17) { m.v17 = 1; if (r >= 25 && !((x.v || 0) >= 36 && x.modus === "abenteuer")) { const f = Math.pow(1.15, r - 25) * (m.boss ? 1.5 : 1); m.hp = Math.round(m.hp * f); if (m.schild) m.schild = Math.round(m.schild * f); m.dmg = Math.round(m.dmg * Math.pow(1.06, r - 25)); } }   // 9.8: späte Wellen deutlich zäher
   return m; }   // of: ohne Familien-Bonus   // uk: Krit ohne 100-%-Grenze
 function pkMonster0(x, r, n, art, akt) {
-  const hp = 150 * Math.pow(1.3, r - 1), dmg = 7 * Math.pow(1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
+  const neu36 = (x.v || 0) >= 36 && x.modus === "abenteuer";   // 10.8.1: Adventure – sanftere Kurve (+22 % Leben, +13 % Schaden pro Runde)
+  const hp = 150 * Math.pow(neu36 ? 1.22 : 1.3, r - 1), dmg = 7 * Math.pow(neu36 ? 1.13 : 1.16, r - 1);   // jedes Duell: 1 Turm gegen das Monster
   if ((x.v || 0) >= 30 && akt && art) { const A = pkAkt(akt), z = zufall(x.seed + "|aktm|" + akt + "|" + art + "|" + r);   // 10.7: Monster passend zum Gebiet
     if (art === "boss") { const [icon, name] = A.b; return {icon, name, el: A.b[3] || A.el, boss: true, gross: true, hp: Math.round(hp * 4), dmg: Math.round(dmg * 1.4), cd: 2, schild: Math.round(hp * 4 * .3)}; }
     if (art === "mini") { const [icon, name] = A.m[Math.floor(z() * A.m.length)]; return {icon, name, el: A.el, boss: true, mini: true, hp: Math.round(hp * 2.2), dmg: Math.round(dmg * 1.2), cd: 2.2, schild: r >= 10 ? Math.round(hp * 2.2 * .3) : 0}; }
@@ -6150,7 +6151,7 @@ function pkKampf(spieler, m, seed) {
   const bmax = () => arbeit > 500000 ? 25 : arbeit > 200000 ? 150 : arbeit > 60000 ? 1000 : 5000;
   const M = {hp: m.hp, schild: m.schild || 0, gift: 0, brand: 0, frost: 0, blut: 0, schock: 0, stun: 0, verw: 0, brandAcc: 0, ...(m.deb || {})};
   const MF = k => 1 + ((m.mod && m.mod[k]) || 0), KM = m.uk ? 1e9 : 1, FA = m.fa || {};   // FA: Monster-Fähigkeiten (9.4)
-  let rasTreffer = 0;
+  let rasTreffer = 0, startWdh = 0;
   // 10.8: abnehmender Ertrag – pro Sekunde zählt Schaden über 5 % vom Monster-Leben nur noch logarithmisch (je Spieler, DoTs extra)
   const DR = m.v35 ? Math.max(1, (m.hpMax || m.hp) * .05) : 0, drB = {}, drE = x => x <= DR ? x : DR * (1 + Math.log(x / DR));
   const dr = (key, d) => { if (!DR || d <= 0) return d; const sek = Math.floor(t / 1000); let b = drB[key]; if (!b || b.s !== sek) b = drB[key] = {s: sek, r: 0}; const vor = drE(b.r); b.r += d; return Math.max(1, Math.round(drE(b.r) - vor)); };
@@ -6212,7 +6213,8 @@ function pkKampf(spieler, m, seed) {
     if (fx.mal && menge) v = v * menge;
     if (fx.kann && z() < wert(q, "krit")) v *= P.kx;
     if (!v) return;
-    const perm = fx.p && q.st >= fx.p, e = fx.e;
+    let perm = fx.p && q.st >= fx.p; const e = fx.e;
+    if (perm && m.v36) { if (startWdh) perm = false; else { const pz = q.permZ || (q.permZ = new Map()), n = (pz.get(fx) || 0) + 1; pz.set(fx, n); if (n > 3) perm = false; } }   // 10.8.1: dauerhaft nur 3× pro Effekt und Kampf, Wiederholungen von Kampfbeginn-Effekten nur für diesen Kampf
     if (fx.z === "turm" || fx.z === "monster") {
       if (e === "hp") { const n = Math.round(v); P.max += n; P.hp += n; if (perm) P.hpNeu += n; lg({t, a: "maxhp", p: P.pi, s: q.s, n, mx: P.max}); }
       else if (e === "gold") goldPlus(P, q, v, tiefe);
@@ -6233,7 +6235,7 @@ function pkKampf(spieler, m, seed) {
       else if (e === "schaden") treffe(P, q, v, {});
       else if (e === "schadenAusKrit") treffe(P, q, v * Math.min(KM, wert(q, "krit")) * 100 * .45, {});
       else if (e === "ruestung") { const weg = Math.round(M.schild * Math.min(1, v / 100)); if (weg) { M.schild -= weg; lg({t, a: "status", p: P.pi, s: q.s, art: "schildbruch", n: weg, ges: M.schild, ms: M.schild}); } }
-      else if (e === "startNochmal") { for (let i = 0; i < v && budget <= bmax(); i++) startEffekte(P, tiefe + 1); }
+      else if (e === "startNochmal") { startWdh++; for (let i = 0; i < v && budget <= bmax(); i++) startEffekte(P, tiefe + 1); startWdh--; }
       return;
     }
     const zl = ziele(P, q, fx); if (!zl.length) return;
@@ -6302,7 +6304,7 @@ function pkKampf(spieler, m, seed) {
       if (fx.e === "lsHp") P.lsHp += v; else if (fx.e === "brandTempo") P.brandTempo += v; else if (fx.e === "schockMal") P.schockMal = Math.max(P.schockMal, v); else if (fx.e === "startMal") P.startMal += v;
       else if (fx.e === "kx") P.kx += v; else if (fx.e === "turmFam") o.el = [...new Set(P.items.flatMap(q => q === o ? [] : q.el))]; }));
     if (P.schild) lg({t: 0, a: "schild", p: P.pi, s: -1, n: P.schild, sch: P.schild});
-    for (let i = 0; i <= P.startMal; i++) startEffekte(P, 0);
+    for (let i = 0; i <= P.startMal; i++) { if (i) startWdh++; startEffekte(P, 0); if (i) startWdh--; }
     P.items.forEach(o => geaendert.add(o));   // 10.7.5: Startwerte (inkl. Relikte/Plätze) für die Live-Anzeige
   });
   werteMelden();
@@ -7711,7 +7713,7 @@ $("pk-eroeffnen-a").onclick = () => { pkModusNeu = "abenteuer"; $("pk-eroeffnen"
 $("pk-eroeffnen").onclick = async () => {
   const m = $("pk-meldung"); m.className = "meldung"; m.textContent = "";
   if (!pkIch()) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 35, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
+  const res = await pkEreignis("k" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6), "erstellt", {v: 36, ...(pkModusNeu === "abenteuer" ? {modus: "abenteuer"} : {})}); pkModusNeu = "";
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return; }
   m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf Mitspieler oder starte allein."; zeichnePK();
 };

@@ -1,4 +1,20 @@
-## 🆕 Was ist neu in 10.8
+## 🆕 Was ist neu in 10.8.1
+
+**⚖️ Pet Battles: großes Balancing (Adventure Mode)**
+
+*Dauerhafte Boni können nicht mehr explodieren*
+- Ein Effekt gibt pro Kampf höchstens **3×** einen dauerhaften Bonus. Alles darüber wirkt nur in diesem Kampf.
+- Werden Kampfbeginn-Effekte wiederholt (z. B. durch die **Schattenkette** oder **Nachtfeder**), wirken die Wiederholungen nur in diesem Kampf und geben keinen dauerhaften Bonus.
+- Beispiel aus dem Test: Fluchschild + Fledermausflügel + Schattenkette gaben in **einem** Kampf +1.048 dauerhaftes Mehrfach – jetzt +8.
+
+*Monster wachsen gleichmäßiger*
+- Leben pro Runde **+22 %** statt +30 %, Schaden **+13 %** statt +16 %.
+- Der zusätzliche Aufschlag für späte Runden (ab Runde 25 nochmal +15 % pro Runde) fällt im Adventure Mode weg.
+- Beispiel Runde 33: Gegner 2 Mio. → 87.000 Leben, Endboss 12 Mio. → 350.000.
+
+Gilt für neu eröffnete Räume.
+
+## Was war neu in 10.8
 
 **⚖️ Pet Battles: Abnehmender Ertrag beim Schaden**
 - Pro Sekunde zählt Schaden bis **5 % vom Leben des Monsters** voll. Alles darüber wird immer schwächer (logarithmisch): doppelt so viel Schaden bringt nur noch ein Stück mehr, zehnmal so viel etwa das Dreifache.
