@@ -1,4 +1,15 @@
-## 🆕 Was ist neu in 10.10
+## 🆕 Was ist neu in 10.10.1
+
+**⚔️ Duell-Modus: Best of 3 + Comeback-Paket**
+- Es gibt höchstens **3 Duelle** (Welle 10, 20, 30). Wer zuerst **2 Duelle gewinnt**, gewinnt das Spiel und bekommt beide Einsätze. Jeder hat dafür 2 ❤️.
+- **💪 Comeback-Paket:** Wer ein Duell verliert (und noch im Spiel ist), bekommt sofort:
+  - **+30 🪙 + Wellennummer** (nach Duell 1 also +40, nach Duell 2 +50)
+  - **10 Gratis-Rerolls**
+  - Der nächste Laden ist ein **🍀 Glücksladen**
+- So kannst du deinen Turm nach einer Niederlage richtig umbauen, auch ohne Gold-Sorgen.
+- Im Laden siehst du immer „Duell 2/3 in Welle 20“, nach einer Niederlage steht dort dein Comeback-Paket.
+
+## Was war neu in 10.10
 
 **⚔️ Pet Battles: Neuer Duell-Modus**
 - In der Pet-Battles-Lobby gibt es den Knopf **⚔️ DUELL-MODUS**. Der Ersteller legt den **Einsatz pro Spieler** fest (in Tickets).
