@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.20
+## 🆕 Was ist neu in 10.20.1
+
+- Hatch des Tages und Hatch des Monats: Pets mit Prozent-Wert (zum Beispiel Supremes) stehen jetzt immer über Pets mit normalem Wert, egal ob das Secret oder Divine Normal, Golden, Toxic oder Galaxy ist. Unter den Prozent-Pets entscheidet zuerst die Seltenheit, dann der Prozentwert.
+
+## Was war neu in 10.20
 
 - **Hatch des Tages und Hatch des Monats nach Wert:** Bei Secret und Divine zählt jetzt der Wert des Pets. Ein Secret Galaxy mit 70,4De schlägt also ein Divine mit 30,4De. Supreme, Mysterious, Ultimate und alles Seltenere stehen weiter immer darüber. Das gilt auch für die XP aus „Hatch des Tages“ und „Hatch des Monats“.
 - **Keine Scrollleisten mehr:** Die Leisten sind im ganzen Tracker unsichtbar. Scrollen geht weiter wie gewohnt mit Mausrad oder Touchpad.

@@ -3658,8 +3658,9 @@ function wertLog(w) {   // "70.4De" -> log10 des Werts (Prozent-Werte zählen ni
   const z = parseFloat(m[1]); if (!(z > 0)) return -1; if (!m[2]) return Math.log10(z);
   const i = WERT_SUF.indexOf(m[2]); return i < 0 ? -1 : Math.log10(z) + 3 * (i + 1);
 }
-const hatchKey = e => { const unten = e.rar === "secret" || e.rar === "divine";
-  return [unten ? 0 : 1, unten ? 0 : hatchPunkte(e), unten ? wertLog(e.wert) : 0, hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)]; };
+// 10.20.1: Pets mit Prozent-Wert stehen immer über Pets mit normalem Wert
+const hatchKey = e => { const unten = e.rar === "secret" || e.rar === "divine", pz = /%\s*$/.test(String(e.wert || ""));
+  return [pz ? 1 : 0, unten ? 0 : 1, unten ? 0 : hatchPunkte(e), pz ? parseFloat(e.wert) || 0 : wertLog(e.wert), hatchPunkte(e), -(e.chance || 1), -(e.serial || 1e12)]; };
 const hatchBesser = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
 function besterHatch(filter) {
   let best = null, bestK = null;
