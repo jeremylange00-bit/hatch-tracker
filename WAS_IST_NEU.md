@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.20.3
+## 🆕 Was ist neu in 10.21.0
+
+- **Vorbereitung für 1337tracker.com:** Die Oberfläche hat jetzt einen Web-Modus. Damit läuft genau dieser Tracker auch im Browser auf der Webseite. Im Programm selbst ändert sich nichts.
+
+## Was war neu in 10.20.3
 
 - **Pet Battles Adventure:** Das Spiel war nach Welle 99 zu Ende, also meist irgendwo in Akt 10, weil die Rundenzahl intern begrenzt war. Jetzt geht es bis Akt 20 weiter. Das gilt für neu erstellte Adventure-Räume, bereits laufende Räume bleiben, wie sie sind.
 

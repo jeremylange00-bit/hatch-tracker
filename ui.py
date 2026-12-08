@@ -2952,6 +2952,25 @@ HTML = r"""<!DOCTYPE html>
   .pk-turm[data-skin="sterne"] { --sk-z1: #ffe9a8; --sk-z2: #e0c070; --sk-m1: #1c1f4a; --sk-m2: #24285c; --sk-r: #e8d08a; --sk-ra: #fff6d0; --sk-rb: #9a8540; --sk-f1: #0e1030; --sk-f2: #080a22; --sk-fr: #ffe9a8; --sk-dk: #05061a; }
   .pk-turm[data-skin="sterne"] .pk-mauer { box-shadow: inset 0 0 0 3px var(--sk-dk), inset 0 0 30px rgba(0,0,0,.5), 0 6px 0 var(--sk-dk), 0 0 24px rgba(255,233,168,.35) !important; }
 </style>
+<style>
+  /* 10.21: Web-Modus */
+  .nur-web { display: none !important; }
+  .web .nur-web { display: block !important; }
+  .web .nur-desktop, .web #kopf-tickets, .web #kopf-advent, .web nav [data-seite="spiele"], .web nav [data-seite="admin"],
+  .web #preis, .web #belohnung-edit, .web .rverlauf, .web #lv-kpunkt, .web .start-raster > .karte:first-child,
+  .web #seite-rangliste > .hinweis:last-of-type, .web #test-hatch, .web .hticket { display: none !important; }
+  .web .web-links a.knopf { display: inline-block; color: #fff; text-decoration: none; }
+  .web .start-raster { grid-template-columns: 1fr; }
+  .web-freunde { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+  .web-freund { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 8px 12px; }
+  .web-freund img { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); }
+  .web-freund .n { flex: 1; min-width: 0; font-weight: 700; }
+  .web-freund .n small { display: block; font-weight: 400; color: var(--grau); font-size: 12px; }
+  .web-zeile { display: flex; gap: 8px; margin-top: 8px; }
+  .web-zeile input { flex: 1; }
+  .web-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .web-links a { text-decoration: none; }
+</style>
 </head>
 <body>
 <div id="splash"><img id="splash-bild" src="logo.gif" alt="" onerror="this.style.display='none'"><div class="spl-unten"><div class="spl-balken"><i id="spl-wert"></i></div><div class="spl-text" id="spl-text">Konten werden geladen …</div></div></div>
@@ -3488,6 +3507,20 @@ HTML = r"""<!DOCTYPE html>
 
   <section class="seite" id="seite-einstellungen">
     <div class="formular">
+      <div class="nur-web" id="web-einst">
+        <h2 style="margin-top:0">Freunde</h2>
+        <div class="hinweis">Deine Freunde erscheinen überall im Tracker wie deine eigenen Accounts: Hatches, Heute, Profile, Rangliste.
+          Teams, Stats und Index gibt es von Freunden, die sich selbst auf 1337tracker.com angemeldet haben.</div>
+        <div class="web-freunde" id="web-freunde"></div>
+        <div class="web-zeile"><input id="web-freund-name" type="text" placeholder="Roblox-Name oder Roblox-ID">
+          <button class="knopf" id="web-freund-plus">Hinzufügen</button></div>
+        <div class="meldung" id="web-freund-meldung"></div>
+        <h2>Dein Konto</h2>
+        <div class="hinweis" id="web-konto-info"></div>
+        <div class="web-links"><a class="knopf grau" href="/konto">PowerfulStudio-Token &amp; Konto</a>
+          <a class="knopf grau" href="/privacy">Datenschutz</a><a class="knopf grau" href="/terms">Nutzungsbedingungen</a><a class="knopf grau" href="/impressum">Impressum</a></div>
+      </div>
+      <div class="nur-desktop">
       <h2 style="margin-top:0">Dein Account</h2>
       <label for="e-konto">Wer bist du?</label>
       <select id="e-konto"></select>
@@ -3512,24 +3545,28 @@ HTML = r"""<!DOCTYPE html>
         <label><input type="checkbox" id="e-index"> bei neuen Index-Einträgen</label>
         <label><input type="checkbox" id="e-ton"> mit Ton</label>
       </div>
+      </div>
       <h2>Anzeige</h2>
       <div class="haken">
         <label><input type="checkbox" id="e-schnee"> ❄️ Schnee im Hintergrund</label>
-        <label><input type="checkbox" id="e-fps"> 📈 FPS-Anzeige (Bildrate in Pet Battles)</label>
+        <label class="nur-desktop"><input type="checkbox" id="e-fps"> 📈 FPS-Anzeige (Bildrate in Pet Battles)</label>
       </div>
       <div class="hinweis">Wirkt sofort, ohne Speichern.</div>
-      <div style="margin-top:22px;display:flex;gap:10px">
+      <div style="margin-top:22px;display:flex;gap:10px" class="nur-desktop">
         <button class="knopf" id="e-speichern">Speichern</button>
         <button class="knopf grau" id="e-test">Test-Benachrichtigung</button>
       </div>
       <div class="meldung" id="e-meldung"></div>
-      <div class="hinweis" style="margin-top:26px">Gespeichert wird alles in <b>%APPDATA%\HatchTracker</b>.
+      <div class="hinweis nur-desktop" style="margin-top:26px">Gespeichert wird alles in <b>%APPDATA%\HatchTracker</b>.
         Hatches zeigt das Programm, solange es läuft (die API meldet Secret und seltener).</div>
     </div>
   </section>
 </main>
 
 <script>
+// 10.21: Web-Modus – dieselbe Oberfläche läuft auch auf 1337tracker.com (ohne Spiele, Pet Battles, Tickets, Kisten, Türme)
+const WEB = !!window.WEB_MODUS;
+if (WEB) document.documentElement.classList.add("web");
 const LOGO = "%%LOGO%%";
 const TEST_ERLAUBT = [3207312200];   // nur diese Roblox-IDs sehen den Knopf "Animation testen" (Itz_0xy)
 const RAR_REIHE = ["ultimate", "mysterious", "supreme", "exclusive", "divine", "eternal", "secret"];
@@ -3769,6 +3806,7 @@ let updFenster = null, updSpaeterBis = 0, updSpaeterAnzahl = 0, updErstGesehen =
 const UPD_SPAETER_MAX = 2, UPD_SPAETER_MS = 30 * 60000, UPD_COUNTDOWN = 60;
 function updBeschaeftigt() { try { return !!(radDreht || bjBeschaeftigt || ebLaeuft || crLaeuft || svLaeuftBeiMir() || pkLaeuftBeiMir()); } catch (e) { return false; } }
 function updPruefen() {
+  if (WEB) return;   // die Webseite aktualisiert sich selbst
   const u = D.update; if (!u || !u.verfuegbar || u.laeuft || !u.exe) { if (updFenster && !(u && u.laeuft)) { updFenster.remove(); updFenster = null; } return; }
   if (!updErstGesehen) updErstGesehen = Date.now();
   if (updFenster || Date.now() < updSpaeterBis || updBeschaeftigt()) return;
@@ -10741,7 +10779,18 @@ const lvAbzKl = R => `lvf-${R.form} ${R.anim}`;
 const lvRahmenKl = R => "lv-rahmen r-" + R.name.toLowerCase();   // 10.15: Prestige-Rahmen je Rang
 const lvMs = z => { const n = typeof z === "number" ? z : new Date(z).getTime(); return isFinite(n) ? n : 0; };
 let lvCache = {t: 0, d: null};
+// 10.21: Im Web-Modus rechnet der Server Level und XP (nur aus Hatches) und schickt sie in D.level
+function lvDatenWeb() {
+  if (lvCache.d && Date.now() - lvCache.t < 3000) return lvCache.d;
+  const A = {}, leer = {pkSpiele: 0, pkSiege: 0, endbosse: 0, minis: 0, besteWelle: 0, maxAkt: 0, duelle: 0, akte20: 0, glueck: 0, bingo: 0, schiffe: 0, htag: 0, hmonat: 0, index: 0, hatches: 0, fam: {}};
+  const ids = new Set([...D.konten.map(k => String(k.id)), ...Object.keys(D.level || {})]);
+  ids.forEach(uid => { const x = (D.level || {})[uid] || {xp: 0, q: [], st: {}};
+    const a = {xp: x.xp || 0, q: (x.q || []).map(q => ({t: q.t * 1000, xp: q.xp, text: q.text})), st: {...leer, ...(x.st || {})}, titelWahl: x.titel || null, tage: new Set(), gTag: {}};
+    Object.assign(a, lvAus(a.xp)); a.rang = lvRang(a.l); A[uid] = a; });
+  lvCache = {t: Date.now(), d: A}; return A;
+}
 function lvDaten() {
+  if (WEB) return lvDatenWeb();
   if (lvCache.d && Date.now() - lvCache.t < 3000) return lvCache.d;
   const A = {}, neu = () => ({xp: 0, q: [], st: {pkSpiele: 0, pkSiege: 0, endbosse: 0, minis: 0, besteWelle: 0, maxAkt: 0, duelle: 0, akte20: 0, glueck: 0, bingo: 0, schiffe: 0, htag: 0, hmonat: 0, fam: {}}, tage: new Set(), gTag: {}});
   D.konten.forEach(k => { A[String(k.id)] = neu(); });
@@ -10804,6 +10853,7 @@ const LV_TITEL = [   // 10.16: Seltenheit s: g gewöhnlich, s selten, e episch, 
   {id: "abgrund", n: "Bezwinger des Abgrunds", info: "Alle 20 Akte geschafft", s: "l", ok: a => a.st.akte20 >= 1}, {id: "duellkoenig", n: "Duellkönig", info: "3 Duelle gewonnen", s: "e", ok: a => a.st.duelle >= 3},
   {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", s: "s", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", s: "s", ok: a => a.st.bingo >= 10},
   {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", s: "s", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", s: "l", ok: a => a.st.hmonat >= 1}];
+if (WEB) for (let i = LV_TITEL.length - 1; i >= 0; i--) if (!/^Level /.test(LV_TITEL[i].info) && LV_TITEL[i].id !== "hatchkoenig") LV_TITEL.splice(i, 1);   // Web: nur Level-Titel und Hatch-König
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
 const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); if (!T) return "";
   const funken = T.s === "x" ? [12, 30, 52, 70, 88].map((x, i) => `<i class="f" style="--x:${x}%;--dx:${[-6, 4, -2, 6, -4][i]}px;--dl:${-i * .37}s"></i>`).join("") : "";
@@ -10859,6 +10909,7 @@ function pkSkinDeko(sk) {   // zusätzliche Bauteile des Turm-Skins (oben = übe
 }
 function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pet-Battles-Log gespeichert, Raum "profil")
   uid = String(uid); let w = {}; try { turmEvents().liste.forEach(e => { if (e.raum === "profil" && e.uid === uid && e.d && e.d.a === "profil") w = e.d; }); } catch (e) {}
+  if (WEB) w = {titel: lvVon(uid).titelWahl};
   const a = lvVon(uid), S = LV_SKINS.find(s => s.id === w.skin && a.l >= s.lv);
   // 10.17.2: ohne (gültigen) gewählten Titel gilt automatisch der höchste freigeschaltete Level-Titel
   const T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)) || LV_TITEL.filter(t => /^Level /.test(t.info) && t.ok(a)).pop();
@@ -10974,10 +11025,14 @@ function lvProfilZeigen(uid, reiter) {
   const kachel = (n, w) => `<div class="lv-p-k"><b>${w}</b><small>${n}</small></div>`, U = 2 * Math.PI * 46, fehlt = a.braucht - a.rest;
   // 10.18.1: echter Pet-Battles-Turm, nur verkleinert (zoom) – sieht genauso aus wie im Spiel
   const turm = (sk, gross) => `<div class="lv-tz ${gross ? "g" : "k"}"><div class="pk-turm duell pk-ladenturm" data-skin="${sk}" style="--fz:84px">${pkSkinDeko(sk)}<div class="pk-zinnen"></div><div class="pk-mauer pk-gleich">${'<div class="pk-fenster pk-slot"></div>'.repeat(4)}</div></div></div>`;
-  const skinsOk = LV_SKINS.filter(s => a.l >= s.lv).length, titelOk = LV_TITEL.filter(t => t.ok(a)).length, kistenZu = ich ? lvKistenZu(uid) : 0, S = LV_SKINS.find(s => s.id === P.skin) || LV_SKINS[0];
+  const skinsOk = LV_SKINS.filter(s => a.l >= s.lv).length, titelOk = LV_TITEL.filter(t => t.ok(a)).length, kistenZu = ich && !WEB ? lvKistenZu(uid) : 0, S = LV_SKINS.find(s => s.id === P.skin) || LV_SKINS[0];
   const reiterK = (id, txt, extra = "") => `<button class="lv-tab ${lvProfilReiter === id ? "an" : ""}" data-lvtab="${id}">${txt}${extra}</button>`;
   let inhalt = "";
-  if (lvProfilReiter === "uebersicht") {
+  if (WEB && !["uebersicht", "titel"].includes(lvProfilReiter)) lvProfilReiter = "uebersicht";
+  if (WEB && lvProfilReiter === "uebersicht") {
+    inhalt = `<div class="lv-ueber-r" style="width:100%"><div class="lv-p-titel2" style="margin-top:0">Tracker</div><div class="lv-p-raster">${kachel("Hatches", st.hatches || hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Neue Index-Einträge", st.index || 0)}</div>
+      <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 8).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div></div>`;
+  } else if (lvProfilReiter === "uebersicht") {
     const naechster = LV_SKINS.find(s => s.lv > a.l);
     inhalt = `<div class="lv-ueber"><div class="lv-vitrine" style="--vc:${lvRang(S.lv).farbe}">${turm(S.id, true)}<b>${esc(S.n)}</b><small>${naechster ? `Nächster Turm: ${esc(naechster.n)} ab Level ${naechster.lv}` : "Alle Türme gesammelt"}</small></div>
       <div class="lv-ueber-r"><div class="lv-p-titel2" style="margin-top:0">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
@@ -10998,7 +11053,7 @@ function lvProfilZeigen(uid, reiter) {
     <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
       <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl"><b class="lv-fehlt">Noch ${fehlt.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</b><span>${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP</span></div></div></div>
-    ${ich ? `<div class="lv-tabs">${reiterK("uebersicht", "Übersicht")}${reiterK("tuerme", "Türme", ` <span class="lv-tz">${skinsOk}/${LV_SKINS.length}</span>`)}${reiterK("titel", "Titel", ` <span class="lv-tz">${titelOk}/${LV_TITEL.length}</span>`)}${reiterK("kisten", "Kisten", kistenZu ? `<i class="lv-tpunkt">${kistenZu}</i>` : "")}</div>` : ""}
+    ${ich ? `<div class="lv-tabs">${reiterK("uebersicht", "Übersicht")}${WEB ? "" : reiterK("tuerme", "Türme", ` <span class="lv-tz">${skinsOk}/${LV_SKINS.length}</span>`)}${reiterK("titel", "Titel", ` <span class="lv-tz">${titelOk}/${LV_TITEL.length}</span>`)}${WEB ? "" : reiterK("kisten", "Kisten", kistenZu ? `<i class="lv-tpunkt">${kistenZu}</i>` : "")}</div>` : ""}
     <div class="lv-reiter">${inhalt}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
   o.querySelectorAll("[data-lvtab]").forEach(b => b.onclick = () => lvProfilZeigen(uid, b.dataset.lvtab));
@@ -11008,7 +11063,8 @@ function lvProfilZeigen(uid, reiter) {
   if (plaetze.length) requestAnimationFrame(fuellen);
   try { if (lvAlbumBeob) lvAlbumBeob.disconnect(); lvAlbumBeob = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("aus", !e.isIntersecting)), {root: o.querySelector(".lv-p-box")});
     o.querySelectorAll(".lv-sammel").forEach(k => lvAlbumBeob.observe(k)); } catch (e) {}
-  const speichern = async d => { const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
+  const speichern = async d => { if (WEB) { await pywebview.api.titel_setzen(d.titel || null); lvCache.t = 0; await hole1(); lvKopf(); lvProfilZeigen(uid); return; }
+    const alt = lvProfil(uid); await pkEreignis("profil", "kauf", {a: "profil", titel: alt.titelId, skin: alt.skin, ...d}); lvCache.t = 0; lvKopf(); lvProfilZeigen(uid); try { pkJetzt(); } catch (e) {} };
   o.querySelectorAll("[data-lvtitel]").forEach(b => b.onclick = () => speichern({titel: b.dataset.lvtitel}));
   o.querySelectorAll("[data-lvskin]").forEach(b => b.onclick = () => speichern({skin: b.dataset.lvskin}));
   o.querySelectorAll("[data-lvkiste]").forEach(b => b.onclick = () => { const l = +b.dataset.lvkiste; b.removeAttribute("data-lvkiste"); b.classList.remove("bereit"); lvKisteOeffnen(uid, l); });
@@ -11233,7 +11289,23 @@ $("index-mehr").onclick = () => { indexLimit += 240; zeichneIndex(); };
 $("index-jetzt").onclick = () => { pywebview.api.index_aktualisieren(); $("index-info").textContent = "Wird aktualisiert ..."; };
 
 // ---------------- Einstellungen
+function zeichneWebEinstellungen() {
+  const c = D.config || {}, fr = c.freunde || [];
+  $("web-freunde").innerHTML = fr.length ? fr.map(f => `<div class="web-freund">${f.avatar ? `<img src="${esc(f.avatar)}" alt="">` : "<img alt=\"\">"}
+      <div class="n">${esc(f.anzeige || f.name)}<small>@${esc(f.name || f.id)} · ${f.registriert ? (f.hat_token ? "angemeldet · Teams, Stats & Index" : "angemeldet, ohne Token") : "nicht angemeldet · nur Hatches"}</small></div>
+      <button class="knopf grau klein" data-freund-weg="${f.id}">Entfernen</button></div>`).join("")
+    : '<div class="hinweis">Noch keine Freunde – füg unten jemanden hinzu.</div>';
+  $("web-konto-info").textContent = `Angemeldet als @${c.name || "?"}` + (c.hat_token ? " · PowerfulStudio-Token hinterlegt" : " · noch kein PowerfulStudio-Token (für Index, Teams und Stats)");
+  $("web-freunde").querySelectorAll("[data-freund-weg]").forEach(b => b.onclick = async () => { b.disabled = true; await pywebview.api.freund_entfernen(b.dataset.freundWeg); await hole1(); });
+}
+if (WEB) {
+  const plus = async () => { const n = $("web-freund-name").value.trim(); if (!n) return; const m = $("web-freund-meldung"); $("web-freund-plus").disabled = true; m.textContent = "Wird gesucht …";
+    try { const r = await pywebview.api.freund_hinzufuegen(n); m.textContent = r.ok ? `${r.name} hinzugefügt.` : r.fehler; m.className = "meldung " + (r.ok ? "ok" : "fehler"); if (r.ok) { $("web-freund-name").value = ""; await hole1(); } }
+    catch (e) { m.textContent = "Das hat nicht geklappt."; } $("web-freund-plus").disabled = false; };
+  $("web-freund-plus").onclick = plus; $("web-freund-name").addEventListener("keydown", e => { if (e.key === "Enter") plus(); });
+}
 function zeichneEinstellungen() {
+  if (WEB) { zeichneWebEinstellungen(); return; }
   const c = D.config || {};
   const inGruppe = D.gruppe.some(g => g.id === c.user_id);
   $("e-konto").innerHTML = D.gruppe.map(g => `<option value="${g.id}">${esc(g.name)}</option>`).join("") +
@@ -11295,6 +11367,12 @@ function lvTitelNeu() {
 }
 let holeLeicht = true;   // 10.16.4: erster Abruf nur Konten & Co., große Daten (Spiele, Pets, Bilder, Index) direkt danach
 async function hole() {
+  const leicht = holeLeicht;
+  await hole1();
+  let schnell = false; try { schnell = svLaeuftBeiMir() || pkLaeuftBeiMir(); } catch (e) {}
+  setTimeout(hole, leicht ? 60 : schnell ? 700 : WEB ? (document.hidden ? 15000 : 4000) : 2000);   // laufende Seeschlacht: Schüsse schneller abholen
+}
+async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer Änderung im Web-Modus)
   const leicht = holeLeicht; holeLeicht = false;
   try {
     const a = await pywebview.api.daten(leicht ? {...v, leicht: true} : v);
@@ -11308,6 +11386,7 @@ async function hole() {
     if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
     if (a.update) { D.update = a.update; zeichneUpdate(); }
     if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
+    if (a.level) { D.level = a.level; lvCache.t = 0; try { lvTitelNeu(); lvKopf(); } catch (e) {} }
     if (a.rangliste) { D.rangliste = a.rangliste; zeichneRangliste(); }
     if (a.raeder) D.raeder = a.raeder;
     if (a.zeit_offset !== undefined) D.zeitOffset = a.zeit_offset;
@@ -11334,8 +11413,6 @@ async function hole() {
     erstesMal = false;
     try { ladePruefen(); } catch (e) {}
   } catch (e) { console.error(e); }
-  let schnell = false; try { schnell = svLaeuftBeiMir() || pkLaeuftBeiMir(); } catch (e) {}
-  setTimeout(hole, leicht ? 60 : schnell ? 700 : 2000);   // laufende Seeschlacht: Schüsse schneller abholen
 }
 setInterval(() => { zeichneStart(); }, 60000);
 window.addEventListener("pywebviewready", hole);
