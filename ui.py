@@ -2980,6 +2980,8 @@ HTML = r"""<!DOCTYPE html>
   .lb-txt { display: flex; flex-direction: column; gap: 3px; line-height: 1.2; }
   .lb-o { font-size: 12.5px; font-weight: 600; opacity: .8; }
   .lb-o .z { opacity: .7; font-weight: 500; }
+  .lb-flagge { width: 18px; height: 13.5px; border-radius: 2px; vertical-align: -2px; margin-right: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+  .lb-banner .t2 .lb-flagge { width: 26px; height: 19.5px; vertical-align: -3px; }
   .lb-u { font-size: 15px; font-weight: 800; }
   .lb-u .rt { color: var(--f); }
   .lb-banner { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 18px; overflow: hidden;
@@ -4172,7 +4174,8 @@ let wiederholungen = 0, spaeterZeichnen = false;
 // 10.21.2 (Web): Live-Laufband. Läuft mit konstanter Geschwindigkeit (requestAnimationFrame + transform);
 // neue Hatches werden nur hinten außerhalb des sichtbaren Bereichs angehängt, nichts springt oder schiebt sich rein.
 const LB = {x: 0, tempo: 55, pause: false, banner: false, warte: [], alt: [], gesehen: new Set(), erst: true, breiten: new WeakMap(), zeit: 0};
-const lbFlagge = l => /^[A-Z]{2}$/.test(l || "") ? String.fromCodePoint(...[...l].map(c => 0x1F1A5 + c.charCodeAt(0))) : "🌍";
+// Flaggen als Bilder (Windows zeigt Flaggen-Emojis nur als Buchstaben) – liegen auf 1337tracker.com unter /static/flaggen
+const lbFlagge = l => /^[A-Z]{2}$/.test(l || "") ? `<img class="lb-flagge" src="/static/flaggen/${l.toLowerCase()}.svg" alt="${l}" title="${l}">` : "🌍";
 const lbName = h => [h.shiny ? "Shiny" : "", h.tier > 1 ? STUFE[h.tier] : "", h.name].filter(Boolean).join(" ");
 const lbKachel = h => { const b = bild(h.bild);   // genau wie das Bild im Hatches-Tab
   return `<div class="kachel lb-k t${h.tier}">${h.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${h.wert ? `<span class="wert">${esc(h.wert)}</span>` : ""}</div>`; };

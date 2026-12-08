@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.22.1
+## 🆕 Was ist neu in 10.22.2
+
+- **1337tracker.com:** Im Live-Laufband stehen echte Flaggen-Bilder statt Länderkürzeln.
+
+## Was war neu in 10.22.1
 
 - **1337tracker.com:** Sind nur ein oder zwei Accounts ausgewählt, stehen Hatches, Teams und Profile kompakt in der Mitte statt über die ganze Bildschirmbreite.
 
