@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.7
+## 🆕 Was ist neu in 10.25.8
+
+- **1337tracker.com:** Im Chat sitzt das Level jetzt wie oben im Profil als Abzeichen am Avatar. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.7
 
 - **1337tracker.com:** Admin- und Moderator-Titel sowie Moderation im Chat (Timeouts, Bann von der Seite). Am Desktop-Tracker ändert sich nichts.
 

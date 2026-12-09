@@ -3158,7 +3158,11 @@ HTML = r"""<!DOCTYPE html>
   .ch-pod-l { font-size: 11px; color: var(--grau); margin-top: 4px; }
   .ch-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; }
   .ch-n { display: flex; gap: 8px; padding: 6px; border-radius: 10px; } .ch-n:hover { background: rgba(255,255,255,.03); } .ch-n.eigen { background: rgba(255,211,107,.06); }
-  .ch-av { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: var(--panel2); } .ch-av img { width: 100%; height: 100%; }
+  .ch-av { position: relative; width: 40px; height: 40px; flex: none; margin: 2px 6px 6px 0; }
+  .ch-av .lv-ring { width: 40px; height: 40px; } .ch-av .lv-ring circle { stroke-width: 5; }
+  .ch-av img, .ch-av .ch-av-leer { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); z-index: 1; display: grid; place-items: center; font-style: normal; font-size: 16px; }
+  .ch-av .lv-abz { --ag: .72; right: -7px; bottom: -6px; font-size: 10px; z-index: 2; padding: 0 3px; } .ch-av .lv-abz i { font-size: 5.5px; }
+  .ch-av.prisma .lv-ring-xp { animation: lvhue 4s linear infinite; }
   .ch-b { min-width: 0; flex: 1; } .ch-wer { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12.5px; }
   .ch-wer b { color: var(--text); } .ch-n.eigen .ch-wer b { color: #ffd36b; } .ch-wer .lvt { font-size: 9.5px; } .ch-wer time { color: var(--grau); font-size: 10.5px; margin-left: auto; }
   .ch-lv { font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 5px; background: rgba(95,224,176,.15); color: #5fe0b0; }
@@ -4393,6 +4397,11 @@ async function chatHolen() {
   }
   CH.timer = setTimeout(chatHolen, CH.offen ? 4000 : 30000);
 }
+function chatAva(n) {   // Avatar wie oben im Kopf: Ring in Rangfarbe mit XP-Fortschritt, Level-Abzeichen unten rechts
+  const R = lvRang(n.level), U = 169.65, x = Math.max(0, Math.min(1, n.fortschritt || 0));
+  return `<span class="ch-av ${R.prisma ? "prisma" : ""}" style="--lc:${R.farbe};--ld:${R.dunkel}"><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" cx="28" cy="28" r="27" style="stroke-dashoffset:${U * (1 - x)}"/></svg>
+    ${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : `<i class="ch-av-leer">👤</i>`}<span class="lv-abz ${lvAbzKl(R)}">${R.sterne ? `<i>${"★".repeat(Math.min(5, R.sterne))}</i>` : ""}${n.level}</span></span>`;
+}
 const chatDarf = n => CH.d && !n.eigen && CH.d.rolle >= 1 && (n.rolle || 0) < CH.d.rolle;
 const chatDauer = m => m < 60 ? `${m} Min` : m < 1440 ? arT(`${m / 60} Std`, `${m / 60} h`) : arT(`${m / 1440} Tag`, `${m / 1440} day`);
 const chatBann = t => t === 0 ? arT("Für immer", "Forever") : arT(`${t} ${t === 1 ? "Tag" : "Tage"}`, `${t} ${t === 1 ? "day" : "days"}`);
@@ -4460,8 +4469,8 @@ function chatZeichnen(neuIn) {
   const l = $("ch-liste"), unten = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
   const zeit = t => new Date(t * 1000).toLocaleTimeString(arEn() ? "en-GB" : "de-DE", {hour: "2-digit", minute: "2-digit"});
   l.innerHTML = CH.liste.length ? CH.liste.map(n => `<div class="ch-n ${n.eigen ? "eigen" : ""}">
-      <span class="ch-av">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : "👤"}</span>
-      <div class="ch-b"><div class="ch-wer"><b class="${chatDarf(n) ? "ch-klick" : ""}" ${chatDarf(n) ? `data-chmenu="${n.id}"` : ""}>${esc(n.name)}</b>${n.rolle === 2 ? `<span class="ch-rolle admin">ADMIN</span>` : n.rolle === 1 ? `<span class="ch-rolle mod">MOD</span>` : ""}<span class="ch-lv">Lv ${n.level}</span>${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
+      ${chatAva(n)}
+      <div class="ch-b"><div class="ch-wer"><b class="${chatDarf(n) ? "ch-klick" : ""}" ${chatDarf(n) ? `data-chmenu="${n.id}"` : ""}>${esc(n.name)}</b>${n.rolle === 2 ? `<span class="ch-rolle admin">ADMIN</span>` : n.rolle === 1 ? `<span class="ch-rolle mod">MOD</span>` : ""}${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
         ${n.eigen || d.admin || (d.rolle >= 1 && n.rolle < 2) ? `<button class="ch-x" data-chweg="${n.id}" title="${arT("Löschen", "Delete")}">✕</button>` : ""}</div><div class="ch-t">${esc(n.text)}</div></div></div>`).join("")
     : `<div class="hinweis" style="padding:16px;text-align:center">${arT("Noch keine Nachrichten – schreib die erste!", "No messages yet – write the first one!")}</div>`;
   l.querySelectorAll("[data-chmenu]").forEach(b => b.addEventListener("click", () => chatMenu(CH.liste.find(n => n.id === +b.dataset.chmenu), b)));
