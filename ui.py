@@ -3005,31 +3005,33 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
-  .web .web-clan.da { position: relative; display: flex; align-items: center; gap: 12px; margin-left: 18px; padding: 6px 16px 6px 6px; border-radius: 18px;
-    cursor: pointer; isolation: isolate; background: radial-gradient(circle at 0% 50%, rgba(255,150,60,.35), transparent 60%), #17131f; transition: transform .2s; }
-  .web .web-clan.da:hover { transform: translateY(-2px) scale(1.02); }
-  .web-clan::before { content: ""; position: absolute; inset: -2px; border-radius: 20px; padding: 2px; z-index: -1;
-    background: conic-gradient(from var(--wc-a), #ff8a3d, #ffd36b, #ff5fc8, #8f7bff, #46d3ff, #ff8a3d);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-    animation: wcdreh 4s linear infinite; filter: drop-shadow(0 0 6px rgba(255,160,80,.7)); }
-  .web-clan::after { content: ""; position: absolute; inset: 0; border-radius: 18px; z-index: -1; pointer-events: none;
-    background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%); background-size: 250% 100%; animation: wcglanz 4.5s ease-in-out infinite; }
-  @keyframes wcdreh { to { --wc-a: 360deg; } }
-  @keyframes wcglanz { 0%, 55% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
-  .wc-logo { position: relative; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; overflow: hidden; flex: none;
-    font-weight: 900; font-size: 13px; color: #1a1000; background: linear-gradient(135deg, #ffd36b, #ff8a3d); animation: wcschweb 3s ease-in-out infinite;
-    box-shadow: 0 0 16px rgba(255,170,60,.65); }
+  .web-logo { display: none; } html.web .web-logo { display: block; height: 34px; width: auto; flex: none; margin-right: 4px; }
+  @media (max-width: 1500px) { html.web .web-logo { height: 26px; } }
+  /* Weihnachten (Web, 1. Dez – 6. Jan): Tannengrün mit Rot */
+  html.web.xmas { --bg: #0a120e; --panel: #13211a; --panel2: #0e1914; --rand: #22382c; --grau: #93a89b; }
+  html.web.xmas body { background: radial-gradient(ellipse at 50% -10%, #173524, var(--bg) 62%) fixed; }
+  html.web.xmas header { position: relative; background: #0c1611; }
+  html.web.xmas header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 10px; pointer-events: none;
+    background: radial-gradient(circle, #ff4d4d 3px, transparent 4px) 0 0 / 120px 10px, radial-gradient(circle, #ffd24d 3px, transparent 4px) 30px 0 / 120px 10px,
+      radial-gradient(circle, #3ddc84 3px, transparent 4px) 60px 0 / 120px 10px, radial-gradient(circle, #4dabff 3px, transparent 4px) 90px 0 / 120px 10px;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,.5)); animation: lichter 2.4s steps(2) infinite; }
+  @keyframes lichter { 50% { filter: drop-shadow(0 0 1px rgba(255,255,255,.2)) brightness(.55); } }
+  html.web.xmas nav button.aktiv { background: linear-gradient(135deg, #e5484d, #b3122e); border-color: transparent; color: #fff; }
+  html.web.xmas nav button:hover:not(.aktiv) { color: var(--text); background: rgba(255,255,255,.04); }
+  html.web.xmas button.knopf:not(.grau) { background: linear-gradient(135deg, #e5484d, #b3122e); }
+  html.web.xmas a { color: #6fdc9b; }
+  html.web.xmas .karte { background: rgba(18,32,25,.88); }
+  html.web.xmas .ruhm .top-hatch .innen { background: radial-gradient(ellipse at 18% 60%, color-mix(in srgb, var(--th) 30%, #0e1913), #0e1913 70%); }
+  html.web.xmas .nz-neu { background: linear-gradient(160deg, rgba(229,72,77,.16), rgba(229,72,77,.04)); border-color: rgba(229,72,77,.4); }
+  .web .web-clan.da { display: flex; align-items: center; gap: 10px; margin-left: 6px; padding: 4px 14px 4px 4px; border-radius: 12px; cursor: pointer;
+    background: var(--panel2); border: 1px solid var(--rand); transition: border-color .15s, background .15s; }
+  .web .web-clan.da:hover { border-color: var(--grau); background: var(--panel); }
+  .wc-logo { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; overflow: hidden; flex: none;
+    font-weight: 900; font-size: 12px; color: #fff; background: var(--panel); }
   .wc-logo img { width: 100%; height: 100%; object-fit: cover; }
-  @keyframes wcschweb { 50% { transform: translateY(-2px) rotate(-3deg); box-shadow: 0 0 24px rgba(255,170,60,.9); } }
-  .wc-text b { display: block; font-size: 16px; font-weight: 900; letter-spacing: .02em;
-    background: linear-gradient(90deg, #ffe29a, #ffb347, #ff7ad6, #ffe29a); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: wcfarbe 6s linear infinite; }
-  @keyframes wcfarbe { to { background-position: 200% 0; } }
+  .wc-text b { display: block; font-size: 14px; font-weight: 800; color: var(--text); }
   .wc-text small { font-size: 12px; color: var(--grau); font-weight: 700; white-space: nowrap; }
-  .wc-text small .p { color: #fff; } .wc-auf { color: #2ecc71; font-weight: 900; } .wc-ab { color: #ed4245; font-weight: 900; }
-  .wc-krone { position: absolute; top: -9px; left: 26px; font-size: 15px; animation: wcschweb 2.4s ease-in-out infinite; }
-  .wc-mini { display: flex; flex-direction: column; align-items: center; padding: 0 12px; border-left: 1px solid rgba(255,255,255,.1); }
-  .wc-mini b { font-size: 16px; font-weight: 900; } .wc-mini small { font-size: 10px; color: var(--grau); letter-spacing: .1em; font-weight: 800; }
-  .wc-mini.puls b { animation: wcpuls .8s ease-out; } @keyframes wcpuls { 40% { transform: scale(1.35); color: #ffd36b; } }
+  .wc-auf { color: #2ecc71; font-weight: 900; } .wc-ab { color: #ed4245; font-weight: 900; }
   .cl-seite { max-width: 1180px; margin: 0 auto; }
   .cl-kopf { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
   .cl-liste { display: flex; flex-direction: column; gap: 6px; }
@@ -3749,6 +3751,8 @@ if (WEB) {
   // Kopfzeile: links Profil + Clan, in der Mitte die Tabs, rechts Einstellungen + Sprache
   const h = document.querySelector("header"), n = h.querySelector("nav"), l = document.createElement("div"), r = document.createElement("nav");
   l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
+  const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo-breit.png"; lg.alt = "1337 Tracker"; l.prepend(lg);
+  const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
   r.className = "nav-rechts"; r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   const ab = document.getElementById("web-abmelden");
   if (ab) ab.onsubmit = () => { ab.csrf_token.value = (document.querySelector('meta[name="csrf"]') || {}).content || ""; };
@@ -4545,14 +4549,7 @@ const clTrend = t => t ? `<span class="${t > 0 ? "wc-auf" : "wc-ab"}">${t > 0 ? 
 function zeichneClanChip() {
   const box = $("web-clan"); if (!WEB || !box) return; const c = D.clans && D.clans.mein;
   box.classList.toggle("da", !!c); if (!c) { box.innerHTML = ""; return; }
-  const werte = {rebirths: c.rebirths, mitglieder: c.mitglieder, heute: c.heute};
-  box.innerHTML = `${c.platz && c.platz <= 3 ? '<span class="wc-krone">👑</span>' : ""}${clLogo(c)}
-    <div class="wc-text"><b>[${esc(c.tag)}]</b><small>${c.platz ? `Clan · Platz <span class="p">#${c.platz}</span> ${clTrend(c.trend)}` : `Clan · Level ${c.level ?? "–"}`}</small></div>
-    <div class="wc-mini" data-w="rebirths"><b>${esc(c.rebirths)}</b><small>REBIRTHS</small></div>
-    <div class="wc-mini" data-w="mitglieder"><b>${c.mitglieder}</b><small>MITGLIEDER</small></div>
-    <div class="wc-mini" data-w="heute"><b>${c.heute}</b><small>HATCHES HEUTE</small></div>`;
-  Object.entries(werte).forEach(([k, v]) => { if (CL.alt[k] !== undefined && CL.alt[k] !== v) { const el = box.querySelector(`[data-w="${k}"]`); if (el) el.classList.add("puls"); } });
-  CL.alt = werte;
+  box.innerHTML = `${clLogo(c)}<div class="wc-text"><b>[${esc(c.tag)}]</b><small>${c.platz ? `Platz #${c.platz} ${clTrend(c.trend)}` : `Level ${c.level ?? "–"}`}</small></div>`;
   box.onclick = () => { CL.id = c.id; zeige("clans"); };
 }
 function zeichneClans() {
