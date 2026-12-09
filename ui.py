@@ -3006,6 +3006,64 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
+  /* ---------- Spiele: Pet-Duelle (nur Web) ---------- */
+  html.web #seite-arena { max-width: 1240px; margin-left: auto; margin-right: auto; }
+  .ar-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 16px; margin-bottom: 16px;
+    background: linear-gradient(135deg, rgba(255,211,107,.12), rgba(255,211,107,.02)); border: 1px solid rgba(255,211,107,.3); }
+  .ar-liga { display: flex; align-items: center; gap: 12px; } .ar-liga-ab { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-size: 28px;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 55%), var(--lf); box-shadow: 0 0 22px color-mix(in srgb, var(--lf) 55%, transparent); }
+  .ar-liga b { display: block; font-size: 20px; } .ar-liga small { color: var(--grau); font-size: 12px; }
+  .ar-wert { padding: 8px 14px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--rand); text-align: center; min-width: 84px; }
+  .ar-wert b { display: block; font-size: 17px; } .ar-wert small { font-size: 11px; color: var(--grau); }
+  .ar-balken { height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 4px; overflow: hidden; } .ar-balken i { display: block; height: 100%; background: linear-gradient(90deg, #ffd36b, #e6a817); }
+  .ar-raster { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1100px) { .ar-raster { grid-template-columns: 1fr; } }
+  .ar-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ar-pet { position: relative; padding: 12px; border-radius: 14px; background: var(--panel2); border: 2px solid color-mix(in srgb, var(--rf) 60%, transparent); text-align: center; }
+  .ar-pet .bildbox { width: 92px; height: 92px; margin: 0 auto 6px; border-radius: 14px; display: grid; place-items: center; cursor: pointer;
+    background: radial-gradient(circle, color-mix(in srgb, var(--rf) 30%, transparent), transparent 70%); transition: transform .15s; }
+  .ar-pet .bildbox:hover { transform: scale(1.06); } .ar-pet .bildbox img { width: 84px; height: 84px; object-fit: contain; } .ar-pet .bildbox span { font-size: 44px; }
+  .ar-pet .nm { font-weight: 800; font-size: 13.5px; line-height: 1.25; min-height: 34px; } .ar-pet .nm em { font-style: normal; color: var(--rf); }
+  .ar-klasse { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(0,0,0,.35); }
+  .ar-st { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px 8px; font-size: 12px; margin: 8px 0; text-align: left; } .ar-st span { color: var(--grau); } .ar-st b { float: right; color: var(--text); }
+  .ar-ausr { display: flex; gap: 6px; justify-content: center; }
+  .ar-slot { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 19px; cursor: pointer; position: relative;
+    background: rgba(255,255,255,.05); border: 1px dashed var(--rand); transition: border-color .15s, transform .15s; }
+  .ar-slot.voll { border-style: solid; border-color: rgba(255,211,107,.55); background: rgba(255,211,107,.08); } .ar-slot:hover { transform: translateY(-2px); border-color: #ffd36b; }
+  .ar-slot i { position: absolute; right: -4px; bottom: -4px; font-style: normal; font-size: 9.5px; font-weight: 900; padding: 0 4px; border-radius: 6px; background: #ffd36b; color: #1a1203; }
+  .ar-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .ar-item { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--rand); }
+  .ar-item.zu { opacity: .55; } .ar-item .ic { font-size: 26px; width: 40px; text-align: center; } .ar-item .tx { flex: 1; min-width: 0; font-size: 12px; color: var(--grau); }
+  .ar-item .tx b { display: block; font-size: 13.5px; color: var(--text); } .ar-item button { padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .ar-geg { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--rand); margin-bottom: 8px; }
+  .ar-geg .ava { width: 38px; height: 38px; border-radius: 50%; background: var(--panel); flex: none; display: grid; place-items: center; font-size: 20px; overflow: hidden; } .ar-geg .ava img { width: 100%; height: 100%; }
+  .ar-geg .tx { flex: 1; min-width: 0; } .ar-geg .tx b { display: block; font-size: 14px; } .ar-geg .tx small { color: var(--grau); font-size: 12px; }
+  .ar-mini { display: flex; gap: 3px; } .ar-mini img, .ar-mini span { width: 30px; height: 30px; border-radius: 8px; object-fit: contain; background: rgba(255,255,255,.04); border: 1.5px solid var(--rf); display: grid; place-items: center; font-size: 14px; }
+  .ar-modal { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 20px; }
+  .ar-modal > div { width: min(760px, 100%); max-height: 86vh; overflow: auto; padding: 18px; border-radius: 16px; background: var(--panel); border: 1px solid var(--rand); }
+  .ar-wahl { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; margin-top: 12px; }
+  .ar-wahl button { padding: 8px 6px; border-radius: 12px; background: var(--panel2); border: 2px solid color-mix(in srgb, var(--rf) 55%, transparent); color: var(--text); cursor: pointer; font-size: 12px; font-weight: 700; }
+  .ar-wahl button:hover { border-color: var(--rf); } .ar-wahl button.drin { opacity: .4; } .ar-wahl img { width: 56px; height: 56px; object-fit: contain; display: block; margin: 0 auto 4px; }
+  .ar-kampf { position: fixed; inset: 0; z-index: 600; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 40%, rgba(40,30,10,.97), rgba(0,0,0,.98)); padding: 20px; }
+  .ak-feld { width: min(1000px, 100%); } .ak-titel { text-align: center; font-size: 22px; font-weight: 900; margin-bottom: 18px; }
+  .ak-seiten { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; } .ak-vs { font-size: 34px; font-weight: 900; color: #ffd36b; text-shadow: 0 0 18px rgba(255,211,107,.6); }
+  .ak-seite { display: flex; flex-direction: column; gap: 12px; } .ak-name { text-align: center; font-weight: 800; color: var(--grau); }
+  .ak-e { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: rgba(255,255,255,.04); border: 2px solid color-mix(in srgb, var(--rf) 55%, transparent); transition: transform .2s, opacity .4s, filter .4s; }
+  .ak-seite.b .ak-e { flex-direction: row-reverse; text-align: right; }
+  .ak-e img, .ak-e .ph { width: 58px; height: 58px; object-fit: contain; flex: none; font-size: 30px; display: grid; place-items: center; }
+  .ak-e .tx { flex: 1; min-width: 0; } .ak-e .tx b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ak-hp { height: 9px; border-radius: 5px; background: rgba(255,255,255,.1); overflow: hidden; margin-top: 6px; } .ak-hp i { display: block; height: 100%; background: linear-gradient(90deg, #2ecc71, #5fe0b0); transition: width .35s; }
+  .ak-e.tot { opacity: .35; filter: grayscale(1); } .ak-e.schlag { transform: translateX(18px) scale(1.04); } .ak-seite.b .ak-e.schlag { transform: translateX(-18px) scale(1.04); }
+  .ak-e.treffer { animation: akwackel .35s; } @keyframes akwackel { 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-3px); } }
+  .ak-zahl { position: absolute; top: -6px; left: 50%; font-weight: 900; font-size: 20px; color: #ff6b6b; text-shadow: 0 2px 4px #000; pointer-events: none; animation: akzahl 1s ease-out forwards; }
+  .ak-zahl.krit { font-size: 28px; color: #ffd36b; } .ak-zahl.heil { color: #5fe0b0; }
+  @keyframes akzahl { from { transform: translate(-50%, 0); opacity: 1; } to { transform: translate(-50%, -46px); opacity: 0; } }
+  .ak-ende { margin-top: 22px; text-align: center; animation: akein .4s ease-out; } @keyframes akein { from { transform: scale(.7); opacity: 0; } }
+  .ak-ende h2 { font-size: 44px; margin: 0; letter-spacing: .04em; } .ak-ende.sieg h2 { color: #ffd36b; text-shadow: 0 0 30px rgba(255,211,107,.6); } .ak-ende.nied h2 { color: #ff6b6b; }
+  .ak-lohn { display: flex; justify-content: center; gap: 12px; margin: 12px 0 16px; flex-wrap: wrap; } .ak-lohn span { padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.07); font-weight: 800; }
+  .ak-knoepfe { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
+  .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
   html.web #seite-hilfe { max-width: 920px; margin-left: auto; margin-right: auto; }
   .hilfe h1 { font-size: 28px; margin: 4px 0 6px; } .hilfe > p.unter { color: var(--grau); margin: 0 0 18px; }
   .hilfe .karte { margin-bottom: 16px; } .hilfe .karte h2 { margin: 0 0 4px; font-size: 19px; text-transform: none; letter-spacing: 0; color: var(--text); } .hilfe .kurz { color: var(--grau); margin: 0 0 14px; font-size: 13.5px; }
@@ -3735,6 +3793,7 @@ HTML = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="seite" id="seite-arena"><div id="arena"></div></section>
   <section class="seite" id="seite-hilfe"><div class="hilfe" id="hilfe-inhalt"></div></section>
   <section class="seite" id="seite-einstellungen">
     <div class="formular">
@@ -3820,6 +3879,7 @@ if (WEB) {
   l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
   const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo.svg"; lg.alt = "1337 Tracker"; l.prepend(lg);
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
+  const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
@@ -3889,6 +3949,148 @@ function ladeEnde(text) {
 }
 function ladePruefen() { if (!ladeFertig && D.config) ladeEnde(); }
 setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 45000);
+
+// ---------------- Spiele: Pet-Duelle (nur Web) – Daten und Kämpfe rechnet der Server
+const AR = {st: null, gegner: null, rang: null, laedt: false};
+const arEn = () => ((document.querySelector('meta[name="sprache"]') || {}).content || "de") === "en";
+const arT = (de, en) => arEn() ? en : de;
+const AR_ITEM = {
+  holzschwert: ["🗡️", "Holzschwert", "Wooden Sword"], feuerklinge: ["🔥", "Feuerklinge", "Fire Blade"], frostbogen: ["🏹", "Frostbogen", "Frost Bow"], donnerstab: ["⚡", "Donnerstab", "Thunder Staff"],
+  lederweste: ["🦺", "Lederweste", "Leather Vest"], eisenpanzer: ["🛡️", "Eisenpanzer", "Iron Armor"], drachenschuppe: ["🐉", "Drachenschuppe", "Dragon Scale"], sternenmantel: ["✨", "Sternenmantel", "Star Cloak"],
+  gluecksklee: ["🍀", "Glücksklee", "Lucky Clover"], federamulett: ["🪶", "Federamulett", "Feather Amulet"], herzstein: ["❤️", "Herzstein", "Heart Stone"], kristallauge: ["👁️", "Kristallauge", "Crystal Eye"]};
+const AR_SLOT = {waffe: ["⚔️", "Waffe", "Weapon"], ruestung: ["🛡️", "Rüstung", "Armor"], talisman: ["💠", "Talisman", "Charm"]};
+const AR_LIGA = {bronze: ["🥉", "Bronze", "Bronze", "#cd7f32"], silber: ["🥈", "Silber", "Silver", "#c0c8d4"], gold: ["🥇", "Gold", "Gold", "#f1c40f"],
+  platin: ["💎", "Platin", "Platinum", "#7fe3e0"], diamant: ["💠", "Diamant", "Diamond", "#6fa8ff"], elite1337: ["👑", "1337", "1337", "#ff5fc8"]};
+const AR_KLASSE = {krieger: ["🛡️", "Krieger", "Warrior"], jaeger: ["🏹", "Jäger", "Hunter"], magier: ["✨", "Magier", "Mage"]};
+const arRf = r => `var(--${r}, #8a8f98)`;
+const arName = it => (AR_ITEM[it] || ["", it, it])[arEn() ? 2 : 1];
+const arLiga = l => { const x = AR_LIGA[l.id] || AR_LIGA.bronze; return {ic: x[0], name: x[arEn() ? 2 : 1], farbe: x[3]}; };
+const arPetName = p => { const st = ["", "", "Golden ", "Toxic ", "Galaxy ", "Rainbow "][p.tier] || ""; return `${p.shiny ? "Shiny " : ""}${st}${esc(p.name)}`; };
+const arBild = (p, cls = "") => p.bild ? `<img class="${cls}" src="${esc(p.bild)}" alt="">` : `<span class="${cls} ph">🥚</span>`;
+const arBonus = (it, st) => { const d = AR.st.katalog[it] || {}; return ["atk", "hp", "def", "spd", "crit", "leben"].filter(k => d[k]).map(k => {
+  const v = d[k] * st; return k === "crit" ? `+${(v * 100).toFixed(1)}% ${arT("Krit", "Crit")}` : k === "leben" ? `+${(v * 100).toFixed(1)}% ${arT("Lebensraub", "Lifesteal")}` : `+${Math.round(v * 10) / 10} ${k.toUpperCase()}`; }).join(" · "); };
+async function arRpc(name, ...a) { const r = await pywebview.api[name](...a); if (r && r.fehler) { arFehler(r.fehler); return null; } return r; }
+function arFehler(f) {
+  const t = {splitter: arT("Nicht genug Splitter.", "Not enough shards."), liga: arT("Dafür brauchst du eine höhere Liga.", "You need a higher league for that."),
+    team: arT("Dein Team braucht 3 verschiedene Pets.", "Your team needs 3 different pets."), gegner: arT("Diesen Gegner gibt es nicht mehr – lade die Liste neu.", "That opponent is gone – reload the list."),
+    langsam: arT("Kurze Pause – zu viele Kämpfe in kurzer Zeit.", "Short break – too many fights in a short time.")}[f] || arT("Das hat nicht geklappt.", "That didn't work.");
+  alert(t);
+}
+async function arenaLaden() {
+  if (AR.laedt) return; AR.laedt = true;
+  try {
+    const [st, g, rl] = await Promise.all([pywebview.api.arena_status(), pywebview.api.arena_gegner(), pywebview.api.arena_rangliste()]);
+    AR.st = st; AR.gegner = g; AR.rang = rl; zeichneArena();
+  } finally { AR.laedt = false; }
+}
+function zeichneArena() {
+  const box = $("arena"), s = AR.st; if (!box || !s) return;
+  const L = arLiga(s.liga), naechste = s.liga.naechste;
+  const kopf = `<div class="ar-kopf"><div class="ar-liga"><div class="ar-liga-ab" style="--lf:${L.farbe}">${L.ic}</div><div><b>${arT("Liga", "League")} ${L.name}</b>
+      <small>${s.elo} Elo${naechste ? ` · ${arT("nächste Liga ab", "next league at")} ${naechste}` : ""}</small></div></div>
+    <div class="ar-wert"><b>${s.siege} / ${s.niederlagen}</b><small>${arT("Siege / Niederlagen", "Wins / losses")}</small></div>
+    <div class="ar-wert"><b>💎 ${s.splitter}</b><small>${arT("Splitter", "Shards")}</small></div>
+    <div class="ar-wert"><b>⚡ ${s.macht}</b><small>${arT("Team-Stärke", "Team power")}</small></div>
+    <div class="ar-wert" style="min-width:150px"><b>${s.tag.xp} / ${s.xp_tag_max} XP</b><small>${arT("heute aus Duellen", "today from duels")}</small><div class="ar-balken"><i style="width:${Math.min(100, s.tag.xp / s.xp_tag_max * 100)}%"></i></div></div>
+    <div class="hinweis" style="flex:1 1 220px;margin:0">${arT("Stell dein Team aus deinen echten Pets auf, rüste sie aus und fordere andere heraus. Sieg: 30 XP + 6 💎 · Niederlage: 10 XP + 2 💎 · erster Sieg des Tages: +20 XP + 10 💎.",
+      "Build your team from your real pets, equip them and challenge others. Win: 30 XP + 6 💎 · Loss: 10 XP + 2 💎 · first win of the day: +20 XP + 10 💎.")}</div></div>`;
+  const team = `<div class="karte"><div class="label">${arT("Dein Team – klick auf ein Pet zum Tauschen, auf einen Platz zum Ausrüsten", "Your team – click a pet to swap it, a slot to equip it")}</div><div class="ar-team">${s.team.map((p, i) => {
+    const K = AR_KLASSE[p.klasse] || ["", "", ""];
+    return `<div class="ar-pet" style="--rf:${arRf(p.rar)}"><span class="ar-klasse">${K[0]} ${K[arEn() ? 2 : 1]}</span>
+      <div class="bildbox" data-tausch="${i}">${arBild(p)}</div><div class="nm"><em>${esc(cap(p.rar))}</em> ${arPetName(p)}</div>
+      <div class="ar-st"><span>❤️ HP<b>${Math.round(p.hp)}</b></span><span>⚔️ ATK<b>${Math.round(p.atk)}</b></span><span>🛡️ DEF<b>${Math.round(p.def)}</b></span><span>💨 SPD<b>${Math.round(p.spd * 10) / 10}</b></span>
+        <span>🎯 ${arT("Krit", "Crit")}<b>${Math.round(p.crit * 100)}%</b></span>${p.leben ? `<span>🩸 ${arT("Raub", "Steal")}<b>${Math.round(p.leben * 100)}%</b></span>` : ""}</div>
+      <div class="ar-ausr">${["waffe", "ruestung", "talisman"].map(sl => { const it = p.ausr[sl]; return `<div class="ar-slot ${it ? "voll" : ""}" data-platz="${i}" data-slot="${sl}" title="${it ? arName(it) : AR_SLOT[sl][arEn() ? 2 : 1]}">${it ? AR_ITEM[it][0] : `<span style="opacity:.35">${AR_SLOT[sl][0]}</span>`}${it ? `<i>${s.items[it]}</i>` : ""}</div>`; }).join("")}</div></div>`; }).join("")}</div></div>`;
+  const arsenal = `<div class="karte"><div class="label">${arT("Arsenal – Splitter verdienst du in Duellen. Jedes Teil gibt es einmal, Aufwerten bis Stufe", "Arsenal – you earn shards in duels. Each item exists once, upgrade up to level")} ${s.max_stufe}</div>
+    <div class="ar-items">${Object.entries(s.katalog).map(([it, d]) => { const st = s.items[it], ic = AR_ITEM[it][0];
+      if (st) return `<div class="ar-item"><div class="ic">${ic}</div><div class="tx"><b>${arName(it)} · ${arT("Stufe", "Lv.")} ${st}</b>${arBonus(it, st)}</div>${st < s.max_stufe ? `<button class="knopf grau" data-auf="${it}">⬆ ${st * 10} 💎</button>` : `<b style="color:#ffd36b">MAX</b>`}</div>`;
+      const zu = s.liga.stufe < d.liga; const lg = Object.values(AR_LIGA)[d.liga];
+      return `<div class="ar-item ${zu ? "zu" : ""}"><div class="ic">${ic}</div><div class="tx"><b>${arName(it)}</b>${arBonus(it, 1)}${zu ? `<br>🔒 ${arT("ab Liga", "from league")} ${lg[arEn() ? 2 : 1]}` : ""}</div>${zu ? "" : `<button class="knopf" data-kauf="${it}">${d.preis} 💎</button>`}</div>`; }).join("")}</div></div>`;
+  const gegner = `<div class="karte"><div class="label" style="display:flex;justify-content:space-between">${arT("Gegner", "Opponents")}<a href="#" id="ar-neu">↻ ${arT("neu laden", "refresh")}</a></div>
+    ${(AR.gegner || []).map(g => { const GL = arLiga(g.liga); return `<div class="ar-geg"><div class="ava">${g.avatar ? `<img src="${esc(g.avatar)}" alt="">` : (g.bot ? "🤖" : "👤")}</div>
+      <div class="tx"><b>${esc(g.name)}</b><small>${GL.ic} ${GL.name} · ${g.elo} Elo · ⚡ ${g.macht}</small></div>
+      <div class="ar-mini">${g.team.map(p => p.bild ? `<img src="${esc(p.bild)}" style="--rf:${arRf(p.rar)}" title="${esc(p.name)}">` : `<span style="--rf:${arRf(p.rar)}">🥚</span>`).join("")}</div>
+      <button class="knopf" data-kampf="${esc(g.id)}">⚔️ ${arT("Kämpfen", "Fight")}</button></div>`; }).join("")}
+    <div class="hinweis">${arT("Andere Spieler verteidigen sich automatisch mit ihrem Team – ihr müsst nicht gleichzeitig online sein. Trainingsbots sind da, solange noch wenige Spieler mitmachen.",
+      "Other players defend automatically with their team – you don't have to be online at the same time. Training bots fill in while few players have joined.")}</div></div>`;
+  const rang = `<div class="karte"><div class="label">🏆 ${arT("Rangliste", "Leaderboard")}</div>${(AR.rang || []).length ? AR.rang.map(r => { const RL = arLiga(r.liga);
+      return `<div class="ar-rl"><span class="p">${r.platz}</span>${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : ""}<span class="n">${esc(r.name)}</span><span>${RL.ic} ${r.elo}</span><span style="color:var(--grau)">${r.siege}/${r.niederlagen}</span></div>`; }).join("")
+    : `<div class="hinweis">${arT("Noch niemand – sei der Erste!", "Nobody yet – be the first!")}</div>`}</div>`;
+  box.innerHTML = kopf + `<div class="ar-raster"><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
+  box.querySelectorAll("[data-tausch]").forEach(b => b.onclick = () => arPetWahl(+b.dataset.tausch));
+  box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => arItemWahl(+b.dataset.platz, b.dataset.slot));
+  box.querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_aufwerten", b.dataset.auf); if (r) { AR.st = r; zeichneArena(); } });
+  box.querySelectorAll("[data-kauf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_kaufen", b.dataset.kauf); if (r) { AR.st = r; zeichneArena(); } });
+  box.querySelectorAll("[data-kampf]").forEach(b => b.onclick = () => arKampf(b.dataset.kampf));
+  $("ar-neu").onclick = async e => { e.preventDefault(); AR.gegner = await pywebview.api.arena_gegner(); zeichneArena(); };
+}
+function arModal(inhalt) {
+  const m = document.createElement("div"); m.className = "ar-modal"; m.innerHTML = `<div>${inhalt}</div>`;
+  m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); return m;
+}
+function arPetWahl(platz) {
+  const s = AR.st;
+  const m = arModal(`<div style="display:flex;gap:10px;align-items:center"><b style="flex:1">${arT("Pet für Platz", "Pet for slot")} ${platz + 1} · ${s.pets.length} ${arT("Pets", "pets")}</b>
+    <input id="ar-such" placeholder="${arT("Suchen …", "Search …")}" style="max-width:220px"><button class="knopf grau" id="ar-zu">✕</button></div>
+    <div class="hinweis" style="margin:6px 0 0">${arT("Deine Pets kommen aus deinem Index (mit PowerfulStudio-Token) und deinen Hatches. Stärkste zuerst.", "Your pets come from your index (with a PowerfulStudio token) and your hatches. Strongest first.")}</div><div class="ar-wahl" id="ar-liste"></div>`);
+  const liste = () => { const q = m.querySelector("#ar-such").value.trim().toLowerCase();
+    m.querySelector("#ar-liste").innerHTML = s.pets.filter(p => !q || p.name.toLowerCase().includes(q)).slice(0, 200).map(p =>
+      `<button data-k="${esc(p.k)}" class="${s.team_k.includes(p.k) ? "drin" : ""}" style="--rf:${arRf(p.rar)}">${p.bild ? `<img src="${esc(p.bild)}" alt="">` : `<div style="font-size:36px">🥚</div>`}${arPetName(p)}<br><span style="color:var(--grau)">⚡ ${p.macht} · ${(AR_KLASSE[p.klasse] || [""])[0]}</span></button>`).join("");
+    m.querySelectorAll("[data-k]").forEach(b => b.onclick = async () => {
+      const neu = [...s.team_k]; const alt = neu.indexOf(b.dataset.k); if (alt >= 0) neu[alt] = neu[platz]; neu[platz] = b.dataset.k;
+      const r = await arRpc("arena_team", neu); m.remove(); if (r) { AR.st = r; zeichneArena(); } }); };
+  m.querySelector("#ar-such").oninput = liste; m.querySelector("#ar-zu").onclick = () => m.remove(); liste();
+}
+function arItemWahl(platz, slot) {
+  const s = AR.st; const eigene = Object.keys(s.items).filter(it => s.katalog[it].typ === slot);
+  const traeger = it => Object.entries(s.ausruestung).find(([p, a]) => a && a[slot] === it);
+  const m = arModal(`<div style="display:flex;align-items:center"><b style="flex:1">${AR_SLOT[slot][0]} ${AR_SLOT[slot][arEn() ? 2 : 1]} · ${arT("Platz", "Slot")} ${platz + 1}</b><button class="knopf grau" id="ar-zu">✕</button></div>
+    <div class="ar-items" style="margin-top:12px">${eigene.map(it => { const t = traeger(it);
+      return `<div class="ar-item"><div class="ic">${AR_ITEM[it][0]}</div><div class="tx"><b>${arName(it)} · ${arT("Stufe", "Lv.")} ${s.items[it]}</b>${arBonus(it, s.items[it])}${t ? `<br>${arT("trägt gerade Platz", "worn by slot")} ${+t[0] + 1}` : ""}</div><button class="knopf" data-it="${it}">${arT("Anlegen", "Equip")}</button></div>`; }).join("")}
+      <div class="ar-item"><div class="ic">∅</div><div class="tx"><b>${arT("Nichts", "Nothing")}</b>${arT("Platz leeren", "Clear the slot")}</div><button class="knopf grau" data-it="">${arT("Ablegen", "Remove")}</button></div></div>
+    ${eigene.length < 2 ? `<div class="hinweis">${arT("Weitere Teile bekommst du im Arsenal für Splitter.", "Get more items in the arsenal for shards.")}</div>` : ""}`);
+  m.querySelector("#ar-zu").onclick = () => m.remove();
+  m.querySelectorAll("[data-it]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_ausruesten", platz, slot, b.dataset.it); m.remove(); if (r) { AR.st = r; zeichneArena(); } });
+}
+async function arKampf(id) {
+  const k = await arRpc("arena_kampf", id); if (!k) return;
+  const seite = (s, name) => `<div class="ak-seite ${s}"><div class="ak-name">${esc(name)}</div>${k.teams[s].map((p, i) =>
+    `<div class="ak-e" id="ak-${s}${i}" style="--rf:${arRf(p.rar)}">${p.bild ? `<img src="${esc(p.bild)}" alt="">` : `<span class="ph">🥚</span>`}<div class="tx"><b>${arPetName(p)}</b>
+      <small style="color:var(--grau)">${(AR_KLASSE[p.klasse] || [""])[0]} ${Math.round(p.hp)} HP</small><div class="ak-hp"><i id="akh-${s}${i}" style="width:100%"></i></div></div></div>`).join("")}</div>`;
+  const ov = document.createElement("div"); ov.className = "ar-kampf";
+  ov.innerHTML = `<div class="ak-feld"><div class="ak-titel">⚔️ ${arT("Pet-Duell", "Pet duel")}</div><div class="ak-seiten">${seite("a", arT("Du", "You"))}<div class="ak-vs">VS</div>${seite("b", k.gegner.name)}</div>
+    <div id="ak-ende"></div><div class="ak-knoepfe" id="ak-knoepfe"><button class="knopf grau" id="ak-skip">${arT("Überspringen", "Skip")} ⏩</button></div></div>`;
+  document.body.appendChild(ov);
+  const maxHp = {a: k.teams.a.map(p => p.hp), b: k.teams.b.map(p => p.hp)};
+  const zahl = (el, text, cls) => { const z = document.createElement("div"); z.className = "ak-zahl " + cls; z.textContent = text; el.appendChild(z); setTimeout(() => z.remove(), 1000); };
+  const hp = (s, i, wert) => { $(`akh-${s}${i}`).style.width = Math.max(0, wert / maxHp[s][i] * 100) + "%"; if (wert <= 0) $(`ak-${s}${i}`).classList.add("tot"); };
+  let n = 0, fertig = false;
+  const ende = () => {
+    if (fertig) return; fertig = true;
+    k.log.forEach(e => { if (e.s !== undefined || e.h !== undefined) hp(e.z[0], e.z[1], e.hp); if (e.ahp !== undefined) hp(e.a[0], e.a[1], e.ahp); });
+    const sieg = k.sieger === "a";
+    $("ak-ende").innerHTML = `<div class="ak-ende ${sieg ? "sieg" : "nied"}"><h2>${sieg ? arT("SIEG!", "VICTORY!") : arT("NIEDERLAGE", "DEFEAT")}</h2>
+      <div class="ak-lohn"><span>+${k.xp} XP</span><span>+${k.splitter} 💎</span><span>${k.elo_delta >= 0 ? "+" : ""}${Math.round(k.elo_delta)} Elo</span></div>
+      ${k.xp === 0 ? `<div class="hinweis">${arT("Tages-Grenze für Spiel-XP erreicht – morgen geht's weiter.", "Daily game XP limit reached – more tomorrow.")}</div>` : ""}</div>`;
+    $("ak-knoepfe").innerHTML = `<button class="knopf" id="ak-weiter">${arT("Weiter", "Continue")}</button>`;
+    $("ak-weiter").onclick = async () => { ov.remove(); AR.st = k.status; AR.gegner = await pywebview.api.arena_gegner(); AR.rang = await pywebview.api.arena_rangliste(); zeichneArena(); };
+  };
+  $("ak-skip").onclick = ende;
+  const schritt = () => {
+    if (fertig) return;
+    if (n >= k.log.length) { setTimeout(ende, 500); return; }
+    const e = k.log[n++], a = $(`ak-${e.a[0]}${e.a[1]}`), z = $(`ak-${e.z[0]}${e.z[1]}`);
+    a.classList.add("schlag"); setTimeout(() => a.classList.remove("schlag"), 260);
+    setTimeout(() => {
+      if (e.h !== undefined) zahl(z, "+" + e.h, "heil");
+      else { z.classList.remove("treffer"); void z.offsetWidth; z.classList.add("treffer"); zahl(z, (e.k ? arT("KRIT ", "CRIT ") : "") + "-" + e.s, e.k ? "krit" : ""); }
+      hp(e.z[0], e.z[1], e.hp);
+      if (e.l) { zahl(a, "+" + e.l, "heil"); hp(e.a[0], e.a[1], e.ahp); }
+    }, 180);
+    setTimeout(schritt, k.log.length > 40 ? 320 : 520);
+  };
+  setTimeout(schritt, 600);
+}
 
 // ---------------- Hilfe (nur Web) – zweisprachig direkt hier, nicht über das Wörterbuch
 function hilfeZeichnen() {
@@ -3968,6 +4170,7 @@ function zeige(name) {
   setTimeout(zeichneKopfAdvent, 0);
   document.querySelectorAll(".seite").forEach(s => s.classList.toggle("aktiv", s.id === "seite-" + name));
   if (name === "index") zeichneIndex();
+  if (name === "arena" && WEB) arenaLaden();
   if (name === "clans") zeichneClans();
   if (name === "hatches") zeichneHatches(true);
   if (name === "teams") zeichneTeams();

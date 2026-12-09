@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.17
+## 🆕 Was ist neu in 10.25.0
+
+- **1337tracker.com:** Neuer Tab „Spiele“ mit dem ersten Spiel, den Pet-Duellen: ein Team aus deinen echten Pets, Ausrüstung, Kämpfe gegen andere Spieler, Ligen und XP. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.17
 
 - **1337tracker.com:** Neuer Tab „Hilfe“ neben den Einstellungen. Er erklärt Schritt für Schritt, wie man den Discord-Bot einrichtet. Am Desktop-Tracker ändert sich nichts.
 
