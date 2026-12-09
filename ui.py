@@ -3006,6 +3006,12 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .dc-karte { display: none; } html.web .dc-karte { display: flex; align-items: center; gap: 14px; margin: 12px 0 4px; padding: 14px 16px; border-radius: 14px; text-decoration: none;
+    background: linear-gradient(135deg, #5865f2, #4752c4); color: #fff !important; box-shadow: 0 6px 20px rgba(88,101,242,.35); transition: transform .15s, box-shadow .15s; }
+  html.web .dc-karte:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(88,101,242,.5); }
+  .dc-icon { width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.16); display: grid; place-items: center; flex: none; }
+  .dc-text { flex: 1; min-width: 0; } .dc-text b { display: block; font-size: 15px; } .dc-text small { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
+  .dc-los { flex: none; padding: 8px 14px; border-radius: 9px; background: #fff; color: #4752c4; font-weight: 800; font-size: 13px; }
   .web-logo { display: none; } html.web .web-logo { display: block; height: 46px; width: auto; flex: none; margin-right: 4px; }
   @media (max-width: 1500px) { html.web .web-logo { height: 36px; } }
   /* Weihnachten (Web, 1. Dez – 6. Jan): Tanne & Gold */
@@ -3211,6 +3217,10 @@ HTML = r"""<!DOCTYPE html>
       <div class="karte">
         <div class="label">Version</div>
         <div class="version-zeile" id="version-zeile">1337 Tracker</div>
+        <a class="dc-karte" href="/discord" target="_blank" rel="noopener">
+          <span class="dc-icon"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><rect x="8" y="14" width="32" height="24" rx="8" fill="#fff"/><rect x="21" y="6" width="6" height="8" rx="3" fill="#fff"/><circle cx="18" cy="26" r="4" fill="#5865F2"/><circle cx="30" cy="26" r="4" fill="#5865F2"/><rect x="18" y="32" width="12" height="2.5" rx="1.2" fill="#5865F2"/></svg></span>
+          <span class="dc-text"><b>1337tracker-Bot für Discord</b><small>Clan-Hatches live im Channel · /rebirths · /clan · /watch</small></span>
+          <span class="dc-los">Hinzufügen →</span></a>
         <div id="update-box"></div>
         <div class="label" style="margin-top:16px" id="notizen-titel">Was ist neu</div>
         <div class="notizen" id="notizen">Wird geladen ...</div>

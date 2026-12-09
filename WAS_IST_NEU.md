@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.12
+## 🆕 Was ist neu in 10.24.13
+
+- **1337tracker.com:** Auf der Startseite steht unter der Version jetzt ein Discord-blauer Kasten, mit dem man den Bot hinzufügen kann. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.12
 
 - **1337tracker.com:** Im Bereich „Discord-Bot“ der Einstellungen steht jetzt auch der neue Befehl /watch. Am Desktop-Tracker ändert sich nichts.
 
