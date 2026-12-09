@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.24.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.24.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -128,8 +128,8 @@ PERSOENLICHE_WERTE = {
 }
 TIER_NAMEN = {1: "Normal", 2: "Golden", 3: "Toxic", 4: "Galaxy", 5: "Rainbow"}
 SUFFIXE = [(10.0 ** (36 + 3 * i), k) for i, k in reversed(list(enumerate(
-    ["Ud", "Dd", "Td", "Qad", "Qnd", "Sxd", "Spd", "Ocd", "Nod", "Vg", "UV", "DV", "TV", "QaV", "QnV",
-     "SxV", "SpV", "OcV", "NoV", "Tg", "UTg"])))] + [
+    ["Ud", "DD", "tdD", "qdD", "QnD", "sxD", "SpD", "OcD", "NvD", "Vgn", "UVg", "DVg", "TVg", "qtV", "QnV",
+     "SeV", "SPG", "OVG", "NVG", "TGN", "UTG", "DTG", "tsTG", "qtTG", "QnTG", "ssTG", "SpTG", "OcTG", "NoTG", "QdDR"])))] + [
     (1e33, "De"), (1e30, "No"), (1e27, "Oc"), (1e24, "Sp"), (1e21, "Sx"), (1e18, "Qi"),
     (1e15, "Qa"), (1e12, "T"), (1e9, "B"), (1e6, "M"), (1e3, "K")]
 

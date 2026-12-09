@@ -2999,6 +2999,11 @@ HTML = r"""<!DOCTYPE html>
   /* 10.24: Clans (nur Web) */
   .nur-web-knopf { display: none !important; } .web nav .nur-web-knopf { display: inline-block !important; }
   @property --wc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  html.web .kopf-links { display: flex; align-items: center; gap: 14px; flex: 1 1 0; }
+  html.web header nav { margin-left: 0; flex: none; }
+  html.web header nav.nav-rechts { flex: 1 1 0; justify-content: flex-end; align-items: center; }
+  @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
+  @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   .web .web-clan.da { position: relative; display: flex; align-items: center; gap: 12px; margin-left: 18px; padding: 6px 16px 6px 6px; border-radius: 18px;
     cursor: pointer; isolation: isolate; background: radial-gradient(circle at 0% 50%, rgba(255,150,60,.35), transparent 60%), #17131f; transition: transform .2s; }
@@ -3738,7 +3743,13 @@ HTML = r"""<!DOCTYPE html>
 <script>
 // 10.21: Web-Modus – dieselbe Oberfläche läuft auch auf 1337tracker.com (ohne Spiele, Pet Battles, Tickets, Kisten, Türme)
 const WEB = !!window.WEB_MODUS;
-if (WEB) document.documentElement.classList.add("web");
+if (WEB) {
+  document.documentElement.classList.add("web");
+  // Kopfzeile: links Profil + Clan, in der Mitte die Tabs, rechts Einstellungen + Sprache
+  const h = document.querySelector("header"), n = h.querySelector("nav"), l = document.createElement("div"), r = document.createElement("nav");
+  l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
+  r.className = "nav-rechts"; r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
+}
 const LOGO = "%%LOGO%%";
 const TEST_ERLAUBT = [3207312200];   // nur diese Roblox-IDs sehen den Knopf "Animation testen" (Itz_0xy)
 const RAR_REIHE = ["ultimate", "mysterious", "supreme", "exclusive", "divine", "eternal", "secret"];
@@ -3863,11 +3874,13 @@ function hatchPunkte(e) {
 }
 // 10.20.2: Hatch des Tages/Monats nur nach Wert: Prozent-Werte (Supreme, Ultimate) immer über normalen Werten,
 // innerhalb davon nach der Höhe des Werts. Bei Gleichstand die seltenere Chance, dann die kleinere Serial.
-const WERT_SUF = ["K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "De", "Ud", "Dd", "Td", "Qad", "Qnd", "Sxd", "Spd", "Ocd", "Nod", "Vg", "UV", "DV", "TV", "QaV", "QnV", "SxV", "SpV", "OcV", "NoV", "Tg", "UTg"];
+// 10.24.2: ab 1e36 die Abkürzungen wie im Spiel (tdD, qdD, SeV …); die alten Namen bleiben lesbar (ältere Hatches)
+const WERT_SUF = ["K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "De", "Ud", "DD", "tdD", "qdD", "QnD", "sxD", "SpD", "OcD", "NvD", "Vgn", "UVg", "DVg", "TVg", "qtV", "QnV", "SeV", "SPG", "OVG", "NVG", "TGN", "UTG", "DTG", "tsTG", "qtTG", "QnTG", "ssTG", "SpTG", "OcTG", "NoTG", "QdDR"];
+const WERT_SUF_ALT = ["K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "De", "Ud", "Dd", "Td", "Qad", "Qnd", "Sxd", "Spd", "Ocd", "Nod", "Vg", "UV", "DV", "TV", "QaV", "QnV", "SxV", "SpV", "OcV", "NoV", "Tg", "UTg"];
 function wertLog(w) {   // "70.4De" -> log10 des Werts
   const m = /^([\d.]+)([A-Za-z]*)$/.exec(String(w || "").trim()); if (!m) return -1;
   const z = parseFloat(m[1]); if (!(z > 0)) return -1; if (!m[2]) return Math.log10(z);
-  const i = WERT_SUF.indexOf(m[2]); return i < 0 ? -1 : Math.log10(z) + 3 * (i + 1);
+  let i = WERT_SUF.indexOf(m[2]); if (i < 0) i = WERT_SUF_ALT.indexOf(m[2]); return i < 0 ? -1 : Math.log10(z) + 3 * (i + 1);
 }
 const hatchKey = e => { const w = String(e.wert || ""), pz = /%\s*$/.test(w) || e.rar === "supreme" || e.rar === "ultimate";
   return [pz ? 1 : 0, pz ? parseFloat(w) || 0 : wertLog(w), -(e.chance || 1), -(e.serial || 1e12)]; };

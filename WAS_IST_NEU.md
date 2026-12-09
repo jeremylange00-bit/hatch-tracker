@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.24.1
+## 🆕 Was ist neu in 10.24.2
+
+- **Zahlen wie im Spiel:** Große Zahlen ab 1 Ud tragen jetzt dieselben Abkürzungen wie im Spiel, zum Beispiel „qdD“ statt „Qad“ oder „SeV“ statt „SxV“. Ältere Hatches mit den alten Abkürzungen werden weiter richtig sortiert.
+- **1337tracker.com:** Die Tabs stehen oben in der Mitte, Einstellungen und Sprache ganz rechts.
+
+## Was war neu in 10.24.1
 
 - **1337tracker.com – Clans wie im Spiel:** Die Clan-Rangliste ist nach den Rebirths aller Mitglieder sortiert, die Mitglieder nach ihren Rebirths. Ein Klick auf ein Mitglied zeigt seinen Rebirth-Zuwachs der letzten 1, 3, 6 und 12 Stunden. Am Desktop-Tracker selbst ändert sich nichts.
 
