@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.7
+## 🆕 Was ist neu in 10.24.8
+
+- **1337tracker.com:** Hatch des Tages und des Monats stehen jetzt in einer leuchtenden Schneekugel in der Rarity-Farbe. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.7
 
 - **1337tracker.com:** Im Hintergrund fallen jetzt echte Schneeflocken statt weißer Punkte. Am Desktop-Tracker ändert sich nichts.
 

@@ -3021,6 +3021,33 @@ HTML = r"""<!DOCTYPE html>
   html.web.xmas a { color: #5fe0b0; }
   html.web.xmas .karte { background: rgba(13,31,26,.88); }
   html.web.xmas .ruhm .top-hatch .innen { background: radial-gradient(ellipse at 18% 60%, color-mix(in srgb, var(--th) 30%, #0a1915), #0a1915 70%); }
+  /* Web: Hatch des Tages/Monats in einer Schneekugel (Rarity-Farbe = --th) */
+  .sk { display: none; }
+  html.web .ruhm-podest > :not(.sk) { display: none; }
+  html.web .ruhm .sk { display: block; position: relative; width: 250px; height: 262px; margin-top: 18px; animation: skschuettel 7s ease-in-out infinite; transform-origin: 50% 92%; }
+  html.web .ruhm-podest { width: 300px; } html.web .top-hatches.ruhm { height: 300px; }
+  html.web .ruhm .top-hatch .innen::before { display: none; }
+  html.web .ruhm .top-hatch .innen { background: radial-gradient(ellipse at 14% 55%, color-mix(in srgb, var(--th) 26%, transparent), transparent 55%), var(--panel); }
+  @keyframes skschuettel { 0%, 84%, 100% { transform: rotate(0); } 86% { transform: rotate(-6deg); } 89% { transform: rotate(5deg); } 92% { transform: rotate(-3deg); } 95% { transform: rotate(1.5deg); } }
+  .sk-glas { position: absolute; left: 22px; top: 4px; width: 206px; height: 206px; border-radius: 50%; overflow: hidden;
+    background: radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--th) 55%, transparent), color-mix(in srgb, var(--th) 18%, #07080c) 72%);
+    box-shadow: 0 0 46px color-mix(in srgb, var(--th) 55%, transparent), inset 0 -18px 30px rgba(0,0,0,.45); animation: skpuls 2.6s ease-in-out infinite; }
+  @keyframes skpuls { 50% { box-shadow: 0 0 66px color-mix(in srgb, var(--th) 75%, transparent), inset 0 -18px 30px rgba(0,0,0,.45); } }
+  .sk-glas::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 4;
+    background: radial-gradient(circle at 30% 22%, rgba(255,255,255,.6) 0 5%, transparent 6%), radial-gradient(circle at 50% 50%, transparent 63%, rgba(255,255,255,.16) 71%, rgba(255,255,255,.42) 74%); }
+  .sk-glanz { position: absolute; left: 34px; top: 22px; width: 54px; height: 54px; border-radius: 50%; border-top: 5px solid rgba(255,255,255,.5); border-left: 3px solid rgba(255,255,255,.2); transform: rotate(-22deg); z-index: 1; pointer-events: none; }
+  .sk-huegel { position: absolute; left: -14px; right: -14px; bottom: -22px; height: 64px; border-radius: 50%; background: #f3f8ff; box-shadow: inset 0 8px 12px rgba(150,190,230,.55); z-index: 1; }
+  .ruhm .top-hatch .sk .tb { position: absolute; left: 39px; top: 30px; width: 128px; height: 128px; margin: 0; z-index: 2; border-radius: 18px; background: rgba(8,8,12,.55);
+    box-shadow: 0 8px 18px rgba(0,0,0,.45); animation: skbob 3.2s ease-in-out infinite; }
+  .ruhm .top-hatch .sk .tb img { width: 112px; height: 112px; }
+  .ruhm .top-hatch .sk .tb .wert { font-size: 17px; bottom: -11px; color: #fff; }
+  .ruhm .top-hatch .sk .tb.leer-tb { font-size: 60px; }
+  @keyframes skbob { 50% { transform: translateY(-6px); } }
+  .sk-fl { position: absolute; top: 0; border-radius: 50%; background: #fff; opacity: .9; z-index: 3; animation: skfall linear infinite; }
+  @keyframes skfall { from { transform: translate(0, -12px); } 50% { transform: translate(var(--dx), 100px); } to { transform: translate(0, 210px); } }
+  .sk-fuss { position: absolute; left: 0; top: 176px; width: 250px; height: 86px; z-index: 6; }
+  .sk-krone { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font-size: 34px; z-index: 7; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+  html.web .ruhm .top-hatch .tklick { display: none; }
   html.web.xmas .nz-neu { background: linear-gradient(160deg, rgba(255,211,107,.14), rgba(255,211,107,.03)); border-color: rgba(255,211,107,.38); }
   .web .web-clan.da { display: flex; align-items: center; gap: 10px; margin-left: 6px; padding: 4px 14px 4px 4px; border-radius: 12px; cursor: pointer;
     background: var(--panel2); border: 1px solid var(--rand); transition: border-color .15s, background .15s; }
@@ -3903,12 +3930,30 @@ function besterHatch(filter) {
 const imMonat = z => { const d = new Date(z), j = new Date(); return d.getMonth() === j.getMonth() && d.getFullYear() === j.getFullYear(); };
 const TOP = {};
 let ruhmI = 0, ruhmZeit = 0;
+// Web: Schneekugel mit Standfuß (Gold, Rarity-Schild) – Schnee drinnen, alle 7 s geschüttelt
+const RAR_NAME = {secret: "Secret", divine: "Divine", mysterious: "Mysterious", supreme: "Supreme", ultimate: "Ultimate", exclusive: "Exclusive", eternal: "Eternal"};
+const SK_FLOCKEN = Array.from({length: 30}, (_, i) => { const r = (n => { const x = Math.sin(i * 97.3 + n * 13.1) * 43758.5; return x - Math.floor(x); });
+  const g = [3, 4, 5, 6][Math.floor(r(1) * 4)], d = 2.6 + r(2) * 2.4;
+  return `<i class="sk-fl" style="left:${(8 + r(3) * 190).toFixed(0)}px;width:${g}px;height:${g}px;--dx:${(r(4) * 28 - 14).toFixed(0)}px;animation-duration:${d.toFixed(1)}s;animation-delay:-${(r(5) * d).toFixed(1)}s"></i>`; }).join("");
+function schneekugel(inhalt, rarText, krone) {
+  return `<div class="sk">${krone ? '<span class="sk-krone">👑</span>' : ""}<div class="sk-glas"><div class="sk-huegel"></div>${inhalt}${SK_FLOCKEN}</div><i class="sk-glanz"></i>
+    <svg class="sk-fuss" viewBox="0 0 250 86"><defs>
+      <linearGradient id="skgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset=".45" stop-color="#e6b43a"/><stop offset="1" stop-color="#8a5a0c"/></linearGradient>
+      <linearGradient id="skdunkel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#0c0e14"/></linearGradient></defs>
+      <ellipse cx="125" cy="78" rx="108" ry="8" fill="rgba(0,0,0,.45)"/>
+      <path d="M58 14 L192 14 L214 66 Q125 80 36 66 Z" fill="url(#skdunkel)" stroke="url(#skgold)" stroke-width="3"/>
+      <path d="M30 64 Q125 80 220 64 L224 72 Q125 90 26 72 Z" fill="url(#skgold)"/>
+      <ellipse cx="125" cy="14" rx="70" ry="9" fill="url(#skgold)"/><ellipse cx="125" cy="12" rx="58" ry="5" fill="#fff6d0" opacity=".55"/>
+      <rect x="72" y="30" width="106" height="26" rx="6" fill="rgba(0,0,0,.45)" stroke="var(--th)" stroke-width="2" style="filter:drop-shadow(0 0 6px var(--th))"/>
+      <text x="125" y="48.5" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-weight="900" font-size="14" letter-spacing="3" fill="var(--th)">${esc(rarText || "???")}</text>
+      <circle cx="54" cy="44" r="3" fill="#ffe08a"/><circle cx="196" cy="44" r="3" fill="#ffe08a"/></svg></div>`;
+}
 function zeichneTopHatch(id, titelText, wort, treffer, leerText) {
   const box = $(id);
   TOP[id] = treffer ? {e: treffer.e, wort} : null;
   if (!treffer) {
     box.className = "top-hatch leer" + (ruhmI === (id === "top-tag" ? 0 : 1) ? " an" : ""); box.style.removeProperty("--th");
-    box.innerHTML = `<div class="innen"><div class="ruhm-podest"><i class="ruhm-strahlen"></i><i class="ruhm-sockel"></i><div class="tb leer-tb">?</div></div>
+    box.innerHTML = `<div class="innen"><div class="ruhm-podest"><i class="ruhm-strahlen"></i><i class="ruhm-sockel"></i>${WEB ? schneekugel(`<div class="tb leer-tb">?</div>`, "", false) : '<div class="tb leer-tb">?</div>'}</div>
       <div class="ruhm-text"><div class="kopfzeile" style="color:var(--grau)">${titelText}</div><div class="tname" style="color:var(--grau);font-size:20px">${leerText}</div></div></div>`;
     return;
   }
@@ -3919,7 +3964,8 @@ function zeichneTopHatch(id, titelText, wort, treffer, leerText) {
   const meta = [e.egg && `<b>${esc(e.egg)} Egg</b>`, e.chance && `1/${Math.round(1 / e.chance).toLocaleString("de-DE")}`, e.wert && `<b>${esc(e.wert)}</b>`, vorZeit(e.zeit)].filter(Boolean).join(" · ");
   box.innerHTML = `<div class="innen">
     <div class="ruhm-podest"><i class="ruhm-strahlen"></i><i class="ruhm-sockel"></i>${[0, 1, 2, 3, 4, 5].map(i => `<i class="ruhm-funke" style="--i:${i}"></i>`).join("")}
-      <div class="tb t${e.tier}">${bild(e.bild) ? `<img src="${bild(e.bild)}">` : ""}${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}</div></div>
+      ${WEB ? schneekugel(`<div class="tb kachel t${e.tier}">${bild(e.bild) ? `<img src="${bild(e.bild)}">` : ""}${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}${e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}</div>`, (RAR_NAME[e.rar] || e.rar || "").toUpperCase(), id === "top-monat")
+        : `<div class="tb t${e.tier}">${bild(e.bild) ? `<img src="${bild(e.bild)}">` : ""}${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}</div>`}</div>
     <div class="ruhm-text">
       <div class="kopfzeile">${titelText}</div>
       <div class="tname">${titel(e)}</div>
