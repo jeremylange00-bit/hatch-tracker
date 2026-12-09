@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.0
+## 🆕 Was ist neu in 10.24.1
+
+- **1337tracker.com – Clans wie im Spiel:** Die Clan-Rangliste ist nach den Rebirths aller Mitglieder sortiert, die Mitglieder nach ihren Rebirths. Ein Klick auf ein Mitglied zeigt seinen Rebirth-Zuwachs der letzten 1, 3, 6 und 12 Stunden. Am Desktop-Tracker selbst ändert sich nichts.
+
+## Was war neu in 10.24.0
 
 - **1337tracker.com – Clans:** Im Header steht dein Clan mit animiertem Rahmen, Platz, Score und den Hatches des Clans von heute. Dazu kommen der neue Tab „Clans“ mit der offiziellen Top-Clan-Rangliste und eine Seite für jeden Clan mit Mitgliedern und Live-Hatches.
 

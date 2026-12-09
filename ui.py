@@ -3056,6 +3056,11 @@ HTML = r"""<!DOCTYPE html>
   .cl-m .rk { font-size: 11px; font-weight: 900; padding: 1px 6px; border-radius: 5px; background: rgba(255,190,80,.2); color: #ffc46b; margin-left: 6px; }
   .cl-m .bb { height: 6px; border-radius: 4px; background: rgba(255,255,255,.07); margin-top: 4px; overflow: hidden; } .cl-m .bb i { display: block; height: 100%; background: #5865f2; }
   .cl-m .r { text-align: right; font-weight: 800; font-size: 13px; } .cl-m .r small { display: block; font-weight: 500; color: var(--grau); font-size: 11px; }
+  .cl-m { cursor: pointer; border-radius: 8px; transition: background .15s; } .cl-m:hover { background: rgba(255,255,255,.04); }
+  .cl-zws { display: none; grid-column: 1 / -1; gap: 8px; padding: 6px 0 4px 72px; }
+  .cl-m.auf .cl-zws { display: flex; flex-wrap: wrap; animation: wkein .25s ease-out; }
+  .cl-zw { flex: 1; min-width: 100px; padding: 8px 10px; border-radius: 10px; background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.3); text-align: center; }
+  .cl-zw b { display: block; font-size: 16px; color: #2ecc71; } .cl-zw small { font-size: 11px; color: var(--grau); }
   .cl-h { display: flex; align-items: center; gap: 12px; padding: 7px 2px; border-top: 1px solid rgba(255,255,255,.06); }
   .cl-h .kachel.lb-k { width: 50px; height: 50px; margin: 0 0 4px; } .cl-h .kachel.lb-k img { width: 40px; height: 40px; }
   .cl-h div { font-size: 13px; font-weight: 700; } .cl-h small { display: block; color: var(--grau); font-weight: 500; }
@@ -4517,17 +4522,17 @@ function countdown(iso) {
 }
 const stufeKlasse = st => "s" + (Object.keys(STUFE).find(k => STUFE[k] === st) || 1);
 // 10.24 (Web): Clans – Chip im Kopf, Top-Clans, Clan-Seite (Daten: offizielle Clan-API + unser Hatch-Feed)
-const CL = {id: null, daten: null, rein: true, alt: {}};
+const CL = {id: null, daten: null, rein: true, alt: {}, offen: new Set()};
 const clZahl = n => n == null ? "–" : n >= 1e4 ? (n / 1000).toLocaleString("de-DE", {maximumFractionDigits: 1}) + "K" : n.toLocaleString("de-DE");
 const clLogo = c => `<span class="wc-logo">${c.bild ? `<img src="${esc(c.bild)}" alt="">` : esc((c.tag || "?").slice(0, 4))}</span>`;
 const clTrend = t => t ? `<span class="${t > 0 ? "wc-auf" : "wc-ab"}">${t > 0 ? "▲" : "▼"}${Math.abs(t)}</span>` : "";
 function zeichneClanChip() {
   const box = $("web-clan"); if (!WEB || !box) return; const c = D.clans && D.clans.mein;
   box.classList.toggle("da", !!c); if (!c) { box.innerHTML = ""; return; }
-  const werte = {score: c.score, mitglieder: c.mitglieder, heute: c.heute};
+  const werte = {rebirths: c.rebirths, mitglieder: c.mitglieder, heute: c.heute};
   box.innerHTML = `${c.platz && c.platz <= 3 ? '<span class="wc-krone">👑</span>' : ""}${clLogo(c)}
     <div class="wc-text"><b>[${esc(c.tag)}]</b><small>${c.platz ? `Clan · Platz <span class="p">#${c.platz}</span> ${clTrend(c.trend)}` : `Clan · Level ${c.level ?? "–"}`}</small></div>
-    ${c.score != null ? `<div class="wc-mini" data-w="score"><b>${clZahl(c.score)}</b><small>SCORE</small></div>` : ""}
+    <div class="wc-mini" data-w="rebirths"><b>${esc(c.rebirths)}</b><small>REBIRTHS</small></div>
     <div class="wc-mini" data-w="mitglieder"><b>${c.mitglieder}</b><small>MITGLIEDER</small></div>
     <div class="wc-mini" data-w="heute"><b>${c.heute}</b><small>HATCHES HEUTE</small></div>`;
   Object.entries(werte).forEach(([k, v]) => { if (CL.alt[k] !== undefined && CL.alt[k] !== v) { const el = box.querySelector(`[data-w="${k}"]`); if (el) el.classList.add("puls"); } });
@@ -4537,13 +4542,13 @@ function zeichneClanChip() {
 function zeichneClans() {
   const box = $("clan-inhalt"); if (!box) return;
   if (CL.id) return clDetail(CL.id);
-  const top = (D.clans && D.clans.top) || [], mein = D.clans && D.clans.mein, max = top.length ? top[0].score || 1 : 1, min = top.length ? top[top.length - 1].score || 0 : 0;
-  box.innerHTML = `<div class="cl-seite"><div class="cl-kopf"><div><div class="rang-titel">TOP CLANS</div><div class="rang-unter">Offizielle Clan-Rangliste von PowerfulStudio · alle 5 Minuten aktuell</div></div>
+  const top = (D.clans && D.clans.top) || [], mein = D.clans && D.clans.mein, max = top.length ? top[0].summe || 1 : 1;
+  box.innerHTML = `<div class="cl-seite"><div class="cl-kopf"><div><div class="rang-titel">TOP CLANS</div><div class="rang-unter">Sortiert nach den Rebirths aller Mitglieder – wie im Spiel</div></div>
       <input id="cl-suche" placeholder="Clan-Tag suchen …" style="width:240px"></div>
     <div class="cl-liste">${top.length ? top.map((c, i) => `<div class="cl-z p${c.platz} ${mein && mein.id === c.id ? "meiner" : ""} ${CL.rein ? "rein" : ""}" style="--i:${i}" data-clan="${esc(c.id)}" data-tag="${esc((c.tag || "").toLowerCase())}">
         <div class="nr">${c.platz}</div>${clLogo(c)}<div class="n"><b>[${esc(c.tag || "?")}]</b><small>${c.level != null ? `Level ${c.level} · ${c.mitglieder} Mitglieder` : "wird geladen …"}${c.beschreibung ? " · " + esc(c.beschreibung) : ""}</small></div>
-        <div class="w"><b>${clZahl(c.score)}</b><small>Score</small></div><div class="w h"><b>${c.heute}</b><small>Hatches heute</small></div>
-        <div class="cl-bar"><i style="width:${Math.max(4, ((c.score - min) / ((max - min) || 1)) * 100).toFixed(1)}%"></i></div>
+        <div class="w"><b>${esc(c.rebirths)}</b><small>Rebirths</small></div><div class="w h"><b>${c.heute}</b><small>Hatches heute</small></div>
+        <div class="cl-bar"><i style="width:${Math.max(3, (c.summe || 0) / max * 100).toFixed(1)}%"></i></div>
         <div class="cl-tr ${c.trend > 0 ? "auf" : c.trend < 0 ? "ab" : ""}">${c.trend ? (c.trend > 0 ? "▲" : "▼") + Math.abs(c.trend) : "–"}</div></div>`).join("")
       : '<div class="leer">Die Clan-Rangliste wird geladen …</div>'}</div></div>`;
   CL.rein = false;
@@ -4556,17 +4561,20 @@ async function clDetail(id) {
   let d = null; try { d = await pywebview.api.clan_details(id); } catch (e) {}
   if (CL.id !== id) return;
   if (!d) { box.innerHTML = '<div class="cl-seite"><button class="knopf grau cl-zurueck" id="cl-zur">← Alle Clans</button><div class="leer">Diesen Clan kennen wir noch nicht – versuch es gleich nochmal.</div></div>'; $("cl-zur").onclick = () => { CL.id = null; CL.daten = null; zeichneClans(); }; return; }
-  CL.daten = d; const maxB = Math.max(1, ...d.mitglieder.map(m => m.beitrag || 0));
+  CL.daten = d; const maxB = Math.max(1, ...d.mitglieder.map(m => m.rebirths || 0));
+  const zw = m => !m.zuwachs ? '<div class="hinweis" style="margin:0">Für diesen Spieler sammeln wir gerade erst den Verlauf – in 10 Minuten gibt es die ersten Werte.</div>'
+    : ["1", "3", "6", "12"].map(h => { const z = m.zuwachs[h]; return `<div class="cl-zw"><b>+${esc(z.wert)}</b><small>${z.voll ? `letzte ${h === "1" ? "Stunde" : h + " Std"}` : `seit ${z.seit_min < 60 ? z.seit_min + " Min" : Math.floor(z.seit_min / 60) + " Std"}`}</small></div>`; }).join("");
   box.innerHTML = `<div class="cl-seite"><button class="knopf grau cl-zurueck" id="cl-zur">← Alle Clans</button>
     <div class="cl-held">${clLogo(d)}<div><h1>[${esc(d.tag)}]</h1><p>${d.beschreibung ? "„" + esc(d.beschreibung) + "“" : ""}${d.erstellt ? (d.beschreibung ? " · " : "") + "gegründet " + new Date(d.erstellt).toLocaleDateString("de-DE", {month: "2-digit", year: "numeric"}) : ""}</p></div>
-      <div class="cl-stats"><div class="cl-stat"><b>${d.platz ? "#" + d.platz : "–"}</b><small>WELTWEIT</small></div><div class="cl-stat"><b>${clZahl(d.score)}</b><small>SCORE</small></div>
+      <div class="cl-stats"><div class="cl-stat"><b>${d.platz ? "#" + d.platz : "–"}</b><small>WELTWEIT</small></div><div class="cl-stat"><b>${esc(d.rebirths)}</b><small>REBIRTHS</small></div>
         <div class="cl-stat"><b>${d.level ?? "–"}</b><small>LEVEL</small></div><div class="cl-stat"><b>${d.mitglieder.length}</b><small>MITGLIEDER</small></div></div></div>
-    <div class="cl-raster"><div class="karte"><div class="label">Mitglieder${d.waehrung ? " · " + esc(cap(d.waehrung)) : ""}</div>${d.mitglieder.map((m, i) => `<div class="cl-m"><b style="color:var(--grau)">${i + 1}</b>
-        ${m.avatar ? `<img class="ava" src="${esc(m.avatar)}" alt="">` : '<span class="ava"></span>'}<div><b>${esc(m.name)}</b>${m.leader ? '<span class="rk">Leader</span>' : ""}<div class="bb"><i style="width:${((m.beitrag || 0) / maxB * 100).toFixed(1)}%"></i></div></div>
-        <div class="r">${esc(m.beitrag_text)}<small>Rebirths ${esc(m.rebirths)}</small></div></div>`).join("")}</div>
+    <div class="cl-raster"><div class="karte"><div class="label">Mitglieder · nach Rebirths · klicken für den Zuwachs</div>${d.mitglieder.map((m, i) => `<div class="cl-m ${CL.offen.has(m.uid) ? "auf" : ""}" data-cm="${m.uid}"><b style="color:var(--grau)">${i + 1}</b>
+        ${m.avatar ? `<img class="ava" src="${esc(m.avatar)}" alt="">` : '<span class="ava"></span>'}<div><b>${esc(m.name)}</b>${m.leader ? '<span class="rk">Leader</span>' : ""}<div class="bb"><i style="width:${((m.rebirths || 0) / maxB * 100).toFixed(1)}%"></i></div></div>
+        <div class="r">${esc(m.rebirths_text)}<small>Rebirths</small></div><div class="cl-zws">${zw(m)}</div></div>`).join("")}</div>
       <div><div class="karte"><div class="label">🔴 Hatches des Clans · live</div>${d.hatches.length ? d.hatches.map(h => `<div class="cl-h">${lbKachel(h)}<div><span class="r-${h.rar}">${esc(cap(h.rar))}</span> ${esc(lbName(h))}<small>${esc(h.spieler)} · ${vorZeit(h.zeit * 1000)}</small></div></div>`).join("") : '<div class="hinweis">Noch keine Hatches von Mitgliedern gesehen.</div>'}</div>
         <div class="karte" style="margin-top:14px"><div class="label">Clan-Hatch der Woche</div>${d.woche ? `<div class="cl-h">${lbKachel(d.woche)}<div style="font-size:16px"><span class="r-${d.woche.rar}">${esc(cap(d.woche.rar))}</span> ${esc(lbName(d.woche))}<small>${esc(d.woche.spieler)} · ${vorZeit(d.woche.zeit * 1000)}</small></div></div>` : '<div class="hinweis">Diese Woche noch nichts.</div>'}</div></div></div></div>`;
   $("cl-zur").onclick = () => { CL.id = null; CL.daten = null; zeichneClans(); };
+  box.querySelectorAll("[data-cm]").forEach(z => z.onclick = () => { const u = +z.dataset.cm; CL.offen.has(u) ? CL.offen.delete(u) : CL.offen.add(u); z.classList.toggle("auf"); });
 }
 setInterval(() => { if (WEB && CL.id && $("seite-clans").classList.contains("aktiv") && !document.hidden) clDetail(CL.id); }, 60000);
 
