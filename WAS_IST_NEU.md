@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.4
+## 🆕 Was ist neu in 10.25.5
+
+- **1337tracker.com:** Neue Titel aus den Pet-Duellen (Platz 1–3, Top 10, Siege, Siegesserie, Ligen), ausrüstbar im Profil. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.4
 
 - **1337tracker.com:** Pet-Duelle: Ligen brauchen deutlich mehr Elo, die Ligen-Übersicht steht jetzt links mit 1337 ganz oben. Am Desktop-Tracker ändert sich nichts.
 

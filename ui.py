@@ -3132,6 +3132,14 @@ HTML = r"""<!DOCTYPE html>
   .ar-lz.geschafft { opacity: .5; } .ar-lz.jetzt { opacity: 1; border-color: var(--lf); box-shadow: 0 0 16px color-mix(in srgb, var(--lf) 35%, transparent); }
   .ar-lz.spitze { background: linear-gradient(90deg, color-mix(in srgb, var(--lf) 22%, var(--panel2)), var(--panel2)); opacity: 1; } .ar-lz.spitze .ic { animation: kbschweb 2.4s ease-in-out infinite; }
   .ar-lz .du { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--lf); color: #111; } .ar-lz .ok { color: #5fe0b0; font-weight: 900; }
+  .ar-titkarte { margin-top: 16px; border: 1px solid rgba(255,211,107,.3); }
+  .ar-titel { display: flex; flex-direction: column; gap: 6px; }
+  .ar-ti { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 7px 9px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); opacity: .55; }
+  .ar-ti.ok { opacity: 1; border-color: rgba(95,224,176,.5); } .ar-ti small { font-size: 11px; color: var(--grau); } .ar-ti.ok small { color: #5fe0b0; }
+  .ar-ti .lvt { font-size: 12px; } .ar-tt { display: block; margin: 2px 0 1px; } .ar-tt .lvt { font-size: 10.5px; } .ar-pd .ar-tt { margin: 2px auto 3px; }
+  .lvt-id-arena_champion b::before { content: "⚔️ "; } .lvt-id-arena_gott b::before { content: "👑 "; }
+  @media (max-width: 1400px) { .ar-sp-l .ar-titel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .ar-sp-l .ar-titel { grid-template-columns: 1fr 1fr; } }
   .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
   .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
   .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
@@ -4091,13 +4099,13 @@ function zeichneArena() {
   const rlZ = r => { const RL = arLiga(r.liga), quote = r.siege + r.niederlagen ? Math.round(r.siege / (r.siege + r.niederlagen) * 100) : 0;
     return `<div class="ar-rz ${r.ich ? "ich" : ""}" style="--lf:${RL.farbe}"><span class="p">${r.platz}</span>
       <span class="av">${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : "👤"}</span>
-      <span class="n"><b>${esc(r.name)}${r.ich ? ` <em>${arT("Du", "You")}</em>` : ""}</b><small>${r.siege} ${arT("S", "W")} · ${r.niederlagen} ${arT("N", "L")} · ${quote}%</small><i class="q"><i style="width:${quote}%"></i></i></span>
+      <span class="n"><b>${esc(r.name)}${r.ich ? ` <em>${arT("Du", "You")}</em>` : ""}</b>${r.titel ? `<span class="ar-tt">${lvTitelHTML(r.titel)}</span>` : ""}<small>${r.siege} ${arT("S", "W")} · ${r.niederlagen} ${arT("N", "L")} · ${quote}%</small><i class="q"><i style="width:${quote}%"></i></i></span>
       <span class="lg">${RL.ic}</span><span class="elo">${r.elo}</span></div>`; };
   const podest = top.slice(0, 3), stufen = [1, 0, 2].filter(i => podest[i]);
   const rang = `<div class="karte"><div class="label" style="display:flex;justify-content:space-between">🏆 ${arT("Rangliste", "Leaderboard")}<span style="text-transform:none;letter-spacing:0">${R.gesamt} ${arT("Spieler", "players")}</span></div>
     ${top.length ? `<div class="ar-podest">${stufen.map(i => { const r = podest[i], RL = arLiga(r.liga);
       return `<div class="ar-pd p${i + 1} ${r.ich ? "ich" : ""}"><div class="kr">${["👑", "🥈", "🥉"][i]}</div><div class="av" style="--lf:${RL.farbe}">${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : "👤"}</div>
-        <b>${esc(r.name)}</b><small>${RL.ic} ${r.elo}</small><div class="ar-sk">${i + 1}</div></div>`; }).join("")}</div>
+        <b>${esc(r.name)}</b>${r.titel ? `<div class="ar-tt">${lvTitelHTML(r.titel)}</div>` : ""}<small>${RL.ic} ${r.elo}</small><div class="ar-sk">${i + 1}</div></div>`; }).join("")}</div>
       <div class="ar-rliste">${top.slice(3).map(rlZ).join("")}${R.ich ? `<div class="ar-rpunkte">⋯</div>${rlZ(R.ich)}` : ""}</div>`
     : `<div class="hinweis">${arT("Noch niemand – sei der Erste!", "Nobody yet – be the first!")}</div>`}</div>`;
   const stufe = s.liga.stufe, li = s.ligen || [];
@@ -4109,8 +4117,15 @@ function zeichneArena() {
         ${i === stufe && lgBis ? `<i class="bal"><i style="width:${lgW}%"></i></i><small>${arT(`Noch ${lgBis - s.elo} Elo bis ${arLiga({id: li[stufe + 1].id}).name}`, `${lgBis - s.elo} Elo to ${arLiga({id: li[stufe + 1].id}).name}`)}</small>` : ""}</span>
         ${i === stufe ? `<span class="du">${arT("Du", "You")}</span>` : i < stufe ? `<span class="ok">✓</span>` : ""}</div>`; }).join("")}</div>
     ${lgBis ? "" : `<div class="hinweis" style="margin-top:10px">👑 ${arT("Höchste Liga erreicht!", "Top league reached!")}</div>`}</div>`;
-  box.innerHTML = kopf + `<div class="ar-raster"><div class="ar-sp-l">${ligen}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
+  const lvIchD = lvIch() ? lvVon(lvIch()) : null, arTit = LV_TITEL.filter(t => t.arena);
+  const titelK = `<div class="karte ar-titkarte"><div class="ar-ligtitel">🏅 ${arT("Duell-Titel", "Duel titles")}</div>
+    <div class="hinweis" style="margin:-4px 0 8px">${arT("Freischalten und im Profil unter „Titel“ ausrüsten. Platz-Titel gelten, solange du den Platz hältst.", "Unlock them and equip them in your profile under “Titles”. Rank titles last as long as you hold the rank.")}</div>
+    <div class="ar-titel">${arTit.map(t => { const ok = lvIchD && t.ok(lvIchD);
+      return `<div class="ar-ti ${ok ? "ok" : ""}">${lvTitelHTML(t.id)}<small>${ok ? "✓ " : "🔒 "}${esc(t.info)}</small></div>`; }).join("")}</div>
+    ${lvIchD ? `<button class="knopf" id="ar-titel-profil" style="margin-top:10px;width:100%">🎖️ ${arT("Titel ausrüsten", "Equip title")}</button>` : ""}</div>`;
+  box.innerHTML = kopf + `<div class="ar-raster"><div class="ar-sp-l">${ligen}${titelK}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
   box.querySelectorAll("[data-tausch]").forEach(b => b.onclick = () => arPetWahl(+b.dataset.tausch));
+  const tp = box.querySelector("#ar-titel-profil"); if (tp) tp.onclick = () => lvProfilZeigen(lvIch(), "titel");
   box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => arItemWahl(+b.dataset.platz, b.dataset.slot));
   box.querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_aufwerten", b.dataset.auf); if (r) { AR.st = r; zeichneArena(); } });
   box.querySelectorAll("[data-kauf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_kaufen", b.dataset.kauf); if (r) { AR.st = r; zeichneArena(); } });
@@ -11816,6 +11831,19 @@ const LV_TITEL = [   // 10.16: Seltenheit s: g gewöhnlich, s selten, e episch, 
   {id: "glueckspilz", n: "Glückspilz", info: "50 Glücksspiele gewonnen", s: "s", ok: a => a.st.glueck >= 50}, {id: "bingomeister", n: "Bingo-Meister", info: "10 Bingo-Reihen", s: "s", ok: a => a.st.bingo >= 10},
   {id: "kapitaen", n: "Kapitän", info: "5× Schiffe versenken gewonnen", s: "s", ok: a => a.st.schiffe >= 5}, {id: "hatchkoenig", n: "Hatch-König", info: "Hatch des Monats", s: "l", ok: a => a.st.hmonat >= 1}];
 if (WEB) for (let i = LV_TITEL.length - 1; i >= 0; i--) if (!/^Level /.test(LV_TITEL[i].info) && LV_TITEL[i].id !== "hatchkoenig") LV_TITEL.splice(i, 1);   // Web: nur Level-Titel und Hatch-König
+// Web: Titel aus den Pet-Duellen (Werte rechnet der Server: aplatz, asiege, aliga, aserie)
+const AR_TITEL = [
+  ["arena_champion", "Duell-Champion", "Duel Champion", "m", "aplatz", 1], ["arena_vize", "Vize-Champion", "Runner-up", "l", "aplatz", 2],
+  ["arena_podium", "Podiumsheld", "Podium Hero", "l", "aplatz", 3], ["arena_elite", "Arena-Elite", "Arena Elite", "e", "aplatz", 10],
+  ["arena_duellant", "Duellant", "Duelist", "g", "asiege", 10], ["arena_gladiator", "Gladiator", "Gladiator", "s", "asiege", 100],
+  ["arena_kriegsherr", "Kriegsherr", "Warlord", "e", "asiege", 500], ["arena_unaufhaltsam", "Unaufhaltsam", "Unstoppable", "e", "aserie", 10],
+  ["arena_gold", "Goldklinge", "Golden Blade", "s", "aliga", 2], ["arena_platin", "Platinherz", "Platinum Heart", "e", "aliga", 3],
+  ["arena_diamant", "Diamantkrieger", "Diamond Warrior", "l", "aliga", 4], ["arena_gott", "Duellgott", "Duel God", "m", "aliga", 5]];
+const arTitelInfo = (f, n) => f === "aplatz" ? (n <= 3 ? arT(`Platz ${n} in den Pet-Duellen`, `#${n} in pet duels`) : arT(`Top ${n} in den Pet-Duellen`, `Top ${n} in pet duels`))
+  : f === "asiege" ? arT(`${n} Siege in Pet-Duellen`, `${n} pet duel wins`) : f === "aserie" ? arT(`${n} Duell-Siege in Folge`, `${n} duel wins in a row`)
+  : arT(`Liga ${["", "", "Gold", "Platin", "Diamant", "1337"][n]} erreicht`, `Reached league ${["", "", "Gold", "Platinum", "Diamond", "1337"][n]}`);
+const arTitelOk = (st, f, n) => { const v = (st || {})[f] || 0; return f === "aplatz" ? (n <= 3 ? v === n : v > 0 && v <= n) : v >= n; };
+if (WEB) AR_TITEL.forEach(([id, de, en, s, f, n]) => LV_TITEL.push({id, n: arT(de, en), info: arTitelInfo(f, n), s, arena: true, f, wert: n, ok: a => arTitelOk(a.st, f, n)}));
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
 const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); if (!T) return "";
   const funken = T.s === "x" ? [12, 30, 52, 70, 88].map((x, i) => `<i class="f" style="--x:${x}%;--dx:${[-6, 4, -2, 6, -4][i]}px;--dl:${-i * .37}s"></i>`).join("") : "";
