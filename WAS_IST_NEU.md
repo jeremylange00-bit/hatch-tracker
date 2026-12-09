@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.6
+## 🆕 Was ist neu in 10.24.7
+
+- **1337tracker.com:** Im Hintergrund fallen jetzt echte Schneeflocken statt weißer Punkte. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.6
 
 - **1337tracker.com:** Animiertes Logo, bei dem die 7 aufs Ei haut, und Weihnachtsfarben „Tanne & Gold“ mit einer Sternen-Girlande. Am Desktop-Tracker ändert sich nichts.
 

@@ -3949,13 +3949,25 @@ function zeichneTopHatches() {
   const knopf = $("e-schnee"); knopf.checked = an;   // 10.7.4: Schalter in den Einstellungen
   knopf.onchange = () => { an = knopf.checked; try { localStorage.setItem("schnee", an ? "1" : "0"); } catch (e) {} if (!an) g.clearRect(0, 0, c.width, c.height); };
   const groesse = () => { c.width = innerWidth; c.height = innerHeight; const n = Math.round(Math.min(160, innerWidth * innerHeight / 14000));
-    fl = Array.from({length: n}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28, a: .35 + Math.random() * .55})); };
+    fl = Array.from({length: n}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28, a: .35 + Math.random() * .55,
+      d: Math.random() * 6.28, dv: (Math.random() - .5) * .02, k: Math.floor(Math.random() * 3)})); };
+  // Web: echte Schneeflocken statt Punkte – drei Formen, einmal vorgezeichnet
+  const flockenBild = WEB ? [0, 1, 2].map(art => { const b = document.createElement("canvas"); b.width = b.height = 64; const x = b.getContext("2d");
+    x.translate(32, 32); x.strokeStyle = "#fff"; x.lineCap = "round"; x.lineWidth = 4.5;
+    for (let i = 0; i < 6; i++) { x.save(); x.rotate(i * Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -28);
+      const aeste = art === 0 ? [[-12, 8], [-20, 6]] : art === 1 ? [[-16, 10]] : [[-9, 6], [-16, 8], [-22, 5]];
+      for (const [y, l] of aeste) { x.moveTo(0, y); x.lineTo(-l, y - l * .8); x.moveTo(0, y); x.lineTo(l, y - l * .8); }
+      x.stroke(); x.restore(); }
+    if (art === 2) { x.beginPath(); x.arc(0, 0, 5, 0, 6.283); x.stroke(); }
+    return b; }) : null;
   groesse(); addEventListener("resize", groesse);
   const schritt = t => { requestAnimationFrame(schritt); if (!an || document.hidden || t - letzt < 33) return; const dt = Math.min(3, (t - letzt) / 16.7); letzt = t;
     g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#fff";
     for (const f of fl) { f.y += f.v * dt * (1 + f.r * .25); f.w += .012 * dt; f.x += Math.sin(f.w) * .35 * dt;
       if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; } if (f.x > c.width + 4) f.x = -4; if (f.x < -4) f.x = c.width + 4;
-      g.globalAlpha = f.a; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); }
+      g.globalAlpha = f.a;
+      if (flockenBild && f.r > 1.2) { f.d += f.dv * dt; const gr = 6 + f.r * 5.5; g.save(); g.translate(f.x, f.y); g.rotate(f.d); g.drawImage(flockenBild[f.k], -gr / 2, -gr / 2, gr, gr); g.restore(); }
+      else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); } }
     g.globalAlpha = 1; };
   requestAnimationFrame(schritt);
 })();
