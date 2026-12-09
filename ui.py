@@ -3006,12 +3006,16 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
-  .dc-karte { display: none; } html.web .dc-karte { display: flex; align-items: center; gap: 14px; margin: 12px 0 4px; padding: 14px 16px; border-radius: 14px; text-decoration: none;
-    background: linear-gradient(135deg, #5865f2, #4752c4); color: #fff !important; box-shadow: 0 6px 20px rgba(88,101,242,.35); transition: transform .15s, box-shadow .15s; }
-  html.web .dc-karte:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(88,101,242,.5); }
-  .dc-icon { width: 50px; height: 50px; flex: none; filter: drop-shadow(0 3px 6px rgba(0,0,0,.35)); }
-  .dc-text { flex: 1; min-width: 0; } .dc-text b { display: block; font-size: 15px; } .dc-text small { display: block; font-size: 12px; opacity: .85; margin-top: 2px; }
-  .dc-los { flex: none; padding: 8px 14px; border-radius: 9px; background: #fff; color: #4752c4; font-weight: 800; font-size: 13px; }
+  .dc-karte { display: none; } html.web .dc-karte { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; margin: 10px 0 2px; padding: 8px 10px 8px 8px;
+    border-radius: 12px; text-decoration: none; color: var(--text) !important; background: linear-gradient(135deg, rgba(255,211,107,.14), rgba(255,211,107,.04));
+    border: 1px solid rgba(255,211,107,.38); transition: border-color .2s, transform .15s; }
+  html.web .dc-karte::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; left: -80px; background: linear-gradient(90deg, transparent, rgba(255,235,170,.22), transparent);
+    transform: skewX(-20deg); animation: dcglanz 6s ease-in-out infinite; pointer-events: none; }
+  @keyframes dcglanz { 0%, 70% { left: -80px; } 100% { left: 110%; } }
+  html.web .dc-karte:hover { border-color: #ffd36b; transform: translateY(-1px); }
+  .dc-icon { width: 34px; height: 34px; flex: none; border-radius: 8px; }
+  .dc-text { flex: 1; min-width: 0; } .dc-text b { display: block; font-size: 13px; } .dc-text small { display: block; font-size: 11.5px; color: var(--grau); margin-top: 1px; }
+  .dc-los { flex: none; padding: 6px 12px; border-radius: 8px; background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1a1203; font-weight: 800; font-size: 12px; }
   .web-logo { display: none; } html.web .web-logo { display: block; height: 46px; width: auto; flex: none; margin-right: 4px; }
   @media (max-width: 1500px) { html.web .web-logo { height: 36px; } }
   /* Weihnachten (Web, 1. Dez – 6. Jan): Tanne & Gold */
@@ -3989,7 +3993,7 @@ function zeichneTopHatch(id, titelText, wort, treffer, leerText) {
   box.style.setProperty("--th", e.rar === "ultimate" ? "#ffd700" : farbe);
   const meta = [e.egg && `<b>${esc(e.egg)} Egg</b>`, e.chance && `1/${Math.round(1 / e.chance).toLocaleString("de-DE")}`, e.wert && `<b>${esc(e.wert)}</b>`, vorZeit(e.zeit)].filter(Boolean).join(" · ");
   // Gleicher Hatch wie zuletzt? Dann nur die Zeitangabe auffrischen – so laufen Schneekugel und Sternenstaub ohne Ruckeln weiter
-  const sig = [titelText, e.zeit, e.name, e.wert, e.serial, e.tier, e.shiny, k.name, k.avatar].join("|");
+  const sig = [titelText, e.zeit, e.name, e.wert, e.serial, e.tier, e.shiny, k.name, k.avatar, bild(e.bild)].join("|");   // Bild mit drin: kommt es später, wird neu gezeichnet
   if (box.dataset.sig === sig && box.querySelector(".tmeta")) { box.querySelector(".tmeta").innerHTML = meta; return; }
   box.dataset.sig = sig;
   box.innerHTML = `<div class="innen">${WEB ? STERNENSTAUB : ""}

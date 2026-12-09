@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.24.14
+## 🆕 Was ist neu in 10.24.15
+
+- **Fehler behoben:** Beim Hatch des Tages und des Monats fehlte manchmal das Pet-Bild, wenn es erst nach dem ersten Zeichnen geladen wurde.
+- **1337tracker.com:** Der Discord-Kasten auf der Startseite ist jetzt kleiner und in Gold statt in Blau.
+
+## Was war neu in 10.24.14
 
 - **1337tracker.com:** Der Discord-Kasten auf der Startseite zeigt jetzt das 1337-Tracker-Logo. Am Desktop-Tracker ändert sich nichts.
 
