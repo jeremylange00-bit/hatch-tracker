@@ -3021,6 +3021,9 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1400px) { .ar-raster { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .ar-sp-l { grid-column: 1 / -1; position: static; }
     .ar-sp-l .ar-ligen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .ar-raster { grid-template-columns: 1fr; } .ar-sp-l .ar-ligen { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 801px) and (max-width: 1720px) { html.chat-auf .ar-raster { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } html.chat-auf .ar-sp-l { grid-column: 1 / -1; position: static; }
+    html.chat-auf .ar-sp-l .ar-ligen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 801px) and (max-width: 1420px) { html.chat-auf .ar-raster { grid-template-columns: 1fr; } html.chat-auf .ar-sp-l .ar-ligen { grid-template-columns: 1fr 1fr; } }
   .ar-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .ar-pet { position: relative; padding: 12px; border-radius: 14px; background: var(--panel2); border: 2px solid color-mix(in srgb, var(--rf) 60%, transparent); text-align: center; }
   .ar-pet .bildbox { width: 92px; height: 92px; margin: 0 auto 6px; border-radius: 14px; display: grid; place-items: center; cursor: pointer;
@@ -3132,14 +3135,43 @@ HTML = r"""<!DOCTYPE html>
   .ar-lz.geschafft { opacity: .5; } .ar-lz.jetzt { opacity: 1; border-color: var(--lf); box-shadow: 0 0 16px color-mix(in srgb, var(--lf) 35%, transparent); }
   .ar-lz.spitze { background: linear-gradient(90deg, color-mix(in srgb, var(--lf) 22%, var(--panel2)), var(--panel2)); opacity: 1; } .ar-lz.spitze .ic { animation: kbschweb 2.4s ease-in-out infinite; }
   .ar-lz .du { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--lf); color: #111; } .ar-lz .ok { color: #5fe0b0; font-weight: 900; }
-  .ar-titkarte { margin-top: 16px; border: 1px solid rgba(255,211,107,.3); }
-  .ar-titel { display: flex; flex-direction: column; gap: 6px; }
-  .ar-ti { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 7px 9px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); opacity: .55; }
-  .ar-ti.ok { opacity: 1; border-color: rgba(95,224,176,.5); } .ar-ti small { font-size: 11px; color: var(--grau); } .ar-ti.ok small { color: #5fe0b0; }
-  .ar-ti .lvt { font-size: 12px; } .ar-tt { display: block; margin: 2px 0 1px; } .ar-tt .lvt { font-size: 10.5px; } .ar-pd .ar-tt { margin: 2px auto 3px; }
+  .ar-titleiste { margin-bottom: 16px; padding: 12px 16px; border: 1px solid rgba(255,211,107,.3); }
+  .ar-tl-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .ar-tl-kopf b { font-size: 15px; color: #ffd36b; } .ar-tl-kopf small { color: var(--grau); font-size: 12px; flex: 1; }
+  .ar-tl-z { font-weight: 900; font-size: 12px; padding: 2px 8px; border-radius: 8px; background: rgba(255,211,107,.15); color: #ffd36b; }
+  .ar-tl-kopf .knopf.klein { padding: 5px 12px; font-size: 12.5px; }
+  .ar-titel { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .ar-ti { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 8px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); opacity: .5; min-width: 0; }
+  .ar-ti.ok { opacity: 1; border-color: rgba(95,224,176,.5); } .ar-ti small { font-size: 10.5px; color: var(--grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } .ar-ti.ok small { color: #5fe0b0; }
+  .ar-ti .lvt { font-size: 11.5px; } .ar-tt { display: block; margin: 2px 0 1px; } .ar-tt .lvt { font-size: 10.5px; } .ar-pd .ar-tt { margin: 2px auto 3px; }
   .lvt-id-arena_champion b::before { content: "⚔️ "; } .lvt-id-arena_gott b::before { content: "👑 "; }
-  @media (max-width: 1400px) { .ar-sp-l .ar-titel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 1100px) { .ar-sp-l .ar-titel { grid-template-columns: 1fr 1fr; } }
+  /* ---------- Seiten-Chat (nur Web) ---------- */
+  .ch { position: absolute; left: 0; top: 0; bottom: 0; width: 320px; z-index: 30; display: none; flex-direction: column; background: var(--panel); border-right: 1px solid var(--rand); box-shadow: 6px 0 24px rgba(0,0,0,.3); }
+  html.chat-auf .ch { display: flex; } html.chat-auf .seite { left: 320px; } html.chat-auf .ch-auf { display: none; }
+  .ch-kopf { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--rand); } .ch-kopf b { font-size: 15px; }
+  .ch-on { flex: 1; font-size: 11.5px; color: #5fe0b0; font-weight: 700; }
+  .ch-zu { background: var(--panel2); border: 1px solid var(--rand); color: var(--text); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 900; }
+  .ch-pod { margin: 10px 12px 4px; padding: 10px 12px; border-radius: 12px; background: linear-gradient(135deg, rgba(255,211,107,.16), rgba(255,211,107,.03)); border: 1px solid rgba(255,211,107,.4); }
+  .ch-pod-k { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--grau); } .ch-pod-k > b { color: #ffd36b; font-size: 14px; } .ch-pod-k span b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .ch-pod-z { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; font-size: 12.5px; }
+  .ch-pod-z .knopf.klein { padding: 5px 10px; font-size: 12px; white-space: nowrap; } .ch-pod-ok { color: #5fe0b0; font-weight: 800; white-space: nowrap; }
+  .ch-pod-l { font-size: 11px; color: var(--grau); margin-top: 4px; }
+  .ch-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; }
+  .ch-n { display: flex; gap: 8px; padding: 6px; border-radius: 10px; } .ch-n:hover { background: rgba(255,255,255,.03); } .ch-n.eigen { background: rgba(255,211,107,.06); }
+  .ch-av { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: var(--panel2); } .ch-av img { width: 100%; height: 100%; }
+  .ch-b { min-width: 0; flex: 1; } .ch-wer { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12.5px; }
+  .ch-wer b { color: var(--text); } .ch-n.eigen .ch-wer b { color: #ffd36b; } .ch-wer .lvt { font-size: 9.5px; } .ch-wer time { color: var(--grau); font-size: 10.5px; margin-left: auto; }
+  .ch-lv { font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 5px; background: rgba(95,224,176,.15); color: #5fe0b0; }
+  .ch-x { background: none; border: 0; color: var(--grau); cursor: pointer; font-size: 11px; padding: 0 2px; opacity: 0; } .ch-n:hover .ch-x { opacity: 1; }
+  .ch-t { font-size: 13px; line-height: 1.4; margin-top: 2px; word-wrap: break-word; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .ch-unten { padding: 10px 12px 12px; border-top: 1px solid var(--rand); } .ch-hin { text-align: center; }
+  .ch-form { display: flex; gap: 6px; } .ch-form input { flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 10px; padding: 9px 11px; font: inherit; }
+  .ch-form input:focus { outline: none; border-color: #ffd36b; } .ch-form .knopf { padding: 0 14px; } .ch-fehler { font-size: 11.5px; color: #ff8a8a; min-height: 0; margin-top: 4px; } .ch-fehler:empty { display: none; }
+  .ch-auf { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 30; width: 42px; height: 56px; border-radius: 0 14px 14px 0; border: 1px solid rgba(255,211,107,.5); border-left: 0;
+    background: linear-gradient(135deg, #ffd36b, #e6a817); font-size: 20px; cursor: pointer; box-shadow: 4px 0 16px rgba(0,0,0,.35); display: none; }
+  html.web .ch-auf { display: block; } html.web.chat-auf .ch-auf { display: none; }
+  .ch-auf i { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: #ff4d6d; color: #fff; font: 900 11px/18px Inter, system-ui, sans-serif; font-style: normal; padding: 0 4px; }
+  @media (max-width: 800px) { html.chat-auf .seite { left: 0; } .ch { width: 100%; } }
   .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
   .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
   .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
@@ -3962,6 +3994,7 @@ if (WEB) {
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
+  setTimeout(chatStart, 0);
   // Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
   const dcZeichnen = async (code) => {
     const box = document.getElementById("web-dc-link"); if (!box) return;
@@ -4118,12 +4151,13 @@ function zeichneArena() {
         ${i === stufe ? `<span class="du">${arT("Du", "You")}</span>` : i < stufe ? `<span class="ok">✓</span>` : ""}</div>`; }).join("")}</div>
     ${lgBis ? "" : `<div class="hinweis" style="margin-top:10px">👑 ${arT("Höchste Liga erreicht!", "Top league reached!")}</div>`}</div>`;
   const lvIchD = lvIch() ? lvVon(lvIch()) : null, arTit = LV_TITEL.filter(t => t.arena);
-  const titelK = `<div class="karte ar-titkarte"><div class="ar-ligtitel">🏅 ${arT("Duell-Titel", "Duel titles")}</div>
-    <div class="hinweis" style="margin:-4px 0 8px">${arT("Freischalten und im Profil unter „Titel“ ausrüsten. Platz-Titel gelten, solange du den Platz hältst.", "Unlock them and equip them in your profile under “Titles”. Rank titles last as long as you hold the rank.")}</div>
+  const titOk = arTit.filter(t => lvIchD && t.ok(lvIchD)).length;
+  const titelK = `<div class="karte ar-titleiste"><div class="ar-tl-kopf"><b>🏅 ${arT("Duell-Titel", "Duel titles")}</b><span class="ar-tl-z">${titOk} / ${arTit.length}</span>
+      <small>${arT("Platz-Titel gelten, solange du den Platz hältst.", "Rank titles last as long as you hold the rank.")}</small>
+      ${lvIchD ? `<button class="knopf klein" id="ar-titel-profil">🎖️ ${arT("Ausrüsten", "Equip")}</button>` : ""}</div>
     <div class="ar-titel">${arTit.map(t => { const ok = lvIchD && t.ok(lvIchD);
-      return `<div class="ar-ti ${ok ? "ok" : ""}">${lvTitelHTML(t.id)}<small>${ok ? "✓ " : "🔒 "}${esc(t.info)}</small></div>`; }).join("")}</div>
-    ${lvIchD ? `<button class="knopf" id="ar-titel-profil" style="margin-top:10px;width:100%">🎖️ ${arT("Titel ausrüsten", "Equip title")}</button>` : ""}</div>`;
-  box.innerHTML = kopf + `<div class="ar-raster"><div class="ar-sp-l">${ligen}${titelK}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
+      return `<div class="ar-ti ${ok ? "ok" : ""}" title="${esc(t.info)}">${lvTitelHTML(t.id)}<small>${ok ? "✓ " : "🔒 "}${esc(t.info)}</small></div>`; }).join("")}</div></div>`;
+  box.innerHTML = kopf + titelK + `<div class="ar-raster"><div class="ar-sp-l">${ligen}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
   box.querySelectorAll("[data-tausch]").forEach(b => b.onclick = () => arPetWahl(+b.dataset.tausch));
   const tp = box.querySelector("#ar-titel-profil"); if (tp) tp.onclick = () => lvProfilZeigen(lvIch(), "titel");
   box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => arItemWahl(+b.dataset.platz, b.dataset.slot));
@@ -4306,6 +4340,82 @@ async function arKampf(id) {
 }
 
 // ---------------- Hilfe (nur Web) – zweisprachig direkt hier, nicht über das Wörterbuch
+// ---------------- Seiten-Chat und XP-Pod (nur Web) – links ein- und ausklappbar
+const CH = {nach: 0, liste: [], offen: false, timer: null, ungelesen: 0, gesehen: 0, d: null, sendet: false};
+function chatStart() {
+  const m = document.querySelector("main"); if (!m || $("chat")) return;
+  try { CH.offen = localStorage.getItem("chat-offen") === "1"; CH.gesehen = +localStorage.getItem("chat-gesehen") || 0; } catch (e) {}
+  m.insertAdjacentHTML("beforeend", `<aside id="chat" class="ch"><div class="ch-kopf"><b>💬 ${arT("Chat", "Chat")}</b><span class="ch-on" id="ch-on"></span><button class="ch-zu" id="ch-zu" aria-label="${arT("Chat einklappen", "Collapse chat")}">«</button></div>
+      <div class="ch-pod" id="ch-pod"></div><div class="ch-liste" id="ch-liste"></div><div class="ch-unten" id="ch-unten"></div></aside>
+    <button id="ch-auf" class="ch-auf" aria-label="${arT("Chat öffnen", "Open chat")}">💬<i id="ch-badge"></i></button>`);
+  $("ch-zu").addEventListener("click", () => chatUmschalten(false));
+  $("ch-auf").addEventListener("click", () => chatUmschalten(true));
+  chatUmschalten(CH.offen, true);
+  setInterval(chatPodUhr, 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) chatHolen(); });
+}
+function chatUmschalten(auf, still) {
+  CH.offen = auf; document.documentElement.classList.toggle("chat-auf", auf);
+  try { localStorage.setItem("chat-offen", auf ? "1" : "0"); } catch (e) {}
+  if (auf) { CH.ungelesen = 0; chatBadge(); chatGesehen(); setTimeout(() => { const l = $("ch-liste"); if (l) l.scrollTop = l.scrollHeight; const f = $("ch-text"); if (f && !still) f.focus(); }, 30); }
+  chatHolen();
+}
+function chatBadge() { const b = $("ch-badge"); if (b) { b.textContent = CH.ungelesen > 9 ? "9+" : CH.ungelesen || ""; b.style.display = CH.ungelesen ? "" : "none"; } }
+function chatGesehen() { const l = CH.liste[CH.liste.length - 1]; if (l) { CH.gesehen = Math.max(CH.gesehen, l.id); try { localStorage.setItem("chat-gesehen", CH.gesehen); } catch (e) {} } }
+async function chatHolen() {
+  clearTimeout(CH.timer);
+  if (!document.hidden) {
+    let d = null; try { d = await pywebview.api.chat_holen(CH.nach); } catch (e) {}
+    if (d && d.nachrichten) {
+      CH.d = d; const neu = d.nachrichten.filter(n => !CH.liste.some(x => x.id === n.id));
+      const weg = new Set(d.geloescht || []); CH.liste = CH.liste.concat(neu).filter(n => !weg.has(n.id)).slice(-150);
+      if (CH.liste.length) CH.nach = Math.max(CH.nach, CH.liste[CH.liste.length - 1].id);
+      if (!CH.offen) { CH.ungelesen = CH.liste.filter(n => n.id > CH.gesehen && !n.eigen).length; chatBadge(); } else chatGesehen();
+      chatZeichnen(neu.length > 0 || weg.size > 0);
+    }
+  }
+  CH.timer = setTimeout(chatHolen, CH.offen ? 4000 : 30000);
+}
+function chatPodUhr() {
+  const p = CH.d && CH.d.pod, el = $("ch-pod-uhr"); if (!p || !el) return;
+  const rest = Math.max(0, Math.round(p.ende - Date.now() / 1000));
+  el.textContent = `${Math.floor(rest / 60)}:${String(rest % 60).padStart(2, "0")}`;
+  if (rest === 0) setTimeout(chatHolen, 1500);
+}
+function chatZeichnen(neuIn) {
+  const d = CH.d; if (!d || !$("chat")) return;
+  $("ch-on").textContent = `● ${d.online} ${arT("online", "online")}`;
+  const p = d.pod;
+  $("ch-pod").innerHTML = `<div class="ch-pod-k"><b>⚡ XP-Pod</b><span>${arT("endet in", "ends in")} <b id="ch-pod-uhr">–</b></span></div>
+    <div class="ch-pod-z"><span><b>${p.xp} XP</b> ${arT("für alle", "shared by")} <b>${p.teilnehmer}</b> ${arT(p.teilnehmer === 1 ? "Teilnehmer" : "Teilnehmer", p.teilnehmer === 1 ? "player" : "players")}</span>
+      ${p.dabei ? `<span class="ch-pod-ok">✓ ${arT("Dabei", "Joined")} · ~${p.anteil} XP</span>` : `<button class="knopf klein" id="ch-pod-bei">${arT("Beitreten", "Join")} · ~${p.anteil} XP</button>`}</div>
+    ${p.letzte_xp ? `<div class="ch-pod-l">${arT(`Letzte Runde: +${p.letzte_xp} XP für dich`, `Last round: +${p.letzte_xp} XP for you`)}</div>` : ""}
+    <div class="ch-pod-l">${arT(`Alle 15 Minuten neu · höchstens ${p.tag_max} XP pro Tag`, `New every 15 minutes · up to ${p.tag_max} XP per day`)}</div>`;
+  const pb = $("ch-pod-bei"); if (pb) pb.addEventListener("click", async () => { pb.disabled = true; try { d.pod = await pywebview.api.pod_beitreten(); } catch (e) {} chatZeichnen(); });
+  chatPodUhr();
+  const l = $("ch-liste"), unten = l.scrollHeight - l.scrollTop - l.clientHeight < 60;
+  const zeit = t => new Date(t * 1000).toLocaleTimeString(arEn() ? "en-GB" : "de-DE", {hour: "2-digit", minute: "2-digit"});
+  l.innerHTML = CH.liste.length ? CH.liste.map(n => `<div class="ch-n ${n.eigen ? "eigen" : ""}">
+      <span class="ch-av">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : "👤"}</span>
+      <div class="ch-b"><div class="ch-wer"><b>${esc(n.name)}</b><span class="ch-lv">Lv ${n.level}</span>${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
+        ${n.eigen || d.admin ? `<button class="ch-x" data-chweg="${n.id}" title="${arT("Löschen", "Delete")}">✕</button>` : ""}</div><div class="ch-t">${esc(n.text)}</div></div></div>`).join("")
+    : `<div class="hinweis" style="padding:16px;text-align:center">${arT("Noch keine Nachrichten – schreib die erste!", "No messages yet – write the first one!")}</div>`;
+  l.querySelectorAll("[data-chweg]").forEach(b => b.addEventListener("click", async () => {
+    const id = +b.dataset.chweg; try { await pywebview.api.chat_loeschen(id); } catch (e) {}
+    CH.liste = CH.liste.filter(n => n.id !== id); chatZeichnen(); }));
+  if (unten || neuIn === "eigen") l.scrollTop = l.scrollHeight;
+  const u = $("ch-unten");
+  if (!d.darf_schreiben) { u.innerHTML = `<div class="hinweis ch-hin">🔑 ${arT("Verbinde deinen Token, um mitzuschreiben.", "Connect your token to join the chat.")}</div>`; return; }
+  if (!$("ch-text")) {
+    u.innerHTML = `<form class="ch-form" id="ch-form"><input id="ch-text" maxlength="${d.max}" autocomplete="off" placeholder="${arT("Nachricht schreiben …", "Write a message …")}"><button class="knopf" type="submit">➤</button></form><div class="ch-fehler" id="ch-fehler"></div>`;
+    $("ch-form").addEventListener("submit", async ev => {
+      ev.preventDefault(); const f = $("ch-text"), text = f.value.trim(); if (!text || CH.sendet) return;
+      CH.sendet = true; let r = null; try { r = await pywebview.api.chat_senden(text); } catch (e) {} CH.sendet = false;
+      if (r && r.ok) { f.value = ""; $("ch-fehler").textContent = ""; await chatHolen(); const li = $("ch-liste"); li.scrollTop = li.scrollHeight; }
+      else $("ch-fehler").textContent = r && r.fehler === "langsam" ? arT("Nicht so schnell – warte kurz.", "Slow down – wait a moment.") : r && r.fehler === "token" ? arT("Verbinde zuerst deinen Token.", "Connect your token first.") : arT("Senden hat nicht geklappt.", "Couldn't send.");
+    });
+  }
+}
 function hilfeZeichnen() {
   const box = $("hilfe-inhalt"); if (!box) return;
   const en = ((document.querySelector('meta[name="sprache"]') || {}).content || "de") === "en";

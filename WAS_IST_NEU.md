@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.5
+## 🆕 Was ist neu in 10.25.6
+
+- **1337tracker.com:** Neuer Chat links mit XP-Pod alle 15 Minuten, und die Duell-Titel stehen jetzt kompakt als Leiste oben im Spiele-Tab. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.5
 
 - **1337tracker.com:** Neue Titel aus den Pet-Duellen (Platz 1–3, Top 10, Siege, Siegesserie, Ligen), ausrüstbar im Profil. Am Desktop-Tracker ändert sich nichts.
 
