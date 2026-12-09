@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.9
+## 🆕 Was ist neu in 10.24.10
+
+- **1337tracker.com:** Über die Karte mit dem Hatch des Tages und des Monats schwebt jetzt Sternenstaub in der Rarity-Farbe, und die Girlande hängt wieder an der Kopfzeile. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.9
 
 - **1337tracker.com:** Weniger und kleinere Schneeflocken. Sie rieseln erst unter dem Live-Laufband los, an dem jetzt auch die Sternen-Girlande hängt. Am Desktop-Tracker ändert sich nichts.
 
