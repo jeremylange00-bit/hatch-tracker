@@ -3062,6 +3062,46 @@ HTML = r"""<!DOCTYPE html>
   .ak-ende h2 { font-size: 44px; margin: 0; letter-spacing: .04em; } .ak-ende.sieg h2 { color: #ffd36b; text-shadow: 0 0 30px rgba(255,211,107,.6); } .ak-ende.nied h2 { color: #ff6b6b; }
   .ak-lohn { display: flex; justify-content: center; gap: 12px; margin: 12px 0 16px; flex-wrap: wrap; } .ak-lohn span { padding: 8px 14px; border-radius: 10px; background: rgba(255,255,255,.07); font-weight: 800; }
   .ak-knoepfe { display: flex; justify-content: center; gap: 10px; margin-top: 16px; }
+  /* Kampf-Bühne */
+  .kb { position: fixed; inset: 0; z-index: 600; overflow: hidden; background: radial-gradient(ellipse at 50% 120%, #2a1d05 0%, #0b0806 55%, #030303 100%); color: #fff; user-select: none; }
+  .kb-leiste { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 14px 20px; z-index: 5; }
+  .kb-leiste .rd { font-weight: 900; letter-spacing: .12em; color: #ffd36b; flex: 1; text-align: center; font-size: 15px; }
+  .kb-leiste button { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; border-radius: 10px; padding: 7px 12px; font-weight: 800; cursor: pointer; }
+  .kb-leiste button.an { background: #ffd36b; color: #1a1203; border-color: #ffd36b; }
+  .kb-namen { position: absolute; top: 58px; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 6%; z-index: 4; font-weight: 800; }
+  .kb-namen div { display: flex; align-items: center; gap: 8px; } .kb-namen img { width: 30px; height: 30px; border-radius: 50%; }
+  .kb-buehne { position: absolute; left: 50%; top: 52%; width: min(1100px, 96vw); height: min(520px, 70vh); transform: translate(-50%, -50%); }
+  .kb-plattform { position: absolute; bottom: 4%; width: 40%; height: 22%; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,211,107,.28), rgba(255,211,107,.04) 60%, transparent 70%);
+    box-shadow: 0 0 60px rgba(255,211,107,.12); } .kb-plattform.a { left: 4%; } .kb-plattform.b { right: 4%; background: radial-gradient(ellipse, rgba(255,95,120,.25), rgba(255,95,120,.04) 60%, transparent 70%); }
+  .kb-p { position: absolute; width: 150px; margin-left: -75px; text-align: center; transition: filter .4s, opacity .4s; }
+  .kb-p .fig { position: relative; width: 112px; height: 112px; margin: 0 auto; animation: kbschweb 2.6s ease-in-out infinite; }
+  .kb-p:nth-child(2n) .fig { animation-delay: -1.3s; } @keyframes kbschweb { 50% { transform: translateY(-8px); } }
+  .kb-p .fig img, .kb-p .fig .ph { width: 112px; height: 112px; object-fit: contain; font-size: 64px; display: grid; place-items: center;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,.6)) drop-shadow(0 0 14px color-mix(in srgb, var(--rf) 45%, transparent)); }
+  .kb-p.b .fig img { transform: scaleX(-1); }
+  .kb-schatten { width: 80px; height: 14px; margin: 0 auto; border-radius: 50%; background: rgba(0,0,0,.55); filter: blur(3px); }
+  .kb-schild { margin-top: 4px; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 3px #000; }
+  .kb-schild span { color: var(--rf); }
+  .kb-hp { height: 8px; margin: 4px 14px 0; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; border: 1px solid rgba(0,0,0,.5); }
+  .kb-hp i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #2ecc71, #5fe0b0); transition: width .35s; } .kb-hp i.mittel { background: linear-gradient(90deg, #f1c40f, #ffd36b); } .kb-hp i.wenig { background: linear-gradient(90deg, #ed4245, #ff7a7a); }
+  .kb-p.ko { opacity: 0; filter: grayscale(1); transition: opacity .9s .3s, filter .3s; }
+  .kb-fx { position: absolute; pointer-events: none; z-index: 3; }
+  .kb-zahl { position: absolute; z-index: 4; pointer-events: none; font: 900 30px/1 Inter, system-ui, sans-serif; color: #fff; -webkit-text-stroke: 2px #000; paint-order: stroke fill; transform: translate(-50%, -50%); }
+  .kb-zahl.krit { font-size: 44px; color: #ffd36b; } .kb-zahl.heil { color: #5fe0b0; }
+  .kb-wackel { animation: kbwackel .4s; } @keyframes kbwackel { 20% { transform: translate(-8px, 4px); } 40% { transform: translate(7px, -5px); } 60% { transform: translate(-5px, 3px); } 80% { transform: translate(3px, -2px); } }
+  .kb-intro { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(0,0,0,.78); }
+  .kb-vs { display: flex; align-items: center; gap: 6vw; } .kb-spieler { text-align: center; } .kb-spieler .ava { width: 110px; height: 110px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; font-size: 54px;
+    background: rgba(255,255,255,.08); border: 3px solid #ffd36b; overflow: hidden; box-shadow: 0 0 30px rgba(255,211,107,.35); } .kb-spieler .ava img { width: 100%; height: 100%; }
+  .kb-spieler b { display: block; font-size: 22px; } .kb-spieler small { color: #cfc7b0; font-weight: 700; }
+  .kb-vs .vs { font: 900 84px/1 Inter, system-ui, sans-serif; color: #ffd36b; text-shadow: 0 0 40px rgba(255,211,107,.8); }
+  .kb-count { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center; font: 900 150px/1 Inter, system-ui, sans-serif; color: #fff; text-shadow: 0 0 50px rgba(255,211,107,.9); pointer-events: none; }
+  .kb-ende { position: absolute; inset: 0; z-index: 8; display: grid; place-items: center; background: rgba(0,0,0,.5); }
+  .kb-ende .box { text-align: center; padding: 26px 34px; border-radius: 22px; background: rgba(20,16,8,.92); border: 2px solid rgba(255,211,107,.45); box-shadow: 0 0 60px rgba(255,211,107,.2); min-width: 340px; }
+  .kb-ende .pokal { font-size: 74px; line-height: 1; } .kb-ende h2 { margin: 6px 0 0; font: 900 46px/1.1 Inter, system-ui, sans-serif; letter-spacing: .04em; }
+  .kb-ende.sieg h2 { color: #ffd36b; text-shadow: 0 0 30px rgba(255,211,107,.6); } .kb-ende.nied h2 { color: #ff6b6b; }
+  .kb-mvp { display: flex; align-items: center; gap: 12px; margin: 16px auto 0; padding: 10px 14px; border-radius: 14px; background: rgba(255,211,107,.1); border: 1px solid rgba(255,211,107,.4); text-align: left; max-width: 360px; }
+  .kb-mvp img, .kb-mvp .ph { width: 54px; height: 54px; object-fit: contain; font-size: 34px; } .kb-mvp small { color: #ffd36b; font-weight: 900; letter-spacing: .12em; font-size: 11px; } .kb-mvp b { display: block; }
+  .kb-ende .ak-lohn span { background: rgba(255,255,255,.08); }
   .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
   .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
   html.web #seite-hilfe { max-width: 920px; margin-left: auto; margin-right: auto; }
@@ -4052,44 +4092,149 @@ function arItemWahl(platz, slot) {
   m.querySelector("#ar-zu").onclick = () => m.remove();
   m.querySelectorAll("[data-it]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_ausruesten", platz, slot, b.dataset.it); m.remove(); if (r) { AR.st = r; zeichneArena(); } });
 }
+// Kampf-Sound: kleine Synthesizer-Töne (kein Download nötig), abschaltbar
+const KB_TON = {an: (() => { try { return localStorage.getItem("kb-ton") !== "0"; } catch (e) { return true; } })(), ctx: null};
+function kbTon(art) {
+  if (!KB_TON.an) return;
+  try {
+    const c = KB_TON.ctx || (KB_TON.ctx = new (window.AudioContext || window.webkitAudioContext)()), t = c.currentTime;
+    const ton = (f1, f2, dauer, typ = "sine", laut = .18, start = 0) => { const o = c.createOscillator(), g = c.createGain(); o.type = typ;
+      o.frequency.setValueAtTime(f1, t + start); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + start + dauer);
+      g.gain.setValueAtTime(laut, t + start); g.gain.exponentialRampToValueAtTime(.001, t + start + dauer); o.connect(g).connect(c.destination); o.start(t + start); o.stop(t + start + dauer); };
+    const rauschen = (dauer, laut = .25, frq = 1200) => { const b = c.createBuffer(1, c.sampleRate * dauer, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length); const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      f.type = "bandpass"; f.frequency.value = frq; g.gain.value = laut; s.buffer = b; s.connect(f).connect(g).connect(c.destination); s.start(t); };
+    if (art === "treffer") { rauschen(.12, .35, 900); ton(180, 60, .12, "square", .08); }
+    else if (art === "krit") { rauschen(.25, .5, 500); ton(120, 40, .3, "sawtooth", .16); ton(900, 300, .15, "square", .05); }
+    else if (art === "pfeil") rauschen(.22, .18, 2600);
+    else if (art === "magie") { ton(300, 900, .3, "sine", .12); ton(450, 1300, .3, "triangle", .06); }
+    else if (art === "hieb") rauschen(.15, .22, 1800);
+    else if (art === "heil") { [660, 880, 1100].forEach((f, i) => ton(f, f, .25, "sine", .08, i * .07)); }
+    else if (art === "ko") ton(400, 60, .6, "triangle", .2);
+    else if (art === "count") ton(520, 520, .12, "square", .08);
+    else if (art === "fight") { ton(330, 660, .35, "sawtooth", .12); rauschen(.3, .2, 700); }
+    else if (art === "sieg") [523, 659, 784, 1046].forEach((f, i) => ton(f, f, .35, "triangle", .14, i * .12));
+    else if (art === "nied") [392, 330, 262].forEach((f, i) => ton(f, f * .97, .4, "triangle", .12, i * .18));
+  } catch (e) {}
+}
+const kbWarte = ms => new Promise(r => setTimeout(r, ms));
 async function arKampf(id) {
   const k = await arRpc("arena_kampf", id); if (!k) return;
-  const seite = (s, name) => `<div class="ak-seite ${s}"><div class="ak-name">${esc(name)}</div>${k.teams[s].map((p, i) =>
-    `<div class="ak-e" id="ak-${s}${i}" style="--rf:${arRf(p.rar)}">${p.bild ? `<img src="${esc(p.bild)}" alt="">` : `<span class="ph">🥚</span>`}<div class="tx"><b>${arPetName(p)}</b>
-      <small style="color:var(--grau)">${(AR_KLASSE[p.klasse] || [""])[0]} ${Math.round(p.hp)} HP</small><div class="ak-hp"><i id="akh-${s}${i}" style="width:100%"></i></div></div></div>`).join("")}</div>`;
-  const ov = document.createElement("div"); ov.className = "ar-kampf";
-  ov.innerHTML = `<div class="ak-feld"><div class="ak-titel">⚔️ ${arT("Pet-Duell", "Pet duel")}</div><div class="ak-seiten">${seite("a", arT("Du", "You"))}<div class="ak-vs">VS</div>${seite("b", k.gegner.name)}</div>
-    <div id="ak-ende"></div><div class="ak-knoepfe" id="ak-knoepfe"><button class="knopf grau" id="ak-skip">${arT("Überspringen", "Skip")} ⏩</button></div></div>`;
+  const en = arEn(), T = arT, POS = {a: [[17, 30], [8, 62], [27, 64]], b: [[83, 30], [92, 62], [73, 64]]};
+  const L1 = arLiga(k.ich.liga), L2 = arLiga(k.gegner.liga);
+  const ov = document.createElement("div"); ov.className = "kb";
+  const figur = (s, p, i) => `<div class="kb-p ${s}" id="kb-${s}${i}" style="left:${POS[s][i][0]}%;top:${POS[s][i][1] - 22}%;--rf:${arRf(p.rar)}">
+    <div class="fig">${p.bild ? `<img src="${esc(p.bild)}" alt="">` : `<span class="ph">🥚</span>`}</div><div class="kb-schatten"></div>
+    <div class="kb-schild">${(AR_KLASSE[p.klasse] || [""])[0]} <span>${arPetName(p)}</span></div><div class="kb-hp"><i id="kbh-${s}${i}"></i></div></div>`;
+  ov.innerHTML = `<div class="kb-leiste"><button id="kb-ton">${KB_TON.an ? "🔊" : "🔇"}</button><button id="kb-tempo">1×</button><div class="rd" id="kb-runde">${T("RUNDE", "ROUND")} 1</div><button id="kb-skip">${T("Überspringen", "Skip")} ⏩</button></div>
+    <div class="kb-namen"><div>${k.ich.avatar ? `<img src="${esc(k.ich.avatar)}">` : ""}${esc(k.ich.name)} ${L1.ic}</div><div>${L2.ic} ${esc(k.gegner.name)}${k.gegner.avatar ? `<img src="${esc(k.gegner.avatar)}">` : ""}</div></div>
+    <div class="kb-buehne" id="kb-buehne"><div class="kb-plattform a"></div><div class="kb-plattform b"></div>${k.teams.a.map((p, i) => figur("a", p, i)).join("")}${k.teams.b.map((p, i) => figur("b", p, i)).join("")}</div>
+    <div class="kb-intro" id="kb-intro"><div class="kb-vs">
+      <div class="kb-spieler"><div class="ava">${k.ich.avatar ? `<img src="${esc(k.ich.avatar)}">` : "👤"}</div><b>${esc(k.ich.name)}</b><small>${L1.ic} ${L1.name} · ${k.ich.elo}</small></div>
+      <div class="vs">VS</div>
+      <div class="kb-spieler"><div class="ava">${k.gegner.avatar ? `<img src="${esc(k.gegner.avatar)}">` : (k.gegner.bot ? "🤖" : "👤")}</div><b>${esc(k.gegner.name)}</b><small>${L2.ic} ${L2.name} · ${k.gegner.elo}</small></div></div></div>`;
   document.body.appendChild(ov);
-  const maxHp = {a: k.teams.a.map(p => p.hp), b: k.teams.b.map(p => p.hp)};
-  const zahl = (el, text, cls) => { const z = document.createElement("div"); z.className = "ak-zahl " + cls; z.textContent = text; el.appendChild(z); setTimeout(() => z.remove(), 1000); };
-  const hp = (s, i, wert) => { $(`akh-${s}${i}`).style.width = Math.max(0, wert / maxHp[s][i] * 100) + "%"; if (wert <= 0) $(`ak-${s}${i}`).classList.add("tot"); };
-  let n = 0, fertig = false;
-  const ende = () => {
+  const q = sel => ov.querySelector(sel), buehne = q("#kb-buehne");
+  let tempo = 1, fertig = false;
+  q("#kb-ton").onclick = () => { KB_TON.an = !KB_TON.an; try { localStorage.setItem("kb-ton", KB_TON.an ? "1" : "0"); } catch (e) {} q("#kb-ton").textContent = KB_TON.an ? "🔊" : "🔇"; };
+  q("#kb-tempo").onclick = () => { tempo = tempo === 1 ? 2 : 1; q("#kb-tempo").textContent = tempo + "×"; q("#kb-tempo").classList.toggle("an", tempo === 2); };
+  const W = ms => kbWarte(ms / tempo);
+  const maxHp = {a: k.teams.a.map(p => p.hp), b: k.teams.b.map(p => p.hp)}, tot = {};
+  const el = (s, i) => q(`#kb-${s}${i}`);
+  const mitte = e => { const r = e.querySelector(".fig").getBoundingClientRect(), b = buehne.getBoundingClientRect(); return {x: r.left - b.left + r.width / 2, y: r.top - b.top + r.height / 2}; };
+  const hp = (s, i, w) => { const b = q(`#kbh-${s}${i}`), anteil = Math.max(0, w / maxHp[s][i]); b.style.width = anteil * 100 + "%"; b.className = anteil < .25 ? "wenig" : anteil < .55 ? "mittel" : "";
+    if (w <= 0 && !tot[s + i]) { tot[s + i] = 1; ko(s, i); } };
+  const fx = (html, x, y, stil = "") => { const d = document.createElement("div"); d.className = "kb-fx"; d.style.cssText = `left:${x}px;top:${y}px;${stil}`; d.innerHTML = html; buehne.appendChild(d); return d; };
+  const zahl = (x, y, text, cls) => { const d = document.createElement("div"); d.className = "kb-zahl " + cls; d.textContent = text; d.style.left = x + "px"; d.style.top = y - 40 + "px"; buehne.appendChild(d);
+    d.animate([{transform: "translate(-50%,-50%) scale(.4)", opacity: 0}, {transform: "translate(-50%,-80%) scale(1.25)", opacity: 1, offset: .25}, {transform: "translate(-50%,-160%) scale(1)", opacity: 0}],
+      {duration: 1100 / tempo, easing: "ease-out"}).onfinish = () => d.remove(); };
+  const funken = (x, y, farbe, n = 10) => { for (let j = 0; j < n; j++) { const w = Math.random() * 6.283, r = 40 + Math.random() * 50;
+    const d = fx("", x, y, `width:7px;height:7px;border-radius:50%;background:${farbe};box-shadow:0 0 8px ${farbe}`);
+    d.animate([{transform: "translate(-50%,-50%)", opacity: 1}, {transform: `translate(${Math.cos(w) * r - 3}px,${Math.sin(w) * r - 3}px) scale(.3)`, opacity: 0}], {duration: 520 / tempo, easing: "ease-out"}).onfinish = () => d.remove(); } };
+  const blitz = (x, y, farbe, gross = 1) => { const d = fx("", x, y, `width:${90 * gross}px;height:${90 * gross}px;margin:${-45 * gross}px 0 0 ${-45 * gross}px;border-radius:50%;background:radial-gradient(circle,#fff,${farbe} 40%,transparent 70%)`);
+    d.animate([{transform: "scale(.2)", opacity: 1}, {transform: "scale(1.4)", opacity: 0}], {duration: 380 / tempo, easing: "ease-out"}).onfinish = () => d.remove(); };
+  const flug = async (von, nach, html, stil, dauer) => { const d = fx(html, von.x, von.y, stil), dx = nach.x - von.x, dy = nach.y - von.y, w = Math.atan2(dy, dx) * 180 / Math.PI;
+    await d.animate([{transform: `translate(-50%,-50%) rotate(${w}deg)`}, {transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${w}deg)`}], {duration: dauer / tempo, easing: "ease-in"}).finished; d.remove(); };
+  function ko(s, i) {
+    const e = el(s, i), m = mitte(e); kbTon("ko");
+    for (let j = 0; j < 14; j++) { const d = fx("", m.x, m.y, `width:${8 + Math.random() * 10}px;height:${8 + Math.random() * 10}px;background:var(--rf,#888);opacity:.9;border-radius:2px`);
+      d.style.setProperty("--rf", getComputedStyle(e).getPropertyValue("--rf"));
+      const vx = (Math.random() - .5) * 220, vy = -60 - Math.random() * 120;
+      d.animate([{transform: "translate(-50%,-50%)", opacity: 1}, {transform: `translate(${vx * .6}px,${vy}px) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: .4},
+        {transform: `translate(${vx}px,${vy + 260}px) rotate(${Math.random() * 720}deg)`, opacity: 0}], {duration: 1100, easing: "ease-in"}).onfinish = () => d.remove(); }
+    e.querySelector(".fig").animate([{transform: "none"}, {transform: "translateY(40px) rotate(" + (s === "a" ? -25 : 25) + "deg) scale(.7)"}], {duration: 700, fill: "forwards"});
+    setTimeout(() => e.classList.add("ko"), 150);
+  }
+  async function aktion(ev) {
+    const a = el(ev.a[0], ev.a[1]), z = el(ev.z[0], ev.z[1]), pa = k.teams[ev.a[0]][ev.a[1]], von = mitte(a), nach = mitte(z);
+    const farbe = getComputedStyle(a).getPropertyValue("--rf").trim() || "#ffd36b", fig = a.querySelector(".fig");
+    if (ev.h !== undefined) {   // Heilung
+      kbTon("heil"); await flug(von, nach, "", "width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff,#5fe0b0 55%,transparent 70%);box-shadow:0 0 18px #5fe0b0", 420);
+      for (let j = 0; j < 8; j++) { const d = fx("✚", nach.x + (Math.random() - .5) * 60, nach.y + 20, "color:#5fe0b0;font-weight:900;font-size:16px;text-shadow:0 0 8px #5fe0b0");
+        d.animate([{transform: "translateY(0)", opacity: 1}, {transform: "translateY(-70px)", opacity: 0}], {duration: (600 + j * 60) / tempo}).onfinish = () => d.remove(); }
+      zahl(nach.x, nach.y, "+" + ev.h, "heil"); hp(ev.z[0], ev.z[1], ev.hp); return;
+    }
+    if (pa.klasse === "krieger") {          // stürmt rüber und schlägt zu
+      kbTon("hieb"); const dx = (nach.x - von.x) * .72, dy = (nach.y - von.y) * .72;
+      await fig.animate([{transform: "translate(0,0)"}, {transform: `translate(${dx}px,${dy}px) scale(1.12)`}], {duration: 260 / tempo, easing: "ease-in", fill: "forwards"}).finished;
+      const hieb = fx("", nach.x, nach.y, `width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:6px solid transparent;border-top-color:#fff;border-right-color:${farbe};filter:drop-shadow(0 0 8px ${farbe})`);
+      hieb.animate([{transform: "rotate(-80deg) scale(.6)", opacity: 1}, {transform: "rotate(120deg) scale(1.1)", opacity: 0}], {duration: 300 / tempo}).onfinish = () => hieb.remove();
+      fig.animate([{transform: `translate(${dx}px,${dy}px)`}, {transform: "translate(0,0)"}], {duration: 320 / tempo, easing: "ease-out", fill: "forwards"});
+    } else if (pa.klasse === "jaeger") {    // Pfeil
+      kbTon("pfeil"); fig.animate([{transform: "none"}, {transform: `translateX(${ev.a[0] === "a" ? -10 : 10}px)`}, {transform: "none"}], {duration: 200 / tempo});
+      await flug(von, nach, "", `width:70px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,${farbe},#fff);box-shadow:0 0 12px ${farbe}`, 300);
+    } else {                                 // Magier: Energiekugel
+      kbTon("magie"); fig.animate([{transform: "none"}, {transform: "translateY(-14px) scale(1.08)"}, {transform: "none"}], {duration: 300 / tempo});
+      await flug(von, nach, "", `width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fff,${farbe} 50%,transparent 72%);box-shadow:0 0 24px ${farbe},0 0 40px ${farbe}`, 380);
+    }
+    blitz(nach.x, nach.y, farbe, ev.k ? 1.5 : 1); funken(nach.x, nach.y, farbe, ev.k ? 16 : 9);
+    z.querySelector(".fig").animate([{transform: "translateX(0)"}, {transform: "translateX(-9px)"}, {transform: "translateX(8px)"}, {transform: "translateX(0)"}], {duration: 260 / tempo});
+    if (ev.k) { kbTon("krit"); buehne.classList.remove("kb-wackel"); void buehne.offsetWidth; buehne.classList.add("kb-wackel"); zahl(nach.x, nach.y - 20, T("KRIT! -", "CRIT! -") + ev.s, "krit"); }
+    else { kbTon("treffer"); zahl(nach.x, nach.y, "-" + ev.s, ""); }
+    hp(ev.z[0], ev.z[1], ev.hp);
+    if (ev.l) { zahl(von.x, von.y, "+" + ev.l, "heil"); hp(ev.a[0], ev.a[1], ev.ahp); }
+  }
+  // MVP: meister Schaden + Heilung auf der Siegerseite
+  const leistung = {};
+  k.log.forEach(e => { const key = e.a.join(""); leistung[key] = (leistung[key] || 0) + (e.s || 0) + (e.h || 0); });
+  const mvpKey = Object.keys(leistung).filter(x => x[0] === k.sieger).sort((x, y) => leistung[y] - leistung[x])[0];
+  async function ende() {
     if (fertig) return; fertig = true;
-    k.log.forEach(e => { if (e.s !== undefined || e.h !== undefined) hp(e.z[0], e.z[1], e.hp); if (e.ahp !== undefined) hp(e.a[0], e.a[1], e.ahp); });
-    const sieg = k.sieger === "a";
-    $("ak-ende").innerHTML = `<div class="ak-ende ${sieg ? "sieg" : "nied"}"><h2>${sieg ? arT("SIEG!", "VICTORY!") : arT("NIEDERLAGE", "DEFEAT")}</h2>
+    k.log.forEach(e => { if (e.hp !== undefined) hp(e.z[0], e.z[1], e.hp); if (e.ahp !== undefined) hp(e.a[0], e.a[1], e.ahp); });
+    const sieg = k.sieger === "a"; kbTon(sieg ? "sieg" : "nied");
+    q("#kb-skip").style.visibility = "hidden";
+    if (sieg) for (let j = 0; j < 70; j++) { const d = document.createElement("div"), x = Math.random() * 100;
+      d.style.cssText = `position:absolute;left:${x}%;top:-20px;width:9px;height:14px;z-index:7;pointer-events:none;background:${["#ffd36b", "#ff5fc8", "#5fe0b0", "#6fa8ff", "#fff"][j % 5]};border-radius:2px`; ov.appendChild(d);
+      d.animate([{transform: "translateY(0) rotate(0)"}, {transform: `translate(${(Math.random() - .5) * 200}px, ${innerHeight + 40}px) rotate(${Math.random() * 900}deg)`}],
+        {duration: 2200 + Math.random() * 1800, delay: Math.random() * 600, easing: "cubic-bezier(.3,.6,.6,1)", fill: "forwards"}).onfinish = () => d.remove(); }
+    const m = mvpKey ? k.teams[mvpKey[0]][+mvpKey[1]] : null;
+    const box = document.createElement("div"); box.className = "kb-ende " + (sieg ? "sieg" : "nied");
+    box.innerHTML = `<div class="box"><div class="pokal">${sieg ? "🏆" : "💥"}</div><h2>${sieg ? T("SIEG!", "VICTORY!") : T("NIEDERLAGE", "DEFEAT")}</h2>
       <div class="ak-lohn"><span>+${k.xp} XP</span><span>+${k.splitter} 💎</span><span>${k.elo_delta >= 0 ? "+" : ""}${Math.round(k.elo_delta)} Elo</span></div>
-      ${k.xp === 0 ? `<div class="hinweis">${arT("Tages-Grenze für Spiel-XP erreicht – morgen geht's weiter.", "Daily game XP limit reached – more tomorrow.")}</div>` : ""}</div>`;
-    $("ak-knoepfe").innerHTML = `<button class="knopf" id="ak-weiter">${arT("Weiter", "Continue")}</button>`;
-    $("ak-weiter").onclick = async () => { ov.remove(); AR.st = k.status; AR.gegner = await pywebview.api.arena_gegner(); AR.rang = await pywebview.api.arena_rangliste(); zeichneArena(); };
-  };
-  $("ak-skip").onclick = ende;
-  const schritt = () => {
+      ${k.xp === 0 ? `<div class="hinweis">${T("Tages-Grenze für Spiel-XP erreicht – morgen geht's weiter.", "Daily game XP limit reached – more tomorrow.")}</div>` : ""}
+      ${m ? `<div class="kb-mvp">${m.bild ? `<img src="${esc(m.bild)}">` : `<span class="ph">🥚</span>`}<div><small>⭐ MVP</small><b>${arPetName(m)}</b><span style="color:#cfc7b0;font-size:12px">${Math.round(leistung[mvpKey])} ${T("Schaden & Heilung", "damage & healing")}</span></div></div>` : ""}
+      <div class="ak-knoepfe"><button class="knopf" id="kb-weiter">${T("Weiter", "Continue")}</button></div></div>`;
+    ov.appendChild(box);
+    box.querySelector(".box").animate([{transform: "scale(.6)", opacity: 0}, {transform: "scale(1.05)", opacity: 1, offset: .7}, {transform: "scale(1)"}], {duration: 450, easing: "ease-out"});
+    box.querySelector("#kb-weiter").onclick = async () => { ov.remove(); AR.st = k.status; AR.gegner = await pywebview.api.arena_gegner(); AR.rang = await pywebview.api.arena_rangliste(); zeichneArena(); };
+  }
+  q("#kb-skip").onclick = () => { q("#kb-intro") && q("#kb-intro").remove(); ov.querySelectorAll(".kb-count").forEach(x => x.remove()); ende(); };
+  // Intro: VS-Bildschirm, dann 3 – 2 – 1 – FIGHT!
+  q(".kb-vs").animate([{transform: "scale(1.6)", opacity: 0}, {transform: "scale(1)", opacity: 1}], {duration: 450, easing: "cubic-bezier(.2,1.4,.4,1)"});
+  await kbWarte(1500); if (fertig) return; q("#kb-intro").remove();
+  for (const t of ["3", "2", "1", T("KAMPF!", "FIGHT!")]) {
+    if (fertig) return; const c = document.createElement("div"); c.className = "kb-count"; c.textContent = t; ov.appendChild(c); kbTon(t.length > 1 ? "fight" : "count");
+    c.animate([{transform: "scale(2.2)", opacity: 0}, {transform: "scale(1)", opacity: 1, offset: .35}, {transform: "scale(.9)", opacity: 0}], {duration: 650}).onfinish = () => c.remove();
+    await kbWarte(560);
+  }
+  // Kampf abspielen
+  for (const ev of k.log) {
     if (fertig) return;
-    if (n >= k.log.length) { setTimeout(ende, 500); return; }
-    const e = k.log[n++], a = $(`ak-${e.a[0]}${e.a[1]}`), z = $(`ak-${e.z[0]}${e.z[1]}`);
-    a.classList.add("schlag"); setTimeout(() => a.classList.remove("schlag"), 260);
-    setTimeout(() => {
-      if (e.h !== undefined) zahl(z, "+" + e.h, "heil");
-      else { z.classList.remove("treffer"); void z.offsetWidth; z.classList.add("treffer"); zahl(z, (e.k ? arT("KRIT ", "CRIT ") : "") + "-" + e.s, e.k ? "krit" : ""); }
-      hp(e.z[0], e.z[1], e.hp);
-      if (e.l) { zahl(a, "+" + e.l, "heil"); hp(e.a[0], e.a[1], e.ahp); }
-    }, 180);
-    setTimeout(schritt, k.log.length > 40 ? 320 : 520);
-  };
-  setTimeout(schritt, 600);
+    q("#kb-runde").textContent = `${T("RUNDE", "ROUND")} ${ev.r}`;
+    await aktion(ev);
+    await W(k.log.length > 40 ? 260 : 420);
+  }
+  await W(500); ende();
 }
 
 // ---------------- Hilfe (nur Web) – zweisprachig direkt hier, nicht über das Wörterbuch

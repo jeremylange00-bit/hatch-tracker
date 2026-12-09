@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.1
+## 🆕 Was ist neu in 10.25.2
+
+- **1337tracker.com:** Die Pet-Duelle haben eine neue Kampf-Animation: Arena-Bühne, eigene Angriffe je Klasse, Treffer-Effekte, K.o., Intro, Konfetti, MVP, Tempo und Sound. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.1
 
 - **1337tracker.com:** In den Pet-Duellen steht jetzt bei jedem Pet sein echter Wert. Am Desktop-Tracker ändert sich nichts.
 
