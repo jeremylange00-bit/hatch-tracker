@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.15
+## 🆕 Was ist neu in 10.24.16
+
+- **1337tracker.com:** In den Einstellungen kannst du jetzt dein Discord mit deinem Roblox-Konto verknüpfen, damit dich der Bot bei deinen Hatches pingt. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.15
 
 - **Fehler behoben:** Beim Hatch des Tages und des Monats fehlte manchmal das Pet-Bild, wenn es erst nach dem ersten Zeichnen geladen wurde.
 - **1337tracker.com:** Der Discord-Kasten auf der Startseite ist jetzt kleiner und in Gold statt in Blau.

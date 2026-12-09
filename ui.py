@@ -3006,6 +3006,9 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
+  .dc-link-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); }
+  .dc-link-zeile .hinweis { flex: 1 1 260px; margin: 0; } .dc-ok { font-weight: 800; color: #5fe0b0; }
+  .dc-code { font: 800 15px ui-monospace, Consolas, monospace; padding: 6px 10px; border-radius: 8px; background: rgba(255,211,107,.12); border: 1px solid rgba(255,211,107,.4); color: #ffd36b; user-select: all; }
   .dc-karte { display: none; } html.web .dc-karte { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; margin: 10px 0 2px; padding: 8px 10px 8px 8px;
     border-radius: 12px; text-decoration: none; color: var(--text) !important; background: linear-gradient(135deg, rgba(255,211,107,.14), rgba(255,211,107,.04));
     border: 1px solid rgba(255,211,107,.38); transition: border-color .2s, transform .15s; }
@@ -3745,6 +3748,7 @@ HTML = r"""<!DOCTYPE html>
         <h2>Discord-Bot</h2>
         <div class="hinweis">Hol dir den 1337tracker-Bot auf deinen Discord-Server: Er postet jeden seltenen Hatch deines Clans automatisch in einen Channel – mit /watch auch die Hatches einzelner Spieler. Dazu gibt es die Befehle /rebirths, /clan, /player und /top. Ein Server-Admin richtet ihn nach dem Hinzufügen mit /setup ein.</div>
         <div class="web-links"><a class="knopf" href="/discord" target="_blank" rel="noopener">Bot zu Discord hinzufügen</a></div>
+        <div class="dc-link" id="web-dc-link"></div>
         <h2>Dein Konto</h2>
         <div class="hinweis" id="web-konto-info"></div>
         <div class="web-links"><a class="knopf grau" href="/konto">PowerfulStudio-Token &amp; Konto</a>
@@ -3805,6 +3809,28 @@ if (WEB) {
   const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo.svg"; lg.alt = "1337 Tracker"; l.prepend(lg);
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
   r.className = "nav-rechts"; r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
+  // Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
+  const dcZeichnen = async (code) => {
+    const box = document.getElementById("web-dc-link"); if (!box) return;
+    let st; try { st = await pywebview.api.discord_status(); } catch (e) { return; }
+    if (!st || !st.bereit) { box.innerHTML = ""; return; }
+    if (st.link) {
+      box.innerHTML = `<div class="dc-link-zeile"><span class="dc-ok">🔗 Mit Discord verknüpft</span><span class="hinweis">Pings im Channel: ${st.link.ping ? "an" : "aus"} · Direktnachricht: ${st.link.dm ? "an" : "aus"} · ab ${esc(cap(st.link.ab))} – ändern mit /ping</span>
+        <button class="knopf grau" id="dc-trennen">Trennen</button></div>`;
+      document.getElementById("dc-trennen").onclick = async () => { await pywebview.api.discord_trennen(); dcZeichnen(); };
+    } else if (code) {
+      box.innerHTML = `<div class="dc-link-zeile"><span>Tippe in Discord:</span><code class="dc-code">/link code:${esc(code.code)}</code><button class="knopf grau" id="dc-kopie">Kopieren</button>
+        <span class="hinweis">Gültig für ${code.minuten} Minuten. Danach pingt dich der Bot, wenn dein Account etwas Seltenes hatcht.</span></div>`;
+      document.getElementById("dc-kopie").onclick = () => { try { navigator.clipboard.writeText(`/link code:${code.code}`); } catch (e) {} };
+      setTimeout(() => dcZeichnen(), code.minuten * 60000);
+    } else {
+      box.innerHTML = `<div class="dc-link-zeile"><span class="hinweis">Lass dich im Discord pingen, wenn dein Roblox-Account etwas Seltenes hatcht.</span>
+        <button class="knopf" id="dc-verknuepfen">Discord verknüpfen</button></div>`;
+      document.getElementById("dc-verknuepfen").onclick = async () => { const c = await pywebview.api.discord_code(); if (c) dcZeichnen(c); };
+    }
+  };
+  setTimeout(() => dcZeichnen(), 0);
+  document.querySelectorAll('[data-seite="einstellungen"]').forEach(b => b.addEventListener("click", () => dcZeichnen()));
   const ab = document.getElementById("web-abmelden");
   if (ab) ab.onsubmit = () => { ab.csrf_token.value = (document.querySelector('meta[name="csrf"]') || {}).content || ""; };
 }
