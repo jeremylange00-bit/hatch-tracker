@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.11
+## 🆕 Was ist neu in 10.24.12
+
+- **1337tracker.com:** Im Bereich „Discord-Bot“ der Einstellungen steht jetzt auch der neue Befehl /watch. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.11
 
 - **1337tracker.com:** In den Einstellungen gibt es einen neuen Bereich „Discord-Bot“ mit einem Knopf, um den Bot auf einen Discord-Server zu holen. Am Desktop-Tracker ändert sich nichts.
 
