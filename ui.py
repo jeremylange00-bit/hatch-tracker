@@ -3005,6 +3005,7 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
+  html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
   .web-logo { display: none; } html.web .web-logo { display: block; height: 34px; width: auto; flex: none; margin-right: 4px; }
   @media (max-width: 1500px) { html.web .web-logo { height: 26px; } }
   /* Weihnachten (Web, 1. Dez – 6. Jan): Tannengrün mit Rot */

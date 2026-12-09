@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.4
+## 🆕 Was ist neu in 10.24.5
+
+- **1337tracker.com:** Die Einstellungen stehen jetzt mittig auf der Seite. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.4
 
 - **1337tracker.com:** Neues Logo oben links, ein schlichterer Clan-Kasten und Weihnachtsfarben in Tannengrün und Rot mit Lichterkette. Am Desktop-Tracker ändert sich nichts.
 
