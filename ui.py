@@ -3017,7 +3017,7 @@ HTML = r"""<!DOCTYPE html>
   .ar-wert b { display: block; font-size: 17px; } .ar-wert small { font-size: 11px; color: var(--grau); }
   .ar-balken { height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 4px; overflow: hidden; } .ar-balken i { display: block; height: 100%; background: linear-gradient(90deg, #ffd36b, #e6a817); }
   .ar-raster { display: grid; grid-template-columns: 270px minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  .ar-sp-l { position: sticky; top: 12px; }
+  .ar-sp-l { min-width: 0; }
   @media (max-width: 1400px) { .ar-raster { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .ar-sp-l { grid-column: 1 / -1; position: static; }
     .ar-sp-l .ar-ligen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 1100px) { .ar-raster { grid-template-columns: 1fr; } .ar-sp-l .ar-ligen { grid-template-columns: 1fr 1fr; } }
@@ -3135,12 +3135,12 @@ HTML = r"""<!DOCTYPE html>
   .ar-lz.geschafft { opacity: .5; } .ar-lz.jetzt { opacity: 1; border-color: var(--lf); box-shadow: 0 0 16px color-mix(in srgb, var(--lf) 35%, transparent); }
   .ar-lz.spitze { background: linear-gradient(90deg, color-mix(in srgb, var(--lf) 22%, var(--panel2)), var(--panel2)); opacity: 1; } .ar-lz.spitze .ic { animation: kbschweb 2.4s ease-in-out infinite; }
   .ar-lz .du { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--lf); color: #111; } .ar-lz .ok { color: #5fe0b0; font-weight: 900; }
-  .ar-titleiste { margin-bottom: 16px; padding: 12px 16px; border: 1px solid rgba(255,211,107,.3); }
-  .ar-tl-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
-  .ar-tl-kopf b { font-size: 15px; color: #ffd36b; } .ar-tl-kopf small { color: var(--grau); font-size: 12px; flex: 1; }
+  .ar-titkarte { margin-top: 16px; border: 1px solid rgba(255,211,107,.3); padding: 12px 14px; }
+  .ar-titkarte summary { display: flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; user-select: none; } .ar-titkarte summary::-webkit-details-marker { display: none; }
+  .ar-titkarte summary b { font-size: 15px; color: #ffd36b; flex: 1; } .ar-titkarte .pfeil { color: var(--grau); transition: transform .2s; } .ar-titkarte[open] .pfeil { transform: rotate(180deg); }
   .ar-tl-z { font-weight: 900; font-size: 12px; padding: 2px 8px; border-radius: 8px; background: rgba(255,211,107,.15); color: #ffd36b; }
-  .ar-tl-kopf .knopf.klein { padding: 5px 12px; font-size: 12.5px; }
-  .ar-titel { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
+  .ar-titel { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 5px; }
+  .ar-sp-l .knopf.klein { padding: 6px 12px; font-size: 12.5px; }
   .ar-ti { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px 8px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); opacity: .5; min-width: 0; }
   .ar-ti.ok { opacity: 1; border-color: rgba(95,224,176,.5); } .ar-ti small { font-size: 10.5px; color: var(--grau); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; } .ar-ti.ok small { color: #5fe0b0; }
   .ar-ti .lvt { font-size: 11.5px; } .ar-tt { display: block; margin: 2px 0 1px; } .ar-tt .lvt { font-size: 10.5px; } .ar-pd .ar-tt { margin: 2px auto 3px; }
@@ -3158,11 +3158,9 @@ HTML = r"""<!DOCTYPE html>
   .ch-pod-l { font-size: 11px; color: var(--grau); margin-top: 4px; }
   .ch-liste { flex: 1; min-height: 0; overflow-y: auto; padding: 6px 10px; display: flex; flex-direction: column; gap: 4px; }
   .ch-n { display: flex; gap: 8px; padding: 6px; border-radius: 10px; } .ch-n:hover { background: rgba(255,255,255,.03); } .ch-n.eigen { background: rgba(255,211,107,.06); }
-  .ch-av { position: relative; width: 40px; height: 40px; flex: none; margin: 2px 6px 6px 0; }
-  .ch-av .lv-ring { width: 40px; height: 40px; } .ch-av .lv-ring circle { stroke-width: 5; }
-  .ch-av img, .ch-av .ch-av-leer { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); z-index: 1; display: grid; place-items: center; font-style: normal; font-size: 16px; }
+  .ch-av { position: relative; width: 34px; height: 34px; flex: none; margin: 2px 8px 6px 0; }
+  .ch-av img, .ch-av .ch-av-leer { position: absolute; left: 1px; top: 1px; width: 32px; height: 32px; border-radius: 50%; background: var(--panel2); z-index: 1; display: grid; place-items: center; font-style: normal; font-size: 16px; }
   .ch-av .lv-abz { --ag: .72; right: -7px; bottom: -6px; font-size: 10px; z-index: 2; padding: 0 3px; } .ch-av .lv-abz i { font-size: 5.5px; }
-  .ch-av.prisma .lv-ring-xp { animation: lvhue 4s linear infinite; }
   .ch-b { min-width: 0; flex: 1; } .ch-wer { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 12.5px; }
   .ch-wer b { color: var(--text); } .ch-n.eigen .ch-wer b { color: #ffd36b; } .ch-wer .lvt { font-size: 9.5px; } .ch-wer time { color: var(--grau); font-size: 10.5px; margin-left: auto; }
   .ch-lv { font-size: 10px; font-weight: 900; padding: 0 5px; border-radius: 5px; background: rgba(95,224,176,.15); color: #5fe0b0; }
@@ -4172,13 +4170,15 @@ function zeichneArena() {
     ${lgBis ? "" : `<div class="hinweis" style="margin-top:10px">👑 ${arT("Höchste Liga erreicht!", "Top league reached!")}</div>`}</div>`;
   const lvIchD = lvIch() ? lvVon(lvIch()) : null, arTit = LV_TITEL.filter(t => t.arena);
   const titOk = arTit.filter(t => lvIchD && t.ok(lvIchD)).length;
-  const titelK = `<div class="karte ar-titleiste"><div class="ar-tl-kopf"><b>🏅 ${arT("Duell-Titel", "Duel titles")}</b><span class="ar-tl-z">${titOk} / ${arTit.length}</span>
-      <small>${arT("Platz-Titel gelten, solange du den Platz hältst.", "Rank titles last as long as you hold the rank.")}</small>
-      ${lvIchD ? `<button class="knopf klein" id="ar-titel-profil">🎖️ ${arT("Ausrüsten", "Equip")}</button>` : ""}</div>
+  let titAuf = false; try { titAuf = localStorage.getItem("ar-titel-auf") === "1"; } catch (e) {}
+  const titelK = `<details class="karte ar-titkarte" id="ar-titel-box" ${titAuf ? "open" : ""}><summary><b>🏅 ${arT("Duell-Titel", "Duel titles")}</b><span class="ar-tl-z">${titOk} / ${arTit.length}</span><span class="pfeil">▾</span></summary>
+    <div class="hinweis" style="margin:8px 0">${arT("Platz-Titel gelten, solange du den Platz hältst.", "Rank titles last as long as you hold the rank.")}</div>
     <div class="ar-titel">${arTit.map(t => { const ok = lvIchD && t.ok(lvIchD);
-      return `<div class="ar-ti ${ok ? "ok" : ""}" title="${esc(t.info)}">${lvTitelHTML(t.id)}<small>${ok ? "✓ " : "🔒 "}${esc(t.info)}</small></div>`; }).join("")}</div></div>`;
-  box.innerHTML = kopf + titelK + `<div class="ar-raster"><div class="ar-sp-l">${ligen}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
+      return `<div class="ar-ti ${ok ? "ok" : ""}">${lvTitelHTML(t.id)}<small>${ok ? "✓ " : "🔒 "}${esc(t.info)}</small></div>`; }).join("")}</div>
+    ${lvIchD ? `<button class="knopf klein" id="ar-titel-profil" style="margin-top:10px;width:100%">🎖️ ${arT("Titel ausrüsten", "Equip title")}</button>` : ""}</details>`;
+  box.innerHTML = kopf + `<div class="ar-raster"><div class="ar-sp-l">${ligen}${titelK}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
   box.querySelectorAll("[data-tausch]").forEach(b => b.onclick = () => arPetWahl(+b.dataset.tausch));
+  const tbx = box.querySelector("#ar-titel-box"); if (tbx) tbx.addEventListener("toggle", () => { try { localStorage.setItem("ar-titel-auf", tbx.open ? "1" : "0"); } catch (e) {} });
   const tp = box.querySelector("#ar-titel-profil"); if (tp) tp.onclick = () => lvProfilZeigen(lvIch(), "titel");
   box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => arItemWahl(+b.dataset.platz, b.dataset.slot));
   box.querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_aufwerten", b.dataset.auf); if (r) { AR.st = r; zeichneArena(); } });
@@ -4397,10 +4397,9 @@ async function chatHolen() {
   }
   CH.timer = setTimeout(chatHolen, CH.offen ? 4000 : 30000);
 }
-function chatAva(n) {   // Avatar wie oben im Kopf: Ring in Rangfarbe mit XP-Fortschritt, Level-Abzeichen unten rechts
-  const R = lvRang(n.level), U = 169.65, x = Math.max(0, Math.min(1, n.fortschritt || 0));
-  return `<span class="ch-av ${R.prisma ? "prisma" : ""}" style="--lc:${R.farbe};--ld:${R.dunkel}"><svg class="lv-ring" viewBox="0 0 56 56"><circle class="lv-ring-bg" cx="28" cy="28" r="27"/><circle class="lv-ring-xp" cx="28" cy="28" r="27" style="stroke-dashoffset:${U * (1 - x)}"/></svg>
-    ${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : `<i class="ch-av-leer">👤</i>`}<span class="lv-abz ${lvAbzKl(R)}">${R.sterne ? `<i>${"★".repeat(Math.min(5, R.sterne))}</i>` : ""}${n.level}</span></span>`;
+function chatAva(n) {   // Avatar mit Level-Abzeichen unten rechts (wie oben im Kopf)
+  const R = lvRang(n.level);
+  return `<span class="ch-av" style="--lc:${R.farbe};--ld:${R.dunkel}">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : `<i class="ch-av-leer">👤</i>`}<span class="lv-abz ${lvAbzKl(R)}">${R.sterne ? `<i>${"★".repeat(Math.min(5, R.sterne))}</i>` : ""}${n.level}</span></span>`;
 }
 const chatDarf = n => CH.d && !n.eigen && CH.d.rolle >= 1 && (n.rolle || 0) < CH.d.rolle;
 const chatDauer = m => m < 60 ? `${m} Min` : m < 1440 ? arT(`${m / 60} Std`, `${m / 60} h`) : arT(`${m / 1440} Tag`, `${m / 1440} day`);

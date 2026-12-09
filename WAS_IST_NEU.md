@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.8
+## 🆕 Was ist neu in 10.25.9
+
+- **1337tracker.com:** Chat-Avatare ohne Ring, nur mit Level-Abzeichen. Die Duell-Titel stehen einklappbar unter den Ligen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.8
 
 - **1337tracker.com:** Im Chat sitzt das Level jetzt wie oben im Profil als Abzeichen am Avatar. Am Desktop-Tracker ändert sich nichts.
 
