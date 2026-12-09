@@ -3167,6 +3167,22 @@ HTML = r"""<!DOCTYPE html>
   .ch-unten { padding: 10px 12px 12px; border-top: 1px solid var(--rand); } .ch-hin { text-align: center; }
   .ch-form { display: flex; gap: 6px; } .ch-form input { flex: 1; min-width: 0; background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 10px; padding: 9px 11px; font: inherit; }
   .ch-form input:focus { outline: none; border-color: #ffd36b; } .ch-form .knopf { padding: 0 14px; } .ch-fehler { font-size: 11.5px; color: #ff8a8a; min-height: 0; margin-top: 4px; } .ch-fehler:empty { display: none; }
+  .ch-modk { background: var(--panel2); border: 1px solid var(--rand); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  .ch-rolle { font-size: 9.5px; font-weight: 900; letter-spacing: .06em; padding: 0 5px; border-radius: 5px; } .ch-rolle.admin { background: #ff4d6d; color: #fff; } .ch-rolle.mod { background: #4facfe; color: #04121f; }
+  .ch-klick { cursor: pointer; text-decoration: underline dotted rgba(255,255,255,.35); } .ch-klick:hover { color: #ffd36b !important; }
+  .ch-menu, .ch-modp { margin: 4px 0 6px; padding: 10px; border-radius: 12px; background: var(--panel2); border: 1px solid rgba(255,77,109,.45); font-size: 12px; }
+  .ch-modp { margin: 6px 12px; max-height: 45%; overflow-y: auto; flex: none; }
+  .ch-menu > b { display: block; margin-bottom: 6px; } .ch-mz { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 5px; } .ch-mz span { width: 100%; color: var(--grau); font-weight: 700; }
+  .ch-menu button, .ch-mp-z button { background: var(--panel); border: 1px solid var(--rand); color: var(--text); border-radius: 7px; padding: 3px 8px; font-size: 11.5px; cursor: pointer; }
+  .ch-menu button:hover, .ch-mp-z button:hover { border-color: #ffd36b; } .ch-menu button.rot { border-color: rgba(255,77,109,.5); } button.sicher { background: #ff4d6d !important; color: #fff !important; }
+  .ch-mp-k { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; } .ch-mp-k b { font-size: 13px; }
+  .ch-mp-such { display: flex; gap: 4px; } .ch-mp-such input, .ch-mp-such select { min-width: 0; background: var(--panel); border: 1px solid var(--rand); color: var(--text); border-radius: 7px; padding: 5px 6px; font: inherit; font-size: 12px; }
+  .ch-mp-such input { flex: 1; } .ch-modmeld { font-size: 11.5px; color: #5fe0b0; margin: 4px 0; } .ch-modmeld:empty { display: none; }
+  .ch-mp-t { margin: 10px 0 4px; font-weight: 800; color: var(--grau); } .ch-mp-z { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 0; } .ch-mp-z small { color: var(--grau); } .ch-mp-leer { color: var(--grau); }
+  .ch-wer .lvt-x { margin: 2px 4px; } .ch-wer .lvt-x b { font-size: 9.5px; padding: 0 7px; letter-spacing: .1em; } .ch-wer .lvt-x::after { inset: -4px; filter: blur(5px); opacity: .5; }
+  .lvt-id-admin b { letter-spacing: .12em; } .lvt-id-admin b::before, .lvt-id-admin b::after { content: "🛡️" !important; }
+  .lvt-id-moderator { background: linear-gradient(90deg, #0b3a6b, #1565c0 50%, #0b3a6b) !important; border-color: #6ec1ff !important; box-shadow: 0 0 12px rgba(79,172,254,.6) !important; }
+  .lvt-id-moderator b { background: none !important; color: #e3f2ff !important; -webkit-text-fill-color: #e3f2ff; filter: none !important; } .lvt-id-moderator b::before { content: "🛡 " !important; -webkit-text-fill-color: initial; } .lvt-id-moderator b::after { content: "" !important; }
   .ch-auf { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 30; width: 42px; height: 56px; border-radius: 0 14px 14px 0; border: 1px solid rgba(255,211,107,.5); border-left: 0;
     background: linear-gradient(135deg, #ffd36b, #e6a817); font-size: 20px; cursor: pointer; box-shadow: 4px 0 16px rgba(0,0,0,.35); display: none; }
   html.web .ch-auf { display: block; } html.web.chat-auf .ch-auf { display: none; }
@@ -4345,10 +4361,11 @@ const CH = {nach: 0, liste: [], offen: false, timer: null, ungelesen: 0, gesehen
 function chatStart() {
   const m = document.querySelector("main"); if (!m || $("chat")) return;
   try { CH.offen = localStorage.getItem("chat-offen") === "1"; CH.gesehen = +localStorage.getItem("chat-gesehen") || 0; } catch (e) {}
-  m.insertAdjacentHTML("beforeend", `<aside id="chat" class="ch"><div class="ch-kopf"><b>💬 ${arT("Chat", "Chat")}</b><span class="ch-on" id="ch-on"></span><button class="ch-zu" id="ch-zu" aria-label="${arT("Chat einklappen", "Collapse chat")}">«</button></div>
-      <div class="ch-pod" id="ch-pod"></div><div class="ch-liste" id="ch-liste"></div><div class="ch-unten" id="ch-unten"></div></aside>
+  m.insertAdjacentHTML("beforeend", `<aside id="chat" class="ch"><div class="ch-kopf"><b>💬 ${arT("Chat", "Chat")}</b><span class="ch-on" id="ch-on"></span><button class="ch-modk" id="ch-modk" style="display:none" title="${arT("Moderation", "Moderation")}">🛡️</button><button class="ch-zu" id="ch-zu" aria-label="${arT("Chat einklappen", "Collapse chat")}">«</button></div>
+      <div class="ch-pod" id="ch-pod"></div><div class="ch-modp" id="ch-modp" style="display:none"></div><div class="ch-liste" id="ch-liste"></div><div class="ch-unten" id="ch-unten"></div></aside>
     <button id="ch-auf" class="ch-auf" aria-label="${arT("Chat öffnen", "Open chat")}">💬<i id="ch-badge"></i></button>`);
   $("ch-zu").addEventListener("click", () => chatUmschalten(false));
+  $("ch-modk").addEventListener("click", () => { const p = $("ch-modp"); p.style.display = p.style.display === "none" ? "" : "none"; if (p.style.display === "") chatModPanel(); });
   $("ch-auf").addEventListener("click", () => chatUmschalten(true));
   chatUmschalten(CH.offen, true);
   setInterval(chatPodUhr, 1000);
@@ -4376,6 +4393,53 @@ async function chatHolen() {
   }
   CH.timer = setTimeout(chatHolen, CH.offen ? 4000 : 30000);
 }
+const chatDarf = n => CH.d && !n.eigen && CH.d.rolle >= 1 && (n.rolle || 0) < CH.d.rolle;
+const chatDauer = m => m < 60 ? `${m} Min` : m < 1440 ? arT(`${m / 60} Std`, `${m / 60} h`) : arT(`${m / 1440} Tag`, `${m / 1440} day`);
+const chatBann = t => t === 0 ? arT("Für immer", "Forever") : arT(`${t} ${t === 1 ? "Tag" : "Tage"}`, `${t} ${t === 1 ? "day" : "days"}`);
+async function chatAktion(was, ziel, wert) {
+  let r = null; try { r = await pywebview.api.mod_aktion(was, ziel, wert); } catch (e) {}
+  const txt = r && r.ok ? arT("✓ Erledigt", "✓ Done") + (r.name ? `: ${r.name}` : "") : r && r.fehler === "unbekannt" ? arT("Spieler nicht gefunden – er muss sich schon einmal angemeldet haben.", "Player not found – they must have signed in before.")
+    : r && r.fehler === "rechte" ? arT("Dafür fehlen dir die Rechte.", "You don't have permission for that.") : arT("Hat nicht geklappt.", "That didn't work.");
+  const m = $("ch-modmeld"); if (m) m.textContent = txt;
+  CH.liste = []; CH.nach = 0; await chatHolen(); if ($("ch-modp").style.display === "") chatModPanel(txt);
+  return r;
+}
+function chatMenu(n, el) {
+  document.querySelectorAll(".ch-menu").forEach(x => x.remove()); if (!n) return;
+  const admin = CH.d.rolle >= 2, box = document.createElement("div"); box.className = "ch-menu";
+  box.innerHTML = `<b>${esc(n.name)}</b><div class="ch-mz"><span>🔇 Timeout</span>${[5, 60, 1440].map(m => `<button data-to="${m}">${chatDauer(m)}</button>`).join("")}<button data-tow="1">${arT("Aufheben", "Lift")}</button></div>
+    ${admin ? `<div class="ch-mz"><span>⛔ ${arT("Bannen", "Ban")}</span>${[1, 7, 30, 0].map(t => `<button class="rot" data-bann="${t}">${chatBann(t)}</button>`).join("")}</div>
+      <div class="ch-mz"><span>🛡️ Mod</span><button data-mod="${n.rolle === 1 ? "mod_entfernen" : "mod_setzen"}">${n.rolle === 1 ? arT("Mod entfernen", "Remove mod") : arT("Zum Mod machen", "Make mod")}</button></div>` : ""}
+    <div class="ch-mz"><button data-zu="1">${arT("Schließen", "Close")}</button></div>`;
+  el.closest(".ch-n").after(box);
+  box.querySelectorAll("[data-to]").forEach(b => b.addEventListener("click", () => { box.remove(); chatAktion("timeout", n.uid, +b.dataset.to); }));
+  box.querySelectorAll("[data-tow]").forEach(b => b.addEventListener("click", () => { box.remove(); chatAktion("timeout_weg", n.uid); }));
+  box.querySelectorAll("[data-mod]").forEach(b => b.addEventListener("click", () => { box.remove(); chatAktion(b.dataset.mod, n.uid); }));
+  box.querySelectorAll("[data-bann]").forEach(b => b.addEventListener("click", () => {   // zweimal klicken zum Bestätigen
+    if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Sicher?", "Sure?"); return; }
+    box.remove(); chatAktion("bannen", n.uid, +b.dataset.bann); }));
+  box.querySelector("[data-zu]").addEventListener("click", () => box.remove());
+}
+async function chatModPanel(meldung) {
+  const p = $("ch-modp"); let L = null; try { L = await pywebview.api.mod_liste(); } catch (e) {}
+  if (!L || L.fehler) { p.innerHTML = ""; return; }
+  const admin = L.rolle >= 2, zeit = t => new Date(t * 1000).toLocaleString(arEn() ? "en-GB" : "de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+  const zeile = (x, knopf) => `<div class="ch-mp-z"><span>${esc(x.name)}${x.bis !== undefined ? ` <small>${x.bis ? arT("bis ", "until ") + zeit(x.bis) : arT("für immer", "forever")}</small>` : ""}</span>${knopf}</div>`;
+  p.innerHTML = `<div class="ch-mp-k"><b>🛡️ ${admin ? arT("Admin", "Admin") : arT("Moderation", "Moderation")}</b><button class="ch-x" style="opacity:1" id="ch-mp-zu">✕</button></div>
+    <div class="ch-mp-such"><input id="ch-mp-name" placeholder="${arT("Roblox-Name", "Roblox name")}" maxlength="40">
+      <select id="ch-mp-was"><option value="timeout:5">🔇 5 Min</option><option value="timeout:60">🔇 ${chatDauer(60)}</option><option value="timeout:1440">🔇 ${chatDauer(1440)}</option>
+        ${admin ? `<option value="bannen:1">⛔ ${chatBann(1)}</option><option value="bannen:7">⛔ ${chatBann(7)}</option><option value="bannen:30">⛔ ${chatBann(30)}</option><option value="bannen:0">⛔ ${chatBann(0)}</option><option value="mod_setzen:">🛡️ ${arT("Zum Mod machen", "Make mod")}</option>` : ""}</select>
+      <button class="knopf klein" id="ch-mp-los">OK</button></div><div class="ch-modmeld" id="ch-modmeld">${esc(meldung || "")}</div>
+    <div class="ch-mp-t">🔇 Timeouts</div>${L.timeouts.map(x => zeile(x, `<button data-mp="timeout_weg" data-u="${x.uid}">${arT("Aufheben", "Lift")}</button>`)).join("") || `<div class="ch-mp-leer">–</div>`}
+    ${admin ? `<div class="ch-mp-t">⛔ ${arT("Gebannt", "Banned")}</div>${L.sperren.map(x => zeile(x, `<button data-mp="entbannen" data-u="${x.uid}">${arT("Entbannen", "Unban")}</button>`)).join("") || `<div class="ch-mp-leer">–</div>`}` : ""}
+    <div class="ch-mp-t">🛡️ ${arT("Moderatoren", "Moderators")}</div>${L.mods.map(x => zeile({name: x.name}, admin ? `<button data-mp="mod_entfernen" data-u="${x.uid}">${arT("Entfernen", "Remove")}</button>` : "")).join("") || `<div class="ch-mp-leer">–</div>`}`;
+  $("ch-mp-zu").addEventListener("click", () => { p.style.display = "none"; });
+  p.querySelectorAll("[data-mp]").forEach(b => b.addEventListener("click", () => chatAktion(b.dataset.mp, +b.dataset.u)));
+  const los = $("ch-mp-los");
+  los.addEventListener("click", () => { const name = $("ch-mp-name").value.trim(), [was, wert] = $("ch-mp-was").value.split(":"); if (!name) return;
+    if (was === "bannen" && !los.classList.contains("sicher")) { los.classList.add("sicher"); los.textContent = arT("Sicher?", "Sure?"); return; }
+    chatAktion(was, name, wert === "" ? null : +wert); });
+}
 function chatPodUhr() {
   const p = CH.d && CH.d.pod, el = $("ch-pod-uhr"); if (!p || !el) return;
   const rest = Math.max(0, Math.round(p.ende - Date.now() / 1000));
@@ -4397,14 +4461,17 @@ function chatZeichnen(neuIn) {
   const zeit = t => new Date(t * 1000).toLocaleTimeString(arEn() ? "en-GB" : "de-DE", {hour: "2-digit", minute: "2-digit"});
   l.innerHTML = CH.liste.length ? CH.liste.map(n => `<div class="ch-n ${n.eigen ? "eigen" : ""}">
       <span class="ch-av">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : "👤"}</span>
-      <div class="ch-b"><div class="ch-wer"><b>${esc(n.name)}</b><span class="ch-lv">Lv ${n.level}</span>${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
-        ${n.eigen || d.admin ? `<button class="ch-x" data-chweg="${n.id}" title="${arT("Löschen", "Delete")}">✕</button>` : ""}</div><div class="ch-t">${esc(n.text)}</div></div></div>`).join("")
+      <div class="ch-b"><div class="ch-wer"><b class="${chatDarf(n) ? "ch-klick" : ""}" ${chatDarf(n) ? `data-chmenu="${n.id}"` : ""}>${esc(n.name)}</b>${n.rolle === 2 ? `<span class="ch-rolle admin">ADMIN</span>` : n.rolle === 1 ? `<span class="ch-rolle mod">MOD</span>` : ""}<span class="ch-lv">Lv ${n.level}</span>${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
+        ${n.eigen || d.admin || (d.rolle >= 1 && n.rolle < 2) ? `<button class="ch-x" data-chweg="${n.id}" title="${arT("Löschen", "Delete")}">✕</button>` : ""}</div><div class="ch-t">${esc(n.text)}</div></div></div>`).join("")
     : `<div class="hinweis" style="padding:16px;text-align:center">${arT("Noch keine Nachrichten – schreib die erste!", "No messages yet – write the first one!")}</div>`;
+  l.querySelectorAll("[data-chmenu]").forEach(b => b.addEventListener("click", () => chatMenu(CH.liste.find(n => n.id === +b.dataset.chmenu), b)));
   l.querySelectorAll("[data-chweg]").forEach(b => b.addEventListener("click", async () => {
     const id = +b.dataset.chweg; try { await pywebview.api.chat_loeschen(id); } catch (e) {}
     CH.liste = CH.liste.filter(n => n.id !== id); chatZeichnen(); }));
   if (unten || neuIn === "eigen") l.scrollTop = l.scrollHeight;
+  $("ch-modk").style.display = d.rolle >= 1 ? "" : "none";
   const u = $("ch-unten");
+  if (d.timeout_bis) { u.innerHTML = `<div class="hinweis ch-hin">🔇 ${arT(`Du bist im Chat bis ${zeit(d.timeout_bis)} stummgeschaltet.`, `You are muted in chat until ${zeit(d.timeout_bis)}.`)}</div>`; return; }
   if (!d.darf_schreiben) { u.innerHTML = `<div class="hinweis ch-hin">🔑 ${arT("Verbinde deinen Token, um mitzuschreiben.", "Connect your token to join the chat.")}</div>`; return; }
   if (!$("ch-text")) {
     u.innerHTML = `<form class="ch-form" id="ch-form"><input id="ch-text" maxlength="${d.max}" autocomplete="off" placeholder="${arT("Nachricht schreiben …", "Write a message …")}"><button class="knopf" type="submit">➤</button></form><div class="ch-fehler" id="ch-fehler"></div>`;
@@ -4412,6 +4479,7 @@ function chatZeichnen(neuIn) {
       ev.preventDefault(); const f = $("ch-text"), text = f.value.trim(); if (!text || CH.sendet) return;
       CH.sendet = true; let r = null; try { r = await pywebview.api.chat_senden(text); } catch (e) {} CH.sendet = false;
       if (r && r.ok) { f.value = ""; $("ch-fehler").textContent = ""; await chatHolen(); const li = $("ch-liste"); li.scrollTop = li.scrollHeight; }
+      else if (r && r.fehler === "timeout") chatHolen();
       else $("ch-fehler").textContent = r && r.fehler === "langsam" ? arT("Nicht so schnell – warte kurz.", "Slow down – wait a moment.") : r && r.fehler === "token" ? arT("Verbinde zuerst deinen Token.", "Connect your token first.") : arT("Senden hat nicht geklappt.", "Couldn't send.");
     });
   }
@@ -11953,6 +12021,8 @@ const arTitelInfo = (f, n) => f === "aplatz" ? (n <= 3 ? arT(`Platz ${n} in den 
   : f === "asiege" ? arT(`${n} Siege in Pet-Duellen`, `${n} pet duel wins`) : f === "aserie" ? arT(`${n} Duell-Siege in Folge`, `${n} duel wins in a row`)
   : arT(`Liga ${["", "", "Gold", "Platin", "Diamant", "1337"][n]} erreicht`, `Reached league ${["", "", "Gold", "Platinum", "Diamond", "1337"][n]}`);
 const arTitelOk = (st, f, n) => { const v = (st || {})[f] || 0; return f === "aplatz" ? (n <= 3 ? v === n : v > 0 && v <= n) : v >= n; };
+if (WEB) [["admin", "Admin", "Admin von 1337tracker", "1337tracker admin", "x", 2], ["moderator", "Moderator", "Moderator von 1337tracker", "1337tracker moderator", "l", 1]]
+  .forEach(([id, n, ide, ien, s, w]) => LV_TITEL.push({id, n, info: arT(ide, ien), s, team: true, ok: a => ((a.st || {}).rolle || 0) >= w}));
 if (WEB) AR_TITEL.forEach(([id, de, en, s, f, n]) => LV_TITEL.push({id, n: arT(de, en), info: arTitelInfo(f, n), s, arena: true, f, wert: n, ok: a => arTitelOk(a.st, f, n)}));
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
 const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); if (!T) return "";
@@ -12012,7 +12082,7 @@ function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pe
   if (WEB) w = {titel: lvVon(uid).titelWahl};
   const a = lvVon(uid), S = LV_SKINS.find(s => s.id === w.skin && a.l >= s.lv);
   // 10.17.2: ohne (gültigen) gewählten Titel gilt automatisch der höchste freigeschaltete Level-Titel
-  const T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)) || LV_TITEL.filter(t => /^Level /.test(t.info) && t.ok(a)).pop();
+  const T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)) || LV_TITEL.find(t => t.team && t.ok(a)) || LV_TITEL.filter(t => /^Level /.test(t.info) && t.ok(a)).pop();
   return {titel: T ? T.n : "", titelId: T ? T.id : "", titelS: T ? T.s : "", skin: S ? S.id : "holz"};
 }
 const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.6
+## 🆕 Was ist neu in 10.25.7
+
+- **1337tracker.com:** Admin- und Moderator-Titel sowie Moderation im Chat (Timeouts, Bann von der Seite). Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.6
 
 - **1337tracker.com:** Neuer Chat links mit XP-Pod alle 15 Minuten, und die Duell-Titel stehen jetzt kompakt als Leiste oben im Spiele-Tab. Am Desktop-Tracker ändert sich nichts.
 
