@@ -3997,7 +3997,7 @@ function zeichneArena() {
   const team = `<div class="karte"><div class="label">${arT("Dein Team – klick auf ein Pet zum Tauschen, auf einen Platz zum Ausrüsten", "Your team – click a pet to swap it, a slot to equip it")}</div><div class="ar-team">${s.team.map((p, i) => {
     const K = AR_KLASSE[p.klasse] || ["", "", ""];
     return `<div class="ar-pet" style="--rf:${arRf(p.rar)}"><span class="ar-klasse">${K[0]} ${K[arEn() ? 2 : 1]}</span>
-      <div class="bildbox" data-tausch="${i}">${arBild(p)}</div><div class="nm"><em>${esc(cap(p.rar))}</em> ${arPetName(p)}</div>
+      <div class="bildbox" data-tausch="${i}">${arBild(p)}</div><div class="nm"><em>${esc(cap(p.rar))}</em> ${arPetName(p)}</div><div style="font-size:12px;font-weight:800;color:#ffd36b">💰 ${esc(p.wert || "")}</div>
       <div class="ar-st"><span>❤️ HP<b>${Math.round(p.hp)}</b></span><span>⚔️ ATK<b>${Math.round(p.atk)}</b></span><span>🛡️ DEF<b>${Math.round(p.def)}</b></span><span>💨 SPD<b>${Math.round(p.spd * 10) / 10}</b></span>
         <span>🎯 ${arT("Krit", "Crit")}<b>${Math.round(p.crit * 100)}%</b></span>${p.leben ? `<span>🩸 ${arT("Raub", "Steal")}<b>${Math.round(p.leben * 100)}%</b></span>` : ""}</div>
       <div class="ar-ausr">${["waffe", "ruestung", "talisman"].map(sl => { const it = p.ausr[sl]; return `<div class="ar-slot ${it ? "voll" : ""}" data-platz="${i}" data-slot="${sl}" title="${it ? arName(it) : AR_SLOT[sl][arEn() ? 2 : 1]}">${it ? AR_ITEM[it][0] : `<span style="opacity:.35">${AR_SLOT[sl][0]}</span>`}${it ? `<i>${s.items[it]}</i>` : ""}</div>`; }).join("")}</div></div>`; }).join("")}</div></div>`;
@@ -4032,10 +4032,10 @@ function arPetWahl(platz) {
   const s = AR.st;
   const m = arModal(`<div style="display:flex;gap:10px;align-items:center"><b style="flex:1">${arT("Pet für Platz", "Pet for slot")} ${platz + 1} · ${s.pets.length} ${arT("Pets", "pets")}</b>
     <input id="ar-such" placeholder="${arT("Suchen …", "Search …")}" style="max-width:220px"><button class="knopf grau" id="ar-zu">✕</button></div>
-    <div class="hinweis" style="margin:6px 0 0">${arT("Deine Pets kommen aus deinem Index (mit PowerfulStudio-Token) und deinen Hatches. Stärkste zuerst.", "Your pets come from your index (with a PowerfulStudio token) and your hatches. Strongest first.")}</div><div class="ar-wahl" id="ar-liste"></div>`);
+    <div class="hinweis" style="margin:6px 0 0">${arT("Deine Pets kommen aus deinem Index (mit PowerfulStudio-Token) und deinen Hatches. Die Stärke richtet sich nach dem echten Wert im Spiel – Prozent-Pets kämpfen nicht mit. Stärkste zuerst.", "Your pets come from your index (with a PowerfulStudio token) and your hatches. Strength follows the real in-game value – percentage pets don't fight. Strongest first.")}</div><div class="ar-wahl" id="ar-liste"></div>`);
   const liste = () => { const q = m.querySelector("#ar-such").value.trim().toLowerCase();
     m.querySelector("#ar-liste").innerHTML = s.pets.filter(p => !q || p.name.toLowerCase().includes(q)).slice(0, 200).map(p =>
-      `<button data-k="${esc(p.k)}" class="${s.team_k.includes(p.k) ? "drin" : ""}" style="--rf:${arRf(p.rar)}">${p.bild ? `<img src="${esc(p.bild)}" alt="">` : `<div style="font-size:36px">🥚</div>`}${arPetName(p)}<br><span style="color:var(--grau)">⚡ ${p.macht} · ${(AR_KLASSE[p.klasse] || [""])[0]}</span></button>`).join("");
+      `<button data-k="${esc(p.k)}" class="${s.team_k.includes(p.k) ? "drin" : ""}" style="--rf:${arRf(p.rar)}">${p.bild ? `<img src="${esc(p.bild)}" alt="">` : `<div style="font-size:36px">🥚</div>`}${arPetName(p)}<br><span style="color:#ffd36b">${esc(p.wert || "")}</span> <span style="color:var(--grau)">· ⚡ ${p.macht} · ${(AR_KLASSE[p.klasse] || [""])[0]}</span></button>`).join("");
     m.querySelectorAll("[data-k]").forEach(b => b.onclick = async () => {
       const neu = [...s.team_k]; const alt = neu.indexOf(b.dataset.k); if (alt >= 0) neu[alt] = neu[platz]; neu[platz] = b.dataset.k;
       const r = await arRpc("arena_team", neu); m.remove(); if (r) { AR.st = r; zeichneArena(); } }); };

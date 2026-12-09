@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.0
+## 🆕 Was ist neu in 10.25.1
+
+- **1337tracker.com:** In den Pet-Duellen steht jetzt bei jedem Pet sein echter Wert. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.0
 
 - **1337tracker.com:** Neuer Tab „Spiele“ mit dem ersten Spiel, den Pet-Duellen: ein Team aus deinen echten Pets, Ausrüstung, Kämpfe gegen andere Spieler, Ligen und XP. Am Desktop-Tracker ändert sich nichts.
 
