@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.5
+## 🆕 Was ist neu in 10.24.6
+
+- **1337tracker.com:** Animiertes Logo, bei dem die 7 aufs Ei haut, und Weihnachtsfarben „Tanne & Gold“ mit einer Sternen-Girlande. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.5
 
 - **1337tracker.com:** Die Einstellungen stehen jetzt mittig auf der Seite. Am Desktop-Tracker ändert sich nichts.
 

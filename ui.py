@@ -3006,24 +3006,22 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
-  .web-logo { display: none; } html.web .web-logo { display: block; height: 34px; width: auto; flex: none; margin-right: 4px; }
-  @media (max-width: 1500px) { html.web .web-logo { height: 26px; } }
-  /* Weihnachten (Web, 1. Dez – 6. Jan): Tannengrün mit Rot */
-  html.web.xmas { --bg: #0a120e; --panel: #13211a; --panel2: #0e1914; --rand: #22382c; --grau: #93a89b; }
-  html.web.xmas body { background: radial-gradient(ellipse at 50% -10%, #173524, var(--bg) 62%) fixed; }
-  html.web.xmas header { position: relative; background: #0c1611; }
-  html.web.xmas header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -7px; height: 10px; pointer-events: none;
-    background: radial-gradient(circle, #ff4d4d 3px, transparent 4px) 0 0 / 120px 10px, radial-gradient(circle, #ffd24d 3px, transparent 4px) 30px 0 / 120px 10px,
-      radial-gradient(circle, #3ddc84 3px, transparent 4px) 60px 0 / 120px 10px, radial-gradient(circle, #4dabff 3px, transparent 4px) 90px 0 / 120px 10px;
-    filter: drop-shadow(0 0 4px rgba(255,255,255,.5)); animation: lichter 2.4s steps(2) infinite; }
-  @keyframes lichter { 50% { filter: drop-shadow(0 0 1px rgba(255,255,255,.2)) brightness(.55); } }
-  html.web.xmas nav button.aktiv { background: linear-gradient(135deg, #e5484d, #b3122e); border-color: transparent; color: #fff; }
+  .web-logo { display: none; } html.web .web-logo { display: block; height: 46px; width: auto; flex: none; margin-right: 4px; }
+  @media (max-width: 1500px) { html.web .web-logo { height: 36px; } }
+  /* Weihnachten (Web, 1. Dez – 6. Jan): Tanne & Gold */
+  html.web.xmas { --bg: #06120f; --panel: #0d1f1a; --panel2: #0a1915; --rand: #1c3a31; --grau: #8fb0a4; }
+  html.web.xmas body { background: radial-gradient(ellipse at 50% -10%, #0f3328, var(--bg) 62%) fixed; }
+  html.web.xmas header { position: relative; background: rgba(4,14,11,.75); }
+  html.web.xmas header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -24px; height: 30px; pointer-events: none; z-index: 5;
+    background: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2230%22%3E%3Cpath%20d%3D%22M0%202%20Q60%2028%20120%202%22%20fill%3D%22none%22%20stroke%3D%22%233a6455%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20transform%3D%22translate%2820%2C18%29%20scale%280.55%29%22%20d%3D%22M0%20-12%20L3.5%20-4%20L12%20-4%20L5%201.5%20L7.5%2010%20L0%205%20L-7.5%2010%20L-5%201.5%20L-12%20-4%20L-3.5%20-4Z%22%20fill%3D%22%23ffd36b%22/%3E%3Cpath%20transform%3D%22translate%2860%2C24%29%20scale%280.7%29%22%20d%3D%22M0%20-12%20L3.5%20-4%20L12%20-4%20L5%201.5%20L7.5%2010%20L0%205%20L-7.5%2010%20L-5%201.5%20L-12%20-4%20L-3.5%20-4Z%22%20fill%3D%22%23fff3c4%22/%3E%3Cpath%20transform%3D%22translate%28100%2C18%29%20scale%280.55%29%22%20d%3D%22M0%20-12%20L3.5%20-4%20L12%20-4%20L5%201.5%20L7.5%2010%20L0%205%20L-7.5%2010%20L-5%201.5%20L-12%20-4%20L-3.5%20-4Z%22%20fill%3D%22%23ffd36b%22/%3E%3C/svg%3E') 0 0 / 120px 30px repeat-x; animation: glitzer 3s ease-in-out infinite; }
+  @keyframes glitzer { 50% { filter: drop-shadow(0 0 5px rgba(255,211,107,.9)) brightness(1.25); } }
+  html.web.xmas nav button.aktiv { background: linear-gradient(135deg, #ffd36b, #e6a817); border-color: transparent; color: #1a1203; }
   html.web.xmas nav button:hover:not(.aktiv) { color: var(--text); background: rgba(255,255,255,.04); }
-  html.web.xmas button.knopf:not(.grau) { background: linear-gradient(135deg, #e5484d, #b3122e); }
-  html.web.xmas a { color: #6fdc9b; }
-  html.web.xmas .karte { background: rgba(18,32,25,.88); }
-  html.web.xmas .ruhm .top-hatch .innen { background: radial-gradient(ellipse at 18% 60%, color-mix(in srgb, var(--th) 30%, #0e1913), #0e1913 70%); }
-  html.web.xmas .nz-neu { background: linear-gradient(160deg, rgba(229,72,77,.16), rgba(229,72,77,.04)); border-color: rgba(229,72,77,.4); }
+  html.web.xmas button.knopf:not(.grau) { background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1a1203; }
+  html.web.xmas a { color: #5fe0b0; }
+  html.web.xmas .karte { background: rgba(13,31,26,.88); }
+  html.web.xmas .ruhm .top-hatch .innen { background: radial-gradient(ellipse at 18% 60%, color-mix(in srgb, var(--th) 30%, #0a1915), #0a1915 70%); }
+  html.web.xmas .nz-neu { background: linear-gradient(160deg, rgba(255,211,107,.14), rgba(255,211,107,.03)); border-color: rgba(255,211,107,.38); }
   .web .web-clan.da { display: flex; align-items: center; gap: 10px; margin-left: 6px; padding: 4px 14px 4px 4px; border-radius: 12px; cursor: pointer;
     background: var(--panel2); border: 1px solid var(--rand); transition: border-color .15s, background .15s; }
   .web .web-clan.da:hover { border-color: var(--grau); background: var(--panel); }
@@ -3752,7 +3750,7 @@ if (WEB) {
   // Kopfzeile: links Profil + Clan, in der Mitte die Tabs, rechts Einstellungen + Sprache
   const h = document.querySelector("header"), n = h.querySelector("nav"), l = document.createElement("div"), r = document.createElement("nav");
   l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
-  const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo-breit.png"; lg.alt = "1337 Tracker"; l.prepend(lg);
+  const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo.svg"; lg.alt = "1337 Tracker"; l.prepend(lg);
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
   r.className = "nav-rechts"; r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   const ab = document.getElementById("web-abmelden");
