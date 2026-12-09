@@ -3007,7 +3007,7 @@ HTML = r"""<!DOCTYPE html>
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
   /* ---------- Spiele: Pet-Duelle (nur Web) ---------- */
-  html.web #seite-arena { max-width: 1240px; margin-left: auto; margin-right: auto; }
+  html.web #seite-arena { max-width: 1580px; margin-left: auto; margin-right: auto; }
   .ar-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 16px 20px; border-radius: 16px; margin-bottom: 16px;
     background: linear-gradient(135deg, rgba(255,211,107,.12), rgba(255,211,107,.02)); border: 1px solid rgba(255,211,107,.3); }
   .ar-liga { display: flex; align-items: center; gap: 12px; } .ar-liga-ab { width: 56px; height: 56px; border-radius: 14px; display: grid; place-items: center; font-size: 28px;
@@ -3016,8 +3016,11 @@ HTML = r"""<!DOCTYPE html>
   .ar-wert { padding: 8px 14px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--rand); text-align: center; min-width: 84px; }
   .ar-wert b { display: block; font-size: 17px; } .ar-wert small { font-size: 11px; color: var(--grau); }
   .ar-balken { height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); margin-top: 4px; overflow: hidden; } .ar-balken i { display: block; height: 100%; background: linear-gradient(90deg, #ffd36b, #e6a817); }
-  .ar-raster { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-  @media (max-width: 1100px) { .ar-raster { grid-template-columns: 1fr; } }
+  .ar-raster { display: grid; grid-template-columns: 270px minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .ar-sp-l { position: sticky; top: 12px; }
+  @media (max-width: 1400px) { .ar-raster { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .ar-sp-l { grid-column: 1 / -1; position: static; }
+    .ar-sp-l .ar-ligen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .ar-raster { grid-template-columns: 1fr; } .ar-sp-l .ar-ligen { grid-template-columns: 1fr 1fr; } }
   .ar-team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
   .ar-pet { position: relative; padding: 12px; border-radius: 14px; background: var(--panel2); border: 2px solid color-mix(in srgb, var(--rf) 60%, transparent); text-align: center; }
   .ar-pet .bildbox { width: 92px; height: 92px; margin: 0 auto 6px; border-radius: 14px; display: grid; place-items: center; cursor: pointer;
@@ -3118,11 +3121,17 @@ HTML = r"""<!DOCTYPE html>
   .ar-rz .q { display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,.08); margin-top: 3px; overflow: hidden; } .ar-rz .q i { display: block; height: 100%; background: #5fe0b0; }
   .ar-rz .lg { font-size: 18px; } .ar-rz .elo { font-weight: 900; font-size: 15px; min-width: 46px; text-align: right; color: var(--lf); }
   .ar-rpunkte { text-align: center; color: var(--grau); margin-top: 4px; }
-  .ar-ligen { display: flex; flex-direction: column; gap: 6px; }
-  .ar-lz { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); opacity: .75; }
-  .ar-lz .ic { font-size: 20px; width: 28px; text-align: center; } .ar-lz .n { flex: 1; min-width: 0; } .ar-lz .n b { display: block; font-size: 13px; color: var(--lf); } .ar-lz .n small { font-size: 11.5px; color: var(--grau); }
-  .ar-lz.geschafft { opacity: .55; } .ar-lz.jetzt { opacity: 1; border-color: var(--lf); box-shadow: 0 0 14px color-mix(in srgb, var(--lf) 30%, transparent); }
-  .ar-lz .du { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--lf); color: #111; }
+  .ar-ligkarte { border: 1px solid rgba(255,211,107,.45); background: linear-gradient(180deg, rgba(255,211,107,.08), var(--panel) 40%); box-shadow: 0 0 24px rgba(255,211,107,.12); }
+  .ar-ligtitel { font-weight: 900; font-size: 18px; margin-bottom: 10px; background: linear-gradient(90deg, #ffd36b, #e6a817); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ar-ligen { display: flex; flex-direction: column; gap: 7px; }
+  .ar-lz { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--rand); border-left: 4px solid var(--lf); opacity: .8; }
+  .ar-lz .ic { font-size: 24px; width: 30px; text-align: center; } .ar-lz .n { flex: 1; min-width: 0; }
+  .ar-lz .n b { display: block; font-size: 14.5px; color: var(--lf); } .ar-lz .ab { display: block; font-size: 12.5px; font-weight: 800; color: #fff; }
+  .ar-lz .n small { display: block; font-size: 11px; color: var(--grau); margin-top: 2px; }
+  .ar-lz .bal { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); margin-top: 6px; overflow: hidden; } .ar-lz .bal i { display: block; height: 100%; background: var(--lf); }
+  .ar-lz.geschafft { opacity: .5; } .ar-lz.jetzt { opacity: 1; border-color: var(--lf); box-shadow: 0 0 16px color-mix(in srgb, var(--lf) 35%, transparent); }
+  .ar-lz.spitze { background: linear-gradient(90deg, color-mix(in srgb, var(--lf) 22%, var(--panel2)), var(--panel2)); opacity: 1; } .ar-lz.spitze .ic { animation: kbschweb 2.4s ease-in-out infinite; }
+  .ar-lz .du { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--lf); color: #111; } .ar-lz .ok { color: #5fe0b0; font-weight: 900; }
   .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
   .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
   .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
@@ -4092,14 +4101,15 @@ function zeichneArena() {
       <div class="ar-rliste">${top.slice(3).map(rlZ).join("")}${R.ich ? `<div class="ar-rpunkte">⋯</div>${rlZ(R.ich)}` : ""}</div>`
     : `<div class="hinweis">${arT("Noch niemand – sei der Erste!", "Nobody yet – be the first!")}</div>`}</div>`;
   const stufe = s.liga.stufe, li = s.ligen || [];
-  const ligen = `<div class="karte"><div class="label">🎖️ ${arT("Ligen", "Leagues")}</div><div class="ar-ligen">${li.map((l, i) => { const LL = arLiga({id: l.id});
+  const lgVon = stufe ? li[stufe].ab : Math.min(1000, s.elo), lgBis = s.liga.naechste, lgW = lgBis ? Math.max(0, Math.min(100, (s.elo - lgVon) / (lgBis - lgVon) * 100)) : 100;
+  const ligen = `<div class="karte ar-ligkarte"><div class="ar-ligtitel">🎖️ ${arT("Ligen", "Leagues")}</div><div class="ar-ligen">${li.map((l, i) => ({l, i})).reverse().map(({l, i}) => { const LL = arLiga({id: l.id});
       const items = ((s.freischaltungen || {})[i] || []).map(it => `${AR_ITEM[it][0]} ${arName(it)}`).join(", ");
-      return `<div class="ar-lz ${i === stufe ? "jetzt" : i < stufe ? "geschafft" : ""}" style="--lf:${LL.farbe}"><span class="ic">${LL.ic}</span><span class="n"><b>${LL.name}</b>
-        <small>${i === 0 ? arT("Start", "Start") : arT(`ab ${l.ab} Elo`, `from ${l.ab} Elo`)}${items ? ` · 🔓 ${items}` : ""}</small></span>${i === stufe ? `<span class="du">${arT("Du", "You")}</span>` : i < stufe ? "✓" : ""}</div>`; }).join("")}</div>
-    ${s.liga.naechste ? (() => { const von = li[stufe].ab || 1000, bis = s.liga.naechste, w = Math.max(0, Math.min(100, (s.elo - (stufe ? von : 900)) / (bis - (stufe ? von : 900)) * 100));
-      return `<div class="hinweis" style="margin:10px 0 4px">${arT(`Noch ${bis - s.elo} Elo bis zur nächsten Liga`, `${bis - s.elo} Elo to the next league`)}</div><div class="ar-balken" style="height:8px"><i style="width:${w}%"></i></div>`; })()
-      : `<div class="hinweis" style="margin-top:10px">👑 ${arT("Höchste Liga erreicht!", "Top league reached!")}</div>`}</div>`;
-  box.innerHTML = kopf + `<div class="ar-raster"><div>${team}${arsenal}</div><div>${gegner}${rang}${ligen}</div></div>`;
+      return `<div class="ar-lz ${i === stufe ? "jetzt" : i < stufe ? "geschafft" : ""} ${i === li.length - 1 ? "spitze" : ""}" style="--lf:${LL.farbe}"><span class="ic">${LL.ic}</span><span class="n"><b>${LL.name}</b>
+        <span class="ab">${i === 0 ? arT("Startliga", "Starting league") : arT(`ab ${l.ab} Elo`, `from ${l.ab} Elo`)}</span>${items ? `<small>🔓 ${items}</small>` : ""}
+        ${i === stufe && lgBis ? `<i class="bal"><i style="width:${lgW}%"></i></i><small>${arT(`Noch ${lgBis - s.elo} Elo bis ${arLiga({id: li[stufe + 1].id}).name}`, `${lgBis - s.elo} Elo to ${arLiga({id: li[stufe + 1].id}).name}`)}</small>` : ""}</span>
+        ${i === stufe ? `<span class="du">${arT("Du", "You")}</span>` : i < stufe ? `<span class="ok">✓</span>` : ""}</div>`; }).join("")}</div>
+    ${lgBis ? "" : `<div class="hinweis" style="margin-top:10px">👑 ${arT("Höchste Liga erreicht!", "Top league reached!")}</div>`}</div>`;
+  box.innerHTML = kopf + `<div class="ar-raster"><div class="ar-sp-l">${ligen}</div><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
   box.querySelectorAll("[data-tausch]").forEach(b => b.onclick = () => arPetWahl(+b.dataset.tausch));
   box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => arItemWahl(+b.dataset.platz, b.dataset.slot));
   box.querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_aufwerten", b.dataset.auf); if (r) { AR.st = r; zeichneArena(); } });
