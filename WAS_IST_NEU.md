@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.13
+## 🆕 Was ist neu in 10.24.14
+
+- **1337tracker.com:** Der Discord-Kasten auf der Startseite zeigt jetzt das 1337-Tracker-Logo. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.13
 
 - **1337tracker.com:** Auf der Startseite steht unter der Version jetzt ein Discord-blauer Kasten, mit dem man den Bot hinzufügen kann. Am Desktop-Tracker ändert sich nichts.
 
