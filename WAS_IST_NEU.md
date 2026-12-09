@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.8
+## 🆕 Was ist neu in 10.24.9
+
+- **1337tracker.com:** Weniger und kleinere Schneeflocken. Sie rieseln erst unter dem Live-Laufband los, an dem jetzt auch die Sternen-Girlande hängt. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.8
 
 - **1337tracker.com:** Hatch des Tages und des Monats stehen jetzt in einer leuchtenden Schneekugel in der Rarity-Farbe. Am Desktop-Tracker ändert sich nichts.
 

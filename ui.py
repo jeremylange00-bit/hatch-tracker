@@ -3012,7 +3012,8 @@ HTML = r"""<!DOCTYPE html>
   html.web.xmas { --bg: #06120f; --panel: #0d1f1a; --panel2: #0a1915; --rand: #1c3a31; --grau: #8fb0a4; }
   html.web.xmas body { background: radial-gradient(ellipse at 50% -10%, #0f3328, var(--bg) 62%) fixed; }
   html.web.xmas header { position: relative; background: rgba(4,14,11,.75); }
-  html.web.xmas header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -24px; height: 30px; pointer-events: none; z-index: 5;
+  .lb-girlande { display: none; } html.web.xmas .lb-girlande { display: block; position: relative; height: 0; z-index: 5; }
+  html.web.xmas .lb-girlande::before { content: ""; position: absolute; left: 0; right: 0; top: -4px; height: 30px; pointer-events: none;
     background: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2230%22%3E%3Cpath%20d%3D%22M0%202%20Q60%2028%20120%202%22%20fill%3D%22none%22%20stroke%3D%22%233a6455%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20transform%3D%22translate%2820%2C18%29%20scale%280.55%29%22%20d%3D%22M0%20-12%20L3.5%20-4%20L12%20-4%20L5%201.5%20L7.5%2010%20L0%205%20L-7.5%2010%20L-5%201.5%20L-12%20-4%20L-3.5%20-4Z%22%20fill%3D%22%23ffd36b%22/%3E%3Cpath%20transform%3D%22translate%2860%2C24%29%20scale%280.7%29%22%20d%3D%22M0%20-12%20L3.5%20-4%20L12%20-4%20L5%201.5%20L7.5%2010%20L0%205%20L-7.5%2010%20L-5%201.5%20L-12%20-4%20L-3.5%20-4Z%22%20fill%3D%22%23fff3c4%22/%3E%3Cpath%20transform%3D%22translate%28100%2C18%29%20scale%280.55%29%22%20d%3D%22M0%20-12%20L3.5%20-4%20L12%20-4%20L5%201.5%20L7.5%2010%20L0%205%20L-7.5%2010%20L-5%201.5%20L-12%20-4%20L-3.5%20-4Z%22%20fill%3D%22%23ffd36b%22/%3E%3C/svg%3E') 0 0 / 120px 30px repeat-x; animation: glitzer 3s ease-in-out infinite; }
   @keyframes glitzer { 50% { filter: drop-shadow(0 0 5px rgba(255,211,107,.9)) brightness(1.25); } }
   html.web.xmas nav button.aktiv { background: linear-gradient(135deg, #ffd36b, #e6a817); border-color: transparent; color: #1a1203; }
@@ -3181,7 +3182,7 @@ HTML = r"""<!DOCTYPE html>
     <button data-seite="einstellungen">Einstellungen</button>
   </nav>
 </header>
-<div class="live-band" id="live-band"><div class="lb-live"><i class="lb-dot"></i>LIVE</div><div class="lb-spur" id="lb-spur"></div></div>
+<div class="live-band" id="live-band"><div class="lb-live"><i class="lb-dot"></i>LIVE</div><div class="lb-spur" id="lb-spur"></div></div><div class="lb-girlande"></div>
 <main>
   <section class="seite aktiv" id="seite-start">
     <div class="start-kopf">
@@ -3994,7 +3995,10 @@ function zeichneTopHatches() {
   try { an = localStorage.getItem("schnee") !== "0"; } catch (e) {}
   const knopf = $("e-schnee"); knopf.checked = an;   // 10.7.4: Schalter in den Einstellungen
   knopf.onchange = () => { an = knopf.checked; try { localStorage.setItem("schnee", an ? "1" : "0"); } catch (e) {} if (!an) g.clearRect(0, 0, c.width, c.height); };
-  const groesse = () => { c.width = innerWidth; c.height = innerHeight; const n = Math.round(Math.min(160, innerWidth * innerHeight / 14000));
+  // Web: weniger Flocken, und sie rieseln erst unterhalb des Live-Laufbands los
+  let oben = 0, obenZeit = 0;
+  const obenRand = t => { if (!WEB) return 0; if (t - obenZeit > 400) { obenZeit = t; const lb = $("live-band"); oben = lb && lb.offsetParent ? Math.max(0, lb.getBoundingClientRect().bottom) : 0; } return oben; };
+  const groesse = () => { c.width = innerWidth; c.height = innerHeight; const n = Math.round(WEB ? Math.min(70, innerWidth * innerHeight / 28000) : Math.min(160, innerWidth * innerHeight / 14000));
     fl = Array.from({length: n}, () => ({x: Math.random() * c.width, y: Math.random() * c.height, r: .8 + Math.random() * 2.6, v: .3 + Math.random() * .9, w: Math.random() * 6.28, a: .35 + Math.random() * .55,
       d: Math.random() * 6.28, dv: (Math.random() - .5) * .02, k: Math.floor(Math.random() * 3)})); };
   // Web: echte Schneeflocken statt Punkte – drei Formen, einmal vorgezeichnet
@@ -4008,13 +4012,14 @@ function zeichneTopHatches() {
     return b; }) : null;
   groesse(); addEventListener("resize", groesse);
   const schritt = t => { requestAnimationFrame(schritt); if (!an || document.hidden || t - letzt < 33) return; const dt = Math.min(3, (t - letzt) / 16.7); letzt = t;
-    g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#fff";
+    g.clearRect(0, 0, c.width, c.height); g.fillStyle = "#fff"; const y0 = obenRand(t);
+    if (y0) { g.save(); g.beginPath(); g.rect(0, y0, c.width, c.height - y0); g.clip(); }
     for (const f of fl) { f.y += f.v * dt * (1 + f.r * .25); f.w += .012 * dt; f.x += Math.sin(f.w) * .35 * dt;
-      if (f.y > c.height + 4) { f.y = -4; f.x = Math.random() * c.width; } if (f.x > c.width + 4) f.x = -4; if (f.x < -4) f.x = c.width + 4;
+      if (f.y > c.height + 4) { f.y = y0 - 6; f.x = Math.random() * c.width; } if (f.x > c.width + 4) f.x = -4; if (f.x < -4) f.x = c.width + 4;
       g.globalAlpha = f.a;
-      if (flockenBild && f.r > 1.2) { f.d += f.dv * dt; const gr = 6 + f.r * 5.5; g.save(); g.translate(f.x, f.y); g.rotate(f.d); g.drawImage(flockenBild[f.k], -gr / 2, -gr / 2, gr, gr); g.restore(); }
+      if (flockenBild && f.r > 1.2) { f.d += f.dv * dt; const gr = 5 + f.r * 3; g.save(); g.translate(f.x, f.y); g.rotate(f.d); g.drawImage(flockenBild[f.k], -gr / 2, -gr / 2, gr, gr); g.restore(); }
       else { g.beginPath(); g.arc(f.x, f.y, f.r, 0, 6.283); g.fill(); } }
-    g.globalAlpha = 1; };
+    g.globalAlpha = 1; if (y0) g.restore(); };
   requestAnimationFrame(schritt);
 })();
 // ---------------- Updates (auf der Startseite)
