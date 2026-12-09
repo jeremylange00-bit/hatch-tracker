@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.2
+## 🆕 Was ist neu in 10.25.3
+
+- **1337tracker.com:** Pet-Duelle mit Tageslimit von 50 Kämpfen, neuer Ligen-Übersicht und neu gestalteter Rangliste mit Siegertreppchen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.2
 
 - **1337tracker.com:** Die Pet-Duelle haben eine neue Kampf-Animation: Arena-Bühne, eigene Angriffe je Klasse, Treffer-Effekte, K.o., Intro, Konfetti, MVP, Tempo und Sound. Am Desktop-Tracker ändert sich nichts.
 

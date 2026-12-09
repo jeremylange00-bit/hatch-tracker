@@ -3102,6 +3102,28 @@ HTML = r"""<!DOCTYPE html>
   .kb-mvp { display: flex; align-items: center; gap: 12px; margin: 16px auto 0; padding: 10px 14px; border-radius: 14px; background: rgba(255,211,107,.1); border: 1px solid rgba(255,211,107,.4); text-align: left; max-width: 360px; }
   .kb-mvp img, .kb-mvp .ph { width: 54px; height: 54px; object-fit: contain; font-size: 34px; } .kb-mvp small { color: #ffd36b; font-weight: 900; letter-spacing: .12em; font-size: 11px; } .kb-mvp b { display: block; }
   .kb-ende .ak-lohn span { background: rgba(255,255,255,.08); }
+  .ar-podest { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 8px; margin: 8px 0 12px; }
+  .ar-pd { text-align: center; min-width: 0; } .ar-pd .kr { font-size: 22px; height: 28px; } .ar-pd.p1 .kr { font-size: 30px; height: 36px; animation: kbschweb 2.4s ease-in-out infinite; }
+  .ar-pd .av { width: 58px; height: 58px; margin: 0 auto 6px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-size: 28px; background: var(--panel2);
+    border: 3px solid var(--lf); box-shadow: 0 0 16px color-mix(in srgb, var(--lf) 50%, transparent); } .ar-pd.p1 .av { width: 72px; height: 72px; } .ar-pd .av img { width: 100%; height: 100%; }
+  .ar-pd b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ar-pd small { color: var(--grau); font-weight: 700; font-size: 12px; }
+  .ar-pd .ar-sk { margin-top: 6px; border-radius: 10px 10px 4px 4px; font-size: 22px; font-weight: 900; display: flex; align-items: center; justify-content: center; text-align: center; color: rgba(0,0,0,.55); }
+  .ar-pd.p1 .ar-sk { height: 64px; background: linear-gradient(#ffe08a, #e6a817); } .ar-pd.p2 .ar-sk { height: 46px; background: linear-gradient(#eef2f6, #a9b3bf); } .ar-pd.p3 .ar-sk { height: 34px; background: linear-gradient(#f0b27a, #b86b32); }
+  .ar-pd.ich b { color: #ffd36b; }
+  .ar-rz { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin-top: 6px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--rand); border-left: 4px solid var(--lf); }
+  .ar-rz.ich { background: rgba(255,211,107,.1); border-color: rgba(255,211,107,.5); border-left-color: #ffd36b; }
+  .ar-rz .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rz .av { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: var(--panel); }
+  .ar-rz .av img { width: 100%; height: 100%; } .ar-rz .n { flex: 1; min-width: 0; } .ar-rz .n b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ar-rz .n em { font-style: normal; font-size: 10px; padding: 1px 6px; border-radius: 6px; background: #ffd36b; color: #1a1203; } .ar-rz .n small { font-size: 11px; color: var(--grau); }
+  .ar-rz .q { display: block; height: 3px; border-radius: 2px; background: rgba(255,255,255,.08); margin-top: 3px; overflow: hidden; } .ar-rz .q i { display: block; height: 100%; background: #5fe0b0; }
+  .ar-rz .lg { font-size: 18px; } .ar-rz .elo { font-weight: 900; font-size: 15px; min-width: 46px; text-align: right; color: var(--lf); }
+  .ar-rpunkte { text-align: center; color: var(--grau); margin-top: 4px; }
+  .ar-ligen { display: flex; flex-direction: column; gap: 6px; }
+  .ar-lz { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); opacity: .75; }
+  .ar-lz .ic { font-size: 20px; width: 28px; text-align: center; } .ar-lz .n { flex: 1; min-width: 0; } .ar-lz .n b { display: block; font-size: 13px; color: var(--lf); } .ar-lz .n small { font-size: 11.5px; color: var(--grau); }
+  .ar-lz.geschafft { opacity: .55; } .ar-lz.jetzt { opacity: 1; border-color: var(--lf); box-shadow: 0 0 14px color-mix(in srgb, var(--lf) 30%, transparent); }
+  .ar-lz .du { font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; background: var(--lf); color: #111; }
+  .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
   .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
   .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
   html.web #seite-hilfe { max-width: 920px; margin-left: auto; margin-right: auto; }
@@ -4013,7 +4035,8 @@ async function arRpc(name, ...a) { const r = await pywebview.api[name](...a); if
 function arFehler(f) {
   const t = {splitter: arT("Nicht genug Splitter.", "Not enough shards."), liga: arT("Dafür brauchst du eine höhere Liga.", "You need a higher league for that."),
     team: arT("Dein Team braucht 3 verschiedene Pets.", "Your team needs 3 different pets."), gegner: arT("Diesen Gegner gibt es nicht mehr – lade die Liste neu.", "That opponent is gone – reload the list."),
-    langsam: arT("Kurze Pause – zu viele Kämpfe in kurzer Zeit.", "Short break – too many fights in a short time.")}[f] || arT("Das hat nicht geklappt.", "That didn't work.");
+    langsam: arT("Kurze Pause – zu viele Kämpfe in kurzer Zeit.", "Short break – too many fights in a short time."),
+    limit: arT("Du hast heute schon 50 Kämpfe gemacht – morgen geht's weiter!", "You've already done 50 fights today – see you tomorrow!")}[f] || arT("Das hat nicht geklappt.", "That didn't work.");
   alert(t);
 }
 async function arenaLaden() {
@@ -4031,6 +4054,7 @@ function zeichneArena() {
     <div class="ar-wert"><b>${s.siege} / ${s.niederlagen}</b><small>${arT("Siege / Niederlagen", "Wins / losses")}</small></div>
     <div class="ar-wert"><b>💎 ${s.splitter}</b><small>${arT("Splitter", "Shards")}</small></div>
     <div class="ar-wert"><b>⚡ ${s.macht}</b><small>${arT("Team-Stärke", "Team power")}</small></div>
+    <div class="ar-wert"><b>⚔️ ${s.tag.kaempfe} / ${s.max_kaempfe}</b><small>${arT("Kämpfe heute", "Fights today")}</small></div>
     <div class="ar-wert" style="min-width:150px"><b>${s.tag.xp} / ${s.xp_tag_max} XP</b><small>${arT("heute aus Duellen", "today from duels")}</small><div class="ar-balken"><i style="width:${Math.min(100, s.tag.xp / s.xp_tag_max * 100)}%"></i></div></div>
     <div class="hinweis" style="flex:1 1 220px;margin:0">${arT("Stell dein Team aus deinen echten Pets auf, rüste sie aus und fordere andere heraus. Sieg: 30 XP + 6 💎 · Niederlage: 10 XP + 2 💎 · erster Sieg des Tages: +20 XP + 10 💎.",
       "Build your team from your real pets, equip them and challenge others. Win: 30 XP + 6 💎 · Loss: 10 XP + 2 💎 · first win of the day: +20 XP + 10 💎.")}</div></div>`;
@@ -4050,13 +4074,32 @@ function zeichneArena() {
     ${(AR.gegner || []).map(g => { const GL = arLiga(g.liga); return `<div class="ar-geg"><div class="ava">${g.avatar ? `<img src="${esc(g.avatar)}" alt="">` : (g.bot ? "🤖" : "👤")}</div>
       <div class="tx"><b>${esc(g.name)}</b><small>${GL.ic} ${GL.name} · ${g.elo} Elo · ⚡ ${g.macht}</small></div>
       <div class="ar-mini">${g.team.map(p => p.bild ? `<img src="${esc(p.bild)}" style="--rf:${arRf(p.rar)}" title="${esc(p.name)}">` : `<span style="--rf:${arRf(p.rar)}">🥚</span>`).join("")}</div>
-      <button class="knopf" data-kampf="${esc(g.id)}">⚔️ ${arT("Kämpfen", "Fight")}</button></div>`; }).join("")}
+      <button class="knopf" data-kampf="${esc(g.id)}" ${s.tag.kaempfe >= s.max_kaempfe ? "disabled" : ""}>⚔️ ${arT("Kämpfen", "Fight")}</button></div>`; }).join("")}
+    ${s.tag.kaempfe >= s.max_kaempfe ? `<div class="tipp" style="margin-bottom:8px">⏰ ${arT(`Du hast heute alle ${s.max_kaempfe} Kämpfe gemacht – morgen geht's weiter!`, `You've done all ${s.max_kaempfe} fights for today – see you tomorrow!`)}</div>` : ""}
     <div class="hinweis">${arT("Andere Spieler verteidigen sich automatisch mit ihrem Team – ihr müsst nicht gleichzeitig online sein. Trainingsbots sind da, solange noch wenige Spieler mitmachen.",
       "Other players defend automatically with their team – you don't have to be online at the same time. Training bots fill in while few players have joined.")}</div></div>`;
-  const rang = `<div class="karte"><div class="label">🏆 ${arT("Rangliste", "Leaderboard")}</div>${(AR.rang || []).length ? AR.rang.map(r => { const RL = arLiga(r.liga);
-      return `<div class="ar-rl"><span class="p">${r.platz}</span>${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : ""}<span class="n">${esc(r.name)}</span><span>${RL.ic} ${r.elo}</span><span style="color:var(--grau)">${r.siege}/${r.niederlagen}</span></div>`; }).join("")
+  const R = AR.rang || {top: [], ich: null, gesamt: 0}, top = R.top || [];
+  const rlZ = r => { const RL = arLiga(r.liga), quote = r.siege + r.niederlagen ? Math.round(r.siege / (r.siege + r.niederlagen) * 100) : 0;
+    return `<div class="ar-rz ${r.ich ? "ich" : ""}" style="--lf:${RL.farbe}"><span class="p">${r.platz}</span>
+      <span class="av">${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : "👤"}</span>
+      <span class="n"><b>${esc(r.name)}${r.ich ? ` <em>${arT("Du", "You")}</em>` : ""}</b><small>${r.siege} ${arT("S", "W")} · ${r.niederlagen} ${arT("N", "L")} · ${quote}%</small><i class="q"><i style="width:${quote}%"></i></i></span>
+      <span class="lg">${RL.ic}</span><span class="elo">${r.elo}</span></div>`; };
+  const podest = top.slice(0, 3), stufen = [1, 0, 2].filter(i => podest[i]);
+  const rang = `<div class="karte"><div class="label" style="display:flex;justify-content:space-between">🏆 ${arT("Rangliste", "Leaderboard")}<span style="text-transform:none;letter-spacing:0">${R.gesamt} ${arT("Spieler", "players")}</span></div>
+    ${top.length ? `<div class="ar-podest">${stufen.map(i => { const r = podest[i], RL = arLiga(r.liga);
+      return `<div class="ar-pd p${i + 1} ${r.ich ? "ich" : ""}"><div class="kr">${["👑", "🥈", "🥉"][i]}</div><div class="av" style="--lf:${RL.farbe}">${r.avatar ? `<img src="${esc(r.avatar)}" alt="">` : "👤"}</div>
+        <b>${esc(r.name)}</b><small>${RL.ic} ${r.elo}</small><div class="ar-sk">${i + 1}</div></div>`; }).join("")}</div>
+      <div class="ar-rliste">${top.slice(3).map(rlZ).join("")}${R.ich ? `<div class="ar-rpunkte">⋯</div>${rlZ(R.ich)}` : ""}</div>`
     : `<div class="hinweis">${arT("Noch niemand – sei der Erste!", "Nobody yet – be the first!")}</div>`}</div>`;
-  box.innerHTML = kopf + `<div class="ar-raster"><div>${team}${arsenal}</div><div>${gegner}${rang}</div></div>`;
+  const stufe = s.liga.stufe, li = s.ligen || [];
+  const ligen = `<div class="karte"><div class="label">🎖️ ${arT("Ligen", "Leagues")}</div><div class="ar-ligen">${li.map((l, i) => { const LL = arLiga({id: l.id});
+      const items = ((s.freischaltungen || {})[i] || []).map(it => `${AR_ITEM[it][0]} ${arName(it)}`).join(", ");
+      return `<div class="ar-lz ${i === stufe ? "jetzt" : i < stufe ? "geschafft" : ""}" style="--lf:${LL.farbe}"><span class="ic">${LL.ic}</span><span class="n"><b>${LL.name}</b>
+        <small>${i === 0 ? arT("Start", "Start") : arT(`ab ${l.ab} Elo`, `from ${l.ab} Elo`)}${items ? ` · 🔓 ${items}` : ""}</small></span>${i === stufe ? `<span class="du">${arT("Du", "You")}</span>` : i < stufe ? "✓" : ""}</div>`; }).join("")}</div>
+    ${s.liga.naechste ? (() => { const von = li[stufe].ab || 1000, bis = s.liga.naechste, w = Math.max(0, Math.min(100, (s.elo - (stufe ? von : 900)) / (bis - (stufe ? von : 900)) * 100));
+      return `<div class="hinweis" style="margin:10px 0 4px">${arT(`Noch ${bis - s.elo} Elo bis zur nächsten Liga`, `${bis - s.elo} Elo to the next league`)}</div><div class="ar-balken" style="height:8px"><i style="width:${w}%"></i></div>`; })()
+      : `<div class="hinweis" style="margin-top:10px">👑 ${arT("Höchste Liga erreicht!", "Top league reached!")}</div>`}</div>`;
+  box.innerHTML = kopf + `<div class="ar-raster"><div>${team}${arsenal}</div><div>${gegner}${rang}${ligen}</div></div>`;
   box.querySelectorAll("[data-tausch]").forEach(b => b.onclick = () => arPetWahl(+b.dataset.tausch));
   box.querySelectorAll("[data-slot]").forEach(b => b.onclick = () => arItemWahl(+b.dataset.platz, b.dataset.slot));
   box.querySelectorAll("[data-auf]").forEach(b => b.onclick = async () => { const r = await arRpc("arena_aufwerten", b.dataset.auf); if (r) { AR.st = r; zeichneArena(); } });
