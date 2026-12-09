@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.2
+## 🆕 Was ist neu in 10.24.3
+
+- **1337tracker.com:** Unter Einstellungen → Dein Konto gibt es jetzt einen Knopf zum Abmelden. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.2
 
 - **Zahlen wie im Spiel:** Große Zahlen ab 1 Ud tragen jetzt dieselben Abkürzungen wie im Spiel, zum Beispiel „qdD“ statt „Qad“ oder „SeV“ statt „SxV“. Ältere Hatches mit den alten Abkürzungen werden weiter richtig sortiert.
 - **1337tracker.com:** Die Tabs stehen oben in der Mitte, Einstellungen und Sprache ganz rechts.

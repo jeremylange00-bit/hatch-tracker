@@ -3695,7 +3695,8 @@ HTML = r"""<!DOCTYPE html>
         <h2>Dein Konto</h2>
         <div class="hinweis" id="web-konto-info"></div>
         <div class="web-links"><a class="knopf grau" href="/konto">PowerfulStudio-Token &amp; Konto</a>
-          <a class="knopf grau" href="/privacy">Datenschutz</a><a class="knopf grau" href="/terms">Nutzungsbedingungen</a><a class="knopf grau" href="/impressum">Impressum</a></div>
+          <a class="knopf grau" href="/privacy">Datenschutz</a><a class="knopf grau" href="/terms">Nutzungsbedingungen</a><a class="knopf grau" href="/impressum">Impressum</a>
+          <form method="post" action="/auth/logout" style="display:inline" id="web-abmelden"><input type="hidden" name="csrf_token"><button class="knopf grau">Abmelden</button></form></div>
       </div>
       <div class="nur-desktop">
       <h2 style="margin-top:0">Dein Account</h2>
@@ -3749,6 +3750,8 @@ if (WEB) {
   const h = document.querySelector("header"), n = h.querySelector("nav"), l = document.createElement("div"), r = document.createElement("nav");
   l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
   r.className = "nav-rechts"; r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
+  const ab = document.getElementById("web-abmelden");
+  if (ab) ab.onsubmit = () => { ab.csrf_token.value = (document.querySelector('meta[name="csrf"]') || {}).content || ""; };
 }
 const LOGO = "%%LOGO%%";
 const TEST_ERLAUBT = [3207312200];   // nur diese Roblox-IDs sehen den Knopf "Animation testen" (Itz_0xy)
