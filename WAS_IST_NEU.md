@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.16
+## 🆕 Was ist neu in 10.24.17
+
+- **1337tracker.com:** Neuer Tab „Hilfe“ neben den Einstellungen. Er erklärt Schritt für Schritt, wie man den Discord-Bot einrichtet. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.16
 
 - **1337tracker.com:** In den Einstellungen kannst du jetzt dein Discord mit deinem Roblox-Konto verknüpfen, damit dich der Bot bei deinen Hatches pingt. Am Desktop-Tracker ändert sich nichts.
 

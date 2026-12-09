@@ -3006,6 +3006,17 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
+  html.web #seite-hilfe { max-width: 920px; margin-left: auto; margin-right: auto; }
+  .hilfe h1 { font-size: 28px; margin: 4px 0 6px; } .hilfe > p.unter { color: var(--grau); margin: 0 0 18px; }
+  .hilfe .karte { margin-bottom: 16px; } .hilfe .karte h2 { margin: 0 0 4px; font-size: 19px; text-transform: none; letter-spacing: 0; color: var(--text); } .hilfe .kurz { color: var(--grau); margin: 0 0 14px; font-size: 13.5px; }
+  .hs { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--rand); } .hs:first-of-type { border-top: 0; }
+  .hs-n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; color: #1a1203; background: linear-gradient(135deg, #ffd36b, #e6a817); }
+  .hs-t > b { display: block; font-size: 15px; margin-bottom: 3px; } .hs-t div b { color: #fff; } .hs-t div { font-size: 13.5px; color: var(--text); opacity: .9; line-height: 1.5; }
+  .hilfe code { font: 700 13px ui-monospace, Consolas, monospace; padding: 2px 6px; border-radius: 6px; background: rgba(255,211,107,.12); color: #ffd36b; }
+  .hilfe .tipp { margin-top: 8px; padding: 8px 12px; border-radius: 9px; background: rgba(95,224,176,.08); border: 1px solid rgba(95,224,176,.3); font-size: 13px; }
+  .hilfe table { width: 100%; border-collapse: collapse; font-size: 13.5px; } .hilfe td { padding: 8px 6px; border-top: 1px solid var(--rand); vertical-align: top; }
+  .hilfe td:first-child { white-space: nowrap; width: 1%; } .hilfe .wer { font-size: 11px; font-weight: 800; color: var(--grau); white-space: nowrap; }
+  .hilfe details { border-top: 1px solid var(--rand); padding: 10px 0; } .hilfe summary { cursor: pointer; font-weight: 800; } .hilfe details div { margin-top: 6px; font-size: 13.5px; opacity: .9; line-height: 1.5; }
   .dc-link-zeile { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); }
   .dc-link-zeile .hinweis { flex: 1 1 260px; margin: 0; } .dc-ok { font-weight: 800; color: #5fe0b0; }
   .dc-code { font: 800 15px ui-monospace, Consolas, monospace; padding: 6px 10px; border-radius: 8px; background: rgba(255,211,107,.12); border: 1px solid rgba(255,211,107,.4); color: #ffd36b; user-select: all; }
@@ -3724,6 +3735,7 @@ HTML = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <section class="seite" id="seite-hilfe"><div class="hilfe" id="hilfe-inhalt"></div></section>
   <section class="seite" id="seite-einstellungen">
     <div class="formular">
       <div class="nur-web" id="web-einst">
@@ -3808,7 +3820,9 @@ if (WEB) {
   l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
   const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo.svg"; lg.alt = "1337 Tracker"; l.prepend(lg);
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
-  r.className = "nav-rechts"; r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
+  r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
+  r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
+  setTimeout(hilfeZeichnen, 0);
   // Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
   const dcZeichnen = async (code) => {
     const box = document.getElementById("web-dc-link"); if (!box) return;
@@ -3875,6 +3889,70 @@ function ladeEnde(text) {
 }
 function ladePruefen() { if (!ladeFertig && D.config) ladeEnde(); }
 setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 45000);
+
+// ---------------- Hilfe (nur Web) – zweisprachig direkt hier, nicht über das Wörterbuch
+function hilfeZeichnen() {
+  const box = $("hilfe-inhalt"); if (!box) return;
+  const en = ((document.querySelector('meta[name="sprache"]') || {}).content || "de") === "en";
+  const T = (de, e) => en ? e : de;
+  const schritt = (n, titel, text) => `<div class="hs"><div class="hs-n">${n}</div><div class="hs-t"><b>${titel}</b><div>${text}</div></div></div>`;
+  const befehle = [
+    ["/setup", T("Admin", "Admin"), T("Clan, Channel und Mindest-Rarity festlegen – danach postet der Bot die Hatches automatisch.", "Choose clan, channel and minimum rarity – then the bot posts the hatches automatically.")],
+    ["/removeclan", "Admin", T("Clan wieder entfernen (beobachtete Spieler bleiben).", "Remove the clan again (watched players stay).")],
+    ["/watch", "Admin", T("Hatches eines einzelnen Spielers zusätzlich posten.", "Also post the hatches of a single player.")],
+    ["/unwatch", "Admin", T("Spieler nicht mehr beobachten.", "Stop watching a player.")],
+    ["/stop", "Admin", T("Alle Hatch-Posts auf dem Server pausieren.", "Pause all hatch posts on the server.")],
+    ["/watchlist", T("Alle", "Everyone"), T("Zeigt Clan, beobachtete Spieler und Channel.", "Shows the clan, watched players and channel.")],
+    ["/rebirths", T("Alle", "Everyone"), T("Wer im Clan in der letzten 1, 3, 6 oder 12 Stunden die meisten Rebirths gemacht hat.", "Who in the clan made the most rebirths in the last 1, 3, 6 or 12 hours.")],
+    ["/clan", T("Alle", "Everyone"), T("Clan-Übersicht: Platz, Rebirths, Level, Top-Mitglieder.", "Clan overview: rank, rebirths, level, top members.")],
+    ["/player", T("Alle", "Everyone"), T("Rebirths und seltene Hatches eines Spielers.", "A player's rebirths and rare hatches.")],
+    ["/top", T("Alle", "Everyone"), T("Hatch des Tages/Monats und die Top-Clans.", "Hatch of the day/month and the top clans.")],
+    ["/link", T("Alle", "Everyone"), T("Dein Discord mit deinem Roblox-Konto verknüpfen (Code von hier).", "Link your Discord to your Roblox account (code from here).")],
+    ["/ping", T("Alle", "Everyone"), T("Pings bei deinen Hatches: im Channel, per Direktnachricht, ab welcher Rarity.", "Pings for your hatches: in the channel, by direct message, from which rarity.")],
+    ["/unlink", T("Alle", "Everyone"), T("Verknüpfung lösen.", "Remove the link.")],
+    ["/help", T("Alle", "Everyone"), T("Alle Befehle direkt in Discord.", "All commands right in Discord.")],
+  ];
+  const faq = [
+    [T("Ich sehe die Befehle nicht, wenn ich / tippe.", "I don't see the commands when I type /."),
+     T("Drück in Discord einmal <b>Strg+R</b> (am Handy: App schließen und neu öffnen). Prüfe auch, ob der Bot wirklich auf dem Server ist – er steht dann in der Mitgliederliste.",
+       "Press <b>Ctrl+R</b> in Discord once (on mobile: close and reopen the app). Also check that the bot is really on the server – it then shows up in the member list.")],
+    [T("/setup ist bei mir ausgegraut oder fehlt.", "/setup is greyed out or missing for me."),
+     T("Die Einrichtungs-Befehle dürfen nur Leute mit dem Recht <b>„Server verwalten“</b> benutzen. Frag einen Admin oder lass dir das Recht geben.",
+       "The setup commands are only for people with the <b>“Manage Server”</b> permission. Ask an admin or get that permission.")],
+    [T("Der Bot postet nichts.", "The bot doesn't post anything."),
+     T("Der Bot postet nur <b>neue</b> Hatches ab dem Moment der Einrichtung – und nur ab der gewählten Rarity. Prüfe mit <code>/watchlist</code>, ob Clan und Channel stimmen. Steht dort „pausiert“, fehlen dem Bot Rechte im Channel (siehe Schritt 4) – danach <code>/setup</code> noch einmal ausführen.",
+       "The bot only posts <b>new</b> hatches from the moment of setup – and only from the chosen rarity up. Check with <code>/watchlist</code> that the clan and channel are right. If it says “paused”, the bot is missing permissions in the channel (see step 4) – then run <code>/setup</code> again.")],
+    [T("Die Hatches kommen ohne Bild-Karte.", "The hatches arrive without the card image."),
+     T("Dem Bot fehlt im Channel das Recht <b>„Dateien anhängen“</b>. Gib es ihm in den Channel-Einstellungen (Schritt 4).", "The bot is missing the <b>“Attach Files”</b> permission in the channel. Give it in the channel settings (step 4).")],
+    [T("„Clan nicht gefunden“", "“Clan not found”"),
+     T("Gib nur den Tag ein, ohne Klammern – also <code>KLM3</code>, nicht <code>[KLM3]</code>. Groß-/Kleinschreibung ist egal.", "Enter only the tag, without brackets – so <code>KLM3</code>, not <code>[KLM3]</code>. Upper/lower case doesn't matter.")],
+    [T("/rebirths zeigt „seit … Min“", "/rebirths says “last … min”"),
+     T("Die Rebirths speichert der Tracker alle 10 Minuten. Nach der Einrichtung dauert es also bis zu 12 Stunden, bis alle Zeiträume voll sind.", "The tracker saves rebirths every 10 minutes. After setup it takes up to 12 hours until all time spans are complete.")],
+    [T("Manche Hatches fehlen.", "Some hatches are missing."),
+     T("Der Bot sieht genau die Hatches, die PowerfulStudio öffentlich meldet (seltene Pets). Spieler, die im Spiel „anonym“ eingestellt haben, werden nicht gepostet.", "The bot sees exactly the hatches PowerfulStudio reports publicly (rare pets). Players who are set to “anonymous” in the game are not posted.")],
+  ];
+  box.innerHTML = `<h1>${T("Hilfe", "Help")}</h1><p class="unter">${T("Alles zum Discord-Bot – Schritt für Schritt erklärt.", "Everything about the Discord bot – explained step by step.")}</p>
+  <div class="karte"><h2>🤖 ${T("Den Bot auf deinem Discord-Server einrichten", "Set up the bot on your Discord server")}</h2>
+    <p class="kurz">${T("Für Server-Admins. Dauert etwa 2 Minuten. Danach landet jeder seltene Hatch deines Clans automatisch als Karte in einem Channel.", "For server admins. Takes about 2 minutes. After that every rare hatch of your clan lands in a channel automatically as a card.")}</p>
+    ${schritt(1, T("Prüfe deine Rechte", "Check your permissions"), T("Du brauchst auf dem Discord-Server das Recht <b>„Server verwalten“</b> – als Server-Besitzer hast du es automatisch. Sonst bitte einen Admin, diese Anleitung zu machen.", "You need the <b>“Manage Server”</b> permission on the Discord server – as the owner you have it automatically. Otherwise ask an admin to follow this guide."))}
+    ${schritt(2, T("Bot einladen", "Invite the bot"), T(`Klick hier auf <a href="/discord" target="_blank" rel="noopener"><b>„Bot zu Discord hinzufügen“</b></a>. Discord öffnet sich (im Browser oder in der App).`, `Click <a href="/discord" target="_blank" rel="noopener"><b>“Add bot to Discord”</b></a> here. Discord opens (in the browser or the app).`))}
+    ${schritt(3, T("Server auswählen und bestätigen", "Pick the server and confirm"), T("Wähle oben unter <b>„Zu Server hinzufügen“</b> deinen Server aus, klick <b>„Weiter“</b>, lass alle Häkchen bei den Rechten an und klick <b>„Autorisieren“</b>. Eventuell musst du noch ein „Ich bin kein Roboter“ bestätigen.", "Pick your server under <b>“Add to server”</b> at the top, click <b>“Continue”</b>, leave all permission boxes ticked and click <b>“Authorize”</b>. You may have to confirm an “I'm not a robot” check."))}
+    ${schritt(4, T("Channel vorbereiten", "Prepare the channel"), T("Leg am besten einen eigenen Channel an, z. B. <code>#hatches</code>. Ist der Channel privat oder gesperrt, öffne <b>Channel bearbeiten → Berechtigungen</b>, füge <b>1337 Tracker</b> hinzu und erlaube: <b>Kanal ansehen</b>, <b>Nachrichten senden</b>, <b>Links einbetten</b> und <b>Dateien anhängen</b>.", "Ideally create a separate channel, e.g. <code>#hatches</code>. If the channel is private or locked, open <b>Edit Channel → Permissions</b>, add <b>1337 Tracker</b> and allow: <b>View Channel</b>, <b>Send Messages</b>, <b>Embed Links</b> and <b>Attach Files</b>."))}
+    ${schritt(5, T("/setup eingeben", "Type /setup"), T("Schreib in irgendeinen Channel <code>/setup</code> und wähle den Befehl vom 1337 Tracker aus. Dann ausfüllen:<br>• <b>clan</b>: euer Clan-Tag, z. B. <code>KLM3</code> (ohne Klammern)<br>• <b>channel</b>: der Channel aus Schritt 4<br>• <b>from</b> (optional): ab welcher Rarity gepostet wird – ohne Angabe ab Secret<br>Dann <b>Enter</b> drücken.", "Type <code>/setup</code> in any channel and pick the 1337 Tracker command. Then fill in:<br>• <b>clan</b>: your clan tag, e.g. <code>KLM3</code> (no brackets)<br>• <b>channel</b>: the channel from step 4<br>• <b>from</b> (optional): from which rarity hatches are posted – Secret if left empty<br>Then press <b>Enter</b>."))}
+    ${schritt(6, T("Fertig! 🎉", "Done! 🎉"), T("Der Bot antwortet mit „✅ Ab jetzt landen alle Hatches …“ (nur du siehst diese Antwort). Ab sofort erscheint jeder passende Hatch eures Clans im Channel.", "The bot replies with “✅ From now on every hatch …” (only you see that reply). From now on every matching hatch of your clan shows up in the channel."))}
+    <div class="tipp">💡 ${T("Einzelne Spieler außerhalb des Clans? <code>/watch name:Spielername</code>. Clan wieder raus? <code>/removeclan</code>. Alles pausieren? <code>/stop</code>.", "Single players outside the clan? <code>/watch name:PlayerName</code>. Remove the clan? <code>/removeclan</code>. Pause everything? <code>/stop</code>.")}</div>
+  </div>
+  <div class="karte"><h2>🔔 ${T("Gepingt werden, wenn du etwas hatchst", "Get pinged when you hatch something")}</h2>
+    <p class="kurz">${T("Für alle Spieler. Verknüpft dein Discord mit deinem Roblox-Konto.", "For every player. Links your Discord to your Roblox account.")}</p>
+    ${schritt(1, T("Code holen", "Get a code"), T(`Geh hier auf <b>Settings → Discord-Bot</b> und klick <b>„Discord verknüpfen“</b>. Du bekommst einen Code (10 Minuten gültig).`, `Go to <b>Settings → Discord bot</b> here and click <b>“Link Discord”</b>. You get a code (valid for 10 minutes).`))}
+    ${schritt(2, T("In Discord eingeben", "Enter it in Discord"), T("Tippe <code>/link</code> und füge den Code ein – auf einem Server mit dem Bot oder im Privatchat mit ihm.", "Type <code>/link</code> and paste the code – on a server with the bot or in a private chat with it."))}
+    ${schritt(3, T("Einstellen (optional)", "Adjust (optional)"), T("Mit <code>/ping</code> stellst du ein: <b>channel</b> (im Hatch-Channel pingen), <b>dm</b> (Hatches zusätzlich als Direktnachricht) und <b>from</b> (ab welcher Rarity).", "With <code>/ping</code> you choose: <b>channel</b> (ping in the hatch channel), <b>dm</b> (also get hatches as a direct message) and <b>from</b> (from which rarity)."))}
+    <div class="tipp">💡 ${T("Im Channel wirst du nur gepingt, wenn dein Hatch dort sowieso gepostet wird – also wenn dein Clan eingerichtet ist oder du per /watch beobachtet wirst. Direktnachrichten klappen immer, solange du einen Server mit dem Bot teilst.", "You're only pinged in the channel if your hatch is posted there anyway – i.e. your clan is set up or you're watched with /watch. Direct messages always work as long as you share a server with the bot.")}</div>
+  </div>
+  <div class="karte"><h2>📋 ${T("Alle Befehle", "All commands")}</h2>
+    <table>${befehle.map(([b, w, t]) => `<tr><td><code>${b}</code></td><td class="wer">${w}</td><td>${t}</td></tr>`).join("")}</table></div>
+  <div class="karte"><h2>❓ ${T("Probleme?", "Problems?")}</h2>${faq.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join("")}</div>`;
+}
 
 // ---------------- Seiten
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
