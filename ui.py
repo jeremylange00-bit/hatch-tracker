@@ -3728,6 +3728,9 @@ HTML = r"""<!DOCTYPE html>
           <label><input type="checkbox" id="wb-ton"> mit Ton</label>
         </div>
         <div style="margin-top:10px"><button class="knopf grau" id="wb-test">Test-Benachrichtigung</button></div>
+        <h2>Discord-Bot</h2>
+        <div class="hinweis">Hol dir den 1337tracker-Bot auf deinen Discord-Server: Er postet jeden seltenen Hatch deines Clans automatisch in einen Channel. Dazu gibt es die Befehle /rebirths, /clan, /player und /top. Ein Server-Admin richtet ihn nach dem Hinzufügen mit /setup ein.</div>
+        <div class="web-links"><a class="knopf" href="/discord" target="_blank" rel="noopener">Bot zu Discord hinzufügen</a></div>
         <h2>Dein Konto</h2>
         <div class="hinweis" id="web-konto-info"></div>
         <div class="web-links"><a class="knopf grau" href="/konto">PowerfulStudio-Token &amp; Konto</a>

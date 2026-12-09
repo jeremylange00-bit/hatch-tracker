@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.24.10
+## 🆕 Was ist neu in 10.24.11
+
+- **1337tracker.com:** In den Einstellungen gibt es einen neuen Bereich „Discord-Bot“ mit einem Knopf, um den Bot auf einen Discord-Server zu holen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.24.10
 
 - **1337tracker.com:** Über die Karte mit dem Hatch des Tages und des Monats schwebt jetzt Sternenstaub in der Rarity-Farbe, und die Girlande hängt wieder an der Kopfzeile. Am Desktop-Tracker ändert sich nichts.
 
