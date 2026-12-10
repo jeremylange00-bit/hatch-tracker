@@ -3306,6 +3306,15 @@ HTML = r"""<!DOCTYPE html>
   .hd-q.booth { background: rgba(80,170,255,.12); color: #8fd3ff; }
   @media (max-width: 900px) { .hd-layout { grid-template-columns: 1fr; } .hd-seite { position: static; } .hd-trends { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .hd-dz { grid-template-columns: 1fr 1fr; } .hd-vz { grid-template-columns: 1fr 1fr 1fr; } }
+  .web-online { position: relative; display: inline-block; margin-right: 6px; }
+  .wo-knopf { display: inline-flex; align-items: center; gap: 6px; background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.35); color: #5be08f; border-radius: 9px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
+  .wo-knopf i { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 6px #2ecc71; }
+  .wo-liste { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 9999; width: 270px; max-height: 420px; overflow-y: auto; background: #15161c; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .web-online.auf .wo-liste { display: block; }
+  .wo-kopf { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); padding: 6px 8px; }
+  .wo-z { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 8px; } .wo-z:hover { background: rgba(255,255,255,.05); }
+  .wo-z img, .wo-av { width: 28px; height: 28px; border-radius: 50%; background: var(--panel2); flex: none; }
+  .wo-z b { display: block; font-size: 13px; } .wo-z small { font-size: 11.5px; color: var(--grau); }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -4200,6 +4209,7 @@ if (WEB) {
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
   setTimeout(chatStart, 0);
+  setTimeout(onlineStart, 1500);
   // Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
   const dcZeichnen = async (code) => {
     const box = document.getElementById("web-dc-link"); if (!box) return;
@@ -4549,6 +4559,25 @@ async function arKampf(id) {
 // ---------------- Hilfe (nur Web) – zweisprachig direkt hier, nicht über das Wörterbuch
 // ---------------- Seiten-Chat und XP-Pod (nur Web) – links ein- und ausklappbar
 const CH = {nach: 0, liste: [], offen: false, timer: null, ungelesen: 0, gesehen: 0, d: null, sendet: false};
+// Wer ist gerade auf der Seite? – nur der Admin sieht das (Server antwortet allen anderen mit „rechte“)
+async function onlineStart() {
+  let d = null; try { d = await pywebview.api.online_liste(); } catch (e) {}
+  if (!d || !d.online) return;   // kein Admin: nichts anzeigen, nicht weiter fragen
+  const nav = document.querySelector("header nav.nav-rechts"); if (!nav) return;
+  const box = document.createElement("div"); box.className = "web-online";
+  box.innerHTML = `<button class="wo-knopf" title="${arT("Gerade auf der Seite (nur für dich sichtbar)", "On the site right now (only visible to you)")}"><i></i><b id="wo-zahl"></b></button><div class="wo-liste" id="wo-liste"></div>`;
+  nav.prepend(box);
+  box.querySelector(".wo-knopf").addEventListener("click", ev => { ev.stopPropagation(); box.classList.toggle("auf"); });
+  document.addEventListener("click", ev => { if (!box.contains(ev.target)) box.classList.remove("auf"); });
+  const zeichnen = d => {
+    $("wo-zahl").textContent = d.online.length;
+    const tab = s => { const b = s && document.querySelector(`nav button[data-seite="${CSS.escape(s)}"]`); return b ? b.textContent.trim() : ""; };
+    $("wo-liste").innerHTML = `<div class="wo-kopf">${arT("Gerade online", "Online now")} · ${d.online.length}</div>` + d.online.map(e => `<div class="wo-z">
+      ${e.avatar ? `<img src="${esc(e.avatar)}" alt="">` : "<span class='wo-av'></span>"}<div><b>${esc(e.name)}</b><small>${esc(tab(e.seite) || "–")}${e.hinten ? " · 💤" : ""} · ${arT("seit", "for")} ${Math.max(1, Math.round((Date.now() / 1000 - e.seit) / 60))} min</small></div></div>`).join("");
+  };
+  zeichnen(d);
+  setInterval(async () => { if (document.hidden) return; let n = null; try { n = await pywebview.api.online_liste(); } catch (e) {} if (n && n.online) zeichnen(n); }, 20000);
+}
 function chatStart() {
   const m = document.querySelector("main"); if (!m || $("chat")) return;
   try { CH.offen = localStorage.getItem("chat-offen") === "1"; CH.gesehen = +localStorage.getItem("chat-gesehen") || 0; } catch (e) {}

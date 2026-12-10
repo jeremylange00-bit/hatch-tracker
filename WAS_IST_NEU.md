@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.31
+## 🆕 Was ist neu in 10.25.32
+
+- **1337tracker.com:** Online-Anzeige für den Admin. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.31
 
 - **1337tracker.com:** Handelsplatz: Item-Liste wird stündlich frisch geladen. Am Desktop-Tracker ändert sich nichts.
 
