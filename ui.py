@@ -4821,11 +4821,11 @@ const hdZahl = n => Math.round(n).toLocaleString(arEn() ? "en-US" : "de-DE");
 const hdIso = t => new Date(t * 1000).toISOString();
 const HD_RAR = ["ultimate", "mysterious", "supreme", "divine", "secret", "exclusive", "eternal"];
 // Pet-Name mit farbiger Stufe, darunter Seltenheit und Wert (Prozent-Pets extra markiert)
-const hdPetHtml = p => `${p.shiny ? "✨ " : ""}${p.tier > 1 ? `<span class="s${p.tier}">${HD_TIER[p.tier] || ""}</span> ` : ""}${esc(p.name)}`;
+const hdPetHtml = p => `${p.shiny ? '<span class="hd-shiny">Shiny</span> ' : ""}${p.tier > 1 ? `<span class="s${p.tier}">${HD_TIER[p.tier] || ""}</span> ` : ""}${esc(p.name)}`;
 const hdWertOv = p => p.wert ? `<span class="hd-bw${p.prozent ? " pz" : ""}">${esc(p.wert)}</span>` : "";
-const hdInfoHtml = p => [p.shiny ? '<span class="hd-shiny">Shiny</span>' : "", p.rar ? `<span class="r-${esc(p.rar)}">${esc(RAR_NAME[p.rar] || cap(p.rar))}</span>` : "",
+const hdInfoHtml = p => [p.rar ? `<span class="r-${esc(p.rar)}">${esc(RAR_NAME[p.rar] || cap(p.rar))}</span>` : "",
   ].filter(Boolean).join(" · ");
-const hdPetTxt = (name, tier, shiny) => `${shiny ? "✨ Shiny " : ""}${tier > 1 ? (HD_TIER[tier] || "") + " " : ""}${name}`;
+const hdPetTxt = (name, tier, shiny) => `${shiny ? "Shiny " : ""}${tier > 1 ? (HD_TIER[tier] || "") + " " : ""}${name}`;
 async function handelLaden() {
   const box = $("handel"); if (!box) return;
   if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Handelsplatz …", "Loading marketplace …")}</div>`;
@@ -4968,7 +4968,7 @@ function hdForm() {
     <label>${arT("Was?", "What?")}<select id="hf-art">${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}">${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select></label>
     <label>${arT("Name", "Name")} *<input id="hf-name" list="hf-pets" maxlength="60" placeholder="${arT("z. B. Fall King", "e.g. Fall King")}"></label><datalist id="hf-pets"></datalist>
     <div style="display:flex;gap:10px" id="hf-pet-zeile"><label style="flex:1">${arT("Stufe", "Tier")}<select id="hf-tier">${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>
-      <label style="justify-content:flex-end"><span><input type="checkbox" id="hf-shiny"> ✨ Shiny</span></label></div>
+      <label style="justify-content:flex-end"><span><input type="checkbox" id="hf-shiny"> Shiny</span></label></div>
     <div style="display:flex;gap:10px"><label style="flex:2">${arT("Preis pro Stück (Tokens) *", "Price each (tokens) *")}<input id="hf-preis" type="number" min="1" step="1"></label>
       <label style="flex:1">${arT("Menge", "Amount")}<input id="hf-menge" type="number" min="1" max="999" value="1"></label></div>
     <div class="hd-m" id="hf-markt" style="margin-top:8px;text-align:left"></div>
