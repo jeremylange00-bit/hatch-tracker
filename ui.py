@@ -3318,6 +3318,7 @@ HTML = r"""<!DOCTYPE html>
   .wo-z { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 8px; } .wo-z:hover { background: rgba(255,255,255,.05); }
   .wo-z img, .wo-av { width: 28px; height: 28px; border-radius: 50%; background: var(--panel2); flex: none; }
   .wo-z b { display: block; font-size: 13px; } .wo-z small { font-size: 11.5px; color: var(--grau); }
+  .wo-z small { display: block; } .wo-diag { font-size: 10.5px !important; opacity: .8; }
   #hd-pops { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
   .hd-pop { pointer-events: auto; width: 330px; background: #121a16; border: 2px solid #ffd36b; border-radius: 16px; padding: 12px 14px; box-shadow: 0 14px 40px rgba(0,0,0,.6), 0 0 0 4px rgba(255,211,107,.12); position: relative; animation: hdpop .45s cubic-bezier(.2,1.3,.4,1); }
   .hd-pop.t2 { border-color: var(--gold); } .hd-pop.t3 { border-color: var(--toxic); } .hd-pop.t4 { border-color: #8e6bff; } .hd-pop.t5 { border-color: #ff6bd6; }
@@ -4589,7 +4590,8 @@ async function onlineStart() {
     $("wo-zahl").textContent = d.online.length;
     const tab = s => { const b = s && document.querySelector(`nav button[data-seite="${CSS.escape(s)}"]`); return b ? b.textContent.trim() : ""; };
     $("wo-liste").innerHTML = `<div class="wo-kopf">${arT("Gerade online", "Online now")} · ${d.online.length}</div>` + d.online.map(e => `<div class="wo-z">
-      ${e.avatar ? `<img src="${esc(e.avatar)}" alt="">` : "<span class='wo-av'></span>"}<div><b>${esc(e.name)}</b><small>${esc(tab(e.seite) || "–")}${e.hinten ? " · 💤" : ""} · ${arT("seit", "for")} ${Math.max(1, Math.round((Date.now() / 1000 - e.seit) / 60))} min</small></div></div>`).join("");
+      ${e.avatar ? `<img src="${esc(e.avatar)}" alt="">` : "<span class='wo-av'></span>"}<div><b>${esc(e.name)}</b><small>${esc(tab(e.seite) || "–")}${e.hinten ? " · 💤" : ""} · ${arT("seit", "for")} ${Math.max(1, Math.round((Date.now() / 1000 - e.seit) / 60))} min</small>
+      <small class="wo-diag">${e.spiel === "spiel" ? "🟢 RCU" : e.spiel === "online" ? "🔵 Roblox" : e.spiel === "offline" ? "⚫ offline" : "❔ Presence"} · ${e.abruf ? `API vor ${e.abruf.vor}s${e.abruf.fehler ? ` · ⚠️ ${esc(e.abruf.fehler)}` : e.abruf.presence ? "" : " · ohne presence"}` : "kein Token/Abruf"}</small></div></div>`).join("");
   };
   zeichnen(d);
   setInterval(async () => { if (document.hidden) return; let n = null; try { n = await pywebview.api.online_liste(); } catch (e) {} if (n && n.online) zeichnen(n); }, 20000);

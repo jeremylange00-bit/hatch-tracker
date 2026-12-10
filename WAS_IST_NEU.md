@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.34
+## 🆕 Was ist neu in 10.25.35
+
+- **1337tracker.com:** Diagnose in der Admin-Online-Liste. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.34
 
 - **1337tracker.com:** Handelsplatz: Online-Status der Verkäufer. Am Desktop-Tracker ändert sich nichts.
 
