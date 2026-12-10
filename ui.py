@@ -3197,6 +3197,44 @@ HTML = r"""<!DOCTYPE html>
   html.web .ch-auf { display: block; } html.web.chat-auf .ch-auf { display: none; }
   .ch-auf i { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: #ff4d6d; color: #fff; font: 900 11px/18px Inter, system-ui, sans-serif; font-style: normal; padding: 0 4px; }
   @media (max-width: 800px) { html.chat-auf .seite { left: 0; } .ch { width: 100%; } }
+  /* ---------- Handelsplatz (nur Web) ---------- */
+  html.web #seite-handel { max-width: 1320px; margin-left: auto; margin-right: auto; }
+  .hd-info { font-size: 12.5px; color: var(--grau); margin: -4px 0 14px; line-height: 1.5; }
+  .hd-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+  .hd-tabs button { background: var(--panel2); border: 1px solid var(--rand); color: var(--grau); border-radius: 10px; padding: 8px 14px; font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .hd-tabs button.an { background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1b1300; border-color: transparent; }
+  .hd-filter { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
+  .hd-filter select { background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 10px; padding: 8px 10px; font: inherit; font-size: 13px; }
+  .hd-filter label { font-size: 12.5px; color: var(--grau); display: flex; gap: 6px; align-items: center; }
+  .hd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  .hd-k { background: var(--panel); border: 2px solid var(--rand); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+  .hd-k.t1 { border-color: rgba(170,170,170,.45); } .hd-k.t2 { border-color: var(--gold); } .hd-k.t3 { border-color: var(--toxic); }
+  .hd-k.t4 { border-color: #8e6bff; } .hd-k.t5 { border-color: #ff6bd6; }
+  .hd-k.verkauft { opacity: .6; }
+  .hd-bild { height: 96px; display: grid; place-items: center; } .hd-bild img { max-height: 96px; max-width: 100%; }
+  .hd-bild .leer { font-size: 40px; opacity: .4; }
+  .hd-n { font-weight: 900; font-size: 15px; text-align: center; }
+  .hd-n small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .04em; color: var(--grau); text-transform: uppercase; }
+  .hd-p { text-align: center; font-size: 20px; font-weight: 900; color: #ffd36b; }
+  .hd-p small { font-size: 12px; color: var(--grau); font-weight: 700; }
+  .hd-m { text-align: center; font-size: 11.5px; color: var(--grau); }
+  .hd-v { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--grau); border-top: 1px solid var(--rand); padding-top: 8px; margin-top: auto; }
+  .hd-v img { width: 22px; height: 22px; border-radius: 50%; background: var(--panel2); }
+  .hd-v b { color: var(--text); }
+  .hd-b { font-size: 11.5px; font-weight: 800; text-align: center; border-radius: 8px; padding: 4px; }
+  .hd-b.ja { background: rgba(46,204,113,.14); color: #5be08f; } .hd-b.nein { background: rgba(255,255,255,.05); color: var(--grau); }
+  .hd-b.vk { background: rgba(255,211,107,.15); color: #ffd36b; }
+  .hd-plaza { font-size: 12px; text-align: center; color: #8fd3ff; background: rgba(80,170,255,.1); border-radius: 8px; padding: 4px; }
+  .hd-notiz { font-size: 12px; color: var(--grau); font-style: italic; text-align: center; overflow-wrap: anywhere; }
+  .hd-akt { display: flex; gap: 6px; } .hd-akt .knopf { flex: 1; text-align: center; text-decoration: none; padding: 7px 8px; font-size: 12.5px; }
+  .hd-akt a.knopf { background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1b1300 !important; border-radius: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .hd-akt .knopf.grau { background: var(--panel2); color: var(--grau); border: 1px solid var(--rand); }
+  .hd-leer { padding: 40px; text-align: center; color: var(--grau); background: var(--panel); border-radius: 14px; border: 1px dashed var(--rand); }
+  .hd-tab { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 14px; overflow: hidden; font-size: 13px; }
+  .hd-tab th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); padding: 10px 12px; background: var(--panel2); }
+  .hd-tab td { padding: 8px 12px; border-top: 1px solid var(--rand); }
+  .hd-tab td img { width: 34px; height: 34px; object-fit: contain; vertical-align: middle; margin-right: 8px; }
+  .hd-tab .zahl { font-weight: 900; color: #ffd36b; white-space: nowrap; }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -3998,6 +4036,7 @@ HTML = r"""<!DOCTYPE html>
 
   <section class="seite" id="seite-arena"><div id="arena"></div></section>
   <section class="seite" id="seite-mult"><div id="mult"></div></section>
+  <section class="seite" id="seite-handel"><div id="handel"></div></section>
   <section class="seite" id="seite-hilfe"><div class="hilfe" id="hilfe-inhalt"></div></section>
   <section class="seite" id="seite-einstellungen">
     <div class="formular">
@@ -4085,6 +4124,7 @@ if (WEB) {
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
   const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
   const mb = document.createElement("button"); mb.dataset.seite = "mult"; mb.textContent = "Multiplier"; n.appendChild(mb);
+  const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
@@ -4754,6 +4794,177 @@ function muMeldeForm(kat) {
       viele: arT("Du hast schon viele offene Meldungen.", "You already have many open reports.")})[r && r.fehler] || arT("Senden hat nicht geklappt.", "Couldn't send.");
   });
 }
+// ---------- Handelsplatz (nur Web) ----------
+const HD = {d: null, tab: "angebote", such: "", tier: 0, art: "", nurOk: false, sort: "neu"};
+const HD_ICON = {pet: "🐾", egg: "🥚", mount: "🐎", aura: "✨", sonst: "📦"};
+const hdArtName = a => ({pet: "Pet", egg: "Egg", mount: "Mount", aura: "Aura", sonst: arT("Sonstiges", "Other")})[a] || a;
+const hdNorm = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const HD_TIER = {1: "Normal", 2: "Golden", 3: "Toxic", 4: "Galaxy", 5: "Rainbow"};
+const hdZahl = n => Math.round(n).toLocaleString(arEn() ? "en-US" : "de-DE");
+const hdIso = t => new Date(t * 1000).toISOString();
+const hdPetTxt = (name, tier, shiny) => `${shiny ? "✨ Shiny " : ""}${tier > 1 ? (HD_TIER[tier] || "") + " " : ""}${name}`;
+async function handelLaden() {
+  const box = $("handel"); if (!box) return;
+  if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Handelsplatz …", "Loading marketplace …")}</div>`;
+  let d = null; try { d = await pywebview.api.handel_liste(); } catch (e) {}
+  if (!d || !d.angebote) { if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
+  HD.d = d; handelZeichnen();
+}
+function hdMarkt(art, name, tier, shiny) {
+  const p = (HD.d.preise || []).find(x => x.art === art && (art === "pet" ? x.name === name && x.tier === tier && !!x.shiny === !!shiny : x.norm === hdNorm(name)));
+  return p ? `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}×` : arT("Noch keine Verkäufe bekannt", "No known sales yet");
+}
+function hdKarte(a) {
+  const img = bild(a.bild), mod = HD.d.mod && !a.mein;
+  const status = a.status === "verkauft" ? (a.selbst === 2 ? `<div class="hd-b vk">🔄 ${arT("Getauscht – selbst gemeldet", "Traded – self-reported")}</div>`
+      : a.selbst ? `<div class="hd-b vk">${a.verkauft_preis ? `${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}` : arT("Verkauft", "Sold")}</div><div class="hd-m">${arT("selbst gemeldet (direkter Trade)", "self-reported (direct trade)")}</div>`
+      : `<div class="hd-b vk">✅ ${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}</div>`)
+    : a.art !== "pet" ? `<div class="hd-b nein">ℹ️ ${arT("Besitz nicht prüfbar", "Ownership can't be checked")}</div>`
+    : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}</div>` : `<div class="hd-b nein">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>`;
+  const profil = `<a class="knopf" href="https://www.roblox.com/users/${encodeURIComponent(a.uid)}/profile" target="_blank" rel="noopener">${arT("Roblox-Profil", "Roblox profile")}</a>`;
+  const weg = `<button class="knopf grau" data-hdweg="${a.id}">${arT("Entfernen", "Remove")}</button>`;
+  const vk = `<button class="knopf" data-hdvk="${a.id}">${arT("Verkauft", "Sold")}</button>`;
+  const knoepfe = a.status !== "offen" ? "" : `<div class="hd-akt">${a.mein ? vk + weg : mod ? profil + weg : profil}</div>`;
+  return `<div class="hd-k t${a.tier}${a.status === "verkauft" ? " verkauft" : ""}">
+    <div class="hd-bild">${img ? `<img src="${img}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[a.art] || "🥚"}</span>`}</div>
+    <div class="hd-n">${a.shiny ? "✨ " : ""}${esc(a.name)}<small>${esc(a.art === "pet" ? (a.shiny ? "Shiny " : "") + (HD_TIER[a.tier] || "") : hdArtName(a.art))}${a.menge > 1 ? ` · ×${a.menge}` : ""}</small></div>
+    <div class="hd-p">${hdZahl(a.preis)} <small>Tokens${a.menge > 1 ? " " + arT("pro Stück", "each") : ""}</small></div>
+    <div class="hd-m">${hdMarkt(a.art, a.name, a.tier, a.shiny)}</div>
+    ${a.plaza ? `<div class="hd-plaza">🏪 Trading Plaza · Server <b>${esc(a.plaza)}</b></div>` : ""}
+    ${a.notiz ? `<div class="hd-notiz">„${esc(a.notiz)}“</div>` : ""}
+    ${status}
+    <div class="hd-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b><span>· ${vorZeit(hdIso(a.zeit))}</span></div>
+    ${knoepfe}</div>`;
+}
+function handelZeichnen() {
+  const box = $("handel"), d = HD.d; if (!box || !d) return;
+  const such = HD.such.toLowerCase();
+  const passt = (name, tier, art = "pet") => (!such || name.toLowerCase().includes(such)) && (!HD.art || art === HD.art) && (!HD.tier || (art === "pet" && tier === HD.tier));
+  const tabs = [["angebote", arT("Angebote", "Offers")], ["preise", arT("Marktpreise", "Market prices")], ["meine", arT("Meine Angebote", "My offers")]];
+  let inhalt = "";
+  if (HD.tab === "angebote") {
+    let l = d.angebote.filter(a => a.status === "offen" && passt(a.name, a.tier, a.art) && (!HD.nurOk || a.besitz));
+    l.sort(HD.sort === "billig" ? (a, b) => a.preis - b.preis : HD.sort === "teuer" ? (a, b) => b.preis - a.preis : (a, b) => b.zeit - a.zeit);
+    const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a.name, a.tier, a.art)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 12);
+    inhalt = (l.length ? `<div class="hd-grid">${l.map(hdKarte).join("")}</div>` : `<div class="hd-leer">${arT("Noch keine Angebote – stell als Erster ein Pet ein!", "No offers yet – be the first to list a pet!")}</div>`)
+      + (verkauft.length ? `<h3 style="margin:22px 0 10px">${arT("Zuletzt über den Handelsplatz verkauft", "Recently sold via the marketplace")}</h3><div class="hd-grid">${verkauft.map(hdKarte).join("")}</div>` : "");
+  } else if (HD.tab === "preise") {
+    const l = d.preise.filter(p => passt(p.name, p.tier, p.art));
+    inhalt = l.length ? `<table class="hd-tab"><tr><th>Pet</th><th>${arT("Typischer Preis", "Typical price")}</th><th>${arT("Spanne", "Range")}</th><th>${arT("Verkäufe", "Sales")}</th><th>${arT("Zuletzt", "Last")}</th></tr>
+      ${l.map(p => `<tr><td>${bild(p.bild) ? `<img src="${bild(p.bild)}" loading="lazy" alt="">` : `<span style="display:inline-block;width:34px;margin-right:8px;text-align:center;font-size:22px">${HD_ICON[p.art] || ""}</span>`}<b>${esc(p.art === "pet" ? hdPetTxt(p.name, p.tier, p.shiny) : p.name)}</b></td><td class="zahl">${hdZahl(p.median)}</td>
+        <td>${hdZahl(p.min)} – ${hdZahl(p.max)}</td><td>${p.n}</td><td>${hdZahl(p.letzter)} · ${vorZeit(hdIso(p.zeit))}</td></tr>`).join("")}</table>`
+      : `<div class="hd-leer">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`;
+    inhalt += `<p class="hd-info" style="margin-top:12px">${arT("Echte Booth-Verkäufe der Spieler mit Token (letzte 120 Tage, ohne Käufer). Preise in Tokens pro Stück.", "Real booth sales of players with a token (last 120 days, without buyers). Prices in tokens each.")}</p>`;
+  } else {
+    const l = d.angebote.filter(a => a.mein).sort((a, b) => b.zeit - a.zeit);
+    const offen = l.filter(a => a.status === "offen").length;
+    inhalt = `<div class="hd-filter"><button class="knopf" id="hd-pruefen">🔎 ${arT("Besitz & Verkäufe jetzt prüfen", "Check ownership & sales now")}</button>
+      <span class="hd-info" style="margin:0">${arT("Offene Angebote", "Open offers")}: <b>${offen} / ${d.max_offen}</b> · <span>${arT("Rüste das Pet kurz in einem Team aus, dann wird der Besitz bestätigt.", "Equip the pet in a team for a moment to confirm ownership.")}</span></span></div>`
+      + (l.length ? `<div class="hd-grid">${l.map(a => hdKarte(a).replace('<div class="hd-v">', `<div class="hd-b nein">${({offen: arT("Offen", "Open"), verkauft: arT("Verkauft", "Sold"), entfernt: arT("Entfernt", "Removed"), abgelaufen: arT("Abgelaufen", "Expired")})[a.status] || ""}</div><div class="hd-v">`)).join("")}</div>`
+        : `<div class="hd-leer">${arT("Du hast noch nichts eingestellt.", "You haven't listed anything yet.")}</div>`);
+  }
+  box.innerHTML = `<div class="mu-kopf"><h1>${arT("Handelsplatz", "Marketplace")}</h1>
+      <input class="mu-such" id="hd-such" placeholder="${arT("Pet suchen …", "Search pet …")}" value="${esc(HD.such)}">
+      <button class="knopf" id="hd-neu" style="margin-left:auto">＋ ${arT("Verkaufen", "Sell")}</button></div>
+    <div class="hd-info">${arT("Gehandelt wird im Spiel über die Booth – hier findest du Angebote und echte Preise. ✅ heißt: Das Pet war im Team des Verkäufers. Verkäufe werden automatisch über die Booth-History bestätigt. Nur Tokens, kein Robux und kein Echtgeld.", "Trading happens in-game via the booth – here you find offers and real prices. ✅ means the pet was in the seller's team. Sales are confirmed automatically via the booth history. Tokens only, no Robux and no real money.")}</div>
+    <div class="hd-tabs">${tabs.map(([k, t]) => `<button data-hdtab="${k}" class="${HD.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
+    ${HD.tab !== "meine" ? `<div class="hd-filter"><select id="hd-art"><option value="">${arT("Alles", "Everything")}</option>${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}" ${HD.art === k ? "selected" : ""}>${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select><select id="hd-tier"><option value="0">${arT("Alle Stufen", "All tiers")}</option>${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}" ${+k === HD.tier ? "selected" : ""}>${n}</option>`).join("")}</select>
+      ${HD.tab === "angebote" ? `<select id="hd-sort"><option value="neu">${arT("Neueste zuerst", "Newest first")}</option><option value="billig" ${HD.sort === "billig" ? "selected" : ""}>${arT("Günstigste zuerst", "Cheapest first")}</option><option value="teuer" ${HD.sort === "teuer" ? "selected" : ""}>${arT("Teuerste zuerst", "Most expensive first")}</option></select>
+      <label><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label>` : ""}</div>` : ""}
+    ${inhalt}`;
+  const sf = $("hd-such"); sf.addEventListener("input", () => { HD.such = sf.value; const pos = sf.selectionStart; handelZeichnen(); const n = $("hd-such"); n.focus(); n.setSelectionRange(pos, pos); });
+  $("hd-neu").addEventListener("click", hdForm);
+  box.querySelectorAll("[data-hdtab]").forEach(b => b.addEventListener("click", () => { HD.tab = b.dataset.hdtab; handelZeichnen(); }));
+  if ($("hd-art")) $("hd-art").addEventListener("change", ev => { HD.art = ev.target.value; handelZeichnen(); });
+  if ($("hd-tier")) $("hd-tier").addEventListener("change", ev => { HD.tier = +ev.target.value; handelZeichnen(); });
+  if ($("hd-sort")) $("hd-sort").addEventListener("change", ev => { HD.sort = ev.target.value; handelZeichnen(); });
+  if ($("hd-ok")) $("hd-ok").addEventListener("change", ev => { HD.nurOk = ev.target.checked; handelZeichnen(); });
+  box.querySelectorAll("[data-hdweg]").forEach(b => b.addEventListener("click", async () => {
+    if (!confirm2(b)) return;
+    try { await pywebview.api.handel_entfernen(+b.dataset.hdweg); } catch (e) {} handelLaden(); }));
+  box.querySelectorAll("[data-hdvk]").forEach(b => b.addEventListener("click", () => hdVerkauftForm(+b.dataset.hdvk)));
+  if ($("hd-pruefen")) $("hd-pruefen").addEventListener("click", async ev => {
+    const btn = ev.currentTarget; btn.disabled = true; btn.textContent = arT("Prüfe …", "Checking …");
+    let r = null; try { r = await pywebview.api.handel_pruefen(); } catch (e) {}
+    if (r && r.fehler === "langsam") { btn.textContent = arT("Bitte warte eine Minute.", "Please wait a minute."); return; }
+    handelLaden(); });
+}
+function hdVerkauftForm(aid) {   // direkter Trade im Spiel: selbst als verkauft melden
+  const a = HD.d.angebote.find(x => x.id === aid); if (!a) return;
+  document.querySelectorAll(".mu-mform").forEach(x => x.remove());
+  const f = document.createElement("div"); f.className = "mu-mform";
+  f.innerHTML = `<div class="mu-mbox"><div class="mu-mk"><b>${esc(hdPetTxt(a.name, a.tier, a.shiny))}</b><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
+    <p class="hinweis" style="font-size:12.5px">${arT("Über die Booth verkauft? Dann musst du nichts tun – das erkennen wir automatisch. Hier meldest du direkte Trades im Spiel.", "Sold via the booth? Then you don't need to do anything – we detect it automatically. Here you report direct in-game trades.")}</p>
+    <label>${arT("Erzielter Preis pro Stück (Tokens)", "Price received each (tokens)")}<input id="hv-preis" type="number" min="1" step="1" value="${a.preis}"></label>
+    <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="hv-tausch"> 🔄 ${arT("Getauscht (Pet gegen Pet, ohne Tokens)", "Traded (pet for pet, no tokens)")}</label>
+    <p class="hinweis" style="font-size:12px">${arT("Selbst gemeldete Verkäufe werden markiert und zählen nicht für die Marktpreise.", "Self-reported sales are marked and don't count towards market prices.")}</p>
+    <div class="mu-mf" id="hv-fehler"></div><button class="knopf" id="hv-los" style="width:100%">${arT("Als verkauft markieren", "Mark as sold")}</button></div>`;
+  document.body.appendChild(f);
+  const zu = () => f.remove();
+  f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
+  f.querySelector("[data-mz]").addEventListener("click", zu);
+  f.querySelector("#hv-tausch").addEventListener("change", ev => { f.querySelector("#hv-preis").disabled = ev.target.checked; });
+  f.querySelector("#hv-los").addEventListener("click", async () => {
+    const tausch = f.querySelector("#hv-tausch").checked, preis = Math.floor(+f.querySelector("#hv-preis").value) || null;
+    let r = null; try { r = await pywebview.api.handel_verkauft(aid, tausch ? null : preis, tausch); } catch (e) {}
+    if (r && r.ok) { zu(); handelLaden(); return; }
+    f.querySelector("#hv-fehler").textContent = (r && r.fehler === "preis") ? arT("Bitte gib einen Preis in Tokens ein.", "Please enter a price in tokens.") : arT("Das hat nicht geklappt.", "That didn't work.");
+  });
+}
+function confirm2(b) {   // zweimal klicken statt Browser-Dialog
+  if (b.dataset.sicher) return true;
+  b.dataset.sicher = "1"; b.textContent = arT("Sicher?", "Sure?"); setTimeout(() => { delete b.dataset.sicher; b.textContent = arT("Entfernen", "Remove"); }, 3000);
+  return false;
+}
+function hdForm() {
+  document.querySelectorAll(".mu-mform").forEach(x => x.remove());
+  const f = document.createElement("div"); f.className = "mu-mform";
+  if (!HD.d.token) {
+    f.innerHTML = `<div class="mu-mbox" style="text-align:center"><div style="font-size:40px">🔑</div><b>${arT("Verbinde zuerst deinen Token.", "Connect your token first.")}</b>
+      <p class="hinweis">${arT("Damit prüfen wir, ob du das Pet besitzt und ob es verkauft wurde.", "We use it to check that you own the pet and whether it was sold.")}</p><button class="knopf" data-mz="1">${arT("Schließen", "Close")}</button></div>`;
+    document.body.appendChild(f); f.querySelector("[data-mz]").addEventListener("click", () => f.remove()); return;
+  }
+  const petNamen = [...new Set((D.pets || []).map(p => p.name))].sort();
+  const vorschlaege = art => art === "pet" ? petNamen : [...new Set([...(HD.d.preise || []), ...HD.d.angebote].filter(x => x.art === art).map(x => x.name))].sort();
+  f.innerHTML = `<div class="mu-mbox"><div class="mu-mk"><b>＋ ${arT("Verkaufen", "Sell")}</b><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
+    <label>${arT("Was?", "What?")}<select id="hf-art">${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}">${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select></label>
+    <label>${arT("Name", "Name")} *<input id="hf-name" list="hf-pets" maxlength="60" placeholder="${arT("z. B. Fall King", "e.g. Fall King")}"></label><datalist id="hf-pets"></datalist>
+    <div style="display:flex;gap:10px" id="hf-pet-zeile"><label style="flex:1">${arT("Stufe", "Tier")}<select id="hf-tier">${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>
+      <label style="justify-content:flex-end"><span><input type="checkbox" id="hf-shiny"> ✨ Shiny</span></label></div>
+    <div style="display:flex;gap:10px"><label style="flex:2">${arT("Preis pro Stück (Tokens) *", "Price each (tokens) *")}<input id="hf-preis" type="number" min="1" step="1"></label>
+      <label style="flex:1">${arT("Menge", "Amount")}<input id="hf-menge" type="number" min="1" max="999" value="1"></label></div>
+    <div class="hd-m" id="hf-markt" style="margin-top:8px;text-align:left"></div>
+    <label>${arT("Trading-Plaza-Server (optional)", "Trading Plaza server (optional)")}<input id="hf-plaza" inputmode="numeric" maxlength="6" placeholder="${arT("z. B. 1234 – leer lassen, wenn du nicht in der Plaza bist", "e.g. 1234 – leave empty if you're not in the plaza")}"></label>
+    <label>${arT("Notiz", "Note")}<input id="hf-notiz" maxlength="200" placeholder="${arT("optional, z. B. „Preis verhandelbar“", "optional, e.g. “price negotiable”")}"></label>
+    <p class="hinweis" style="font-size:12px">${arT("Danach (nur Pets): Rüste das Pet kurz in einem Team aus, damit der Besitz bestätigt wird. Wird es über die Booth dieses Accounts verkauft, erkennen wir das automatisch – sonst markierst du es selbst als verkauft. Angebote laufen nach 14 Tagen ab.", "Afterwards (pets only): equip the pet in a team for a moment to confirm ownership. If it sells via this account's booth, we detect it automatically – otherwise mark it as sold yourself. Offers expire after 14 days.")}</p>
+    <div class="mu-mf" id="hf-fehler"></div><button class="knopf" id="hf-los" style="width:100%">${arT("Angebot einstellen", "Post offer")}</button></div>`;
+  document.body.appendChild(f);
+  const zu = () => f.remove();
+  f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
+  f.querySelector("[data-mz]").addEventListener("click", zu);
+  const art = () => f.querySelector("#hf-art").value;
+  const markt = () => { const n = f.querySelector("#hf-name").value.trim(); f.querySelector("#hf-markt").textContent = n ? hdMarkt(art(), n, +f.querySelector("#hf-tier").value, f.querySelector("#hf-shiny").checked) : ""; };
+  const artWechsel = () => {
+    const a = art(); f.querySelector("#hf-pet-zeile").style.display = a === "pet" ? "flex" : "none";
+    f.querySelector("#hf-pets").innerHTML = vorschlaege(a).map(n => `<option value="${esc(n)}">`).join("");
+    f.querySelector("#hf-name").placeholder = ({pet: arT("z. B. Fall King", "e.g. Fall King"), egg: arT("z. B. Alchemy Exclusive Egg", "e.g. Alchemy Exclusive Egg"), mount: arT("z. B. Ufo Mount", "e.g. Ufo Mount")})[a] || "";
+    markt(); };
+  f.querySelector("#hf-art").addEventListener("change", artWechsel); artWechsel();
+  ["#hf-name", "#hf-tier", "#hf-shiny"].forEach(s => f.querySelector(s).addEventListener("input", markt));
+  f.querySelector("#hf-los").addEventListener("click", async () => {
+    const fe = f.querySelector("#hf-fehler"), btn = f.querySelector("#hf-los");
+    const d = {art: art(), plaza: f.querySelector("#hf-plaza").value.trim(), name: f.querySelector("#hf-name").value.trim(), tier: +f.querySelector("#hf-tier").value, shiny: f.querySelector("#hf-shiny").checked,
+               preis: Math.floor(+f.querySelector("#hf-preis").value), menge: Math.floor(+f.querySelector("#hf-menge").value || 1), notiz: f.querySelector("#hf-notiz").value};
+    btn.disabled = true;
+    let r = null; try { r = await pywebview.api.handel_erstellen(d); } catch (e) {}
+    btn.disabled = false;
+    if (r && r.ok) { zu(); HD.tab = "meine"; handelLaden(); return; }
+    fe.textContent = ({pet: arT("Dieses Pet kennen wir nicht – wähle es aus der Liste.", "We don't know this pet – pick it from the list."),
+      name: arT("Bitte gib einen Namen ein.", "Please enter a name."), preis: arT("Bitte gib einen Preis in Tokens ein.", "Please enter a price in tokens."), viele: arT("Du hast schon 20 offene Angebote.", "You already have 20 open offers."),
+      langsam: arT("Langsamer – versuch es später nochmal.", "Slow down – please try again later."), token: arT("Verbinde zuerst deinen Token.", "Connect your token first."),
+      timeout: arT("Du bist gerade stummgeschaltet.", "You're muted right now.")})[r && r.fehler] || arT("Das hat nicht geklappt.", "That didn't work.");
+  });
+}
 async function muSetzen(keys, an) {
   if (!keys.length) return;
   keys.forEach(k => an ? MU.haken.add(k) : MU.haken.delete(k)); multZeichnen();
@@ -4863,6 +5074,7 @@ function zeige(name) {
   if (name === "index") zeichneIndex();
   if (name === "arena" && WEB) arenaLaden();
   if (name === "mult" && WEB) multLaden();
+  if (name === "handel" && WEB) handelLaden();
   if (name === "clans") zeichneClans();
   if (name === "hatches") zeichneHatches(true);
   if (name === "teams") zeichneTeams();
