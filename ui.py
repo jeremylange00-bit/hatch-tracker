@@ -4823,6 +4823,7 @@ function hdKarte(a) {
   const status = a.status === "verkauft" ? (a.selbst === 2 ? `<div class="hd-b vk">🔄 ${arT("Getauscht – selbst gemeldet", "Traded – self-reported")}</div>`
       : a.selbst ? `<div class="hd-b vk">${a.verkauft_preis ? `${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}` : arT("Verkauft", "Sold")}</div><div class="hd-m">${arT("selbst gemeldet (direkter Trade)", "self-reported (direct trade)")}</div>`
       : `<div class="hd-b vk">✅ ${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}</div>`)
+    : a.status !== "offen" ? ""
     : a.art !== "pet" ? `<div class="hd-b nein">ℹ️ ${arT("Besitz nicht prüfbar", "Ownership can't be checked")}</div>`
     : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}</div>`
     : `<div class="hd-b nein">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>${a.mein ? `<button class="hd-pruef" data-hdpruef="1">🔎 ${arT("Besitz jetzt prüfen", "Check ownership now")}</button>` : ""}`;
