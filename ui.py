@@ -3232,6 +3232,7 @@ HTML = r"""<!DOCTYPE html>
   .hd-on { margin-left: auto; font-size: 11px; font-weight: 800; color: #8fd3ff; white-space: nowrap; }
   .hd-on.gruen { color: #5be08f; }
   .hd-pop-v .hd-on { margin-left: 6px; }
+  .hd-frei { display: block; margin-top: 4px; color: #c9d6cf; font-weight: 700; }
   .hd-notiz { font-size: 12px; color: var(--grau); font-style: italic; text-align: center; overflow-wrap: anywhere; }
   .hd-akt { display: flex; gap: 6px; } .hd-akt .knopf { flex: 1; text-align: center; text-decoration: none; padding: 7px 8px; font-size: 12.5px; }
   .hd-akt a.knopf { background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1b1300 !important; border-radius: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4970,7 +4971,7 @@ function hdKarte(a) {
     : a.status !== "offen" ? ""
     : a.art !== "pet" ? `<div class="hd-b nein">ℹ️ ${arT("Besitz nicht prüfbar", "Ownership can't be checked")}</div>`
     : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}${a.besitz_zeit ? ` <span style="opacity:.75;font-weight:600">· ${vorZeit(hdIso(a.besitz_zeit))}</span>` : ""}</div>`
-    : `<div class="hd-b nein">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>${a.mein ? `<button class="hd-pruef" data-hdpruef="1">🔎 ${arT("Besitz jetzt prüfen", "Check ownership now")}</button>` : ""}`;
+    : `<div class="hd-b nein" title="${arT("Freiwillig – das Angebot funktioniert auch ohne Bestätigung.", "Optional – the offer works without confirmation too.")}">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>${a.mein ? `<button class="hd-pruef" data-hdpruef="1">🔎 ${arT("Besitz jetzt prüfen", "Check ownership now")}</button>` : ""}`;
   const profil = `<a class="knopf" href="https://www.roblox.com/users/${encodeURIComponent(a.uid)}/profile" target="_blank" rel="noopener">${arT("Roblox-Profil", "Roblox profile")}</a>`;
   const weg = `<button class="knopf grau" data-hdweg="${a.id}">${arT("Entfernen", "Remove")}</button>`;
   const vk = `<button class="knopf" data-hdvk="${a.id}">${arT("Verkauft", "Sold")}</button>`;
@@ -5146,7 +5147,7 @@ function handelZeichnen() {
     const l = d.angebote.filter(a => a.mein).sort((a, b) => b.zeit - a.zeit);
     const offen = l.filter(a => a.status === "offen").length;
     inhalt = `<div class="hd-filter"><button class="knopf" id="hd-pruefen">🔎 ${arT("Besitz & Verkäufe jetzt prüfen", "Check ownership & sales now")}</button>
-      <span class="hd-info" style="margin:0">${arT("Offene Angebote", "Open offers")}: <b>${offen} / ${d.max_offen}</b> · <span>${arT("Rüste das Pet kurz in einem Team aus, dann wird der Besitz bestätigt.", "Equip the pet in a team for a moment to confirm ownership.")}</span></span></div>`
+      <span class="hd-info" style="margin:0">${arT("Offene Angebote", "Open offers")}: <b>${offen} / ${d.max_offen}</b> · <span>${arT("Freiwillig: Rüste das Pet kurz in einem Team aus, dann wird der Besitz bestätigt.", "Optional: equip the pet in a team for a moment to confirm ownership.")}</span></span></div>`
       + (l.length ? `<div class="hd-grid">${l.map(a => a.status === "offen" ? hdKarte(a) : hdKarte(a).replace('<div class="hd-v">', `<div class="hd-b nein">${({verkauft: arT("Verkauft", "Sold"), entfernt: arT("Entfernt", "Removed"), abgelaufen: arT("Abgelaufen", "Expired")})[a.status] || ""}</div><div class="hd-v">`)).join("")}</div>`
         : `<div class="hd-leer">${arT("Du hast noch nichts eingestellt.", "You haven't listed anything yet.")}</div>`);
   }
@@ -5154,7 +5155,8 @@ function handelZeichnen() {
       <input class="mu-such" id="hd-such" placeholder="${arT("Pet suchen …", "Search pet …")}" value="${esc(HD.such)}">
       <label class="hd-chk" style="margin:0 0 0 auto" title="${arT("Kleines Pop-up auf jeder Seite, wenn jemand etwas einstellt", "Small pop-up on every page when someone lists something")}"><input type="checkbox" id="hd-pop-an" ${hdPopupAn() ? "checked" : ""}> 🔔 ${arT("Pop-ups für neue Angebote", "Pop-ups for new offers")}</label>
       <button class="knopf" id="hd-neu">＋ ${arT("Verkaufen", "Sell")}</button></div>
-    <div class="hd-info">${arT("Gehandelt wird im Spiel über die Booth – hier findest du Angebote und echte Preise. ✅ heißt: Das Pet war im Team des Verkäufers. Verkäufe werden automatisch über die Booth-History bestätigt. Nur Tokens, kein Robux und kein Echtgeld.", "Trading happens in-game via the booth – here you find offers and real prices. ✅ means the pet was in the seller's team. Sales are confirmed automatically via the booth history. Tokens only, no Robux and no real money.")}</div>
+    <div class="hd-info">${arT("Gehandelt wird im Spiel über die Booth – hier findest du Angebote und echte Preise. ✅ heißt: Das Pet war im Team des Verkäufers. Verkäufe werden automatisch über die Booth-History bestätigt. Nur Tokens, kein Robux und kein Echtgeld.", "Trading happens in-game via the booth – here you find offers and real prices. ✅ means the pet was in the seller's team. Sales are confirmed automatically via the booth history. Tokens only, no Robux and no real money.")}
+      <b class="hd-frei">${arT("Besitz bestätigen ist freiwillig – dein Angebot funktioniert auch ohne. Es zeigt Käufern nur, dass das Pet wirklich dir gehört.", "Confirming ownership is optional – your offer works without it. It just shows buyers that the pet really is yours.")}</b></div>
     ${HD.msg ? `<div class="hd-msg ${HD.msg[0]}">${esc(HD.msg[1])}</div>` : ""}
     <div class="hd-tabs">${tabs.map(([k, t]) => `<button data-hdtab="${k}" class="${HD.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
     ${inhalt}`;
@@ -5263,7 +5265,7 @@ function hdForm() {
     <div class="hd-m" id="hf-markt" style="margin-top:8px;text-align:left"></div>
     <label>${arT("Trading-Plaza-Server (optional)", "Trading Plaza server (optional)")}<input id="hf-plaza" inputmode="numeric" maxlength="6" placeholder="${arT("z. B. 1234 – leer lassen, wenn du nicht in der Plaza bist", "e.g. 1234 – leave empty if you're not in the plaza")}"></label>
     <label>${arT("Notiz", "Note")}<input id="hf-notiz" maxlength="200" placeholder="${arT("optional, z. B. „Preis verhandelbar“", "optional, e.g. “price negotiable”")}"></label>
-    <p class="hinweis" style="font-size:12px">${arT("Danach (nur Pets): Rüste das Pet kurz in einem Team aus, damit der Besitz bestätigt wird. Wird es über die Booth dieses Accounts verkauft, erkennen wir das automatisch – sonst markierst du es selbst als verkauft. Angebote laufen nach 14 Tagen ab.", "Afterwards (pets only): equip the pet in a team for a moment to confirm ownership. If it sells via this account's booth, we detect it automatically – otherwise mark it as sold yourself. Offers expire after 14 days.")}</p>
+    <p class="hinweis" style="font-size:12px">${arT("Optional (nur Pets): Rüste das Pet kurz in einem Team aus, dann bekommt dein Angebot ✅ Besitz bestätigt – nötig ist das nicht. Wird es über die Booth dieses Accounts verkauft, erkennen wir das automatisch – sonst markierst du es selbst als verkauft. Angebote laufen nach 14 Tagen ab.", "Optional (pets only): equip the pet in a team for a moment and your offer gets ✅ ownership confirmed – it isn't required. If it sells via this account's booth, we detect it automatically – otherwise mark it as sold yourself. Offers expire after 14 days.")}</p>
     <div class="mu-mf" id="hf-fehler"></div><button class="knopf" id="hf-los" style="width:100%">${arT("Angebot einstellen", "Post offer")}</button></div>`;
   document.body.appendChild(f);
   const zu = () => f.remove();

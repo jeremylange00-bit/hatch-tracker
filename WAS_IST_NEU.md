@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.38
+## 🆕 Was ist neu in 10.25.39
+
+- **1337tracker.com:** Handelsplatz: Hinweis, dass Besitz bestätigen freiwillig ist. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.38
 
 - **1337tracker.com:** Handelsplatz: grüner Online-Punkt wird wieder angezeigt. Am Desktop-Tracker ändert sich nichts.
 
