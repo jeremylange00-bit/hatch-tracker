@@ -3230,7 +3230,7 @@ HTML = r"""<!DOCTYPE html>
   .hd-msg { border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; border: 1px solid var(--rand); background: var(--panel2); }
   .hd-msg.ok { border-color: rgba(46,204,113,.5); color: #5be08f; } .hd-msg.fehler { border-color: rgba(255,140,80,.5); color: #ffb08a; }
   .hd-on { margin-left: auto; font-size: 11px; font-weight: 800; color: #8fd3ff; white-space: nowrap; }
-  .hd-on.spiel { color: #5be08f; }
+  .hd-on.gruen { color: #5be08f; }
   .hd-pop-v .hd-on { margin-left: 6px; }
   .hd-notiz { font-size: 12px; color: var(--grau); font-style: italic; text-align: center; overflow-wrap: anywhere; }
   .hd-akt { display: flex; gap: 6px; } .hd-akt .knopf { flex: 1; text-align: center; text-decoration: none; padding: 7px 8px; font-size: 12.5px; }
@@ -4986,7 +4986,7 @@ function hdKarte(a) {
     <div class="hd-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b><span>· ${vorZeit(hdIso(a.zeit))}</span>${a.status === "offen" ? hdOnline(a.online) : ""}</div>
     ${knoepfe}</div>`;
 }
-const hdOnline = o => o === "plaza" ? `<span class="hd-on spiel" title="${arT("Gerade in der Trading Plaza", "In the Trading Plaza right now")}">● ${arT("In der Plaza", "In the Plaza")}</span>` : o === "spiel" ? `<span class="hd-on spiel" title="${arT("Gerade in Rebirth Champions Ultimate", "In Rebirth Champions Ultimate right now")}">● ${arT("Im Spiel", "In game")}</span>`
+const hdOnline = o => o === "plaza" ? `<span class="hd-on gruen" title="${arT("Gerade in der Trading Plaza", "In the Trading Plaza right now")}">● ${arT("In der Plaza", "In the Plaza")}</span>` : o === "spiel" ? `<span class="hd-on gruen" title="${arT("Gerade in Rebirth Champions Ultimate", "In Rebirth Champions Ultimate right now")}">● ${arT("Im Spiel", "In game")}</span>`
   : o === "online" ? `<span class="hd-on" title="${arT("Online auf Roblox, aber in einem anderen Spiel", "Online on Roblox, but in another game")}">● Online</span>` : "";
 const hdStat = key => (HD.d.preise || []).find(p => p.key === key);
 const hdKey = (art, name, tier, shiny) => art === "pet" ? `pet|${name}|${tier || 1}|${shiny ? 1 : 0}` : `${art}|${hdNorm(name)}`;

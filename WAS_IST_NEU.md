@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.37
+## 🆕 Was ist neu in 10.25.38
+
+- **1337tracker.com:** Handelsplatz: grüner Online-Punkt wird wieder angezeigt. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.37
 
 - **1337tracker.com:** Handelsplatz: „In der Plaza“ / „Im Spiel“. Am Desktop-Tracker ändert sich nichts.
 
