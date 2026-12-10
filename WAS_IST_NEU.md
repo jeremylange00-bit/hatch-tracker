@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.30
+## 🆕 Was ist neu in 10.25.31
+
+- **1337tracker.com:** Handelsplatz: Item-Liste wird stündlich frisch geladen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.30
 
 - **1337tracker.com:** Handelsplatz: Bilder für Eggs, Mounts und Auras, alte Value List als Hinweis. Am Desktop-Tracker ändert sich nichts.
 

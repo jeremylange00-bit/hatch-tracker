@@ -4883,7 +4883,7 @@ const hdPetTxt = (name, tier, shiny) => `${shiny ? "Shiny " : ""}${tier > 1 ? (H
 // Alte PowerfulStudio Value List (Stand Juli 2026, wird nicht mehr gepflegt) + Bilder für Eggs/Mounts/Auras
 async function hdVlLaden() {
   if (HD.vl) return;
-  try { HD.vl = await (await fetch("/static/valueliste.json?v=1")).json(); } catch (e) { HD.vl = {w: {}, b: {}, namen: {}}; }
+  try { HD.vl = await (await fetch("/static/valueliste.json?h=" + Math.floor(Date.now() / 36e5))).json(); } catch (e) { HD.vl = {w: {}, b: {}, namen: {}}; }
 }
 function hdAlt(art, name, tier, shiny) {
   const e = HD.vl && HD.vl.w[hdNorm(name)]; if (!e) return null;
