@@ -152,6 +152,26 @@ HTML = r"""<!DOCTYPE html>
   .spalte-kopf b { font-size: 16px; display: block; }
   .spalte-kopf span { color: var(--grau); font-size: 12px; }
   .spalte-kopf.eigen { box-shadow: inset 0 -3px 0 #5865f2; }
+  /* Viele Accounts = schmale Spalten: Karten stapeln sich (Bild oben, Text darunter) statt abgeschnitten zu werden */
+  .spalte { container-type: inline-size; }
+  @container (max-width: 250px) {
+    .hatch { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 12px 6px 8px; }
+    .hatch > div:last-child { width: 100%; min-width: 0; }
+    .hatch .titel { font-size: 13px; overflow-wrap: anywhere; }
+    .hatch .meta { font-size: 11px; margin-top: 3px; }
+    .spalte-kopf { padding: 8px 9px; gap: 7px; }
+    .spalte-kopf img { width: 30px; height: 30px; }
+    .spalte-kopf > div { min-width: 0; }
+    .spalte-kopf b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .spalte-kopf span { font-size: 11px; display: block; }
+    .scroller { padding: 8px 6px; }
+  }
+  @container (max-width: 160px) {
+    .kachel { width: 72px; height: 72px; } .kachel img { width: 58px; height: 58px; }
+    .kachel .wert { font-size: 12.5px; }
+    .hatch .titel { font-size: 12px; }
+    .hatch .meta b, .hatch .meta b + .sep { display: none; }
+  }
   .walze { flex: 1; min-height: 0; overflow: hidden; position: relative; }
   .scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; padding: 10px; z-index: 1; }
   .scroller::-webkit-scrollbar { width: 8px; }
@@ -174,6 +194,7 @@ HTML = r"""<!DOCTYPE html>
   .hatch .titel { font-size: 15px; font-weight: 800; line-height: 1.25; }
   .hatch .meta { color: var(--grau); margin-top: 5px; font-size: 12px; }
   .hatch .meta b { color: var(--text); font-weight: 600; }
+  .hatch .meta .sep { font-style: normal; }
   .abz-rahmen { position: absolute; inset: 0; overflow: hidden; border-radius: 8px; pointer-events: none; z-index: 1; }
   .abz { position: absolute; top: 10px; left: -30px; transform: rotate(-45deg); width: 108px; text-align: center;
          font-size: 8px; font-weight: 900; color: #111; padding: 1px 0; letter-spacing: .02em; }
@@ -5704,7 +5725,7 @@ function karteHtml(e, neu) {
       ${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}
       ${e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
     </div>
-    <div><div class="titel">${titel(e)}</div><div class="meta">${teile.join(" · ")}</div></div></div>`;
+    <div><div class="titel">${titel(e)}</div><div class="meta">${teile.join('<i class="sep"> · </i>')}</div></div></div>`;
 }
 function zufallsBilder(n) {
   const alle = Object.values(D.bilder);

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.42
+## 🆕 Was ist neu in 10.25.43
+
+- **1337tracker.com:** Hatches: bessere Darstellung bei vielen Accounts (Karten stapeln sich in schmalen Spalten). Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.42
 
 - **1337tracker.com:** Multiplier: auffälligeres Info-Zeichen. Am Desktop-Tracker ändert sich nichts.
 
