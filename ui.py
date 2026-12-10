@@ -3341,6 +3341,11 @@ HTML = r"""<!DOCTYPE html>
   .hd-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #ffd36b; vertical-align: -1px; } .hd-leg i.voll { background: #ffd36b; }
   .hd-vl { max-height: 260px; overflow-y: auto; border: 1px solid var(--rand); border-radius: 10px; }
   .hd-vz { display: grid; grid-template-columns: 1.4fr .5fr .8fr 1.1fr 1.3fr; gap: 8px; align-items: center; padding: 7px 10px; font-size: 12.5px; }
+  .hd-wenig { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 6px; background: rgba(255,190,70,.14); color: #ffc65a; white-space: nowrap; cursor: help; }
+  .hd-wenig.rot { background: rgba(255,90,90,.16); color: #ff8a7a; }
+  .hd-vtr { font-size: 12.5px; color: var(--grau); margin: 8px 0 2px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; } .hd-vtr b { color: var(--text); }
+  .hd-vz.aus { opacity: .55; } .hd-vz.aus b { color: var(--grau); text-decoration: line-through; }
+  .hd-aus { font-size: 10.5px; font-weight: 700; color: #ff8a7a; white-space: nowrap; }
   .hd-vz + .hd-vz { border-top: 1px solid var(--rand); } .hd-vz b { color: #ffd36b; } .hd-vt { color: var(--grau); }
   .hd-q { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--grau); justify-self: start; white-space: nowrap; }
   .hd-q.booth { background: rgba(80,170,255,.12); color: #8fd3ff; }
@@ -5089,9 +5094,20 @@ const hdKey = (art, name, tier, shiny) => art === "pet" ? `pet|${name}|${tier ||
 const hdName = v => v.art === "pet" ? hdPetHtml(v) : esc(v.name);
 const hdBildHtml = (v, klasse = "hd-bk") => { const b = v.art === "pet" ? bild(v.bild) : hdItemBild(v.name);
   return `<span class="${klasse}">${b ? `<img src="${b}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[v.art] || "🥚"}</span>`}${v.art === "pet" ? hdWertOv(v) : ""}</span>`; };
+// 0.29: Wie verlässlich ist ein Marktpreis? (Ausreißer raus, verschiedene Verkäufer/Käufer zählen)
+function hdVertrauen(p) {
+  if (!p) return "";
+  if (p.ein_kaeufer) return `<span class="hd-wenig rot" title="${arT("Alle Booth-Käufe kamen vom selben Account – der Preis könnte künstlich hochgetrieben sein.", "All booth buys came from the same account – the price might be pushed up artificially.")}">⚠ ${arT("Nur ein Käufer", "Only one buyer")}</span>`;
+  if (p.wenig) return `<span class="hd-wenig" title="${arT("Weniger als 3 verschiedene Verkäufer oder Käufer – den Preis mit Vorsicht genießen.", "Fewer than 3 different sellers or buyers – take this price with a grain of salt.")}">⚠ ${arT("Wenig Daten", "Little data")}</span>`;
+  return "";
+}
+function hdVertrauenZeile(p) {
+  if (!p) return "";
+  return `<div class="hd-vtr"><span><b>${p.verkaeufer}</b> <span>${arT("Verkäufer", "sellers")}</span></span>${p.kaeufer != null ? `<span><b>${p.kaeufer}</b> <span>${arT("Käufer", "buyers")}</span></span>` : ""}${p.ausreisser ? `<span><b>${p.ausreisser}</b> <span>${arT("Ausreißer ignoriert", "outliers ignored")}</span></span>` : ""}${hdVertrauen(p)}</div>`;
+}
 function hdMarkt(art, name, tier, shiny) {   // Text fürs Verkaufen-Formular
   const p = hdStat(hdKey(art, name, tier, shiny));
-  if (p) return `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}×`;
+  if (p) return `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}× ${hdVertrauen(p)}`;
   const v = hdAlt(art, name, tier, shiny);
   return v != null ? `📜 <span>${arT("Alte Value List", "Old value list")}</span> (${hdStand()}, <span>${arT("veraltet", "outdated")}</span>): ~${hdAltZahl(v)}` : arT("Noch keine Verkäufe bekannt", "No known sales yet");
 }
@@ -5103,10 +5119,10 @@ function hdAbw(preis, median) {   // Abweichung vom Marktpreis als Abzeichen
 function hdMarktHtml(a) {
   const p = hdStat(a.key);
   if (!p) return hdAltHtml(a.art, a.name, a.tier, a.shiny) || `<div class="hd-m">${arT("Noch keine Verkäufe bekannt", "No known sales yet")}</div>`;
-  return `<div class="hd-markt"><span>${arT("Markt", "Market")} ~${hdZahl(p.median)}</span>${a.status === "offen" ? hdAbw(a.preis, p.median) : ""}</div>`;
+  return `<div class="hd-markt"><span>${arT("Markt", "Market")} ~${hdZahl(p.median)}</span>${a.status === "offen" ? hdAbw(a.preis, p.median) : ""}${hdVertrauen(p)}</div>`;
 }
 function hdKurve(punkte, w, h, gross) {   // Preisverlauf als SVG (Booth gefüllt, direkte Trades hohl)
-  const mitPreis = punkte.filter(v => v.preis != null).sort((a, b) => a.zeit - b.zeit);
+  const mitPreis = punkte.filter(v => v.preis != null && !v.ausreisser).sort((a, b) => a.zeit - b.zeit);   // Ausreißer würden die Achse sprengen
   if (!mitPreis.length) return "";
   const pmin = Math.min(...mitPreis.map(v => v.preis)), pmax = Math.max(...mitPreis.map(v => v.preis));
   const t0 = mitPreis[0].zeit, t1 = mitPreis[mitPreis.length - 1].zeit;
@@ -5186,6 +5202,7 @@ function hdPreisKachel(x) {
   return `<div class="hd-pk t${x.tier}" data-hddetail="${esc(x.key)}">
     <div class="hd-pk-o">${hdBildHtml(x, "hd-ti")}<div class="hd-tn"><b>${hdName(x)}</b><small>${x.art === "pet" ? hdInfoHtml(x) || "&nbsp;" : esc(hdArtName(x.art))}</small></div></div>
     <div class="hd-pk-z"><span class="zahl">${p ? "~" + hdZahl(p.median) : "–"}</span><span>${x.anzahl}× · ${vorZeit(hdIso(x.letzt))}</span></div>
+    ${p && hdVertrauen(p) ? `<div style="margin-top:4px">${hdVertrauen(p)}</div>` : ""}
     ${p ? "" : `<div class="hd-m" style="text-align:left">${arT("Nur direkte Trades", "Direct trades only")}</div>`}
     <div class="hd-pk-k">${hdKurve(x.vk, 200, 34, false)}</div></div>`;
 }
@@ -5205,12 +5222,13 @@ function hdDetail(key) {   // Detailfenster: Preisverlauf, Kennzahlen, alle Einz
       <div><small>${arT("Verkäufe", "Sales")}</small><b>${x.vk.reduce((s, v) => s + v.menge, 0)}</b></div>
       <div><small>${arT("Offene Angebote", "Open offers")}</small><b>${offen.length ? `${offen.length} · <span>${arT("ab", "from")}</span> ${hdZahl(offen[0].preis)}` : "0"}</b></div>
     </div>
+    ${hdVertrauenZeile(p)}
     ${x.vk.some(v => v.preis != null) ? `<div class="hd-dk">${hdKurve(x.vk, 600, 150, true)}</div><div class="hd-leg"><span><i class="voll"></i> Booth</span><span><i></i> ${arT("Direkter Trade (zählt nicht für den Marktpreis)", "Direct trade (doesn't count towards market price)")}</span></div>` : ""}
     ${offen.length ? `<button class="knopf" id="hd-zu-ang" style="width:100%;margin:10px 0 4px">${arT("Angebote ansehen", "View offers")}</button>` : ""}
     <h4 style="margin:14px 0 6px">${arT("Alle Verkäufe", "All sales")}</h4>
-    <div class="hd-vl">${x.vk.length ? x.vk.map(v => `<div class="hd-vz"><span class="hd-vt">${zeit(v.zeit)}</span><span>${v.menge}×</span><b>${v.preis != null ? hdZahl(v.preis) : "–"}</b>${quelle(v)}${p && v.preis != null ? hdAbw(v.preis, p.median) : "<i></i>"}</div>`).join("")
+    <div class="hd-vl">${x.vk.length ? x.vk.map(v => `<div class="hd-vz${v.ausreisser ? " aus" : ""}"><span class="hd-vt">${zeit(v.zeit)}</span><span>${v.menge}×</span><b>${v.preis != null ? hdZahl(v.preis) : "–"}</b>${quelle(v)}${v.ausreisser ? `<span class="hd-aus" title="${arT("Weit weg vom üblichen Preis – zählt nicht für den Marktpreis.", "Far off the usual price – doesn't count towards the market price.")}">${arT("Ausreißer", "Outlier")}</span>` : p && v.preis != null ? hdAbw(v.preis, p.median) : "<i></i>"}</div>`).join("")
       : `<div class="hd-m">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`}</div>
-    <p class="hd-info" style="margin:10px 0 0">${arT("Preise in Tokens pro Stück. Booth-Verkäufe werden automatisch erkannt (ohne Käufer), direkte Trades melden die Verkäufer selbst.", "Prices in tokens each. Booth sales are detected automatically (without buyers); direct trades are reported by the sellers.")}</p></div>`;
+    <p class="hd-info" style="margin:10px 0 0">${arT("Preise in Tokens pro Stück. Booth-Verkäufe werden automatisch erkannt, direkte Trades melden die Verkäufer selbst. Ausreißer (mehr als das 3-Fache oder weniger als ein Drittel des üblichen Preises) zählen nicht. Käufer werden nur verschlüsselt gezählt und nie angezeigt.", "Prices in tokens each. Booth sales are detected automatically; direct trades are reported by the sellers. Outliers (more than 3× or less than a third of the usual price) don't count. Buyers are only counted in encrypted form and never shown.")}</p></div>`;
   document.body.appendChild(f);
   const zu = () => f.remove();
   f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
@@ -5237,7 +5255,7 @@ function handelZeichnen() {
     const l = hdGruppen().filter(passt);
     l.sort(HD.psort === "anzahl" ? (a, b) => b.anzahl - a.anzahl : HD.psort === "teuer" ? (a, b) => ((b.markt || {}).median || 0) - ((a.markt || {}).median || 0) : (a, b) => b.letzt - a.letzt);
     inhalt = `<div class="hd-layout">${hdSeite()}<div>` + (l.length ? `<div class="hd-pgrid">${l.map(hdPreisKachel).join("")}</div>` : `<div class="hd-leer">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`)
-      + `<p class="hd-info" style="margin-top:12px">${arT("Klick auf ein Pet für Preisverlauf und alle Einzelverkäufe. Der Marktpreis kommt nur aus echten Booth-Verkäufen (letzte 120 Tage, ohne Käufer).", "Click a pet for the price history and every single sale. The market price only comes from real booth sales (last 120 days, without buyers).")}</p></div></div>`;
+      + `<p class="hd-info" style="margin-top:12px">${arT("Klick auf ein Pet für Preisverlauf und alle Einzelverkäufe. Der Marktpreis kommt nur aus echten Booth-Verkäufen (letzte 120 Tage, ohne Ausreißer). ⚠ heißt: weniger als 3 verschiedene Verkäufer oder Käufer.", "Click a pet for the price history and every single sale. The market price only comes from real booth sales (last 120 days, without outliers). ⚠ means fewer than 3 different sellers or buyers.")}</p></div></div>`;
   } else {
     const l = d.angebote.filter(a => a.mein).sort((a, b) => b.zeit - a.zeit);
     const offen = l.filter(a => a.status === "offen").length;

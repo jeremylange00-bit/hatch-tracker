@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.44
+## 🆕 Was ist neu in 10.25.45
+
+- **1337tracker.com:** Fairere Marktpreise (Ausreißer-Filter, ⚠ bei wenig Daten oder nur einem Käufer). Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.44
 
 - **1337tracker.com:** Alt-Accounts: schnell wechseln und mit dem Alt im Market verkaufen. Am Desktop-Tracker ändert sich nichts.
 
