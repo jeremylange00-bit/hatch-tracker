@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.15
+## 🆕 Was ist neu in 10.25.16
+
+- **1337tracker.com:** Multiplier-Seite startet zugeklappt. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.15
 
 - **1337tracker.com:** Multiplier: Schalter für zeitweise Boosts. Am Desktop-Tracker ändert sich nichts.
 

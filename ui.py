@@ -4547,13 +4547,14 @@ function chatZeichnen(neuIn) {
   }
 }
 // ---------------- Multiplier-Checkliste (nur Web) – Daten: Liste von forshadow124, Gamepässe automatisch über die API
-const MU = {d: null, haken: new Set(), mengen: {}, zeit: false, auf: "luck", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
+const MU = {d: null, haken: new Set(), mengen: {}, zeit: false, auf: "", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
 const MU_IC = {hatch_speed: "⚡", luck: "🍀", click: "👆", golden_luck: "🟡", toxic_luck: "🟢", galaxy_luck: "🟣", shiny_luck: "✨", secret_luck: "🔴",
   divine_luck: "🌟", mysterious_luck: "❓", gems: "💎", egg_hatch: "🥚", pet_equip: "🐾"};
 const MU_ART = {gamepass: ["Gamepass", "Gamepass"], relic: ["Relic", "Relic"], aura: ["Aura", "Aura"], potion: ["Potion", "Potion"], erfolg: ["Erfolg", "Achievement"],
   index: ["Index", "Index"], clan: ["Clan", "Clan"], prestige: ["Prestige", "Prestige"], upgrade: ["Upgrade", "Upgrade"], event: ["Event", "Event"], item: ["Item", "Item"]};
 async function multLaden() {
   const box = $("mult"); if (!box) return;
+  MU.auf = "";   // beim Öffnen der Seite immer alles zugeklappt
   if (!MU.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Multiplier …", "Loading multipliers …")}</div>`;
   let d = null; try { d = await pywebview.api.multiplier_daten(); } catch (e) {}
   if (!d || !d.kategorien) { box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
