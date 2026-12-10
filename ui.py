@@ -3333,6 +3333,9 @@ HTML = r"""<!DOCTYPE html>
   .hd-pop-a { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; } .hd-pop-a .knopf { padding: 6px 16px; font-size: 13px; }
   .hd-pop-aus { background: none; border: 0; color: var(--grau); font: inherit; font-size: 11.5px; cursor: pointer; text-decoration: underline; }
   @media (max-width: 600px) { #hd-pops { right: 10px; left: 10px; bottom: 10px; } .hd-pop { width: auto; } }
+  .mu-rollhin { font-style: normal; font-size: 11.5px; font-weight: 800; color: #ffd36b; white-space: nowrap; animation: mupuls 1.6s ease-in-out infinite; }
+  @keyframes mupuls { 50% { opacity: .45; } }
+  .mu-hoeher { font-style: normal; color: var(--grau); cursor: help; margin-left: -4px; }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -4769,7 +4772,8 @@ function muReiheZeile(K, s, E) {
   const lv = [...new Set(MU.d.kategorien.flatMap(k => k.eintraege).filter(e => e.s === s).map(e => e.l))].sort((a, b) => a - b), hat = E.filter(muHat).length;
   return `<div class="mu-z reihe ${hat === E.length ? "ok" : hat ? "teil" : ""}"><span class="v">${muWert(K.id, wert)}</span>
     <span class="n"><b>${esc(s)}</b> <em class="anz">${hat} / ${E.length} · ${arT("max.", "max")} ${muWert(K.id, max)}</em>${auto ? ` <em>🔒 ${arT("automatisch", "automatic")}</em>` : ""}</span>
-    ${auto ? `<span class="mu-stufe fix">${arT("bis", "up to")} ${stufe ? muStufeTxt(s, stufe) : "–"}</span>` : `<select class="mu-stufe" data-mureihe="${esc(s)}"><option value="0">${arT("keine", "none")}</option>${lv.map(l => `<option value="${l}" ${l === stufe ? "selected" : ""}>${arT("bis", "up to")} ${muStufeTxt(s, l)}</option>`).join("")}</select>`}
+    ${auto ? `<span class="mu-stufe fix">${arT("bis", "up to")} ${stufe ? muStufeTxt(s, stufe) : "–"}</span>` : `<select class="mu-stufe" data-mureihe="${esc(s)}"><option value="0">${arT("keine", "none")}</option>${lv.map((l, j) => `<option value="${l}" ${l === stufe ? "selected" : ""}>${j === lv.length - 1 ? `${muStufeTxt(s, l)} ${arT("oder höher", "or higher")}` : `${arT("bis", "up to")} ${muStufeTxt(s, l)}`}</option>`).join("")}</select>
+      <em class="mu-hoeher" title="${arT("Höhere Stufen kennen wir noch nicht. Bist du weiter? Melde die Belohnungen über „Fehlt etwas?“.", "We don't know higher levels yet. Are you further? Report the rewards via “Something missing?”.")}">ⓘ</em>`}
     <span class="t">${arT(...MU_ART[E[0].a] || ["Item", "Item"])}</span></div>`;
 }
 function muListe(K, treffer, n) {   // Einträge + zusammengefasste Reihen, nach Wert sortiert
@@ -4797,9 +4801,9 @@ function muGruppen(K) {   // Auswahl-Gruppen (nur eine Option gleichzeitig, z. B
 }
 const muGPasst = G => (!MU.art || G.a === MU.art) && (!MU.suche || G.name.toLowerCase().includes(MU.suche) || G.optionen.some(o => o.n.toLowerCase().includes(MU.suche)));
 function muGruppeZeile(K, x) {
-  const {G, cur, max} = x, i = MU.wahl[G.id];
-  return `<div class="mu-z reihe ${cur >= max ? "ok" : cur ? "teil" : ""}"><span class="v">${muWert(K.id, cur)}</span>
-    <span class="n"><b>${esc(G.name)}</b> <em class="anz">${arT("nur einer gleichzeitig", "one at a time")} · ${arT("max.", "max")} ${muWert(K.id, max)}</em></span>
+  const {G, cur, max} = x, i = MU.wahl[G.id], ohneRoll = G.rolls && i != null && MU.rolls[G.id + ":" + K.id] == null;
+  return `<div class="mu-z reihe ${i != null ? "ok" : ""}"><span class="v">${muWert(K.id, cur)}</span>
+    <span class="n"><b>${esc(G.name)}</b> <em class="anz">${ohneRoll ? `<span class="mu-rollhin">${arT("Trag deinen Roll ein ➜", "Enter your roll ➜")}</span>` : `${arT("nur einer gleichzeitig", "one at a time")} · ${arT("max.", "max")} ${muWert(K.id, max)}`}</em></span>
     <select class="mu-stufe" data-mugruppe="${G.id}"><option value="-1">${arT("keiner", "none")}</option>${G.optionen.map((o, j) => `<option value="${j}" ${j === i ? "selected" : ""}>${esc(o.n)}${o.w[K.id] ? ` (${G.rolls && o.min ? muWert(K.id, o.min[K.id] || 0).replace("+", "") + "–" : ""}${muWert(K.id, o.w[K.id]).replace("+", "")})` : ""}</option>`).join("")}</select>
     ${G.rolls && i != null && G.optionen[i] && G.optionen[i].w[K.id] != null ? (() => { const o = G.optionen[i], f = muStk(K.id) ? 1 : 100, mn = (o.min[K.id] || 0) * f, mx = o.w[K.id] * f;
       return mn === mx ? "" : `<label class="mu-roll" title="${arT("Dein Roll – zwischen", "Your roll – between")} ${muZahl(mn)} ${arT("und", "and")} ${muZahl(mx)}">${arT("dein Roll", "your roll")}
@@ -4839,7 +4843,7 @@ function multZeichnen() {
   let inhalt;
   if (MU.ansicht === "fehlt") {
     const L = []; K.forEach(k => { const m = muSicht(k).reduce((a, e) => a + e.w, 0) || 1; muSicht(k).forEach(e => { const rest = 1 - muAnteil(e); if (rest > 0 && muPasst(e)) L.push([k, e, e.w * rest / m]); });
-      muGruppen(k).forEach(x => { if (x.cur < x.max && muGPasst(x.G)) L.push([k, x, (x.max - x.cur) / m, true]); }); });
+      muGruppen(k).forEach(x => { if (MU.wahl[x.G.id] == null && muGPasst(x.G)) L.push([k, x, x.max / m, true]); }); });   // gewählter Ring/Aura gilt als erledigt
     L.sort((a, b) => b[2] - a[2]); const n = MU.mehr.fehlt ? L.length : 60;
     inhalt = `<div class="karte mu-fehlt"><div class="hinweis" style="margin-bottom:6px">${arT("Größter Gewinn zuerst – gemessen am Anteil der jeweiligen Kategorie.", "Biggest gain first – measured as a share of its category.")}</div>
       ${L.slice(0, n).map(([k, e, , g]) => g ? muGruppeZeile(k, e) : muZeile(k, e, true)).join("") || `<div class="hinweis">${arT("Nichts offen – stark!", "Nothing missing – nice!")}</div>`}
