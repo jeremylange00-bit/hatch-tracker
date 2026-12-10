@@ -3229,6 +3229,9 @@ HTML = r"""<!DOCTYPE html>
   .hd-pruef:hover { background: rgba(255,211,107,.08); }
   .hd-msg { border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; border: 1px solid var(--rand); background: var(--panel2); }
   .hd-msg.ok { border-color: rgba(46,204,113,.5); color: #5be08f; } .hd-msg.fehler { border-color: rgba(255,140,80,.5); color: #ffb08a; }
+  .hd-on { margin-left: auto; font-size: 11px; font-weight: 800; color: #8fd3ff; white-space: nowrap; }
+  .hd-on.spiel { color: #5be08f; }
+  .hd-pop-v .hd-on { margin-left: 6px; }
   .hd-notiz { font-size: 12px; color: var(--grau); font-style: italic; text-align: center; overflow-wrap: anywhere; }
   .hd-akt { display: flex; gap: 6px; } .hd-akt .knopf { flex: 1; text-align: center; text-decoration: none; padding: 7px 8px; font-size: 12.5px; }
   .hd-akt a.knopf { background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1b1300 !important; border-radius: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4969,9 +4972,11 @@ function hdKarte(a) {
     ${a.plaza ? `<div class="hd-plaza">🏪 Trading Plaza · Server <b>${esc(a.plaza)}</b></div>` : ""}
     ${a.notiz ? `<div class="hd-notiz">„${esc(a.notiz)}“</div>` : ""}
     ${status}
-    <div class="hd-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b><span>· ${vorZeit(hdIso(a.zeit))}</span></div>
+    <div class="hd-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b><span>· ${vorZeit(hdIso(a.zeit))}</span>${a.status === "offen" ? hdOnline(a.online) : ""}</div>
     ${knoepfe}</div>`;
 }
+const hdOnline = o => o === "spiel" ? `<span class="hd-on spiel" title="${arT("Gerade in Rebirth Champions Ultimate", "In Rebirth Champions Ultimate right now")}">● ${arT("Im Spiel", "In game")}</span>`
+  : o === "online" ? `<span class="hd-on" title="${arT("Online auf Roblox, aber in einem anderen Spiel", "Online on Roblox, but in another game")}">● Online</span>` : "";
 const hdStat = key => (HD.d.preise || []).find(p => p.key === key);
 const hdKey = (art, name, tier, shiny) => art === "pet" ? `pet|${name}|${tier || 1}|${shiny ? 1 : 0}` : `${art}|${hdNorm(name)}`;
 const hdName = v => v.art === "pet" ? hdPetHtml(v) : esc(v.name);
@@ -5055,7 +5060,8 @@ function hdSeite() {   // Filter-Seitenleiste
     <div class="hd-sg"><small>${arT("Stufe", "Tier")}</small>${knopf("tier", 0, arT("Alle Stufen", "All tiers"))}${Object.entries(HD_TIER).map(([k, n]) => knopf("tier", +k, `<span class="s${k}">${n}</span>`)).join("")}</div>
     <div class="hd-sg"><small>${arT("Seltenheit", "Rarity")}</small>${knopf("rar", "", arT("Alle Seltenheiten", "All rarities"))}${HD_RAR.map(k => knopf("rar", k, `<span class="r-${k}">${RAR_NAME[k]}</span>`)).join("")}</div>
     ${ang ? `<div class="hd-sg"><small>${arT("Preis (Tokens)", "Price (tokens)")}</small><div class="hd-preis"><input id="hd-pmin" type="number" min="0" placeholder="min" value="${HD.pmin || ""}"><input id="hd-pmax" type="number" min="0" placeholder="max" value="${HD.pmax || ""}"></div>
-      <label class="hd-chk"><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label></div>` : ""}
+      <label class="hd-chk"><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label>
+      <label class="hd-chk" style="margin-top:4px"><input type="checkbox" id="hd-on" ${HD.nurOn ? "checked" : ""}> ${arT("Nur Verkäufer im Spiel", "Only sellers in game")}</label></div>` : ""}
     <div class="hd-sg"><small>${arT("Sortieren", "Sort")}</small>${ang
       ? knopf("sort", "neu", arT("Neueste zuerst", "Newest first")) + knopf("sort", "billig", arT("Günstigste zuerst", "Cheapest first")) + knopf("sort", "teuer", arT("Teuerste zuerst", "Most expensive first")) + knopf("sort", "rabatt", arT("Größter Rabatt", "Biggest discount"))
       : knopf("psort", "zeit", arT("Zuletzt verkauft", "Recently sold")) + knopf("psort", "anzahl", arT("Meiste Verkäufe", "Most sales")) + knopf("psort", "teuer", arT("Teuerste zuerst", "Most expensive first"))}</div>
@@ -5113,7 +5119,7 @@ function handelZeichnen() {
   let inhalt = "";
   if (HD.tab === "angebote") {
     const rabatt = a => { const p = hdStat(a.key); return p ? a.preis / p.median : 9; };
-    let l = d.angebote.filter(a => a.status === "offen" && passt(a) && (!HD.nurOk || a.besitz) && (!HD.pmin || a.preis >= HD.pmin) && (!HD.pmax || a.preis <= HD.pmax));
+    let l = d.angebote.filter(a => a.status === "offen" && passt(a) && (!HD.nurOk || a.besitz) && (!HD.nurOn || a.online === "spiel") && (!HD.pmin || a.preis >= HD.pmin) && (!HD.pmax || a.preis <= HD.pmax));
     l.sort(HD.sort === "billig" ? (a, b) => a.preis - b.preis : HD.sort === "teuer" ? (a, b) => b.preis - a.preis : HD.sort === "rabatt" ? (a, b) => rabatt(a) - rabatt(b) : (a, b) => b.zeit - a.zeit);
     const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 8);
     inhalt = hdTrends() + `<div class="hd-layout">${hdSeite()}<div>`
@@ -5130,7 +5136,7 @@ function handelZeichnen() {
     const offen = l.filter(a => a.status === "offen").length;
     inhalt = `<div class="hd-filter"><button class="knopf" id="hd-pruefen">🔎 ${arT("Besitz & Verkäufe jetzt prüfen", "Check ownership & sales now")}</button>
       <span class="hd-info" style="margin:0">${arT("Offene Angebote", "Open offers")}: <b>${offen} / ${d.max_offen}</b> · <span>${arT("Rüste das Pet kurz in einem Team aus, dann wird der Besitz bestätigt.", "Equip the pet in a team for a moment to confirm ownership.")}</span></span></div>`
-      + (l.length ? `<div class="hd-grid">${l.map(a => hdKarte(a).replace('<div class="hd-v">', `<div class="hd-b nein">${({offen: arT("Offen", "Open"), verkauft: arT("Verkauft", "Sold"), entfernt: arT("Entfernt", "Removed"), abgelaufen: arT("Abgelaufen", "Expired")})[a.status] || ""}</div><div class="hd-v">`)).join("")}</div>`
+      + (l.length ? `<div class="hd-grid">${l.map(a => a.status === "offen" ? hdKarte(a) : hdKarte(a).replace('<div class="hd-v">', `<div class="hd-b nein">${({verkauft: arT("Verkauft", "Sold"), entfernt: arT("Entfernt", "Removed"), abgelaufen: arT("Abgelaufen", "Expired")})[a.status] || ""}</div><div class="hd-v">`)).join("")}</div>`
         : `<div class="hd-leer">${arT("Du hast noch nichts eingestellt.", "You haven't listed anything yet.")}</div>`);
   }
   box.innerHTML = `<div class="mu-kopf"><h1>${arT("Handelsplatz", "Marketplace")}</h1>
@@ -5148,7 +5154,8 @@ function handelZeichnen() {
   box.querySelectorAll("[data-hdf]").forEach(b => b.addEventListener("click", () => { const f = b.dataset.hdf; HD[f] = f === "tier" ? +b.dataset.v : b.dataset.v; handelZeichnen(); }));
   ["pmin", "pmax"].forEach(k => { const e = $("hd-" + k); if (e) e.addEventListener("change", () => { HD[k] = Math.max(0, Math.floor(+e.value) || 0); handelZeichnen(); }); });
   if ($("hd-ok")) $("hd-ok").addEventListener("change", ev => { HD.nurOk = ev.target.checked; handelZeichnen(); });
-  if ($("hd-reset")) $("hd-reset").addEventListener("click", () => { Object.assign(HD, {such: "", tier: 0, art: "", rar: "", nurOk: false, pmin: 0, pmax: 0, sort: "neu", psort: "zeit"}); handelZeichnen(); });
+  if ($("hd-on")) $("hd-on").addEventListener("change", ev => { HD.nurOn = ev.target.checked; handelZeichnen(); });
+  if ($("hd-reset")) $("hd-reset").addEventListener("click", () => { Object.assign(HD, {such: "", tier: 0, art: "", rar: "", nurOk: false, nurOn: false, pmin: 0, pmax: 0, sort: "neu", psort: "zeit"}); handelZeichnen(); });
   box.querySelectorAll("[data-hddetail]").forEach(b => b.addEventListener("click", () => hdDetail(b.dataset.hddetail)));
   box.querySelectorAll("[data-hdweg]").forEach(b => b.addEventListener("click", async () => {
     if (!confirm2(b)) return;
@@ -5210,7 +5217,7 @@ function hdPopup(a) {
     <div class="hd-pop-k">🆕 ${arT("Neues Angebot", "New offer")}</div>
     <div class="hd-pop-i">${hdBildHtml(a, "hd-ti")}<div class="hd-tn"><b>${hdName(a)}</b><small>${a.art === "pet" ? hdInfoHtml(a) || "&nbsp;" : esc(hdArtName(a.art))}${a.menge > 1 ? ` · ×${a.menge}` : ""}</small>
       <span class="hd-pop-p">${hdZahl(a.preis)} <small>Tokens</small></span></div></div>
-    <div class="hd-pop-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b>${a.plaza ? `<span>· 🏪 Plaza ${esc(a.plaza)}</span>` : ""}</div>
+    <div class="hd-pop-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b>${a.plaza ? `<span>· 🏪 Plaza ${esc(a.plaza)}</span>` : ""}${hdOnline(a.online)}</div>
     <div class="hd-pop-a"><button class="knopf" data-p="ansehen">${arT("Ansehen", "View")}</button><button class="hd-pop-aus" data-p="aus">${arT("Keine Pop-ups mehr", "No more pop-ups")}</button></div>`;
   stapel.appendChild(el);
   let timer = null; const weg = () => { el.classList.add("weg"); setTimeout(() => el.remove(), 350); };
