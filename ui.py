@@ -4591,7 +4591,7 @@ async function onlineStart() {
     const tab = s => { const b = s && document.querySelector(`nav button[data-seite="${CSS.escape(s)}"]`); return b ? b.textContent.trim() : ""; };
     $("wo-liste").innerHTML = `<div class="wo-kopf">${arT("Gerade online", "Online now")} · ${d.online.length}</div>` + d.online.map(e => `<div class="wo-z">
       ${e.avatar ? `<img src="${esc(e.avatar)}" alt="">` : "<span class='wo-av'></span>"}<div><b>${esc(e.name)}</b><small>${esc(tab(e.seite) || "–")}${e.hinten ? " · 💤" : ""} · ${arT("seit", "for")} ${Math.max(1, Math.round((Date.now() / 1000 - e.seit) / 60))} min</small>
-      <small class="wo-diag">${e.spiel === "spiel" ? "🟢 RCU" : e.spiel === "online" ? `🔵 Roblox ${e.place ? "(" + esc(e.place) + ")" : ""}` : e.spiel === "offline" ? "⚫ offline" : "❔ Presence"} · ${e.abruf ? `API vor ${e.abruf.vor}s${e.abruf.fehler ? ` · ⚠️ ${esc(e.abruf.fehler)}` : e.abruf.presence ? "" : " · ohne presence"}` : "kein Token/Abruf"}</small></div></div>`).join("");
+      <small class="wo-diag">${e.spiel === "plaza" ? "🟢 Plaza" : e.spiel === "spiel" ? "🟢 RCU" : e.spiel === "online" ? `🔵 Roblox ${e.place ? "(" + esc(e.place) + ")" : ""}` : e.spiel === "offline" ? "⚫ offline" : "❔ Presence"} · ${e.abruf ? `API vor ${e.abruf.vor}s${e.abruf.fehler ? ` · ⚠️ ${esc(e.abruf.fehler)}` : e.abruf.presence ? "" : " · ohne presence"}` : "kein Token/Abruf"}</small></div></div>`).join("");
   };
   zeichnen(d);
   setInterval(async () => { if (document.hidden) return; let n = null; try { n = await pywebview.api.online_liste(); } catch (e) {} if (n && n.online) zeichnen(n); }, 20000);
@@ -4986,7 +4986,7 @@ function hdKarte(a) {
     <div class="hd-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b><span>· ${vorZeit(hdIso(a.zeit))}</span>${a.status === "offen" ? hdOnline(a.online) : ""}</div>
     ${knoepfe}</div>`;
 }
-const hdOnline = o => o === "spiel" ? `<span class="hd-on spiel" title="${arT("Gerade in Rebirth Champions Ultimate", "In Rebirth Champions Ultimate right now")}">● ${arT("Im Spiel", "In game")}</span>`
+const hdOnline = o => o === "plaza" ? `<span class="hd-on spiel" title="${arT("Gerade in der Trading Plaza", "In the Trading Plaza right now")}">● ${arT("In der Plaza", "In the Plaza")}</span>` : o === "spiel" ? `<span class="hd-on spiel" title="${arT("Gerade in Rebirth Champions Ultimate", "In Rebirth Champions Ultimate right now")}">● ${arT("Im Spiel", "In game")}</span>`
   : o === "online" ? `<span class="hd-on" title="${arT("Online auf Roblox, aber in einem anderen Spiel", "Online on Roblox, but in another game")}">● Online</span>` : "";
 const hdStat = key => (HD.d.preise || []).find(p => p.key === key);
 const hdKey = (art, name, tier, shiny) => art === "pet" ? `pet|${name}|${tier || 1}|${shiny ? 1 : 0}` : `${art}|${hdNorm(name)}`;
@@ -5130,7 +5130,7 @@ function handelZeichnen() {
   let inhalt = "";
   if (HD.tab === "angebote") {
     const rabatt = a => { const p = hdStat(a.key); return p ? a.preis / p.median : 9; };
-    let l = d.angebote.filter(a => a.status === "offen" && passt(a) && (!HD.nurOk || a.besitz) && (!HD.nurOn || a.online === "spiel") && (!HD.pmin || a.preis >= HD.pmin) && (!HD.pmax || a.preis <= HD.pmax));
+    let l = d.angebote.filter(a => a.status === "offen" && passt(a) && (!HD.nurOk || a.besitz) && (!HD.nurOn || a.online === "spiel" || a.online === "plaza") && (!HD.pmin || a.preis >= HD.pmin) && (!HD.pmax || a.preis <= HD.pmax));
     l.sort(HD.sort === "billig" ? (a, b) => a.preis - b.preis : HD.sort === "teuer" ? (a, b) => b.preis - a.preis : HD.sort === "rabatt" ? (a, b) => rabatt(a) - rabatt(b) : (a, b) => b.zeit - a.zeit);
     const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 8);
     inhalt = hdTrends() + `<div class="hd-layout">${hdSeite()}<div>`

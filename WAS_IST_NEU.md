@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.36
+## 🆕 Was ist neu in 10.25.37
+
+- **1337tracker.com:** Handelsplatz: „In der Plaza“ / „Im Spiel“. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.36
 
 - **1337tracker.com:** Handelsplatz aktualisiert sich von selbst. Am Desktop-Tracker ändert sich nichts.
 
