@@ -5125,7 +5125,7 @@ const hdBildHtml = (v, klasse = "hd-bk") => { const b = v.art === "pet" ? bild(v
 function hdVertrauen(p) {
   if (!p) return "";
   if (p.ein_kaeufer) return `<span class="hd-wenig rot" title="${arT("Alle Booth-Käufe kamen vom selben Account – der Preis könnte künstlich hochgetrieben sein.", "All booth buys came from the same account – the price might be pushed up artificially.")}">⚠ ${arT("Nur ein Käufer", "Only one buyer")}</span>`;
-  if (p.wenig) return `<span class="hd-wenig" title="${arT("Weniger als 3 verschiedene Verkäufer oder Käufer – den Preis mit Vorsicht genießen.", "Fewer than 3 different sellers or buyers – take this price with a grain of salt.")}">⚠ ${arT("Wenig Daten", "Little data")}</span>`;
+  if (p.wenig) return `<span class="hd-wenig" title="${arT("Weniger als 3 verschiedene Verkäufer oder Käufer – den Preis mit Vorsicht genießen.", "Fewer than 3 different sellers or buyers – take this price with caution.")}">⚠ ${arT("Wenig Daten", "Little data")}</span>`;
   return "";
 }
 function hdVertrauenZeile(p) {

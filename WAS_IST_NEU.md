@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.46
+## 🆕 Was ist neu in 10.25.47
+
+- **1337tracker.com:** Klarerer Hinweistext bei wenig Preisdaten. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.46
 
 - **1337tracker.com:** Info-Texte erscheinen sofort im Multiplier-Stil. Am Desktop-Tracker ändert sich nichts.
 
