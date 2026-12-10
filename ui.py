@@ -3225,6 +3225,10 @@ HTML = r"""<!DOCTYPE html>
   .hd-b.ja { background: rgba(46,204,113,.14); color: #5be08f; } .hd-b.nein { background: rgba(255,255,255,.05); color: var(--grau); }
   .hd-b.vk { background: rgba(255,211,107,.15); color: #ffd36b; }
   .hd-plaza { font-size: 12px; text-align: center; color: #8fd3ff; background: rgba(80,170,255,.1); border-radius: 8px; padding: 4px; }
+  .hd-pruef { background: none; border: 1px dashed rgba(255,211,107,.5); color: #ffd36b; border-radius: 8px; padding: 5px; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+  .hd-pruef:hover { background: rgba(255,211,107,.08); }
+  .hd-msg { border-radius: 10px; padding: 10px 14px; font-size: 13px; margin-bottom: 12px; border: 1px solid var(--rand); background: var(--panel2); }
+  .hd-msg.ok { border-color: rgba(46,204,113,.5); color: #5be08f; } .hd-msg.fehler { border-color: rgba(255,140,80,.5); color: #ffb08a; }
   .hd-notiz { font-size: 12px; color: var(--grau); font-style: italic; text-align: center; overflow-wrap: anywhere; }
   .hd-akt { display: flex; gap: 6px; } .hd-akt .knopf { flex: 1; text-align: center; text-decoration: none; padding: 7px 8px; font-size: 12.5px; }
   .hd-akt a.knopf { background: linear-gradient(135deg, #ffd36b, #e6a817); color: #1b1300 !important; border-radius: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4820,7 +4824,8 @@ function hdKarte(a) {
       : a.selbst ? `<div class="hd-b vk">${a.verkauft_preis ? `${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}` : arT("Verkauft", "Sold")}</div><div class="hd-m">${arT("selbst gemeldet (direkter Trade)", "self-reported (direct trade)")}</div>`
       : `<div class="hd-b vk">✅ ${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}</div>`)
     : a.art !== "pet" ? `<div class="hd-b nein">ℹ️ ${arT("Besitz nicht prüfbar", "Ownership can't be checked")}</div>`
-    : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}</div>` : `<div class="hd-b nein">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>`;
+    : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}</div>`
+    : `<div class="hd-b nein">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>${a.mein ? `<button class="hd-pruef" data-hdpruef="1">🔎 ${arT("Besitz jetzt prüfen", "Check ownership now")}</button>` : ""}`;
   const profil = `<a class="knopf" href="https://www.roblox.com/users/${encodeURIComponent(a.uid)}/profile" target="_blank" rel="noopener">${arT("Roblox-Profil", "Roblox profile")}</a>`;
   const weg = `<button class="knopf grau" data-hdweg="${a.id}">${arT("Entfernen", "Remove")}</button>`;
   const vk = `<button class="knopf" data-hdvk="${a.id}">${arT("Verkauft", "Sold")}</button>`;
@@ -4867,6 +4872,7 @@ function handelZeichnen() {
       <input class="mu-such" id="hd-such" placeholder="${arT("Pet suchen …", "Search pet …")}" value="${esc(HD.such)}">
       <button class="knopf" id="hd-neu" style="margin-left:auto">＋ ${arT("Verkaufen", "Sell")}</button></div>
     <div class="hd-info">${arT("Gehandelt wird im Spiel über die Booth – hier findest du Angebote und echte Preise. ✅ heißt: Das Pet war im Team des Verkäufers. Verkäufe werden automatisch über die Booth-History bestätigt. Nur Tokens, kein Robux und kein Echtgeld.", "Trading happens in-game via the booth – here you find offers and real prices. ✅ means the pet was in the seller's team. Sales are confirmed automatically via the booth history. Tokens only, no Robux and no real money.")}</div>
+    ${HD.msg ? `<div class="hd-msg ${HD.msg[0]}">${esc(HD.msg[1])}</div>` : ""}
     <div class="hd-tabs">${tabs.map(([k, t]) => `<button data-hdtab="${k}" class="${HD.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
     ${HD.tab !== "meine" ? `<div class="hd-filter"><select id="hd-art"><option value="">${arT("Alles", "Everything")}</option>${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}" ${HD.art === k ? "selected" : ""}>${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select><select id="hd-tier"><option value="0">${arT("Alle Stufen", "All tiers")}</option>${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}" ${+k === HD.tier ? "selected" : ""}>${n}</option>`).join("")}</select>
       ${HD.tab === "angebote" ? `<select id="hd-sort"><option value="neu">${arT("Neueste zuerst", "Newest first")}</option><option value="billig" ${HD.sort === "billig" ? "selected" : ""}>${arT("Günstigste zuerst", "Cheapest first")}</option><option value="teuer" ${HD.sort === "teuer" ? "selected" : ""}>${arT("Teuerste zuerst", "Most expensive first")}</option></select>
@@ -4883,11 +4889,7 @@ function handelZeichnen() {
     if (!confirm2(b)) return;
     try { await pywebview.api.handel_entfernen(+b.dataset.hdweg); } catch (e) {} handelLaden(); }));
   box.querySelectorAll("[data-hdvk]").forEach(b => b.addEventListener("click", () => hdVerkauftForm(+b.dataset.hdvk)));
-  if ($("hd-pruefen")) $("hd-pruefen").addEventListener("click", async ev => {
-    const btn = ev.currentTarget; btn.disabled = true; btn.textContent = arT("Prüfe …", "Checking …");
-    let r = null; try { r = await pywebview.api.handel_pruefen(); } catch (e) {}
-    if (r && r.fehler === "langsam") { btn.textContent = arT("Bitte warte eine Minute.", "Please wait a minute."); return; }
-    handelLaden(); });
+  box.querySelectorAll("#hd-pruefen, [data-hdpruef]").forEach(b => b.addEventListener("click", hdPruefen));
 }
 function hdVerkauftForm(aid) {   // direkter Trade im Spiel: selbst als verkauft melden
   const a = HD.d.angebote.find(x => x.id === aid); if (!a) return;
@@ -4910,6 +4912,18 @@ function hdVerkauftForm(aid) {   // direkter Trade im Spiel: selbst als verkauft
     if (r && r.ok) { zu(); handelLaden(); return; }
     f.querySelector("#hv-fehler").textContent = (r && r.fehler === "preis") ? arT("Bitte gib einen Preis in Tokens ein.", "Please enter a price in tokens.") : arT("Das hat nicht geklappt.", "That didn't work.");
   });
+}
+async function hdPruefen(ev) {   // Teams live holen und Besitz bestätigen – mit klarer Rückmeldung
+  const btn = ev.currentTarget; btn.disabled = true; btn.textContent = arT("Prüfe …", "Checking …");
+  let r = null; try { r = await pywebview.api.handel_pruefen(); } catch (e) {}
+  if (r && r.fehler === "langsam") HD.msg = ["info", `${arT("Bitte warte noch", "Please wait")} ${r.warte || 30} s.`];
+  else if (!r || !r.ok) HD.msg = ["fehler", r && r.fehler === "token" ? arT("Verbinde zuerst deinen Token.", "Connect your token first.") : arT("PowerfulStudio ist gerade nicht erreichbar – versuch es gleich nochmal.", "PowerfulStudio can't be reached right now – try again in a moment.")];
+  else if (r.neu) HD.msg = ["ok", "✅ " + arT("Besitz bestätigt!", "Ownership confirmed!")];
+  else if (r.rest && !r.im_team) HD.msg = ["fehler", arT("PowerfulStudio meldet gerade keine ausgerüsteten Pets für deinen Account. Rüste das Pet im Spiel aus und prüfe in 30 Sekunden nochmal.", "PowerfulStudio currently reports no equipped pets for your account. Equip the pet in-game and check again in 30 seconds.")];
+  else if (r.rest) HD.msg = ["fehler", arT("Das Pet wurde in keinem deiner Teams gefunden. Achte auf die richtige Stufe (z. B. Golden) und darauf, dass es im Spiel ausgerüstet ist – dann in 30 Sekunden nochmal prüfen. Solange es ausgerüstet ist, wird es außerdem alle paar Minuten automatisch geprüft.", "The pet wasn't found in any of your teams. Make sure the tier is right (e.g. Golden) and that it's equipped in-game – then check again in 30 seconds. While it's equipped, it's also checked automatically every few minutes.")];
+  else HD.msg = ["ok", arT("Alles geprüft – nichts offen.", "All checked – nothing pending.")];
+  clearTimeout(HD.msgT); HD.msgT = setTimeout(() => { HD.msg = null; handelZeichnen(); }, 15000);
+  handelLaden();
 }
 function confirm2(b) {   // zweimal klicken statt Browser-Dialog
   if (b.dataset.sicher) return true;

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.21
+## 🆕 Was ist neu in 10.25.22
+
+- **1337tracker.com:** Handelsplatz: Besitz direkt auf der Karte prüfen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.21
 
 - **1337tracker.com:** Neuer Handelsplatz. Am Desktop-Tracker ändert sich nichts.
 
