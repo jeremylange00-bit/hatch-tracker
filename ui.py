@@ -3223,14 +3223,23 @@ HTML = r"""<!DOCTYPE html>
   .mu-z .n em { font-style: normal; font-size: 10.5px; color: #ffd36b; } .mu-z .t { font-size: 10.5px; padding: 2px 8px; border-radius: 7px; background: var(--panel2); color: var(--grau); border: 1px solid var(--rand); white-space: nowrap; }
   .mu-z .t.kat { color: var(--text); }
   .mu-alle { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; flex-wrap: wrap; } .mu-alle span { color: #5fe0b0; cursor: pointer; } .mu-alle span[data-mukeine] { color: var(--grau); } .mu-alle span[data-mumehr] { color: #ffd36b; margin-left: auto; }
-  .mu-pips { display: flex; gap: 3px; flex: none; } .mu-pips i { width: 14px; height: 20px; border-radius: 4px; border: 2px solid var(--rand); cursor: pointer; transition: transform .1s; }
+  .mu-pips { display: flex; gap: 3px; flex: none; } .mu-pips i { width: 18px; height: 22px; border-radius: 5px; border: 2px solid var(--rand); cursor: pointer; transition: transform .1s;
+    font: 900 10.5px/18px Inter, system-ui, sans-serif; font-style: normal; text-align: center; color: #04121a; user-select: none; }
   .mu-pips i:hover { transform: scale(1.15); border-color: #5fe0b0; } .mu-pips i.an { background: #5fe0b0; border-color: #5fe0b0; }
+  .mu-pips i.t1 { background: #3d6b5c; border-color: #3d6b5c; color: #d8efe6; } .mu-pips i.t2 { background: #4f8f78; border-color: #4f8f78; } .mu-pips i.t3 { background: #5fb896; border-color: #5fb896; }
+  .mu-pips i.t4 { background: #7ce0b6; border-color: #7ce0b6; } .mu-pips i.t5 { background: #ffd36b; border-color: #ffd36b; }
   .mu-z.relic { cursor: default; } .mu-z.teil .v { color: #9ef0c8; } .mu-z .n em.anz { color: var(--grau); font-size: 11px; margin-left: 4px; } .mu-z.ok .n em.anz { color: #5fe0b0; }
   .mu-zeit { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--grau); cursor: pointer; user-select: none; } .mu-zeit input { display: none; }
   .mu-zeit .sw { width: 34px; height: 19px; border-radius: 10px; background: var(--panel2); border: 1px solid var(--rand); position: relative; transition: background .2s; flex: none; }
   .mu-zeit .sw::after { content: ""; position: absolute; left: 2px; top: 2px; width: 13px; height: 13px; border-radius: 50%; background: var(--grau); transition: left .2s, background .2s; }
   .mu-zeit input:checked + .sw { background: rgba(255,211,107,.25); border-color: rgba(255,211,107,.6); } .mu-zeit input:checked + .sw::after { left: 17px; background: #ffd36b; }
   .mu-zeit:has(input:checked) { color: #ffd36b; } .mu-z .n em.zt { color: #8fb0a4; }
+  .mu-z.reihe { cursor: default; } .mu-z.reihe .v { min-width: 66px; } .mu-z.reihe .n b { font-weight: 800; } .mu-z.reihe.teil .v { color: #9ef0c8; } .mu-z.reihe.ok .v { color: #5fe0b0; }
+  .mu-stufe { background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 8px; padding: 4px 8px; font: inherit; font-size: 12.5px; cursor: pointer; }
+  .mu-stufe:focus { outline: none; border-color: #ffd36b; } .mu-stufe.fix { color: #ffd36b; font-weight: 800; cursor: default; }
+  .mu-roll { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--grau); white-space: nowrap; }
+  .mu-roll input { width: 70px; background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 7px; padding: 4px 6px; font: inherit; font-size: 12.5px; }
+  .mu-roll input:focus { outline: none; border-color: #ffd36b; }
   .mu-fehlt { padding: 12px 14px; } .mu-mehr { margin-top: 10px; width: 100%; }
   .mu-quelle { margin-top: 18px; font-size: 11.5px; color: var(--grau); text-align: center; }
   .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
@@ -4547,7 +4556,7 @@ function chatZeichnen(neuIn) {
   }
 }
 // ---------------- Multiplier-Checkliste (nur Web) – Daten: Liste von forshadow124, Gamepässe automatisch über die API
-const MU = {d: null, haken: new Set(), mengen: {}, zeit: false, auf: "", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
+const MU = {d: null, haken: new Set(), mengen: {}, wahl: {}, rolls: {}, zeit: false, auf: "", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
 const MU_IC = {hatch_speed: "⚡", luck: "🍀", click: "👆", golden_luck: "🟡", toxic_luck: "🟢", galaxy_luck: "🟣", shiny_luck: "✨", secret_luck: "🔴",
   divine_luck: "🌟", mysterious_luck: "❓", gems: "💎", egg_hatch: "🥚", pet_equip: "🐾"};
 const MU_ART = {gamepass: ["Gamepass", "Gamepass"], relic: ["Relic", "Relic"], aura: ["Aura", "Aura"], potion: ["Potion", "Potion"], erfolg: ["Erfolg", "Achievement"],
@@ -4558,29 +4567,71 @@ async function multLaden() {
   if (!MU.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Multiplier …", "Loading multipliers …")}</div>`;
   let d = null; try { d = await pywebview.api.multiplier_daten(); } catch (e) {}
   if (!d || !d.kategorien) { box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
-  MU.d = d; MU.haken = new Set(d.haken || []); MU.mengen = d.mengen || {}; MU.zeit = !!d.zeitweise; multZeichnen();
+  MU.d = d; MU.haken = new Set(d.haken || []); MU.mengen = d.mengen || {}; MU.wahl = d.wahl || {}; MU.rolls = d.rolls || {}; MU.zeit = !!d.zeitweise; multZeichnen();
 }
-const muAuto = e => !!(e.p && MU.d.passes && MU.d.passes.includes(e.p));
-const muMenge = e => e.x ? (MU.mengen[e.k] || 0) : (muAuto(e) || MU.haken.has(e.k) ? 1 : 0);
-const muAnteil = e => e.x ? muMenge(e) / e.x : muMenge(e);   // 0..1
+const muAuto = e => !!((e.p && MU.d.passes && MU.d.passes.includes(e.p)) || (e.ix && MU.d.index != null && MU.d.index >= e.ix));
+const muRom = n => { let r = "", v = [[50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]]; v.forEach(([w, z]) => { while (n >= w) { r += z; n -= w; } }); return r; };
+const muStufeTxt = (s, l) => ((MU.d.stufen_namen || {})[s] || {})[l] || muStufeTxt2(s, l);
+const muStufeTxt2 = (s, l) => /Prestige|Achievement|Village (Clicks|Gems|Luck|Secrets)|Paradox |Eggs Tree |Upgrades Tree /.test(s) ? muRom(l) : l.toLocaleString(arEn() ? "en-US" : "de-DE");
+function muReiheStufe(s) {   // höchste Stufe einer Reihe, über alle Kategorien
+  let m = 0; MU.d.kategorien.forEach(k => k.eintraege.forEach(e => { if (e.s === s && muHat(e) && e.l > m) m = e.l; })); return m;
+}
+function muReiheZeile(K, s, E) {
+  const auto = E.every(e => e.ix) && MU.d.index != null, stufe = muReiheStufe(s), wert = E.reduce((a, e) => a + e.w * muAnteil(e), 0), max = E.reduce((a, e) => a + e.w, 0);
+  const lv = [...new Set(MU.d.kategorien.flatMap(k => k.eintraege).filter(e => e.s === s).map(e => e.l))].sort((a, b) => a - b), hat = E.filter(muHat).length;
+  return `<div class="mu-z reihe ${hat === E.length ? "ok" : hat ? "teil" : ""}"><span class="v">${muWert(K.id, wert)}</span>
+    <span class="n"><b>${esc(s)}</b> <em class="anz">${hat} / ${E.length} · ${arT("max.", "max")} ${muWert(K.id, max)}</em>${auto ? ` <em>🔒 ${arT("automatisch", "automatic")}</em>` : ""}</span>
+    ${auto ? `<span class="mu-stufe fix">${arT("bis", "up to")} ${stufe ? muStufeTxt(s, stufe) : "–"}</span>` : `<select class="mu-stufe" data-mureihe="${esc(s)}"><option value="0">${arT("keine", "none")}</option>${lv.map(l => `<option value="${l}" ${l === stufe ? "selected" : ""}>${arT("bis", "up to")} ${muStufeTxt(s, l)}</option>`).join("")}</select>`}
+    <span class="t">${arT(...MU_ART[E[0].a] || ["Item", "Item"])}</span></div>`;
+}
+function muListe(K, treffer, n) {   // Einträge + zusammengefasste Reihen, nach Wert sortiert
+  const reihen = {}, aus = [];
+  treffer.forEach(e => { if (e.s && !e.x) (reihen[e.s] = reihen[e.s] || []).push(e); else aus.push([e.w, muZeile(K, e)]); });
+  Object.entries(reihen).forEach(([s, E]) => aus.push([E.reduce((a, e) => a + e.w, 0), muReiheZeile(K, s, E)]));
+  muGruppen(K).filter(x => muGPasst(x.G)).forEach(x => aus.push([x.max, muGruppeZeile(K, x)]));
+  aus.sort((a, b) => b[0] - a[0]);
+  return {html: aus.slice(0, n).map(x => x[1]).join(""), anz: aus.length};
+}
+const muPl = e => { const v = MU.mengen[e.k]; return Array.isArray(v) ? v.concat(Array(e.x).fill(0)).slice(0, e.x) : Array(e.x).fill(0).map((_, i) => i < (v || 0) ? 5 : 0); };
+const muMenge = e => e.x ? muPl(e).filter(t => t > 0).length : (muAuto(e) || MU.haken.has(e.k) ? 1 : 0);
+const muRelicWert = e => muPl(e).reduce((a, t) => a + (t ? e.st[t - 1] : 0), 0);   // Summe der Plätze (T1–T5)
+const muAnteil = e => e.x ? muRelicWert(e) / e.w : muMenge(e);   // 0..1
 const muHat = e => muMenge(e) > 0;
 const muSicht = K => K.eintraege.filter(e => MU.zeit || !e.z);   // ohne Schalter: keine Potions und zeitweisen Boosts
 const muZahl = x => { const r = Math.round(x * 100) / 100; return r.toLocaleString(arEn() ? "en-US" : "de-DE", {maximumFractionDigits: 2}); };
 const muStk = id => id === "egg_hatch" || id === "pet_equip";
 const muWert = (id, w) => muStk(id) ? `+${muZahl(w)}` : `+${muZahl(w * 100)}%`;
-function muSumme(K) {
-  const E = muSicht(K), sum = E.reduce((a, e) => a + e.w * muAnteil(e), 0), max = E.reduce((a, e) => a + e.w, 0), ges = K.basis + sum, gmax = K.basis + max;
-  const txt = K.id === "hatch_speed" ? [`${muZahl(4.11 / ges)}s`, `${muZahl(4.11 / gmax)}s`] : muStk(K.id) ? [muZahl(ges), muZahl(gmax)] : [`${muZahl(ges * 100)}%`, `${muZahl(gmax * 100)}%`];
-  return {sum, max, p: max ? sum / max : 0, txt, n: E.filter(muHat).length, anz: E.length};
+function muGruppen(K) {   // Auswahl-Gruppen (nur eine Option gleichzeitig, z. B. Tap Skin) mit Wert in dieser Kategorie
+  return (MU.d.gruppen || []).filter(G => G.optionen.some(o => o.w[K.id])).map(G => {
+    const i = MU.wahl[G.id], o = i != null ? G.optionen[i] : null, r = MU.rolls[G.id + ":" + K.id];
+    const cur = o ? (r != null && o.w[K.id] != null ? r : (o.w[K.id] || 0)) : 0;
+    return {G, cur, max: Math.max(...G.optionen.map(o => o.w[K.id] || 0))}; });
 }
-function muPasst(e) { return (!MU.art || e.a === MU.art) && (!MU.suche || e.n.toLowerCase().includes(MU.suche)); }
+const muGPasst = G => (!MU.art || G.a === MU.art) && (!MU.suche || G.name.toLowerCase().includes(MU.suche) || G.optionen.some(o => o.n.toLowerCase().includes(MU.suche)));
+function muGruppeZeile(K, x) {
+  const {G, cur, max} = x, i = MU.wahl[G.id];
+  return `<div class="mu-z reihe ${cur >= max ? "ok" : cur ? "teil" : ""}"><span class="v">${muWert(K.id, cur)}</span>
+    <span class="n"><b>${esc(G.name)}</b> <em class="anz">${arT("nur einer gleichzeitig", "one at a time")} · ${arT("max.", "max")} ${muWert(K.id, max)}</em></span>
+    <select class="mu-stufe" data-mugruppe="${G.id}"><option value="-1">${arT("keiner", "none")}</option>${G.optionen.map((o, j) => `<option value="${j}" ${j === i ? "selected" : ""}>${esc(o.n)}${o.w[K.id] ? ` (${G.rolls && o.min ? muWert(K.id, o.min[K.id] || 0).replace("+", "") + "–" : ""}${muWert(K.id, o.w[K.id]).replace("+", "")})` : ""}</option>`).join("")}</select>
+    ${G.rolls && i != null && G.optionen[i] && G.optionen[i].w[K.id] != null ? (() => { const o = G.optionen[i], f = muStk(K.id) ? 1 : 100, mn = (o.min[K.id] || 0) * f, mx = o.w[K.id] * f;
+      return mn === mx ? "" : `<label class="mu-roll" title="${arT("Dein Roll – zwischen", "Your roll – between")} ${muZahl(mn)} ${arT("und", "and")} ${muZahl(mx)}">${arT("dein Roll", "your roll")}
+        <input type="number" data-muroll="${G.id}:${K.id}" min="${mn}" max="${mx}" step="${muStk(K.id) ? 1 : 0.01}" value="${+(cur * f).toFixed(4)}">${muStk(K.id) ? "" : "%"}</label>`; })() : ""}
+    <span class="t">${arT(...MU_ART[G.a] || ["Item", "Item"])}</span></div>`;
+}
+function muSumme(K) {
+  const GR = muGruppen(K), E = muSicht(K), sum = E.reduce((a, e) => a + e.w * muAnteil(e), 0) + GR.reduce((a, x) => a + x.cur, 0),
+    max = E.reduce((a, e) => a + e.w, 0) + GR.reduce((a, x) => a + x.max, 0), ges = K.basis + sum, gmax = K.basis + max;
+  const txt = K.id === "hatch_speed" ? [`${muZahl(4.11 / ges)}s`, `${muZahl(4.11 / gmax)}s`] : muStk(K.id) ? [muZahl(ges), muZahl(gmax)] : [`${muZahl(ges * 100)}%`, `${muZahl(gmax * 100)}%`];
+  return {sum, max, p: max ? sum / max : 0, txt, n: E.filter(muHat).length + GR.filter(x => x.cur > 0).length, anz: E.length + GR.length};
+}
+function muPasst(e) { return (!MU.art || e.a === MU.art) && (!MU.suche || e.n.toLowerCase().includes(MU.suche) || (e.s || "").toLowerCase().includes(MU.suche)); }
 function muZeile(K, e, mitKat) {
   const auto = muAuto(e), ok = muHat(e);
   if (e.x) {   // Relics: jedes Stück einzeln
-    const n = muMenge(e), voll = n >= e.x;
-    return `<div class="mu-z relic ${voll ? "ok" : n ? "teil" : ""}" title="${esc(e.n)}"><span class="mu-pips">${Array.from({length: e.x}, (_, i) =>
-      `<i data-mupip="${e.k}" data-n="${i + 1}" class="${i < n ? "an" : ""}" title="${i + 1}×"></i>`).join("")}</span><span class="v">${muWert(K.id, e.w * n / e.x)}</span>
-      <span class="n">${esc(e.n.replace(/^\d+x\s*/, ""))} <em class="anz">${n} / ${e.x} · ${arT("je", "each")} ${muWert(K.id, e.w / e.x)}</em></span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">Relic</span></div>`;
+    const P = muPl(e), n = muMenge(e), voll = P.every(t => t === 5);
+    return `<div class="mu-z relic ${voll ? "ok" : n ? "teil" : ""}" title="${esc(e.n)}"><span class="mu-pips">${P.map((t, i) =>
+      `<i data-mupip="${e.k}" data-i="${i}" class="${t ? "an t" + t : ""}" title="${arT("Platz", "Slot")} ${i + 1}: ${t ? "T" + t : arT("leer", "empty")}">${t ? t : ""}</i>`).join("")}</span><span class="v">${muWert(K.id, muRelicWert(e))}</span>
+      <span class="n">${esc(e.n.replace(/^\d+x\s*T5\s*/, "").replace(/^\d+x\s*/, ""))} <em class="anz">${n} / ${e.x} · T1–T5: ${e.st.map(w => muWert(K.id, w)).join(" / ")}</em></span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">Relic</span></div>`;
   }
   return `<div class="mu-z ${ok ? "ok" : ""} ${auto ? "auto" : ""}" data-muk="${e.k}" title="${esc(e.n)}"><span class="cb">${ok ? "✓" : ""}</span><span class="v">${muWert(K.id, e.w)}</span>
     <span class="n">${esc(e.n)}${auto ? ` <em>🔒 ${arT("automatisch", "automatic")}</em>` : ""}${e.z ? ` <em class="zt">⏱ ${arT("zeitweise", "temporary")}</em>` : ""}</span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">${arT(...MU_ART[e.a] || ["Item", "Item"])}</span></div>`;
@@ -4588,29 +4639,31 @@ function muZeile(K, e, mitKat) {
 function multZeichnen() {
   const box = $("mult"), d = MU.d; if (!box || !d) return;
   const K = d.kategorien, alle = K.reduce((a, k) => a + muSicht(k).length, 0), hat = K.reduce((a, k) => a + muSicht(k).filter(muHat).length, 0);
-  const pz = d.passes ? K.reduce((a, k) => a + k.eintraege.filter(muAuto).length, 0) : 0;
+  const pz = d.passes ? K.reduce((a, k) => a + muSicht(k).filter(e => e.p && d.passes.includes(e.p)).length, 0) : 0;
   const kopf = `<div class="mu-kopf"><h1>🚀 Multiplier</h1><div class="mu-fl"><span data-muv="uebersicht" class="${MU.ansicht === "uebersicht" ? "a" : ""}">${arT("Übersicht", "Overview")}</span><span data-muv="fehlt" class="${MU.ansicht === "fehlt" ? "a" : ""}">${arT("Fehlt noch", "Missing")}</span></div>
     <label class="mu-zeit" title="${arT("Potions, Rains, Stars, Früchte und andere Boosts, die nur zeitweise aktiv sind", "Potions, rains, stars, fruits and other boosts that are only active for a while")}"><input type="checkbox" id="mu-zeit" ${MU.zeit ? "checked" : ""}><span class="sw"></span>${arT("Zeitweise Boosts einrechnen", "Include temporary boosts")}</label>
     <input class="mu-such" id="mu-such" placeholder="🔍 ${arT("Boost suchen …", "Search boosts …")}" value="${esc(MU.suche)}" autocomplete="off"></div>
     <div class="mu-fl mu-arten"><span data-mua="" class="${!MU.art ? "a" : ""}">${arT("Alle", "All")}</span>${Object.keys(MU_ART).filter(a => MU.zeit || a !== "potion").map(a => `<span data-mua="${a}" class="${MU.art === a ? "a" : ""}">${arT(...MU_ART[a])}</span>`).join("")}</div>
     <div class="karte mu-ges"><span>${arT("Dein Fortschritt", "Your progress")}</span><b>${hat} / ${alle}</b><div class="bal"><i style="width:${alle ? hat / alle * 100 : 0}%"></i></div>
+      ${d.index != null ? `<span class="mu-pass">📖 ${arT(`Index: ${d.index.toLocaleString("de-DE")} Pets`, `Index: ${d.index.toLocaleString("en-US")} pets`)}</span>` : ""}
       <span class="mu-pass">${d.passes ? `🎟️ ${arT(`${pz} Gamepass-Boosts automatisch erkannt`, `${pz} gamepass boosts detected automatically`)}` : `🔑 ${arT("Verbinde deinen Token, damit Gamepässe automatisch abgehakt werden.", "Connect your token to tick gamepasses automatically.")}`}</span></div>`;
   let inhalt;
   if (MU.ansicht === "fehlt") {
-    const L = []; K.forEach(k => { const m = muSicht(k).reduce((a, e) => a + e.w, 0) || 1; muSicht(k).forEach(e => { const rest = 1 - muAnteil(e); if (rest > 0 && muPasst(e)) L.push([k, e, e.w * rest / m]); }); });
+    const L = []; K.forEach(k => { const m = muSicht(k).reduce((a, e) => a + e.w, 0) || 1; muSicht(k).forEach(e => { const rest = 1 - muAnteil(e); if (rest > 0 && muPasst(e)) L.push([k, e, e.w * rest / m]); });
+      muGruppen(k).forEach(x => { if (x.cur < x.max && muGPasst(x.G)) L.push([k, x, (x.max - x.cur) / m, true]); }); });
     L.sort((a, b) => b[2] - a[2]); const n = MU.mehr.fehlt ? L.length : 60;
     inhalt = `<div class="karte mu-fehlt"><div class="hinweis" style="margin-bottom:6px">${arT("Größter Gewinn zuerst – gemessen am Anteil der jeweiligen Kategorie.", "Biggest gain first – measured as a share of its category.")}</div>
-      ${L.slice(0, n).map(([k, e]) => muZeile(k, e, true)).join("") || `<div class="hinweis">${arT("Nichts offen – stark!", "Nothing missing – nice!")}</div>`}
+      ${L.slice(0, n).map(([k, e, , g]) => g ? muGruppeZeile(k, e) : muZeile(k, e, true)).join("") || `<div class="hinweis">${arT("Nichts offen – stark!", "Nothing missing – nice!")}</div>`}
       ${L.length > n ? `<button class="knopf klein mu-mehr" data-mumehr="fehlt">${arT(`Alle ${L.length} anzeigen`, `Show all ${L.length}`)}</button>` : ""}</div>`;
   } else {
     const filt = !!(MU.suche || MU.art);
-    inhalt = `<div class="mu-raster">${K.map(k => { const S = muSumme(k), treffer = muSicht(k).filter(muPasst), offen = filt ? treffer.length > 0 : MU.auf === k.id;
-      if (filt && !treffer.length) return "";
-      const n = MU.mehr[k.id] ? treffer.length : 25;
+    inhalt = `<div class="mu-raster">${K.map(k => { const S = muSumme(k), treffer = muSicht(k).filter(muPasst), offen = filt ? (treffer.length > 0 || muGruppen(k).some(x => muGPasst(x.G))) : MU.auf === k.id;
+      if (filt && !treffer.length && !muGruppen(k).some(x => muGPasst(x.G))) return "";
+      const n = MU.mehr[k.id] ? 9999 : 25, LI = muListe(k, treffer, n);
       return `<div class="karte mu-k ${offen ? "auf" : ""} ${S.p >= 1 ? "voll" : ""}"><div class="mu-kh" data-muauf="${k.id}"><span class="ic">${MU_IC[k.id] || "•"}</span><b>${esc(k.name)}</b><span class="w">${S.txt[0]} <small>/ ${S.txt[1]}</small></span><span class="pf">${offen ? "▴" : "▾"}</span></div>
         <div class="mu-bal"><i style="width:${S.p * 100}%"></i></div><div class="mu-u"><span>${arT(`${S.n} von ${S.anz} abgehakt`, `${S.n} of ${S.anz} ticked`)}</span><span>${Math.round(S.p * 100)}%</span></div>
-        ${offen ? treffer.slice(0, n).map(e => muZeile(k, e)).join("") + `<div class="mu-alle"><span data-mualle="${k.id}">✓ ${arT("Alle abhaken", "Tick all")}</span><span data-mukeine="${k.id}">✕ ${arT("Alle entfernen", "Untick all")}</span>
-          ${treffer.length > n ? `<span data-mumehr="${k.id}">${arT(`Alle ${treffer.length} anzeigen`, `Show all ${treffer.length}`)}</span>` : `<span style="color:var(--grau)">${arT("Sortiert nach Wert", "Sorted by value")}</span>`}</div>` : ""}</div>`; }).join("")}</div>`;
+        ${offen ? LI.html + `<div class="mu-alle"><span data-mualle="${k.id}">✓ ${arT("Alle abhaken", "Tick all")}</span><span data-mukeine="${k.id}">✕ ${arT("Alle entfernen", "Untick all")}</span>
+          ${LI.anz > n ? `<span data-mumehr="${k.id}">${arT(`Alle ${LI.anz} anzeigen`, `Show all ${LI.anz}`)}</span>` : `<span style="color:var(--grau)">${arT("Sortiert nach Wert", "Sorted by value")}</span>`}</div>` : ""}</div>`; }).join("")}</div>`;
   }
   box.innerHTML = kopf + inhalt + `<div class="mu-quelle">${arT("Daten: Multiplier-Liste von", "Data: multiplier list by")} forshadow124 · ${arT("Gamepässe werden automatisch erkannt, alles andere hakst du selbst ab.", "Gamepasses are detected automatically, you tick everything else yourself.")}</div>`;
   $("mu-zeit").addEventListener("change", async ev => { MU.zeit = ev.target.checked; multZeichnen(); try { await pywebview.api.multiplier_zeitweise(MU.zeit); } catch (e) {} });
@@ -4619,11 +4672,24 @@ function multZeichnen() {
   box.querySelectorAll("[data-mua]").forEach(b => b.addEventListener("click", () => { MU.art = b.dataset.mua; multZeichnen(); }));
   box.querySelectorAll("[data-muauf]").forEach(b => b.addEventListener("click", () => { MU.auf = MU.auf === b.dataset.muauf ? "" : b.dataset.muauf; multZeichnen(); }));
   box.querySelectorAll("[data-mumehr]").forEach(b => b.addEventListener("click", () => { MU.mehr[b.dataset.mumehr] = true; multZeichnen(); }));
+  box.querySelectorAll("[data-muroll]").forEach(inp => inp.addEventListener("change", async () => {
+    const [g, kat] = inp.dataset.muroll.split(":"), f = muStk(kat) ? 1 : 100, v = Math.max(+inp.min, Math.min(+inp.max, +inp.value || 0)) / f;
+    MU.rolls[g + ":" + kat] = v; multZeichnen();
+    let r = null; try { r = await pywebview.api.multiplier_roll(g, kat, v); } catch (e) {} if (r && r.rolls) { MU.rolls = r.rolls; multZeichnen(); } }));
+  box.querySelectorAll("[data-mugruppe]").forEach(sel => sel.addEventListener("change", async () => {
+    const g = sel.dataset.mugruppe, i = +sel.value; if (i >= 0) MU.wahl[g] = i; else delete MU.wahl[g]; Object.keys(MU.rolls).forEach(k => { if (k.startsWith(g + ":")) delete MU.rolls[k]; }); multZeichnen();
+    let r = null; try { r = await pywebview.api.multiplier_wahl(g, i); } catch (e) {} if (r && r.wahl) { MU.wahl = r.wahl; MU.rolls = r.rolls || MU.rolls; multZeichnen(); } }));
+  box.querySelectorAll("[data-mureihe]").forEach(sel => sel.addEventListener("change", async () => {
+    const s = sel.dataset.mureihe, L = +sel.value, alle = MU.d.kategorien.flatMap(k => k.eintraege).filter(e => e.s === s && !muAuto(e));
+    const an = alle.filter(e => e.l <= L).map(e => e.k), aus = alle.filter(e => e.l > L).map(e => e.k);
+    if (aus.length) await muSetzen(aus, false); if (an.length) await muSetzen(an, true); }));
   box.querySelectorAll("[data-mupip]").forEach(p => p.addEventListener("click", ev => { ev.stopPropagation();
-    const k = p.dataset.mupip, n = +p.dataset.n; muMengeSetzen(k, (MU.mengen[k] || 0) === n ? n - 1 : n); }));
+    const k = p.dataset.mupip, i = +p.dataset.i, e = MU.d.kategorien.flatMap(x => x.eintraege).find(x => x.k === k), P = muPl(e);
+    P[i] = P[i] === 0 ? 5 : P[i] - 1;   // Klick: leer → T5 → T4 → … → T1 → leer
+    muMengeSetzen(k, P); }));
   box.querySelectorAll("[data-muk]").forEach(z => z.addEventListener("click", () => { const k = z.dataset.muk; if (z.classList.contains("auto")) return; muSetzen([k], !MU.haken.has(k)); }));
   const kat = id => muSicht(MU.d.kategorien.find(k => k.id === id)).filter(e => muPasst(e) && !muAuto(e)).map(e => e.k);
-  box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mualle).forEach(k => { const e = MU.d.kategorien.flatMap(x => x.eintraege).find(x => x.k === k); if (e && e.x) MU.mengen[k] = e.x; })));
+  box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mualle).forEach(k => { const e = MU.d.kategorien.flatMap(x => x.eintraege).find(x => x.k === k); if (e && e.x) MU.mengen[k] = Array(e.x).fill(5); })));
   box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mukeine).forEach(k => { delete MU.mengen[k]; })));
   box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mualle), true)));
   box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mukeine), false)));
@@ -4635,7 +4701,7 @@ async function muSetzen(keys, an) {
   if (r && r.haken) { MU.haken = new Set(r.haken); MU.mengen = r.mengen || MU.mengen; multZeichnen(); }
 }
 async function muMengeSetzen(k, n) {
-  if (n > 0) MU.mengen[k] = n; else delete MU.mengen[k]; multZeichnen();
+  if (Array.isArray(n) ? n.some(t => t) : n > 0) MU.mengen[k] = n; else delete MU.mengen[k]; multZeichnen();
   let r = null; try { r = await pywebview.api.multiplier_menge(k, n); } catch (e) {}
   if (r && r.mengen) { MU.mengen = r.mengen; multZeichnen(); }
 }
