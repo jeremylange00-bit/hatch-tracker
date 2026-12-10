@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.40
+## 🆕 Was ist neu in 10.25.41
+
+- **1337tracker.com:** Multiplier: Infobox erscheint sofort. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.40
 
 - **1337tracker.com:** Multiplier: gewählter Ring gilt als erledigt, „oder höher“ bei Achievements. Am Desktop-Tracker ändert sich nichts.
 

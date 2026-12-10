@@ -3335,7 +3335,10 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 600px) { #hd-pops { right: 10px; left: 10px; bottom: 10px; } .hd-pop { width: auto; } }
   .mu-rollhin { font-style: normal; font-size: 11.5px; font-weight: 800; color: #ffd36b; white-space: nowrap; animation: mupuls 1.6s ease-in-out infinite; }
   @keyframes mupuls { 50% { opacity: .45; } }
-  .mu-hoeher { font-style: normal; color: var(--grau); cursor: help; margin-left: -4px; }
+  .mu-hoeher { font-style: normal; color: var(--grau); cursor: help; margin-left: -4px; position: relative; outline: none; }
+  .mu-tip { display: none; position: absolute; right: -6px; bottom: calc(100% + 8px); z-index: 50; width: 240px; padding: 8px 10px; border-radius: 9px;
+            background: #15161c; border: 1px solid rgba(255,211,107,.4); color: var(--text); font-size: 12px; line-height: 1.45; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: normal; }
+  .mu-hoeher:hover .mu-tip, .mu-hoeher:focus .mu-tip { display: block; }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -4773,7 +4776,7 @@ function muReiheZeile(K, s, E) {
   return `<div class="mu-z reihe ${hat === E.length ? "ok" : hat ? "teil" : ""}"><span class="v">${muWert(K.id, wert)}</span>
     <span class="n"><b>${esc(s)}</b> <em class="anz">${hat} / ${E.length} · ${arT("max.", "max")} ${muWert(K.id, max)}</em>${auto ? ` <em>🔒 ${arT("automatisch", "automatic")}</em>` : ""}</span>
     ${auto ? `<span class="mu-stufe fix">${arT("bis", "up to")} ${stufe ? muStufeTxt(s, stufe) : "–"}</span>` : `<select class="mu-stufe" data-mureihe="${esc(s)}"><option value="0">${arT("keine", "none")}</option>${lv.map((l, j) => `<option value="${l}" ${l === stufe ? "selected" : ""}>${j === lv.length - 1 ? `${muStufeTxt(s, l)} ${arT("oder höher", "or higher")}` : `${arT("bis", "up to")} ${muStufeTxt(s, l)}`}</option>`).join("")}</select>
-      <em class="mu-hoeher" title="${arT("Höhere Stufen kennen wir noch nicht. Bist du weiter? Melde die Belohnungen über „Fehlt etwas?“.", "We don't know higher levels yet. Are you further? Report the rewards via “Something missing?”.")}">ⓘ</em>`}
+      <em class="mu-hoeher" tabindex="0">ⓘ<span class="mu-tip">${arT("Höhere Stufen kennen wir noch nicht. Bist du weiter? Melde die Belohnungen über „Fehlt etwas?“.", "We don't know higher levels yet. Are you further? Report the rewards via “Something missing?”.")}</span></em>`}
     <span class="t">${arT(...MU_ART[E[0].a] || ["Item", "Item"])}</span></div>`;
 }
 function muListe(K, treffer, n) {   // Einträge + zusammengefasste Reihen, nach Wert sortiert
