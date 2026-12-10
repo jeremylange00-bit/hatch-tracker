@@ -4987,7 +4987,7 @@ function hdSeite() {   // Filter-Seitenleiste
   return `<aside class="hd-seite">
     <div class="hd-sg"><small>${arT("Was?", "What?")}</small>${knopf("art", "", arT("Alles", "Everything"))}${["pet", "egg", "mount", "aura", "sonst"].map(k => knopf("art", k, `${HD_ICON[k]} ${hdArtName(k)}`)).join("")}</div>
     <div class="hd-sg"><small>${arT("Stufe", "Tier")}</small>${knopf("tier", 0, arT("Alle Stufen", "All tiers"))}${Object.entries(HD_TIER).map(([k, n]) => knopf("tier", +k, `<span class="s${k}">${n}</span>`)).join("")}</div>
-    <div class="hd-sg"><small>${arT("Seltenheit", "Rarity")}</small>${knopf("rar", "", arT("Alle Seltenheiten", "All rarities"))}${HD_RAR.map(k => knopf("rar", k, `<span class="r-${k}">${RAR_NAME[k]}</span>`)).join("")}${knopf("rar", "prozent", `📈 ${arT("Prozent-Pets", "Percentage pets")}`)}</div>
+    <div class="hd-sg"><small>${arT("Seltenheit", "Rarity")}</small>${knopf("rar", "", arT("Alle Seltenheiten", "All rarities"))}${HD_RAR.map(k => knopf("rar", k, `<span class="r-${k}">${RAR_NAME[k]}</span>`)).join("")}</div>
     ${ang ? `<div class="hd-sg"><small>${arT("Preis (Tokens)", "Price (tokens)")}</small><div class="hd-preis"><input id="hd-pmin" type="number" min="0" placeholder="min" value="${HD.pmin || ""}"><input id="hd-pmax" type="number" min="0" placeholder="max" value="${HD.pmax || ""}"></div>
       <label class="hd-chk"><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label></div>` : ""}
     <div class="hd-sg"><small>${arT("Sortieren", "Sort")}</small>${ang
@@ -5040,7 +5040,7 @@ function hdDetail(key) {   // Detailfenster: Preisverlauf, Kennzahlen, alle Einz
 function handelZeichnen() {
   const box = $("handel"), d = HD.d; if (!box || !d) return;
   const such = HD.such.toLowerCase();
-  const passtRar = x => !HD.rar || (HD.rar === "prozent" ? x.prozent : x.rar === HD.rar);
+  const passtRar = x => !HD.rar || x.rar === HD.rar;
   const passt = x => (!such || x.name.toLowerCase().includes(such)) && (!HD.art || x.art === HD.art) && (!HD.tier || (x.art === "pet" && x.tier === HD.tier)) && (!HD.rar || (x.art === "pet" && passtRar(x)));
   const tabs = [["angebote", arT("Angebote", "Offers")], ["preise", arT("Marktpreise", "Market prices")], ["meine", arT("Meine Angebote", "My offers")]];
   let inhalt = "";

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.27
+## 🆕 Was ist neu in 10.25.28
+
+- **1337tracker.com:** Handelsplatz: Filter „Prozent-Pets“ entfernt. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.27
 
 - **1337tracker.com:** Handelsplatz im neuen Look. Am Desktop-Tracker ändert sich nichts.
 
