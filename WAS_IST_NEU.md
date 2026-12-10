@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.26
+## 🆕 Was ist neu in 10.25.27
+
+- **1337tracker.com:** Handelsplatz im neuen Look. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.26
 
 - **1337tracker.com:** Handelsplatz: „Shiny“ vor dem Namen statt Emoji. Am Desktop-Tracker ändert sich nichts.
 

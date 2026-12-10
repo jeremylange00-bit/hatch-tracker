@@ -3252,6 +3252,58 @@ HTML = r"""<!DOCTYPE html>
   .hd-proz { color: #8fd3ff; font-weight: 800; white-space: nowrap; background: rgba(80,170,255,.12); border-radius: 6px; padding: 1px 6px; }
   .hd-shiny { color: #ffe27a; }
   .hd-tab .zahl { font-weight: 900; color: #ffd36b; white-space: nowrap; }
+  .hd-layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .hd-seite { background: var(--panel); border: 1px solid var(--rand); border-radius: 14px; padding: 12px; position: sticky; top: 80px; display: flex; flex-direction: column; gap: 12px; }
+  .hd-sg { display: flex; flex-direction: column; gap: 1px; }
+  .hd-sg small { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); font-weight: 800; margin-bottom: 4px; }
+  .hd-sg button { background: none; border: 0; text-align: left; color: var(--text); font: inherit; font-size: 13px; padding: 5px 8px; border-radius: 8px; cursor: pointer; }
+  .hd-sg button:hover { background: rgba(255,255,255,.05); }
+  .hd-sg button.an { background: rgba(255,211,107,.14); color: #ffd36b; font-weight: 800; }
+  .hd-preis { display: flex; gap: 6px; }
+  .hd-preis input { width: 50%; min-width: 0; background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 8px; padding: 6px 8px; font: inherit; font-size: 12.5px; }
+  .hd-chk { font-size: 12.5px; color: var(--grau); display: flex; gap: 6px; align-items: center; margin-top: 8px; }
+  .hd-reset { background: none; border: 1px dashed var(--rand); color: var(--grau); border-radius: 8px; padding: 6px; font: inherit; font-size: 12px; cursor: pointer; }
+  .hd-ticker { display: flex; align-items: center; gap: 12px; background: var(--panel); border: 1px solid var(--rand); border-radius: 12px; padding: 9px 12px; margin-bottom: 10px; overflow: hidden; }
+  .hd-tl0 { font-size: 12px; font-weight: 900; color: #ffd36b; white-space: nowrap; }
+  .hd-tband { overflow: hidden; flex: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+  .hd-tlauf { display: inline-flex; white-space: nowrap; animation: hdlauf 70s linear infinite; }
+  .hd-ticker:hover .hd-tlauf { animation-play-state: paused; }
+  @keyframes hdlauf { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .hd-tk { font-size: 13px; cursor: pointer; padding-right: 26px; } .hd-tk b { color: #ffd36b; margin-left: 4px; }
+  .hd-tk i { font-style: normal; color: var(--grau); font-size: 11px; margin-left: 6px; }
+  .hd-trends { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .hd-trend { background: var(--panel); border: 1px solid var(--rand); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+  .hd-trend[data-hddetail] { cursor: pointer; } .hd-trend[data-hddetail]:hover { border-color: rgba(255,211,107,.5); }
+  .hd-trend small { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); font-weight: 800; }
+  .hd-trend b { font-size: 14px; } .hd-trend > span { font-size: 12.5px; color: var(--grau); }
+  .hd-trend .gut, .hd-trend .gut span { color: #5be08f; font-weight: 800; }
+  .hd-markt { display: flex; justify-content: center; gap: 6px; align-items: center; font-size: 11.5px; color: var(--grau); flex-wrap: wrap; }
+  .hd-abw { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--grau); white-space: nowrap; justify-self: start; }
+  .hd-abw.gut { background: rgba(46,204,113,.14); color: #5be08f; } .hd-abw.teuer { background: rgba(255,120,100,.12); color: #ff8a7a; }
+  .hd-bild { cursor: pointer; }
+  .hd-pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .hd-pk { background: var(--panel); border: 2px solid var(--rand); border-radius: 14px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; transition: transform .12s; }
+  .hd-pk.t1 { border-color: rgba(170,170,170,.35); } .hd-pk:hover { transform: translateY(-2px); }
+  .hd-pk-o { display: flex; align-items: center; min-width: 0; }
+  .hd-pk-z { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .hd-pk-z .zahl { font-size: 19px; font-weight: 900; color: #ffd36b; } .hd-pk-z span:last-child { font-size: 12px; color: var(--grau); }
+  .hd-pk-k svg { width: 100%; height: 34px; display: block; }
+  .hd-ti.gross { width: 64px; height: 64px; } .hd-ti.gross img { width: 64px !important; height: 64px !important; }
+  .mu-mbox.hd-dbox { width: min(720px, 100%); }
+  .hd-dz { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+  .hd-dz div { background: var(--panel2); border-radius: 10px; padding: 8px 10px; } .hd-dz small { display: block; font-size: 11px; color: var(--grau); }
+  .hd-dz b { font-size: 15px; color: #ffd36b; }
+  .hd-dk svg { width: 100%; height: auto; display: block; background: var(--panel2); border-radius: 10px; }
+  .hd-ax { fill: var(--grau); font-size: 11px; font-family: inherit; }
+  .hd-leg { display: flex; gap: 14px; flex-wrap: wrap; font-size: 11.5px; color: var(--grau); margin-top: 6px; }
+  .hd-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid #ffd36b; vertical-align: -1px; } .hd-leg i.voll { background: #ffd36b; }
+  .hd-vl { max-height: 260px; overflow-y: auto; border: 1px solid var(--rand); border-radius: 10px; }
+  .hd-vz { display: grid; grid-template-columns: 1.4fr .5fr .8fr 1.1fr 1.3fr; gap: 8px; align-items: center; padding: 7px 10px; font-size: 12.5px; }
+  .hd-vz + .hd-vz { border-top: 1px solid var(--rand); } .hd-vz b { color: #ffd36b; } .hd-vt { color: var(--grau); }
+  .hd-q { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--grau); justify-self: start; white-space: nowrap; }
+  .hd-q.booth { background: rgba(80,170,255,.12); color: #8fd3ff; }
+  @media (max-width: 900px) { .hd-layout { grid-template-columns: 1fr; } .hd-seite { position: static; } .hd-trends { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) { .hd-dz { grid-template-columns: 1fr 1fr; } .hd-vz { grid-template-columns: 1fr 1fr 1fr; } }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -4812,7 +4864,7 @@ function muMeldeForm(kat) {
   });
 }
 // ---------- Handelsplatz (nur Web) ----------
-const HD = {d: null, tab: "angebote", such: "", tier: 0, art: "", rar: "", nurOk: false, sort: "neu"};
+const HD = {d: null, tab: "angebote", such: "", tier: 0, art: "", rar: "", nurOk: false, sort: "neu", psort: "zeit", pmin: 0, pmax: 0};
 const HD_ICON = {pet: "🐾", egg: "🥚", mount: "🐎", aura: "✨", sonst: "📦"};
 const hdArtName = a => ({pet: "Pet", egg: "Egg", mount: "Mount", aura: "Aura", sonst: arT("Sonstiges", "Other")})[a] || a;
 const hdNorm = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
@@ -4833,10 +4885,6 @@ async function handelLaden() {
   if (!d || !d.angebote) { if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
   HD.d = d; handelZeichnen();
 }
-function hdMarkt(art, name, tier, shiny) {
-  const p = (HD.d.preise || []).find(x => x.art === art && (art === "pet" ? x.name === name && x.tier === tier && !!x.shiny === !!shiny : x.norm === hdNorm(name)));
-  return p ? `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}×` : arT("Noch keine Verkäufe bekannt", "No known sales yet");
-}
 function hdKarte(a) {
   const img = bild(a.bild), mod = HD.d.mod && !a.mein;
   const status = a.status === "verkauft" ? (a.selbst === 2 ? `<div class="hd-b vk">🔄 ${arT("Getauscht – selbst gemeldet", "Traded – self-reported")}</div>`
@@ -4851,37 +4899,165 @@ function hdKarte(a) {
   const vk = `<button class="knopf" data-hdvk="${a.id}">${arT("Verkauft", "Sold")}</button>`;
   const knoepfe = a.status !== "offen" ? "" : `<div class="hd-akt">${a.mein ? vk + weg : mod ? profil + weg : profil}</div>`;
   return `<div class="hd-k t${a.tier}${a.status === "verkauft" ? " verkauft" : ""}">
-    <div class="hd-bild"><span class="hd-bk">${img ? `<img src="${img}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[a.art] || "🥚"}</span>`}${a.art === "pet" ? hdWertOv(a) : ""}</span></div>
+    <div class="hd-bild" data-hddetail="${esc(a.key)}" title="${arT("Preisverlauf ansehen", "View price history")}"><span class="hd-bk">${img ? `<img src="${img}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[a.art] || "🥚"}</span>`}${a.art === "pet" ? hdWertOv(a) : ""}</span></div>
     <div class="hd-n">${a.art === "pet" ? hdPetHtml(a) : esc(a.name)}<small>${a.art === "pet" ? hdInfoHtml(a) : esc(hdArtName(a.art))}${a.menge > 1 ? ` · ×${a.menge}` : ""}</small></div>
     <div class="hd-p">${hdZahl(a.preis)} <small>Tokens${a.menge > 1 ? " " + arT("pro Stück", "each") : ""}</small></div>
-    <div class="hd-m">${hdMarkt(a.art, a.name, a.tier, a.shiny)}</div>
+    ${hdMarktHtml(a)}
     ${a.plaza ? `<div class="hd-plaza">🏪 Trading Plaza · Server <b>${esc(a.plaza)}</b></div>` : ""}
     ${a.notiz ? `<div class="hd-notiz">„${esc(a.notiz)}“</div>` : ""}
     ${status}
     <div class="hd-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b><span>· ${vorZeit(hdIso(a.zeit))}</span></div>
     ${knoepfe}</div>`;
 }
+const hdStat = key => (HD.d.preise || []).find(p => p.key === key);
+const hdKey = (art, name, tier, shiny) => art === "pet" ? `pet|${name}|${tier || 1}|${shiny ? 1 : 0}` : `${art}|${hdNorm(name)}`;
+const hdName = v => v.art === "pet" ? hdPetHtml(v) : esc(v.name);
+const hdBildHtml = (v, klasse = "hd-bk") => `<span class="${klasse}">${bild(v.bild) ? `<img src="${bild(v.bild)}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[v.art] || "🥚"}</span>`}${v.art === "pet" ? hdWertOv(v) : ""}</span>`;
+function hdMarkt(art, name, tier, shiny) {   // Text fürs Verkaufen-Formular
+  const p = hdStat(hdKey(art, name, tier, shiny));
+  return p ? `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}×` : arT("Noch keine Verkäufe bekannt", "No known sales yet");
+}
+function hdAbw(preis, median) {   // Abweichung vom Marktpreis als Abzeichen
+  const diff = Math.round((preis / median - 1) * 100);
+  if (Math.abs(diff) < 5) return `<b class="hd-abw">≈ <span>${arT("Marktpreis", "market price")}</span></b>`;
+  return diff < 0 ? `<b class="hd-abw gut">${-diff}% <span>${arT("günstiger", "cheaper")}</span></b>` : `<b class="hd-abw teuer">${diff}% <span>${arT("teurer", "pricier")}</span></b>`;
+}
+function hdMarktHtml(a) {
+  const p = hdStat(a.key);
+  if (!p) return `<div class="hd-m">${arT("Noch keine Verkäufe bekannt", "No known sales yet")}</div>`;
+  return `<div class="hd-markt"><span>${arT("Markt", "Market")} ~${hdZahl(p.median)}</span>${a.status === "offen" ? hdAbw(a.preis, p.median) : ""}</div>`;
+}
+function hdKurve(punkte, w, h, gross) {   // Preisverlauf als SVG (Booth gefüllt, direkte Trades hohl)
+  const mitPreis = punkte.filter(v => v.preis != null).sort((a, b) => a.zeit - b.zeit);
+  if (!mitPreis.length) return "";
+  const pmin = Math.min(...mitPreis.map(v => v.preis)), pmax = Math.max(...mitPreis.map(v => v.preis));
+  const t0 = mitPreis[0].zeit, t1 = mitPreis[mitPreis.length - 1].zeit;
+  const rl = gross ? 46 : 2, ro = gross ? 8 : 2, ru = gross ? 18 : 2;
+  const x = t => t1 === t0 ? (rl + w - ro) / 2 : rl + (t - t0) / (t1 - t0) * (w - rl - ro);
+  const y = p => pmax === pmin ? h / 2 : ro + (1 - (p - pmin) / (pmax - pmin)) * (h - ro - ru);
+  const booth = mitPreis.filter(v => v.quelle === "booth");
+  const farbe = booth.length > 1 && booth[booth.length - 1].preis < booth[0].preis ? "#ff8a7a" : "#5be08f";
+  let s = `<svg viewBox="0 0 ${w} ${h}" class="hd-kurve" ${gross ? "" : 'preserveAspectRatio="none"'}>`;
+  if (booth.length > 1) s += `<polyline fill="none" stroke="${farbe}" stroke-width="${gross ? 2 : 1.6}" vector-effect="non-scaling-stroke" points="${booth.map(v => `${x(v.zeit).toFixed(1)},${y(v.preis).toFixed(1)}`).join(" ")}"/>`;
+  if (gross) {
+    s += mitPreis.map(v => `<circle cx="${x(v.zeit).toFixed(1)}" cy="${y(v.preis).toFixed(1)}" r="4" fill="${v.quelle === "booth" ? "#ffd36b" : "none"}" stroke="#ffd36b" stroke-width="1.5"/>`).join("");
+    s += `<text x="4" y="${y(pmax) + 4}" class="hd-ax">${hdZahl(pmax)}</text>`;
+    if (pmax !== pmin) s += `<text x="4" y="${y(pmin) + 4}" class="hd-ax">${hdZahl(pmin)}</text>`;
+    const dt = t => new Date(t * 1000).toLocaleDateString(arEn() ? "en-GB" : "de-DE", {day: "2-digit", month: "2-digit"});
+    s += `<text x="${rl}" y="${h - 3}" class="hd-ax">${dt(t0)}</text>`;
+    if (t1 !== t0) s += `<text x="${w - ro}" y="${h - 3}" class="hd-ax" text-anchor="end">${dt(t1)}</text>`;
+  } else if (booth.length < 2) {
+    s += mitPreis.map(v => `<circle cx="${x(v.zeit).toFixed(1)}" cy="${y(v.preis).toFixed(1)}" r="2.5" fill="#ffd36b"/>`).join("");
+  }
+  return s + "</svg>";
+}
+function hdTrends() {   // Ticker und Trends über den Angeboten (aus echten Verkäufen)
+  const vk = HD.d.verkaeufe || [], jetzt = Date.now() / 1000;
+  if (!vk.length) return "";
+  const tk = vk.slice(0, 16).map(v => `<span class="hd-tk" data-hddetail="${esc(v.key)}">${hdName(v)} <b>${v.preis != null ? hdZahl(v.preis) : "🔄"}</b><i>${vorZeit(hdIso(v.zeit))}</i></span>`).join("");
+  const menge = {}; vk.filter(v => jetzt - v.zeit < 7 * 86400).forEach(v => { menge[v.key] = (menge[v.key] || 0) + v.menge; });
+  const top = Object.entries(menge).sort((a, b) => b[1] - a[1])[0];
+  let steigt = null;   // letzter Booth-Preis gegenüber dem Median davor (mind. 3 Verkäufe)
+  (HD.d.preise || []).forEach(p => {
+    const b = vk.filter(v => v.key === p.key && v.quelle === "booth" && v.preis != null);
+    if (b.length < 3) return;
+    const vorher = b.slice(1).map(v => v.preis).sort((x, y) => x - y), med = vorher[Math.floor(vorher.length / 2)];
+    const d = Math.round((b[0].preis / med - 1) * 100);
+    if (d >= 5 && (!steigt || d > steigt[1])) steigt = [p.key, d];
+  });
+  let schnaeppchen = null;   // offenes Angebot mit dem größten Abstand unter Marktpreis
+  HD.d.angebote.filter(a => a.status === "offen").forEach(a => {
+    const p = hdStat(a.key); if (!p) return;
+    const d = Math.round((1 - a.preis / p.median) * 100);
+    if (d >= 10 && (!schnaeppchen || d > schnaeppchen[1])) schnaeppchen = [a, d];
+  });
+  const beispiel = key => vk.find(v => v.key === key) || hdStat(key);
+  const kachel = (titel, inhalt, key, klasse = "") => `<div class="hd-trend ${klasse}" ${key ? `data-hddetail="${esc(key)}"` : ""}><small>${titel}</small>${inhalt}</div>`;
+  const leer = `<b class="hd-tl">–</b>`;
+  return `<div class="hd-ticker"><span class="hd-tl0">⚡ ${arT("Gerade verkauft", "Just sold")}</span><div class="hd-tband"><div class="hd-tlauf">${tk}${tk}</div></div></div>
+    <div class="hd-trends">
+      ${kachel(arT("Meistgehandelt (7 Tage)", "Most traded (7 days)"), top ? `<b>${hdName(beispiel(top[0]))}</b><span>${top[1]}× <span>${arT("verkauft", "sold")}</span></span>` : leer, top && top[0])}
+      ${kachel(arT("Preis steigt", "Price rising"), steigt ? `<b>${hdName(beispiel(steigt[0]))}</b><span class="gut">▲ ${steigt[1]}%</span>` : leer, steigt && steigt[0])}
+      ${kachel(arT("Schnäppchen", "Bargain"), schnaeppchen ? `<b>${hdName(schnaeppchen[0])}</b><span class="gut">${schnaeppchen[1]}% <span>${arT("unter Marktpreis", "below market")}</span></span>` : leer, schnaeppchen && schnaeppchen[0].key)}
+    </div>`;
+}
+function hdSeite() {   // Filter-Seitenleiste
+  const knopf = (feld, wert, text) => `<button data-hdf="${feld}" data-v="${esc(wert)}" class="${String(HD[feld]) === String(wert) ? "an" : ""}">${text}</button>`;
+  const ang = HD.tab === "angebote";
+  return `<aside class="hd-seite">
+    <div class="hd-sg"><small>${arT("Was?", "What?")}</small>${knopf("art", "", arT("Alles", "Everything"))}${["pet", "egg", "mount", "aura", "sonst"].map(k => knopf("art", k, `${HD_ICON[k]} ${hdArtName(k)}`)).join("")}</div>
+    <div class="hd-sg"><small>${arT("Stufe", "Tier")}</small>${knopf("tier", 0, arT("Alle Stufen", "All tiers"))}${Object.entries(HD_TIER).map(([k, n]) => knopf("tier", +k, `<span class="s${k}">${n}</span>`)).join("")}</div>
+    <div class="hd-sg"><small>${arT("Seltenheit", "Rarity")}</small>${knopf("rar", "", arT("Alle Seltenheiten", "All rarities"))}${HD_RAR.map(k => knopf("rar", k, `<span class="r-${k}">${RAR_NAME[k]}</span>`)).join("")}${knopf("rar", "prozent", `📈 ${arT("Prozent-Pets", "Percentage pets")}`)}</div>
+    ${ang ? `<div class="hd-sg"><small>${arT("Preis (Tokens)", "Price (tokens)")}</small><div class="hd-preis"><input id="hd-pmin" type="number" min="0" placeholder="min" value="${HD.pmin || ""}"><input id="hd-pmax" type="number" min="0" placeholder="max" value="${HD.pmax || ""}"></div>
+      <label class="hd-chk"><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label></div>` : ""}
+    <div class="hd-sg"><small>${arT("Sortieren", "Sort")}</small>${ang
+      ? knopf("sort", "neu", arT("Neueste zuerst", "Newest first")) + knopf("sort", "billig", arT("Günstigste zuerst", "Cheapest first")) + knopf("sort", "teuer", arT("Teuerste zuerst", "Most expensive first")) + knopf("sort", "rabatt", arT("Größter Rabatt", "Biggest discount"))
+      : knopf("psort", "zeit", arT("Zuletzt verkauft", "Recently sold")) + knopf("psort", "anzahl", arT("Meiste Verkäufe", "Most sales")) + knopf("psort", "teuer", arT("Teuerste zuerst", "Most expensive first"))}</div>
+    <button class="hd-reset" id="hd-reset">${arT("Filter zurücksetzen", "Reset filters")}</button>
+  </aside>`;
+}
+function hdGruppen() {   // Marktpreise: ein Eintrag pro Pet/Item mit allen Einzelverkäufen
+  const g = new Map();
+  (HD.d.verkaeufe || []).forEach(v => { if (!g.has(v.key)) g.set(v.key, {...v, vk: []}); g.get(v.key).vk.push(v); });
+  g.forEach((x, k) => { const p = hdStat(k); x.markt = p || null; x.letzt = x.vk[0].zeit; x.anzahl = x.vk.reduce((s, v) => s + v.menge, 0); });
+  return [...g.values()];
+}
+function hdPreisKachel(x) {
+  const p = x.markt;
+  return `<div class="hd-pk t${x.tier}" data-hddetail="${esc(x.key)}">
+    <div class="hd-pk-o">${hdBildHtml(x, "hd-ti")}<div class="hd-tn"><b>${hdName(x)}</b><small>${x.art === "pet" ? hdInfoHtml(x) || "&nbsp;" : esc(hdArtName(x.art))}</small></div></div>
+    <div class="hd-pk-z"><span class="zahl">${p ? "~" + hdZahl(p.median) : "–"}</span><span>${x.anzahl}× · ${vorZeit(hdIso(x.letzt))}</span></div>
+    ${p ? "" : `<div class="hd-m" style="text-align:left">${arT("Nur direkte Trades", "Direct trades only")}</div>`}
+    <div class="hd-pk-k">${hdKurve(x.vk, 200, 34, false)}</div></div>`;
+}
+function hdDetail(key) {   // Detailfenster: Preisverlauf, Kennzahlen, alle Einzelverkäufe, offene Angebote
+  const x = hdGruppen().find(g => g.key === key) || (HD.d.angebote.find(a => a.key === key) && {...HD.d.angebote.find(a => a.key === key), vk: [], markt: hdStat(key)});
+  if (!x) return;
+  const p = x.markt, offen = HD.d.angebote.filter(a => a.key === key && a.status === "offen").sort((a, b) => a.preis - b.preis);
+  const quelle = v => v.quelle === "booth" ? `<span class="hd-q booth">Booth</span>` : v.quelle === "tausch" ? `<span class="hd-q">🔄 ${arT("Getauscht", "Traded")}</span>` : `<span class="hd-q">${arT("Direkter Trade", "Direct trade")}</span>`;
+  const zeit = t => new Date(t * 1000).toLocaleString(arEn() ? "en-GB" : "de-DE", {day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit"});
+  document.querySelectorAll(".mu-mform").forEach(f => f.remove());
+  const f = document.createElement("div"); f.className = "mu-mform";
+  f.innerHTML = `<div class="mu-mbox hd-dbox"><div class="mu-mk"><div class="hd-pk-o">${hdBildHtml(x, "hd-ti gross")}<div class="hd-tn"><b style="font-size:17px">${hdName(x)}</b><small>${x.art === "pet" ? hdInfoHtml(x) || "" : esc(hdArtName(x.art))}</small></div></div><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
+    <div class="hd-dz">
+      <div><small>${arT("Typischer Preis", "Typical price")}</small><b>${p ? hdZahl(p.median) : "–"}</b></div>
+      <div><small>${arT("Spanne", "Range")}</small><b>${p ? `${hdZahl(p.min)} – ${hdZahl(p.max)}` : "–"}</b></div>
+      <div><small>${arT("Verkäufe", "Sales")}</small><b>${x.vk.reduce((s, v) => s + v.menge, 0)}</b></div>
+      <div><small>${arT("Offene Angebote", "Open offers")}</small><b>${offen.length ? `${offen.length} · <span>${arT("ab", "from")}</span> ${hdZahl(offen[0].preis)}` : "0"}</b></div>
+    </div>
+    ${x.vk.some(v => v.preis != null) ? `<div class="hd-dk">${hdKurve(x.vk, 600, 150, true)}</div><div class="hd-leg"><span><i class="voll"></i> Booth</span><span><i></i> ${arT("Direkter Trade (zählt nicht für den Marktpreis)", "Direct trade (doesn't count towards market price)")}</span></div>` : ""}
+    ${offen.length ? `<button class="knopf" id="hd-zu-ang" style="width:100%;margin:10px 0 4px">${arT("Angebote ansehen", "View offers")}</button>` : ""}
+    <h4 style="margin:14px 0 6px">${arT("Alle Verkäufe", "All sales")}</h4>
+    <div class="hd-vl">${x.vk.length ? x.vk.map(v => `<div class="hd-vz"><span class="hd-vt">${zeit(v.zeit)}</span><span>${v.menge}×</span><b>${v.preis != null ? hdZahl(v.preis) : "–"}</b>${quelle(v)}${p && v.preis != null ? hdAbw(v.preis, p.median) : "<i></i>"}</div>`).join("")
+      : `<div class="hd-m">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`}</div>
+    <p class="hd-info" style="margin:10px 0 0">${arT("Preise in Tokens pro Stück. Booth-Verkäufe werden automatisch erkannt (ohne Käufer), direkte Trades melden die Verkäufer selbst.", "Prices in tokens each. Booth sales are detected automatically (without buyers); direct trades are reported by the sellers.")}</p></div>`;
+  document.body.appendChild(f);
+  const zu = () => f.remove();
+  f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
+  f.querySelector("[data-mz]").addEventListener("click", zu);
+  if (f.querySelector("#hd-zu-ang")) f.querySelector("#hd-zu-ang").addEventListener("click", () => { zu(); HD.tab = "angebote"; HD.such = x.name; handelZeichnen(); });
+}
 function handelZeichnen() {
   const box = $("handel"), d = HD.d; if (!box || !d) return;
   const such = HD.such.toLowerCase();
   const passtRar = x => !HD.rar || (HD.rar === "prozent" ? x.prozent : x.rar === HD.rar);
-  const passt = (name, tier, art = "pet", x = {}) => (!such || name.toLowerCase().includes(such)) && (!HD.art || art === HD.art) && (!HD.tier || (art === "pet" && tier === HD.tier)) && (!HD.rar || (art === "pet" && passtRar(x)));
+  const passt = x => (!such || x.name.toLowerCase().includes(such)) && (!HD.art || x.art === HD.art) && (!HD.tier || (x.art === "pet" && x.tier === HD.tier)) && (!HD.rar || (x.art === "pet" && passtRar(x)));
   const tabs = [["angebote", arT("Angebote", "Offers")], ["preise", arT("Marktpreise", "Market prices")], ["meine", arT("Meine Angebote", "My offers")]];
   let inhalt = "";
   if (HD.tab === "angebote") {
-    let l = d.angebote.filter(a => a.status === "offen" && passt(a.name, a.tier, a.art, a) && (!HD.nurOk || a.besitz));
-    l.sort(HD.sort === "billig" ? (a, b) => a.preis - b.preis : HD.sort === "teuer" ? (a, b) => b.preis - a.preis : (a, b) => b.zeit - a.zeit);
-    const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a.name, a.tier, a.art, a)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 12);
-    inhalt = (l.length ? `<div class="hd-grid">${l.map(hdKarte).join("")}</div>` : `<div class="hd-leer">${arT("Noch keine Angebote – stell als Erster ein Pet ein!", "No offers yet – be the first to list a pet!")}</div>`)
-      + (verkauft.length ? `<h3 style="margin:22px 0 10px">${arT("Zuletzt über den Handelsplatz verkauft", "Recently sold via the marketplace")}</h3><div class="hd-grid">${verkauft.map(hdKarte).join("")}</div>` : "");
+    const rabatt = a => { const p = hdStat(a.key); return p ? a.preis / p.median : 9; };
+    let l = d.angebote.filter(a => a.status === "offen" && passt(a) && (!HD.nurOk || a.besitz) && (!HD.pmin || a.preis >= HD.pmin) && (!HD.pmax || a.preis <= HD.pmax));
+    l.sort(HD.sort === "billig" ? (a, b) => a.preis - b.preis : HD.sort === "teuer" ? (a, b) => b.preis - a.preis : HD.sort === "rabatt" ? (a, b) => rabatt(a) - rabatt(b) : (a, b) => b.zeit - a.zeit);
+    const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 8);
+    inhalt = hdTrends() + `<div class="hd-layout">${hdSeite()}<div>`
+      + (l.length ? `<div class="hd-grid">${l.map(hdKarte).join("")}</div>` : `<div class="hd-leer">${d.angebote.some(a => a.status === "offen") ? arT("Keine Angebote für diese Filter.", "No offers match these filters.") : arT("Noch keine Angebote – stell als Erster ein Pet ein!", "No offers yet – be the first to list a pet!")}</div>`)
+      + (verkauft.length ? `<h3 style="margin:22px 0 10px">${arT("Zuletzt über den Handelsplatz verkauft", "Recently sold via the marketplace")}</h3><div class="hd-grid">${verkauft.map(hdKarte).join("")}</div>` : "")
+      + `</div></div>`;
   } else if (HD.tab === "preise") {
-    const l = d.preise.filter(p => passt(p.name, p.tier, p.art, p));
-    inhalt = l.length ? `<table class="hd-tab"><tr><th>Pet</th><th>${arT("Typischer Preis", "Typical price")}</th><th>${arT("Spanne", "Range")}</th><th>${arT("Verkäufe", "Sales")}</th><th>${arT("Zuletzt", "Last")}</th></tr>
-      ${l.map(p => `<tr><td><span class="hd-ti">${bild(p.bild) ? `<img src="${bild(p.bild)}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[p.art] || ""}</span>`}${p.art === "pet" ? hdWertOv(p) : ""}</span><div class="hd-tn"><b>${p.art === "pet" ? hdPetHtml(p) : esc(p.name)}</b><small>${p.art === "pet" ? hdInfoHtml(p) || "&nbsp;" : esc(hdArtName(p.art))}</small></div></td>
-        <td class="zahl">${hdZahl(p.median)}</td>
-        <td>${hdZahl(p.min)} – ${hdZahl(p.max)}</td><td>${p.n}</td><td>${hdZahl(p.letzter)} · ${vorZeit(hdIso(p.zeit))}</td></tr>`).join("")}</table>`
-      : `<div class="hd-leer">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`;
-    inhalt += `<p class="hd-info" style="margin-top:12px">${arT("Echte Booth-Verkäufe der Spieler mit Token (letzte 120 Tage, ohne Käufer). Preise in Tokens pro Stück.", "Real booth sales of players with a token (last 120 days, without buyers). Prices in tokens each.")}</p>`;
+    const l = hdGruppen().filter(passt);
+    l.sort(HD.psort === "anzahl" ? (a, b) => b.anzahl - a.anzahl : HD.psort === "teuer" ? (a, b) => ((b.markt || {}).median || 0) - ((a.markt || {}).median || 0) : (a, b) => b.letzt - a.letzt);
+    inhalt = `<div class="hd-layout">${hdSeite()}<div>` + (l.length ? `<div class="hd-pgrid">${l.map(hdPreisKachel).join("")}</div>` : `<div class="hd-leer">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`)
+      + `<p class="hd-info" style="margin-top:12px">${arT("Klick auf ein Pet für Preisverlauf und alle Einzelverkäufe. Der Marktpreis kommt nur aus echten Booth-Verkäufen (letzte 120 Tage, ohne Käufer).", "Click a pet for the price history and every single sale. The market price only comes from real booth sales (last 120 days, without buyers).")}</p></div></div>`;
   } else {
     const l = d.angebote.filter(a => a.mein).sort((a, b) => b.zeit - a.zeit);
     const offen = l.filter(a => a.status === "offen").length;
@@ -4896,19 +5072,15 @@ function handelZeichnen() {
     <div class="hd-info">${arT("Gehandelt wird im Spiel über die Booth – hier findest du Angebote und echte Preise. ✅ heißt: Das Pet war im Team des Verkäufers. Verkäufe werden automatisch über die Booth-History bestätigt. Nur Tokens, kein Robux und kein Echtgeld.", "Trading happens in-game via the booth – here you find offers and real prices. ✅ means the pet was in the seller's team. Sales are confirmed automatically via the booth history. Tokens only, no Robux and no real money.")}</div>
     ${HD.msg ? `<div class="hd-msg ${HD.msg[0]}">${esc(HD.msg[1])}</div>` : ""}
     <div class="hd-tabs">${tabs.map(([k, t]) => `<button data-hdtab="${k}" class="${HD.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
-    ${HD.tab !== "meine" ? `<div class="hd-filter"><select id="hd-art"><option value="">${arT("Alles", "Everything")}</option>${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}" ${HD.art === k ? "selected" : ""}>${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select><select id="hd-tier"><option value="0">${arT("Alle Stufen", "All tiers")}</option>${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}" ${+k === HD.tier ? "selected" : ""}>${n}</option>`).join("")}</select>
-      <select id="hd-rar"><option value="">${arT("Alle Seltenheiten", "All rarities")}</option>${HD_RAR.map(k => `<option value="${k}" ${HD.rar === k ? "selected" : ""}>${RAR_NAME[k]}</option>`).join("")}<option value="prozent" ${HD.rar === "prozent" ? "selected" : ""}>📈 ${arT("Prozent-Pets", "Percentage pets")}</option></select>
-      ${HD.tab === "angebote" ? `<select id="hd-sort"><option value="neu">${arT("Neueste zuerst", "Newest first")}</option><option value="billig" ${HD.sort === "billig" ? "selected" : ""}>${arT("Günstigste zuerst", "Cheapest first")}</option><option value="teuer" ${HD.sort === "teuer" ? "selected" : ""}>${arT("Teuerste zuerst", "Most expensive first")}</option></select>
-      <label><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label>` : ""}</div>` : ""}
     ${inhalt}`;
   const sf = $("hd-such"); sf.addEventListener("input", () => { HD.such = sf.value; const pos = sf.selectionStart; handelZeichnen(); const n = $("hd-such"); n.focus(); n.setSelectionRange(pos, pos); });
   $("hd-neu").addEventListener("click", hdForm);
   box.querySelectorAll("[data-hdtab]").forEach(b => b.addEventListener("click", () => { HD.tab = b.dataset.hdtab; handelZeichnen(); }));
-  if ($("hd-rar")) $("hd-rar").addEventListener("change", ev => { HD.rar = ev.target.value; handelZeichnen(); });
-  if ($("hd-art")) $("hd-art").addEventListener("change", ev => { HD.art = ev.target.value; handelZeichnen(); });
-  if ($("hd-tier")) $("hd-tier").addEventListener("change", ev => { HD.tier = +ev.target.value; handelZeichnen(); });
-  if ($("hd-sort")) $("hd-sort").addEventListener("change", ev => { HD.sort = ev.target.value; handelZeichnen(); });
+  box.querySelectorAll("[data-hdf]").forEach(b => b.addEventListener("click", () => { const f = b.dataset.hdf; HD[f] = f === "tier" ? +b.dataset.v : b.dataset.v; handelZeichnen(); }));
+  ["pmin", "pmax"].forEach(k => { const e = $("hd-" + k); if (e) e.addEventListener("change", () => { HD[k] = Math.max(0, Math.floor(+e.value) || 0); handelZeichnen(); }); });
   if ($("hd-ok")) $("hd-ok").addEventListener("change", ev => { HD.nurOk = ev.target.checked; handelZeichnen(); });
+  if ($("hd-reset")) $("hd-reset").addEventListener("click", () => { Object.assign(HD, {such: "", tier: 0, art: "", rar: "", nurOk: false, pmin: 0, pmax: 0, sort: "neu", psort: "zeit"}); handelZeichnen(); });
+  box.querySelectorAll("[data-hddetail]").forEach(b => b.addEventListener("click", () => hdDetail(b.dataset.hddetail)));
   box.querySelectorAll("[data-hdweg]").forEach(b => b.addEventListener("click", async () => {
     if (!confirm2(b)) return;
     try { await pywebview.api.handel_entfernen(+b.dataset.hdweg); } catch (e) {} handelLaden(); }));
