@@ -3182,7 +3182,8 @@ HTML = r"""<!DOCTYPE html>
   .ch-mp-such input { flex: 1; } .ch-modmeld { font-size: 11.5px; color: #5fe0b0; margin: 4px 0; } .ch-modmeld:empty { display: none; }
   .ch-mp-t { margin: 10px 0 4px; font-weight: 800; color: var(--grau); } .ch-mp-z { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 0; } .ch-mp-z small { color: var(--grau); } .ch-mp-leer { color: var(--grau); }
   .ch-wer .lvt-x { margin: 2px 4px; } .ch-wer .lvt-x b { font-size: 9.5px; padding: 0 7px; letter-spacing: .1em; } .ch-wer .lvt-x::after { inset: -4px; filter: blur(5px); opacity: .5; }
-  .lvt-id-admin b { letter-spacing: .12em; } .lvt-id-admin b::before, .lvt-id-admin b::after { content: "🛡️" !important; }
+  .lvt-id-admin { background: linear-gradient(90deg, #6b0b1c, #c0152f 50%, #6b0b1c) !important; border-color: #ff8a9b !important; box-shadow: 0 0 12px rgba(255,77,109,.6) !important; }
+  .lvt-id-admin b { background: none !important; color: #ffe3e8 !important; -webkit-text-fill-color: #ffe3e8; filter: none !important; } .lvt-id-admin b::before { content: "🛡 " !important; -webkit-text-fill-color: initial; } .lvt-id-admin b::after { content: "" !important; }
   .lvt-id-moderator { background: linear-gradient(90deg, #0b3a6b, #1565c0 50%, #0b3a6b) !important; border-color: #6ec1ff !important; box-shadow: 0 0 12px rgba(79,172,254,.6) !important; }
   .lvt-id-moderator b { background: none !important; color: #e3f2ff !important; -webkit-text-fill-color: #e3f2ff; filter: none !important; } .lvt-id-moderator b::before { content: "🛡 " !important; -webkit-text-fill-color: initial; } .lvt-id-moderator b::after { content: "" !important; }
   .ch-auf { position: absolute; left: 0; top: 50%; transform: translateY(-50%); z-index: 30; width: 42px; height: 56px; border-radius: 0 14px 14px 0; border: 1px solid rgba(255,211,107,.5); border-left: 0;
@@ -12029,7 +12030,7 @@ const arTitelInfo = (f, n) => f === "aplatz" ? (n <= 3 ? arT(`Platz ${n} in den 
   : f === "asiege" ? arT(`${n} Siege in Pet-Duellen`, `${n} pet duel wins`) : f === "aserie" ? arT(`${n} Duell-Siege in Folge`, `${n} duel wins in a row`)
   : arT(`Liga ${["", "", "Gold", "Platin", "Diamant", "1337"][n]} erreicht`, `Reached league ${["", "", "Gold", "Platinum", "Diamond", "1337"][n]}`);
 const arTitelOk = (st, f, n) => { const v = (st || {})[f] || 0; return f === "aplatz" ? (n <= 3 ? v === n : v > 0 && v <= n) : v >= n; };
-if (WEB) [["admin", "Admin", "Admin von 1337tracker", "1337tracker admin", "x", 2], ["moderator", "Moderator", "Moderator von 1337tracker", "1337tracker moderator", "l", 1]]
+if (WEB) [["admin", "Admin", "Admin von 1337tracker", "1337tracker admin", "l", 2], ["moderator", "Moderator", "Moderator von 1337tracker", "1337tracker moderator", "l", 1]]
   .forEach(([id, n, ide, ien, s, w]) => LV_TITEL.push({id, n, info: arT(ide, ien), s, team: true, ok: a => ((a.st || {}).rolle || 0) >= w}));
 if (WEB) AR_TITEL.forEach(([id, de, en, s, f, n]) => LV_TITEL.push({id, n: arT(de, en), info: arTitelInfo(f, n), s, arena: true, f, wert: n, ok: a => arTitelOk(a.st, f, n)}));
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
