@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.41
+## 🆕 Was ist neu in 10.25.42
+
+- **1337tracker.com:** Multiplier: auffälligeres Info-Zeichen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.41
 
 - **1337tracker.com:** Multiplier: Infobox erscheint sofort. Am Desktop-Tracker ändert sich nichts.
 
