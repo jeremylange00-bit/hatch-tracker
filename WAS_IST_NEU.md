@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.18
+## 🆕 Was ist neu in 10.25.19
+
+- **1337tracker.com:** Multiplier-Meldungen mit Screenshot. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.18
 
 - **1337tracker.com:** Multiplier: Relic-Stufe per Auswahl-Popup. Am Desktop-Tracker ändert sich nichts.
 

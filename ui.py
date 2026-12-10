@@ -3223,6 +3223,20 @@ HTML = r"""<!DOCTYPE html>
   .mu-z .n em { font-style: normal; font-size: 10.5px; color: #ffd36b; } .mu-z .t { font-size: 10.5px; padding: 2px 8px; border-radius: 7px; background: var(--panel2); color: var(--grau); border: 1px solid var(--rand); white-space: nowrap; }
   .mu-z .t.kat { color: var(--text); }
   .mu-alle { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; flex-wrap: wrap; } .mu-alle span { color: #5fe0b0; cursor: pointer; } .mu-alle span[data-mukeine] { color: var(--grau); } .mu-alle span[data-mumehr] { color: #ffd36b; margin-left: auto; }
+  .mu-melden { white-space: nowrap; } .mu-alle .mu-meld-k { color: #ffd36b; }
+  .mu-mform { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.55); display: grid; place-items: center; padding: 16px; }
+  .mu-mbox { width: min(460px, 100%); max-height: 90vh; overflow-y: auto; background: var(--panel); border: 1px solid rgba(255,211,107,.6); border-radius: 16px; padding: 16px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .mu-mk { display: flex; align-items: center; gap: 8px; } .mu-mk b { font-size: 15.5px; color: #ffd36b; } .mu-mk .ch-x { margin-left: auto; }
+  .mu-mbox label { display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--grau); margin-top: 10px; }
+  .mu-mbox input, .mu-mbox select, .mu-mbox textarea { background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 13px; resize: vertical; }
+  .mu-mbox input:focus, .mu-mbox select:focus, .mu-mbox textarea:focus { outline: none; border-color: #ffd36b; }
+  .mu-mbox .knopf { margin-top: 14px; } .mu-mf { color: #ff8a8a; font-size: 12px; margin-top: 8px; } .mu-mf:empty { display: none; }
+  .ch-mp-zahl { background: #ff4d6d; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; }
+  .ch-ml { background: var(--panel); border: 1px solid var(--rand); border-radius: 9px; padding: 7px 8px; margin-top: 5px; }
+  .ch-ml-k b { display: block; font-size: 12.5px; color: var(--text); } .ch-ml-k small { color: var(--grau); font-size: 10.5px; }
+  .ch-ml-w { color: #5fe0b0; font-size: 12px; margin-top: 2px; } .ch-ml-n { color: var(--grau); font-size: 11.5px; margin-top: 2px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ch-ml-b { display: flex; gap: 5px; align-items: center; margin-top: 5px; flex-wrap: wrap; } .ch-ml-b a { color: #ffd36b; font-size: 11.5px; margin-right: auto; }
+  .ch-ml-b button { background: var(--panel2); border: 1px solid var(--rand); color: var(--text); border-radius: 7px; padding: 3px 8px; font-size: 11.5px; cursor: pointer; }
   .mu-rpop { position: absolute; z-index: 60; background: var(--panel); border: 1px solid rgba(255,211,107,.6); border-radius: 14px; padding: 10px 12px; box-shadow: 0 12px 32px rgba(0,0,0,.55); }
   .mu-rpop-k { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--grau); margin-bottom: 8px; } .mu-rpop-k b { color: #ffd36b; } .mu-rpop-k .ch-x { margin-left: auto; }
   .mu-rpop-o { display: flex; gap: 6px; } .mu-rpop-o button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 58px; padding: 7px 8px;
@@ -4500,7 +4514,7 @@ function chatMenu(n, el) {
   box.querySelector("[data-zu]").addEventListener("click", () => box.remove());
 }
 async function chatModPanel(meldung) {
-  const p = $("ch-modp"); let L = null; try { L = await pywebview.api.mod_liste(); } catch (e) {}
+  const p = $("ch-modp"); let L = null, ML = null; try { [L, ML] = await Promise.all([pywebview.api.mod_liste(), pywebview.api.meldungen_liste()]); } catch (e) {}
   if (!L || L.fehler) { p.innerHTML = ""; return; }
   const admin = L.rolle >= 2, zeit = t => new Date(t * 1000).toLocaleString(arEn() ? "en-GB" : "de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
   const zeile = (x, knopf) => `<div class="ch-mp-z"><span>${esc(x.name)}${x.bis !== undefined ? ` <small>${x.bis ? arT("bis ", "until ") + zeit(x.bis) : arT("für immer", "forever")}</small>` : ""}</span>${knopf}</div>`;
@@ -4511,9 +4525,15 @@ async function chatModPanel(meldung) {
       <button class="knopf klein" id="ch-mp-los">OK</button></div><div class="ch-modmeld" id="ch-modmeld">${esc(meldung || "")}</div>
     <div class="ch-mp-t">🔇 Timeouts</div>${L.timeouts.map(x => zeile(x, `<button data-mp="timeout_weg" data-u="${x.uid}">${arT("Aufheben", "Lift")}</button>`)).join("") || `<div class="ch-mp-leer">–</div>`}
     ${admin ? `<div class="ch-mp-t">⛔ ${arT("Gebannt", "Banned")}</div>${L.sperren.map(x => zeile(x, `<button data-mp="entbannen" data-u="${x.uid}">${arT("Entbannen", "Unban")}</button>`)).join("") || `<div class="ch-mp-leer">–</div>`}` : ""}
+    ${ML && ML.meldungen ? `<div class="ch-mp-t">🐞 ${arT("Multiplier-Meldungen", "Multiplier reports")} ${ML.offen ? `<span class="ch-mp-zahl">${ML.offen}</span>` : ""}</div>
+      ${ML.meldungen.filter(m => m.status === "offen").map(m => `<div class="ch-ml"><div class="ch-ml-k"><b>${esc(m.was)}</b><small>${esc(m.name || m.uid)} · ${zeit(m.zeit)}</small></div>
+        ${m.wert ? `<div class="ch-ml-w">${esc(m.wert)}</div>` : ""}${m.kat ? `<div class="ch-ml-n">📂 ${esc(m.kat)}</div>` : ""}${m.notiz ? `<div class="ch-ml-n">${esc(m.notiz)}</div>` : ""}
+        <div class="ch-ml-b">${m.hat_bild ? `<a href="/api/meldung_bild/${m.id}" target="_blank" rel="noopener">📷 ${arT("Screenshot", "Screenshot")}</a>` : ""}
+          <button data-ml="${m.id}" data-ms="erledigt">✓ ${arT("Erledigt", "Done")}</button><button data-ml="${m.id}" data-ms="abgelehnt">✕ ${arT("Ablehnen", "Reject")}</button></div></div>`).join("") || `<div class="ch-mp-leer">${arT("Keine offenen Meldungen", "No open reports")}</div>`}` : ""}
     <div class="ch-mp-t">🛡️ ${arT("Moderatoren", "Moderators")}</div>${L.mods.map(x => zeile({name: x.name}, admin ? `<button data-mp="mod_entfernen" data-u="${x.uid}">${arT("Entfernen", "Remove")}</button>` : "")).join("") || `<div class="ch-mp-leer">–</div>`}`;
   $("ch-mp-zu").addEventListener("click", () => { p.style.display = "none"; });
   p.querySelectorAll("[data-mp]").forEach(b => b.addEventListener("click", () => chatAktion(b.dataset.mp, +b.dataset.u)));
+  p.querySelectorAll("[data-ml]").forEach(b => b.addEventListener("click", async () => { try { await pywebview.api.meldung_status(+b.dataset.ml, b.dataset.ms); } catch (e) {} chatModPanel(); }));
   const los = $("ch-mp-los");
   los.addEventListener("click", () => { const name = $("ch-mp-name").value.trim(), [was, wert] = $("ch-mp-was").value.split(":"); if (!name) return;
     if (was === "bannen" && !los.classList.contains("sicher")) { los.classList.add("sicher"); los.textContent = arT("Sicher?", "Sure?"); return; }
@@ -4650,7 +4670,8 @@ function multZeichnen() {
   const pz = d.passes ? K.reduce((a, k) => a + muSicht(k).filter(e => e.p && d.passes.includes(e.p)).length, 0) : 0;
   const kopf = `<div class="mu-kopf"><h1>🚀 Multiplier</h1><div class="mu-fl"><span data-muv="uebersicht" class="${MU.ansicht === "uebersicht" ? "a" : ""}">${arT("Übersicht", "Overview")}</span><span data-muv="fehlt" class="${MU.ansicht === "fehlt" ? "a" : ""}">${arT("Fehlt noch", "Missing")}</span></div>
     <label class="mu-zeit" title="${arT("Potions, Rains, Stars, Früchte und andere Boosts, die nur zeitweise aktiv sind", "Potions, rains, stars, fruits and other boosts that are only active for a while")}"><input type="checkbox" id="mu-zeit" ${MU.zeit ? "checked" : ""}><span class="sw"></span>${arT("Zeitweise Boosts einrechnen", "Include temporary boosts")}</label>
-    <input class="mu-such" id="mu-such" placeholder="🔍 ${arT("Boost suchen …", "Search boosts …")}" value="${esc(MU.suche)}" autocomplete="off"></div>
+    <input class="mu-such" id="mu-such" placeholder="🔍 ${arT("Boost suchen …", "Search boosts …")}" value="${esc(MU.suche)}" autocomplete="off">
+    <button class="knopf klein mu-melden" data-mumeld="">🐞 ${arT("Fehlt etwas?", "Something missing?")}</button></div>
     <div class="mu-fl mu-arten"><span data-mua="" class="${!MU.art ? "a" : ""}">${arT("Alle", "All")}</span>${Object.keys(MU_ART).filter(a => MU.zeit || a !== "potion").map(a => `<span data-mua="${a}" class="${MU.art === a ? "a" : ""}">${arT(...MU_ART[a])}</span>`).join("")}</div>
     <div class="karte mu-ges"><span>${arT("Dein Fortschritt", "Your progress")}</span><b>${hat} / ${alle}</b><div class="bal"><i style="width:${alle ? hat / alle * 100 : 0}%"></i></div>
       ${d.index != null ? `<span class="mu-pass">📖 ${arT(`Index: ${d.index.toLocaleString("de-DE")} Pets`, `Index: ${d.index.toLocaleString("en-US")} pets`)}</span>` : ""}
@@ -4670,7 +4691,7 @@ function multZeichnen() {
       const n = MU.mehr[k.id] ? 9999 : 25, LI = muListe(k, treffer, n);
       return `<div class="karte mu-k ${offen ? "auf" : ""} ${S.p >= 1 ? "voll" : ""}"><div class="mu-kh" data-muauf="${k.id}"><span class="ic">${MU_IC[k.id] || "•"}</span><b>${esc(k.name)}</b><span class="w">${S.txt[0]} <small>/ ${S.txt[1]}</small></span><span class="pf">${offen ? "▴" : "▾"}</span></div>
         <div class="mu-bal"><i style="width:${S.p * 100}%"></i></div><div class="mu-u"><span>${arT(`${S.n} von ${S.anz} abgehakt`, `${S.n} of ${S.anz} ticked`)}</span><span>${Math.round(S.p * 100)}%</span></div>
-        ${offen ? LI.html + `<div class="mu-alle"><span data-mualle="${k.id}">✓ ${arT("Alle abhaken", "Tick all")}</span><span data-mukeine="${k.id}">✕ ${arT("Alle entfernen", "Untick all")}</span>
+        ${offen ? LI.html + `<div class="mu-alle"><span data-mumeld="${esc(k.name)}" class="mu-meld-k">🐞 ${arT("Fehlt hier etwas?", "Missing something here?")}</span><span data-mualle="${k.id}">✓ ${arT("Alle abhaken", "Tick all")}</span><span data-mukeine="${k.id}">✕ ${arT("Alle entfernen", "Untick all")}</span>
           ${LI.anz > n ? `<span data-mumehr="${k.id}">${arT(`Alle ${LI.anz} anzeigen`, `Show all ${LI.anz}`)}</span>` : `<span style="color:var(--grau)">${arT("Sortiert nach Wert", "Sorted by value")}</span>`}</div>` : ""}</div>`; }).join("")}</div>`;
   }
   box.innerHTML = kopf + inhalt + `<div class="mu-quelle">${arT("Daten: Multiplier-Liste von", "Data: multiplier list by")} forshadow124 · ${arT("Gamepässe werden automatisch erkannt, alles andere hakst du selbst ab.", "Gamepasses are detected automatically, you tick everything else yourself.")}</div>`;
@@ -4691,6 +4712,7 @@ function multZeichnen() {
     const s = sel.dataset.mureihe, L = +sel.value, alle = MU.d.kategorien.flatMap(k => k.eintraege).filter(e => e.s === s && !muAuto(e));
     const an = alle.filter(e => e.l <= L).map(e => e.k), aus = alle.filter(e => e.l > L).map(e => e.k);
     if (aus.length) await muSetzen(aus, false); if (an.length) await muSetzen(an, true); }));
+  box.querySelectorAll("[data-mumeld]").forEach(b => b.addEventListener("click", ev => { ev.stopPropagation(); muMeldeForm(b.dataset.mumeld); }));
   box.querySelectorAll("[data-mupip]").forEach(p => p.addEventListener("click", ev => { ev.stopPropagation();
     const k = p.dataset.mupip, i = +p.dataset.i, K = MU.d.kategorien.find(x => x.eintraege.some(y => y.k === k)), e = K.eintraege.find(x => x.k === k);
     muRelicPopup(p, K, e, i); }));
@@ -4700,6 +4722,37 @@ function multZeichnen() {
   box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mukeine).forEach(k => { delete MU.mengen[k]; })));
   box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mualle), true)));
   box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mukeine), false)));
+}
+function muMeldeForm(kat) {
+  document.querySelectorAll(".mu-mform").forEach(x => x.remove());
+  const f = document.createElement("div"); f.className = "mu-mform";
+  f.innerHTML = `<div class="mu-mbox"><div class="mu-mk"><b>🐞 ${arT("Fehlt etwas oder ist ein Wert falsch?", "Something missing or a value wrong?")}</b><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
+    <p class="hinweis">${arT("Deine Meldung geht direkt an das Team von 1337tracker. Danke fürs Helfen!", "Your report goes straight to the 1337tracker team. Thanks for helping!")}</p>
+    <label>${arT("Kategorie", "Category")}<select id="mm-kat"><option value="">${arT("– egal –", "– any –")}</option>${MU.d.kategorien.map(k => `<option ${k.name === kat ? "selected" : ""}>${esc(k.name)}</option>`).join("")}<option>${arT("Andere", "Other")}</option></select></label>
+    <label>${arT("Was fehlt / ist falsch? *", "What's missing / wrong? *")}<input id="mm-was" maxlength="120" placeholder="${arT("z. B. Rebirths Achievement LXX", "e.g. Rebirths Achievement LXX")}"></label>
+    <label>${arT("Richtiger Wert", "Correct value")}<input id="mm-wert" maxlength="200" placeholder="${arT("z. B. +10 % Luck, Click und Gems", "e.g. +10% Luck, Click and Gems")}"></label>
+    <label>${arT("Notiz", "Note")}<textarea id="mm-notiz" maxlength="500" rows="2" placeholder="${arT("optional", "optional")}"></textarea></label>
+    <label>${arT("Screenshot (optional, bis 2 MB)", "Screenshot (optional, up to 2 MB)")}<input id="mm-bild" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+    <div class="mu-mf" id="mm-fehler"></div><button class="knopf" id="mm-los" style="width:100%">${arT("Meldung senden", "Send report")}</button></div>`;
+  document.body.appendChild(f);
+  const zu = () => f.remove();
+  f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
+  f.querySelector("[data-mz]").addEventListener("click", zu);
+  f.querySelector("#mm-los").addEventListener("click", async () => {
+    const fe = f.querySelector("#mm-fehler"), was = f.querySelector("#mm-was").value.trim(), datei = f.querySelector("#mm-bild").files[0];
+    if (was.length < 3) { fe.textContent = arT("Bitte beschreibe kurz, was fehlt.", "Please describe briefly what's missing."); return; }
+    if (datei && datei.size > 2 * 1024 * 1024) { fe.textContent = arT("Der Screenshot ist größer als 2 MB.", "The screenshot is larger than 2 MB."); return; }
+    const btn = f.querySelector("#mm-los"); btn.disabled = true; btn.textContent = arT("Sende …", "Sending …");
+    let bild = null;
+    if (datei) bild = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(null); r.readAsDataURL(datei); });
+    let r = null; try { r = await pywebview.api.meldung_senden({kat: f.querySelector("#mm-kat").value, was, wert: f.querySelector("#mm-wert").value, notiz: f.querySelector("#mm-notiz").value, bild}); } catch (e) {}
+    if (r && r.ok) { f.querySelector(".mu-mbox").innerHTML = `<div style="text-align:center;padding:20px"><div style="font-size:40px">✅</div><b>${arT("Danke! Deine Meldung ist angekommen.", "Thanks! Your report has been sent.")}</b><br><button class="knopf klein" style="margin-top:14px" data-mz="1">${arT("Schließen", "Close")}</button></div>`; f.querySelector("[data-mz]").addEventListener("click", zu); return; }
+    btn.disabled = false; btn.textContent = arT("Meldung senden", "Send report");
+    fe.textContent = ({langsam: arT("Du hast gerade viele Meldungen geschickt – versuch es später nochmal.", "You've sent a lot of reports – please try again later."),
+      token: arT("Verbinde zuerst deinen Token.", "Connect your token first."), timeout: arT("Du bist gerade stummgeschaltet.", "You're muted right now."),
+      gross: arT("Der Screenshot ist zu groß (max. 2 MB).", "The screenshot is too big (max 2 MB)."), bild: arT("Das Bild konnte nicht gelesen werden.", "Couldn't read that image."),
+      viele: arT("Du hast schon viele offene Meldungen.", "You already have many open reports.")})[r && r.fehler] || arT("Senden hat nicht geklappt.", "Couldn't send.");
+  });
 }
 async function muSetzen(keys, an) {
   if (!keys.length) return;
