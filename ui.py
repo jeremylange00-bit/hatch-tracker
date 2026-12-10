@@ -3238,6 +3238,19 @@ HTML = r"""<!DOCTYPE html>
   .hd-tab th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); padding: 10px 12px; background: var(--panel2); }
   .hd-tab td { padding: 8px 12px; border-top: 1px solid var(--rand); }
   .hd-tab td img { width: 34px; height: 34px; object-fit: contain; vertical-align: middle; margin-right: 8px; }
+  .hd-tab td:first-child { display: flex; align-items: center; }
+  .hd-tn { display: flex; flex-direction: column; } .hd-tn small { font-size: 11.5px; font-weight: 700; margin-top: 2px; color: var(--grau); }
+  .hd-n small { text-transform: none; letter-spacing: 0; font-size: 12px; }
+  .hd-bk { position: relative; display: inline-block; }
+  .hd-bw { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: 15px; color: #fff;
+           text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 4px #000, 0 0 4px #000; pointer-events: none; }
+  .hd-bw.pz { color: #8fd3ff; }
+  .hd-ti { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-right: 10px; flex: none; }
+  .hd-ti img { width: 52px !important; height: 52px !important; margin: 0 !important; object-fit: contain; }
+  .hd-ti .leer { font-size: 26px; }
+  .hd-ti .hd-bw { font-size: 11px; bottom: 0; }
+  .hd-proz { color: #8fd3ff; font-weight: 800; white-space: nowrap; background: rgba(80,170,255,.12); border-radius: 6px; padding: 1px 6px; }
+  .hd-shiny { color: #ffe27a; }
   .hd-tab .zahl { font-weight: 900; color: #ffd36b; white-space: nowrap; }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
@@ -4799,13 +4812,19 @@ function muMeldeForm(kat) {
   });
 }
 // ---------- Handelsplatz (nur Web) ----------
-const HD = {d: null, tab: "angebote", such: "", tier: 0, art: "", nurOk: false, sort: "neu"};
+const HD = {d: null, tab: "angebote", such: "", tier: 0, art: "", rar: "", nurOk: false, sort: "neu"};
 const HD_ICON = {pet: "🐾", egg: "🥚", mount: "🐎", aura: "✨", sonst: "📦"};
 const hdArtName = a => ({pet: "Pet", egg: "Egg", mount: "Mount", aura: "Aura", sonst: arT("Sonstiges", "Other")})[a] || a;
 const hdNorm = t => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const HD_TIER = {1: "Normal", 2: "Golden", 3: "Toxic", 4: "Galaxy", 5: "Rainbow"};
 const hdZahl = n => Math.round(n).toLocaleString(arEn() ? "en-US" : "de-DE");
 const hdIso = t => new Date(t * 1000).toISOString();
+const HD_RAR = ["ultimate", "mysterious", "supreme", "divine", "secret", "exclusive", "eternal"];
+// Pet-Name mit farbiger Stufe, darunter Seltenheit und Wert (Prozent-Pets extra markiert)
+const hdPetHtml = p => `${p.shiny ? "✨ " : ""}${p.tier > 1 ? `<span class="s${p.tier}">${HD_TIER[p.tier] || ""}</span> ` : ""}${esc(p.name)}`;
+const hdWertOv = p => p.wert ? `<span class="hd-bw${p.prozent ? " pz" : ""}">${esc(p.wert)}</span>` : "";
+const hdInfoHtml = p => [p.shiny ? '<span class="hd-shiny">Shiny</span>' : "", p.rar ? `<span class="r-${esc(p.rar)}">${esc(RAR_NAME[p.rar] || cap(p.rar))}</span>` : "",
+  ].filter(Boolean).join(" · ");
 const hdPetTxt = (name, tier, shiny) => `${shiny ? "✨ Shiny " : ""}${tier > 1 ? (HD_TIER[tier] || "") + " " : ""}${name}`;
 async function handelLaden() {
   const box = $("handel"); if (!box) return;
@@ -4832,8 +4851,8 @@ function hdKarte(a) {
   const vk = `<button class="knopf" data-hdvk="${a.id}">${arT("Verkauft", "Sold")}</button>`;
   const knoepfe = a.status !== "offen" ? "" : `<div class="hd-akt">${a.mein ? vk + weg : mod ? profil + weg : profil}</div>`;
   return `<div class="hd-k t${a.tier}${a.status === "verkauft" ? " verkauft" : ""}">
-    <div class="hd-bild">${img ? `<img src="${img}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[a.art] || "🥚"}</span>`}</div>
-    <div class="hd-n">${a.shiny ? "✨ " : ""}${esc(a.name)}<small>${esc(a.art === "pet" ? (a.shiny ? "Shiny " : "") + (HD_TIER[a.tier] || "") : hdArtName(a.art))}${a.menge > 1 ? ` · ×${a.menge}` : ""}</small></div>
+    <div class="hd-bild"><span class="hd-bk">${img ? `<img src="${img}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[a.art] || "🥚"}</span>`}${a.art === "pet" ? hdWertOv(a) : ""}</span></div>
+    <div class="hd-n">${a.art === "pet" ? hdPetHtml(a) : esc(a.name)}<small>${a.art === "pet" ? hdInfoHtml(a) : esc(hdArtName(a.art))}${a.menge > 1 ? ` · ×${a.menge}` : ""}</small></div>
     <div class="hd-p">${hdZahl(a.preis)} <small>Tokens${a.menge > 1 ? " " + arT("pro Stück", "each") : ""}</small></div>
     <div class="hd-m">${hdMarkt(a.art, a.name, a.tier, a.shiny)}</div>
     ${a.plaza ? `<div class="hd-plaza">🏪 Trading Plaza · Server <b>${esc(a.plaza)}</b></div>` : ""}
@@ -4845,19 +4864,21 @@ function hdKarte(a) {
 function handelZeichnen() {
   const box = $("handel"), d = HD.d; if (!box || !d) return;
   const such = HD.such.toLowerCase();
-  const passt = (name, tier, art = "pet") => (!such || name.toLowerCase().includes(such)) && (!HD.art || art === HD.art) && (!HD.tier || (art === "pet" && tier === HD.tier));
+  const passtRar = x => !HD.rar || (HD.rar === "prozent" ? x.prozent : x.rar === HD.rar);
+  const passt = (name, tier, art = "pet", x = {}) => (!such || name.toLowerCase().includes(such)) && (!HD.art || art === HD.art) && (!HD.tier || (art === "pet" && tier === HD.tier)) && (!HD.rar || (art === "pet" && passtRar(x)));
   const tabs = [["angebote", arT("Angebote", "Offers")], ["preise", arT("Marktpreise", "Market prices")], ["meine", arT("Meine Angebote", "My offers")]];
   let inhalt = "";
   if (HD.tab === "angebote") {
-    let l = d.angebote.filter(a => a.status === "offen" && passt(a.name, a.tier, a.art) && (!HD.nurOk || a.besitz));
+    let l = d.angebote.filter(a => a.status === "offen" && passt(a.name, a.tier, a.art, a) && (!HD.nurOk || a.besitz));
     l.sort(HD.sort === "billig" ? (a, b) => a.preis - b.preis : HD.sort === "teuer" ? (a, b) => b.preis - a.preis : (a, b) => b.zeit - a.zeit);
-    const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a.name, a.tier, a.art)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 12);
+    const verkauft = d.angebote.filter(a => a.status === "verkauft" && passt(a.name, a.tier, a.art, a)).sort((a, b) => b.verkauft_zeit - a.verkauft_zeit).slice(0, 12);
     inhalt = (l.length ? `<div class="hd-grid">${l.map(hdKarte).join("")}</div>` : `<div class="hd-leer">${arT("Noch keine Angebote – stell als Erster ein Pet ein!", "No offers yet – be the first to list a pet!")}</div>`)
       + (verkauft.length ? `<h3 style="margin:22px 0 10px">${arT("Zuletzt über den Handelsplatz verkauft", "Recently sold via the marketplace")}</h3><div class="hd-grid">${verkauft.map(hdKarte).join("")}</div>` : "");
   } else if (HD.tab === "preise") {
-    const l = d.preise.filter(p => passt(p.name, p.tier, p.art));
+    const l = d.preise.filter(p => passt(p.name, p.tier, p.art, p));
     inhalt = l.length ? `<table class="hd-tab"><tr><th>Pet</th><th>${arT("Typischer Preis", "Typical price")}</th><th>${arT("Spanne", "Range")}</th><th>${arT("Verkäufe", "Sales")}</th><th>${arT("Zuletzt", "Last")}</th></tr>
-      ${l.map(p => `<tr><td>${bild(p.bild) ? `<img src="${bild(p.bild)}" loading="lazy" alt="">` : `<span style="display:inline-block;width:34px;margin-right:8px;text-align:center;font-size:22px">${HD_ICON[p.art] || ""}</span>`}<b>${esc(p.art === "pet" ? hdPetTxt(p.name, p.tier, p.shiny) : p.name)}</b></td><td class="zahl">${hdZahl(p.median)}</td>
+      ${l.map(p => `<tr><td><span class="hd-ti">${bild(p.bild) ? `<img src="${bild(p.bild)}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[p.art] || ""}</span>`}${p.art === "pet" ? hdWertOv(p) : ""}</span><div class="hd-tn"><b>${p.art === "pet" ? hdPetHtml(p) : esc(p.name)}</b><small>${p.art === "pet" ? hdInfoHtml(p) || "&nbsp;" : esc(hdArtName(p.art))}</small></div></td>
+        <td class="zahl">${hdZahl(p.median)}</td>
         <td>${hdZahl(p.min)} – ${hdZahl(p.max)}</td><td>${p.n}</td><td>${hdZahl(p.letzter)} · ${vorZeit(hdIso(p.zeit))}</td></tr>`).join("")}</table>`
       : `<div class="hd-leer">${arT("Noch keine Verkäufe bekannt.", "No known sales yet.")}</div>`;
     inhalt += `<p class="hd-info" style="margin-top:12px">${arT("Echte Booth-Verkäufe der Spieler mit Token (letzte 120 Tage, ohne Käufer). Preise in Tokens pro Stück.", "Real booth sales of players with a token (last 120 days, without buyers). Prices in tokens each.")}</p>`;
@@ -4876,12 +4897,14 @@ function handelZeichnen() {
     ${HD.msg ? `<div class="hd-msg ${HD.msg[0]}">${esc(HD.msg[1])}</div>` : ""}
     <div class="hd-tabs">${tabs.map(([k, t]) => `<button data-hdtab="${k}" class="${HD.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
     ${HD.tab !== "meine" ? `<div class="hd-filter"><select id="hd-art"><option value="">${arT("Alles", "Everything")}</option>${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}" ${HD.art === k ? "selected" : ""}>${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select><select id="hd-tier"><option value="0">${arT("Alle Stufen", "All tiers")}</option>${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}" ${+k === HD.tier ? "selected" : ""}>${n}</option>`).join("")}</select>
+      <select id="hd-rar"><option value="">${arT("Alle Seltenheiten", "All rarities")}</option>${HD_RAR.map(k => `<option value="${k}" ${HD.rar === k ? "selected" : ""}>${RAR_NAME[k]}</option>`).join("")}<option value="prozent" ${HD.rar === "prozent" ? "selected" : ""}>📈 ${arT("Prozent-Pets", "Percentage pets")}</option></select>
       ${HD.tab === "angebote" ? `<select id="hd-sort"><option value="neu">${arT("Neueste zuerst", "Newest first")}</option><option value="billig" ${HD.sort === "billig" ? "selected" : ""}>${arT("Günstigste zuerst", "Cheapest first")}</option><option value="teuer" ${HD.sort === "teuer" ? "selected" : ""}>${arT("Teuerste zuerst", "Most expensive first")}</option></select>
       <label><input type="checkbox" id="hd-ok" ${HD.nurOk ? "checked" : ""}> ${arT("Nur mit bestätigtem Besitz", "Only confirmed ownership")}</label>` : ""}</div>` : ""}
     ${inhalt}`;
   const sf = $("hd-such"); sf.addEventListener("input", () => { HD.such = sf.value; const pos = sf.selectionStart; handelZeichnen(); const n = $("hd-such"); n.focus(); n.setSelectionRange(pos, pos); });
   $("hd-neu").addEventListener("click", hdForm);
   box.querySelectorAll("[data-hdtab]").forEach(b => b.addEventListener("click", () => { HD.tab = b.dataset.hdtab; handelZeichnen(); }));
+  if ($("hd-rar")) $("hd-rar").addEventListener("change", ev => { HD.rar = ev.target.value; handelZeichnen(); });
   if ($("hd-art")) $("hd-art").addEventListener("change", ev => { HD.art = ev.target.value; handelZeichnen(); });
   if ($("hd-tier")) $("hd-tier").addEventListener("change", ev => { HD.tier = +ev.target.value; handelZeichnen(); });
   if ($("hd-sort")) $("hd-sort").addEventListener("change", ev => { HD.sort = ev.target.value; handelZeichnen(); });
