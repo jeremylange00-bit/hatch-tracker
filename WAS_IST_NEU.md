@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.29
+## 🆕 Was ist neu in 10.25.30
+
+- **1337tracker.com:** Handelsplatz: Bilder für Eggs, Mounts und Auras, alte Value List als Hinweis. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.29
 
 - **1337tracker.com:** Handelsplatz: Werte im Pet-Bild größer und weiß. Am Desktop-Tracker ändert sich nichts.
 

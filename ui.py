@@ -3277,6 +3277,8 @@ HTML = r"""<!DOCTYPE html>
   .hd-trend small { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--grau); font-weight: 800; }
   .hd-trend b { font-size: 14px; } .hd-trend > span { font-size: 12.5px; color: var(--grau); }
   .hd-trend .gut, .hd-trend .gut span { color: #5be08f; font-weight: 800; }
+  .hd-alt { font-size: 11.5px; color: #c9b98a; text-align: center; background: rgba(255,211,107,.06); border: 1px dashed rgba(255,211,107,.3); border-radius: 8px; padding: 3px 6px; cursor: help; }
+  .hd-alt.gross { text-align: left; margin-top: 10px; font-size: 12.5px; }
   .hd-markt { display: flex; justify-content: center; gap: 6px; align-items: center; font-size: 11.5px; color: var(--grau); flex-wrap: wrap; }
   .hd-abw { font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.06); color: var(--grau); white-space: nowrap; justify-self: start; }
   .hd-abw.gut { background: rgba(46,204,113,.14); color: #5be08f; } .hd-abw.teuer { background: rgba(255,120,100,.12); color: #ff8a7a; }
@@ -4878,15 +4880,33 @@ const hdWertOv = p => p.wert ? `<span class="hd-bw${p.prozent ? " pz" : ""}">${e
 const hdInfoHtml = p => [p.rar ? `<span class="r-${esc(p.rar)}">${esc(RAR_NAME[p.rar] || cap(p.rar))}</span>` : "",
   ].filter(Boolean).join(" · ");
 const hdPetTxt = (name, tier, shiny) => `${shiny ? "Shiny " : ""}${tier > 1 ? (HD_TIER[tier] || "") + " " : ""}${name}`;
+// Alte PowerfulStudio Value List (Stand Juli 2026, wird nicht mehr gepflegt) + Bilder für Eggs/Mounts/Auras
+async function hdVlLaden() {
+  if (HD.vl) return;
+  try { HD.vl = await (await fetch("/static/valueliste.json?v=1")).json(); } catch (e) { HD.vl = {w: {}, b: {}, namen: {}}; }
+}
+function hdAlt(art, name, tier, shiny) {
+  const e = HD.vl && HD.vl.w[hdNorm(name)]; if (!e) return null;
+  const t = e[String(art === "pet" ? tier || 1 : 1)] || (art !== "pet" ? e[Object.keys(e)[0]] : null); if (!t) return null;
+  let v = shiny ? t[1] : t[0];
+  if (shiny && v == null && typeof t[0] === "number") v = Math.ceil(t[0] * 1.5);
+  return v == null ? null : v;
+}
+const hdAltZahl = v => typeof v === "number" ? hdZahl(v) : esc(v);
+const hdStand = () => HD.vl && HD.vl.stand ? new Date(HD.vl.stand).toLocaleDateString(arEn() ? "en-GB" : "de-DE", {month: "short", year: "numeric"}) : "";
+const hdItemBild = name => HD.vl && HD.vl.b[hdNorm(name)] ? "/static/items/" + HD.vl.b[hdNorm(name)] : "";
+const hdAltHtml = (art, name, tier, shiny) => { const v = hdAlt(art, name, tier, shiny);
+  return v == null ? "" : `<div class="hd-alt" title="${arT("Alte PowerfulStudio Value List – wird nicht mehr aktualisiert, Werte können stark abweichen.", "Old PowerfulStudio value list – no longer updated, values may be way off.")}">📜 <span>${arT("Alte Value List", "Old value list")}</span> (${hdStand()}): ~${hdAltZahl(v)}</div>`; };
 async function handelLaden() {
   const box = $("handel"); if (!box) return;
+  await hdVlLaden();
   if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Handelsplatz …", "Loading marketplace …")}</div>`;
   let d = null; try { d = await pywebview.api.handel_liste(); } catch (e) {}
   if (!d || !d.angebote) { if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
   HD.d = d; handelZeichnen();
 }
 function hdKarte(a) {
-  const img = bild(a.bild), mod = HD.d.mod && !a.mein;
+  const img = a.art === "pet" ? bild(a.bild) : hdItemBild(a.name), mod = HD.d.mod && !a.mein;
   const status = a.status === "verkauft" ? (a.selbst === 2 ? `<div class="hd-b vk">🔄 ${arT("Getauscht – selbst gemeldet", "Traded – self-reported")}</div>`
       : a.selbst ? `<div class="hd-b vk">${a.verkauft_preis ? `${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}` : arT("Verkauft", "Sold")}</div><div class="hd-m">${arT("selbst gemeldet (direkter Trade)", "self-reported (direct trade)")}</div>`
       : `<div class="hd-b vk">✅ ${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}</div>`)
@@ -4912,10 +4932,13 @@ function hdKarte(a) {
 const hdStat = key => (HD.d.preise || []).find(p => p.key === key);
 const hdKey = (art, name, tier, shiny) => art === "pet" ? `pet|${name}|${tier || 1}|${shiny ? 1 : 0}` : `${art}|${hdNorm(name)}`;
 const hdName = v => v.art === "pet" ? hdPetHtml(v) : esc(v.name);
-const hdBildHtml = (v, klasse = "hd-bk") => `<span class="${klasse}">${bild(v.bild) ? `<img src="${bild(v.bild)}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[v.art] || "🥚"}</span>`}${v.art === "pet" ? hdWertOv(v) : ""}</span>`;
+const hdBildHtml = (v, klasse = "hd-bk") => { const b = v.art === "pet" ? bild(v.bild) : hdItemBild(v.name);
+  return `<span class="${klasse}">${b ? `<img src="${b}" loading="lazy" alt="">` : `<span class="leer">${HD_ICON[v.art] || "🥚"}</span>`}${v.art === "pet" ? hdWertOv(v) : ""}</span>`; };
 function hdMarkt(art, name, tier, shiny) {   // Text fürs Verkaufen-Formular
   const p = hdStat(hdKey(art, name, tier, shiny));
-  return p ? `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}×` : arT("Noch keine Verkäufe bekannt", "No known sales yet");
+  if (p) return `${arT("Zuletzt verkauft:", "Last sold:")} ~${hdZahl(p.median)} · ${p.n}×`;
+  const v = hdAlt(art, name, tier, shiny);
+  return v != null ? `📜 <span>${arT("Alte Value List", "Old value list")}</span> (${hdStand()}, <span>${arT("veraltet", "outdated")}</span>): ~${hdAltZahl(v)}` : arT("Noch keine Verkäufe bekannt", "No known sales yet");
 }
 function hdAbw(preis, median) {   // Abweichung vom Marktpreis als Abzeichen
   const diff = Math.round((preis / median - 1) * 100);
@@ -4924,7 +4947,7 @@ function hdAbw(preis, median) {   // Abweichung vom Marktpreis als Abzeichen
 }
 function hdMarktHtml(a) {
   const p = hdStat(a.key);
-  if (!p) return `<div class="hd-m">${arT("Noch keine Verkäufe bekannt", "No known sales yet")}</div>`;
+  if (!p) return hdAltHtml(a.art, a.name, a.tier, a.shiny) || `<div class="hd-m">${arT("Noch keine Verkäufe bekannt", "No known sales yet")}</div>`;
   return `<div class="hd-markt"><span>${arT("Markt", "Market")} ~${hdZahl(p.median)}</span>${a.status === "offen" ? hdAbw(a.preis, p.median) : ""}</div>`;
 }
 function hdKurve(punkte, w, h, gross) {   // Preisverlauf als SVG (Booth gefüllt, direkte Trades hohl)
@@ -5019,6 +5042,7 @@ function hdDetail(key) {   // Detailfenster: Preisverlauf, Kennzahlen, alle Einz
   document.querySelectorAll(".mu-mform").forEach(f => f.remove());
   const f = document.createElement("div"); f.className = "mu-mform";
   f.innerHTML = `<div class="mu-mbox hd-dbox"><div class="mu-mk"><div class="hd-pk-o">${hdBildHtml(x, "hd-ti gross")}<div class="hd-tn"><b style="font-size:17px">${hdName(x)}</b><small>${x.art === "pet" ? hdInfoHtml(x) || "" : esc(hdArtName(x.art))}</small></div></div><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
+    ${hdAltHtml(x.art, x.name, x.tier, x.shiny).replace('class="hd-alt"', 'class="hd-alt gross"')}
     <div class="hd-dz">
       <div><small>${arT("Typischer Preis", "Typical price")}</small><b>${p ? hdZahl(p.median) : "–"}</b></div>
       <div><small>${arT("Spanne", "Range")}</small><b>${p ? `${hdZahl(p.min)} – ${hdZahl(p.max)}` : "–"}</b></div>
@@ -5135,7 +5159,7 @@ function hdForm() {
     document.body.appendChild(f); f.querySelector("[data-mz]").addEventListener("click", () => f.remove()); return;
   }
   const petNamen = [...new Set((D.pets || []).map(p => p.name))].sort();
-  const vorschlaege = art => art === "pet" ? petNamen : [...new Set([...(HD.d.preise || []), ...HD.d.angebote].filter(x => x.art === art).map(x => x.name))].sort();
+  const vorschlaege = art => art === "pet" ? petNamen : [...new Set([...((HD.vl && HD.vl.namen[art]) || []), ...[...(HD.d.preise || []), ...HD.d.angebote].filter(x => x.art === art).map(x => x.name)])].sort();
   f.innerHTML = `<div class="mu-mbox"><div class="mu-mk"><b>＋ ${arT("Verkaufen", "Sell")}</b><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
     <label>${arT("Was?", "What?")}<select id="hf-art">${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}">${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select></label>
     <label>${arT("Name", "Name")} *<input id="hf-name" list="hf-pets" maxlength="60" placeholder="${arT("z. B. Fall King", "e.g. Fall King")}"></label><datalist id="hf-pets"></datalist>
@@ -5153,7 +5177,7 @@ function hdForm() {
   f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
   f.querySelector("[data-mz]").addEventListener("click", zu);
   const art = () => f.querySelector("#hf-art").value;
-  const markt = () => { const n = f.querySelector("#hf-name").value.trim(); f.querySelector("#hf-markt").textContent = n ? hdMarkt(art(), n, +f.querySelector("#hf-tier").value, f.querySelector("#hf-shiny").checked) : ""; };
+  const markt = () => { const n = f.querySelector("#hf-name").value.trim(); f.querySelector("#hf-markt").innerHTML = n ? hdMarkt(art(), n, +f.querySelector("#hf-tier").value, f.querySelector("#hf-shiny").checked) : ""; };
   const artWechsel = () => {
     const a = art(); f.querySelector("#hf-pet-zeile").style.display = a === "pet" ? "flex" : "none";
     f.querySelector("#hf-pets").innerHTML = vorschlaege(a).map(n => `<option value="${esc(n)}">`).join("");
