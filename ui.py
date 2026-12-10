@@ -3025,6 +3025,21 @@ HTML = r"""<!DOCTYPE html>
   .nur-web-knopf { display: none !important; } .web nav .nur-web-knopf { display: inline-block !important; }
   @property --wc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
   html.web .kopf-links { display: flex; align-items: center; gap: 14px; flex: 1 1 0; }
+  /* Account-Wechsel (Alt-Accounts) */
+  .kw { position: relative; }
+  .kw-knopf { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--text); border-radius: 10px; padding: 5px 9px; font: 700 15px "Segoe UI", sans-serif; cursor: pointer; line-height: 1; }
+  .kw-knopf:hover, .kw.offen .kw-knopf { background: rgba(88,101,242,.25); border-color: #5865f2; }
+  .kw-menu { display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 400; width: 290px; background: #10201a; border: 1px solid rgba(255,255,255,.14); border-radius: 14px; padding: 8px; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  .kw.offen .kw-menu { display: block; }
+  .kw-menu h4 { margin: 4px 6px 8px; font: 700 12px "Segoe UI", sans-serif; color: var(--grau); text-transform: uppercase; letter-spacing: .5px; }
+  .kw-k { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 8px; border-radius: 10px; background: none; border: 0; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+  .kw-k:hover { background: rgba(255,255,255,.07); } .kw-k.aktiv { background: rgba(88,101,242,.18); cursor: default; }
+  .kw-k img { width: 30px; height: 30px; border-radius: 50%; background: #333; flex: none; }
+  .kw-k b { display: block; font-size: 14px; } .kw-k small { display: block; font-size: 11.5px; color: var(--grau); }
+  .kw-k .kw-ok { margin-left: auto; color: #7c8cff; font-weight: 800; }
+  .kw-neu { display: block; margin-top: 6px; padding: 9px 8px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.2); color: var(--text); text-decoration: none; font-weight: 700; font-size: 13.5px; text-align: center; }
+  .kw-neu:hover { border-color: #5865f2; background: rgba(88,101,242,.12); }
+  .kw-tipp { font-size: 11.5px; color: var(--grau); margin: 8px 6px 2px; line-height: 1.4; }
   html.web header nav { margin-left: 0; flex: none; }
   html.web header nav.nav-rechts { flex: 1 1 0; justify-content: flex-end; align-items: center; }
   @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
@@ -4284,6 +4299,53 @@ if (WEB) {
   document.querySelectorAll('[data-seite="einstellungen"]').forEach(b => b.addEventListener("click", () => dcZeichnen()));
   const ab = document.getElementById("web-abmelden");
   if (ab) ab.onsubmit = () => { ab.csrf_token.value = (document.querySelector('meta[name="csrf"]') || {}).content || ""; };
+  setTimeout(kwStart, 0);
+}
+// 0.28 (Web): schnell zwischen Accounts wechseln, die sich in diesem Browser per Roblox angemeldet haben (Alt-Accounts)
+const KW = {liste: null};
+const kwCsrf = () => (document.querySelector('meta[name="csrf"]') || {}).content || "";
+async function kwLaden() { try { const r = await fetch("/api/konten", {cache: "no-store"}); if (r.ok) KW.liste = await r.json(); } catch (e) {} return KW.liste || []; }
+function kwNeu(nachForm) { if (nachForm) { try { sessionStorage.setItem("hd-nach-wechsel", "1"); } catch (e) {} } location.href = "/auth/login?wechsel=1"; }
+async function kwWechseln(id, nachForm) {
+  let ok = false;
+  try { const r = await fetch("/api/konto_wechseln", {method: "POST", headers: {"Content-Type": "application/json", "X-CSRF": kwCsrf()}, body: JSON.stringify({id})}); ok = r.ok; } catch (e) {}
+  if (!ok) { await kwLaden(); kwZeichnen(); return false; }
+  if (nachForm) { try { sessionStorage.setItem("hd-nach-wechsel", "1"); } catch (e) {} }
+  location.reload(); return true;
+}
+function kwZeichnen() {
+  const m = document.getElementById("kw-menu"); if (!m) return;
+  const l = KW.liste || [];
+  m.innerHTML = `<h4>${arT("Account wechseln", "Switch account")}</h4>` + l.map(k => `<button class="kw-k${k.aktiv ? " aktiv" : ""}" data-kw="${k.id}">${k.avatar ? `<img src="${esc(k.avatar)}" alt="">` : "<img alt=\"\">"}
+      <span><b>${esc(k.anzeige)}</b><small>@${esc(k.name)}${k.token ? "" : ` · <i>${arT("kein Token", "no token")}</i>`}</small></span>${k.aktiv ? '<span class="kw-ok">✓</span>' : ""}</button>`).join("")
+    + `<a class="kw-neu" href="/auth/login?wechsel=1">＋ ${arT("Alt-Account hinzufügen", "Add alt account")}</a>
+      <div class="kw-tipp">${arT("Roblox fragt dann, mit welchem Account du dich anmeldest. Danach wechselst du hier mit einem Klick – bis du dich abmeldest.", "Roblox will ask which account to sign in with. After that you can switch here with one click – until you log out.")}</div>`;
+  m.querySelectorAll("[data-kw]").forEach(b => b.addEventListener("click", () => { if (!b.classList.contains("aktiv")) { b.disabled = true; kwWechseln(+b.dataset.kw); } }));
+}
+async function kwStart() {
+  const l = document.querySelector(".kopf-links"), wer = l && l.querySelector(".wer"); if (!wer) return;
+  const box = document.createElement("div"); box.className = "kw";
+  box.innerHTML = `<button class="kw-knopf" title="${arT("Account wechseln", "Switch account")}">⇄</button><div class="kw-menu" id="kw-menu"></div>`;
+  wer.after(box);
+  box.querySelector(".kw-knopf").addEventListener("click", ev => { ev.stopPropagation(); box.classList.toggle("offen"); if (box.classList.contains("offen")) kwLaden().then(kwZeichnen); });
+  document.addEventListener("click", ev => { if (!box.contains(ev.target)) box.classList.remove("offen"); });
+  await kwLaden(); kwZeichnen();
+  let nach = false; try { nach = sessionStorage.getItem("hd-nach-wechsel") === "1"; sessionStorage.removeItem("hd-nach-wechsel"); } catch (e) {}
+  if (nach) {   // nach dem Wechsel direkt wieder ins Verkaufen-Formular
+    const t = document.querySelector('nav [data-seite="handel"]'); if (t) t.click();
+    for (let i = 0; i < 60 && !(HD.d); i++) await new Promise(r => setTimeout(r, 250));
+    if (HD.d) hdForm();
+  }
+}
+function kwFeld() {
+  if (!WEB) return "";
+  const l = KW.liste || [];
+  return `<label>${arT("Verkaufen mit Account", "Sell with account")}<select id="hf-konto">${l.map(k => `<option value="${k.id}"${k.aktiv ? " selected" : ""}>${esc(k.anzeige)} (@${esc(k.name)})${k.token ? "" : " – " + arT("kein Token", "no token")}</option>`).join("")}
+    <option value="neu">＋ ${arT("Alt-Account hinzufügen …", "Add alt account …")}</option></select></label>`;
+}
+function kwFeldAn(f) {
+  const s = f.querySelector("#hf-konto"); if (!s) return;
+  s.addEventListener("change", () => { s.disabled = true; if (s.value === "neu") kwNeu(true); else kwWechseln(+s.value, true); });
 }
 const LOGO = "%%LOGO%%";
 const TEST_ERLAUBT = [3207312200];   // nur diese Roblox-IDs sehen den Knopf "Animation testen" (Itz_0xy)
@@ -5283,12 +5345,13 @@ function hdForm() {
   const f = document.createElement("div"); f.className = "mu-mform";
   if (!HD.d.token) {
     f.innerHTML = `<div class="mu-mbox" style="text-align:center"><div style="font-size:40px">🔑</div><b>${arT("Verbinde zuerst deinen Token.", "Connect your token first.")}</b>
-      <p class="hinweis">${arT("Damit prüfen wir, ob du das Pet besitzt und ob es verkauft wurde.", "We use it to check that you own the pet and whether it was sold.")}</p><button class="knopf" data-mz="1">${arT("Schließen", "Close")}</button></div>`;
-    document.body.appendChild(f); f.querySelector("[data-mz]").addEventListener("click", () => f.remove()); return;
+      <p class="hinweis">${arT("Damit prüfen wir, ob du das Pet besitzt und ob es verkauft wurde.", "We use it to check that you own the pet and whether it was sold.")}</p><div style="text-align:left">${kwFeld()}</div><div class="web-links" style="justify-content:center"><button class="knopf" onclick="location.href='/konto'">${arT("Token verbinden", "Connect token")}</button><button class="knopf grau" data-mz="1">${arT("Schließen", "Close")}</button></div></div>`;
+    document.body.appendChild(f); f.querySelector("[data-mz]").addEventListener("click", () => f.remove()); kwFeldAn(f); return;
   }
   const petNamen = [...new Set((D.pets || []).map(p => p.name))].sort();
   const vorschlaege = art => art === "pet" ? petNamen : [...new Set([...((HD.vl && HD.vl.namen[art]) || []), ...[...(HD.d.preise || []), ...HD.d.angebote].filter(x => x.art === art).map(x => x.name)])].sort();
   f.innerHTML = `<div class="mu-mbox"><div class="mu-mk"><b>＋ ${arT("Verkaufen", "Sell")}</b><button class="ch-x" style="opacity:1" data-mz="1">✕</button></div>
+    ${kwFeld()}
     <label>${arT("Was?", "What?")}<select id="hf-art">${["pet", "egg", "mount", "aura", "sonst"].map(k => `<option value="${k}">${HD_ICON[k]} ${hdArtName(k)}</option>`).join("")}</select></label>
     <label>${arT("Name", "Name")} *<input id="hf-name" list="hf-pets" maxlength="60" placeholder="${arT("z. B. Fall King", "e.g. Fall King")}"></label><datalist id="hf-pets"></datalist>
     <div style="display:flex;gap:10px" id="hf-pet-zeile"><label style="flex:1">${arT("Stufe", "Tier")}<select id="hf-tier">${Object.entries(HD_TIER).map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select></label>
@@ -5303,7 +5366,7 @@ function hdForm() {
   document.body.appendChild(f);
   const zu = () => f.remove();
   f.addEventListener("mousedown", ev => { if (ev.target === f) zu(); });
-  f.querySelector("[data-mz]").addEventListener("click", zu);
+  f.querySelector("[data-mz]").addEventListener("click", zu); kwFeldAn(f);
   const art = () => f.querySelector("#hf-art").value;
   const markt = () => { const n = f.querySelector("#hf-name").value.trim(); f.querySelector("#hf-markt").innerHTML = n ? hdMarkt(art(), n, +f.querySelector("#hf-tier").value, f.querySelector("#hf-shiny").checked) : ""; };
   const artWechsel = () => {

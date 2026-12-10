@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.43
+## 🆕 Was ist neu in 10.25.44
+
+- **1337tracker.com:** Alt-Accounts: schnell wechseln und mit dem Alt im Market verkaufen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.43
 
 - **1337tracker.com:** Hatches: bessere Darstellung bei vielen Accounts (Karten stapeln sich in schmalen Spalten). Am Desktop-Tracker ändert sich nichts.
 
