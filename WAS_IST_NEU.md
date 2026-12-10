@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.19
+## 🆕 Was ist neu in 10.25.20
+
+- **1337tracker.com:** Die Webseite gibt es jetzt in 10 Sprachen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.19
 
 - **1337tracker.com:** Multiplier-Meldungen mit Screenshot. Am Desktop-Tracker ändert sich nichts.
 

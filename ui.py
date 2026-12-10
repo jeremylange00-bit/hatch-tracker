@@ -4158,7 +4158,7 @@ setTimeout(() => ladeEnde("Weiter – der Rest lädt im Hintergrund"), 45000);
 
 // ---------------- Spiele: Pet-Duelle (nur Web) – Daten und Kämpfe rechnet der Server
 const AR = {st: null, gegner: null, rang: null, laedt: false};
-const arEn = () => ((document.querySelector('meta[name="sprache"]') || {}).content || "de") === "en";
+const arEn = () => ((document.querySelector('meta[name="sprache"]') || {}).content || "de") !== "de";   // alle Sprachen außer Deutsch: Englisch, sprache.js übersetzt weiter
 const arT = (de, en) => arEn() ? en : de;
 const AR_ITEM = {
   holzschwert: ["🗡️", "Holzschwert", "Wooden Sword"], feuerklinge: ["🔥", "Feuerklinge", "Fire Blade"], frostbogen: ["🏹", "Frostbogen", "Frost Bow"], donnerstab: ["⚡", "Donnerstab", "Thunder Staff"],
@@ -4786,7 +4786,7 @@ async function muMengeSetzen(k, n) {
 }
 function hilfeZeichnen() {
   const box = $("hilfe-inhalt"); if (!box) return;
-  const en = ((document.querySelector('meta[name="sprache"]') || {}).content || "de") === "en";
+  const en = arEn();
   const T = (de, e) => en ? e : de;
   const schritt = (n, titel, text) => `<div class="hs"><div class="hs-n">${n}</div><div class="hs-t"><b>${titel}</b><div>${text}</div></div></div>`;
   const befehle = [
