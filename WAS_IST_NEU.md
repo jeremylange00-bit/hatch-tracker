@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.10
+## 🆕 Was ist neu in 10.25.11
+
+- **1337tracker.com:** Weihnachtsmützen auf dem Ranglisten-Podest, ruhigerer Glanz bei Admin/Moderator, keine automatischen Rollen-Abzeichen mehr. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.10
 
 - **1337tracker.com:** Der Admin-Titel ist jetzt schlicht rot mit leichtem Glanz. Am Desktop-Tracker ändert sich nichts.
 

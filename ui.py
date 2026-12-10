@@ -410,6 +410,10 @@ HTML = r"""<!DOCTYPE html>
             margin: 52px auto 0; }
   .pod { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
   .pod .kopf { position: relative; margin-bottom: 8px; }
+  .pod .xmas-muetze { position: absolute; top: -34px; left: 50%; width: 76px; height: 61px; transform: translateX(-56%) rotate(-12deg); z-index: 2; pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,.55)); animation: muetze 3s ease-in-out infinite; } .pod.p1 .xmas-muetze { width: 90px; height: 72px; top: -40px; }
+  .pod .xmas-muetze.m1 { filter: drop-shadow(0 0 8px rgba(255,211,107,.7)) drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+  @keyframes muetze { 50% { transform: translateX(-56%) rotate(-7deg) translateY(-2px); } }
   .pod .krone { position: absolute; top: -34px; left: 50%; transform: translateX(-50%) rotate(-8deg); font-size: 36px;
                 animation: schweben 2.6s ease-in-out infinite; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
   @keyframes schweben { 50% { transform: translateX(-50%) translateY(-5px) rotate(4deg); } }
@@ -3183,6 +3187,8 @@ HTML = r"""<!DOCTYPE html>
   .ch-mp-t { margin: 10px 0 4px; font-weight: 800; color: var(--grau); } .ch-mp-z { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 3px 0; } .ch-mp-z small { color: var(--grau); } .ch-mp-leer { color: var(--grau); }
   .ch-wer .lvt-x { margin: 2px 4px; } .ch-wer .lvt-x b { font-size: 9.5px; padding: 0 7px; letter-spacing: .1em; } .ch-wer .lvt-x::after { inset: -4px; filter: blur(5px); opacity: .5; }
   .lvt-id-admin { background: linear-gradient(90deg, #6b0b1c, #c0152f 50%, #6b0b1c) !important; border-color: #ff8a9b !important; box-shadow: 0 0 12px rgba(255,77,109,.6) !important; }
+  .lvt-id-admin::after, .lvt-id-moderator::after { left: -45%; width: 40%; transform: skewX(-20deg); animation: lvtteam 3.6s ease-in-out infinite; }
+  @keyframes lvtteam { 0% { left: -45%; } 45%, 100% { left: 115%; } }
   .lvt-id-admin b { background: none !important; color: #ffe3e8 !important; -webkit-text-fill-color: #ffe3e8; filter: none !important; } .lvt-id-admin b::before { content: "🛡 " !important; -webkit-text-fill-color: initial; } .lvt-id-admin b::after { content: "" !important; }
   .lvt-id-moderator { background: linear-gradient(90deg, #0b3a6b, #1565c0 50%, #0b3a6b) !important; border-color: #6ec1ff !important; box-shadow: 0 0 12px rgba(79,172,254,.6) !important; }
   .lvt-id-moderator b { background: none !important; color: #e3f2ff !important; -webkit-text-fill-color: #e3f2ff; filter: none !important; } .lvt-id-moderator b::before { content: "🛡 " !important; -webkit-text-fill-color: initial; } .lvt-id-moderator b::after { content: "" !important; }
@@ -4398,6 +4404,15 @@ async function chatHolen() {
   }
   CH.timer = setTimeout(chatHolen, CH.offen ? 4000 : 30000);
 }
+// Weihnachtsmütze fürs Podest: Platz 1 Gold, 2 Silber, 3 Bronze
+function xmasMuetze(p) {
+  const [h, d] = {1: ["#ffe27a", "#c8901a"], 2: ["#f4f7fa", "#8f9aa6"], 3: ["#f3b07c", "#9a5226"]}[p] || ["#e53935", "#8e1b1b"];
+  return `<svg class="xmas-muetze m${p}" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="xm${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>
+    <path d="M14 62 C18 40 30 18 50 10 C64 4 80 8 90 22 C94 28 94 34 92 40 C88 32 80 28 72 30 C76 40 80 52 84 62 Z" fill="url(#xm${p})" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+    <path d="M50 12 C40 22 34 36 32 52" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3" stroke-linecap="round"/>
+    <rect x="6" y="56" width="84" height="18" rx="9" fill="#fff"/><rect x="6" y="56" width="84" height="18" rx="9" fill="none" stroke="rgba(0,0,0,.12)"/>
+    <circle cx="92" cy="44" r="9" fill="#fff" stroke="rgba(0,0,0,.12)"/></svg>`;
+}
 function chatAva(n) {   // Avatar mit Level-Abzeichen unten rechts (wie oben im Kopf)
   const R = lvRang(n.level);
   return `<span class="ch-av" style="--lc:${R.farbe};--ld:${R.dunkel}">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : `<i class="ch-av-leer">👤</i>`}<span class="lv-abz ${lvAbzKl(R)}">${R.sterne ? `<i>${"★".repeat(Math.min(5, R.sterne))}</i>` : ""}${n.level}</span></span>`;
@@ -4470,7 +4485,7 @@ function chatZeichnen(neuIn) {
   const zeit = t => new Date(t * 1000).toLocaleTimeString(arEn() ? "en-GB" : "de-DE", {hour: "2-digit", minute: "2-digit"});
   l.innerHTML = CH.liste.length ? CH.liste.map(n => `<div class="ch-n ${n.eigen ? "eigen" : ""}">
       ${chatAva(n)}
-      <div class="ch-b"><div class="ch-wer"><b class="${chatDarf(n) ? "ch-klick" : ""}" ${chatDarf(n) ? `data-chmenu="${n.id}"` : ""}>${esc(n.name)}</b>${n.rolle === 2 ? `<span class="ch-rolle admin">ADMIN</span>` : n.rolle === 1 ? `<span class="ch-rolle mod">MOD</span>` : ""}${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
+      <div class="ch-b"><div class="ch-wer"><b class="${chatDarf(n) ? "ch-klick" : ""}" ${chatDarf(n) ? `data-chmenu="${n.id}"` : ""}>${esc(n.name)}</b>${n.titel ? lvTitelHTML(n.titel) : ""}<time>${zeit(n.zeit)}</time>
         ${n.eigen || d.admin || (d.rolle >= 1 && n.rolle < 2) ? `<button class="ch-x" data-chweg="${n.id}" title="${arT("Löschen", "Delete")}">✕</button>` : ""}</div><div class="ch-t">${esc(n.text)}</div></div></div>`).join("")
     : `<div class="hinweis" style="padding:16px;text-align:center">${arT("Noch keine Nachrichten – schreib die erste!", "No messages yet – write the first one!")}</div>`;
   l.querySelectorAll("[data-chmenu]").forEach(b => b.addEventListener("click", () => chatMenu(CH.liste.find(n => n.id === +b.dataset.chmenu), b)));
@@ -5453,7 +5468,7 @@ function zeichneRangliste() {
       const rand = {1: "#888", 2: "#f1c40f", 3: "#2ecc71", 4: "#af6edc", 5: "#e74c3c"}[sp.best_tier] || "#888";
       const abst = p > 1 && top != null && sp.punkte_roh != null ? `<div class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</div>` : "";
       return `<div class="pod p${p}">
-        <div class="kopf">${p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
+        <div class="kopf">${document.documentElement.classList.contains("xmas") ? xmasMuetze(p) : p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
         <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div>${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? `<div class="pat lv-rt">${lvTitelHTML(t)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""; })()}
         <div class="ppk">${esc(sp.punkte)}<small>Pkt</small></div>
         <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}</div>${abst}
@@ -12091,7 +12106,7 @@ function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pe
   if (WEB) w = {titel: lvVon(uid).titelWahl};
   const a = lvVon(uid), S = LV_SKINS.find(s => s.id === w.skin && a.l >= s.lv);
   // 10.17.2: ohne (gültigen) gewählten Titel gilt automatisch der höchste freigeschaltete Level-Titel
-  const T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)) || LV_TITEL.find(t => t.team && t.ok(a)) || LV_TITEL.filter(t => /^Level /.test(t.info) && t.ok(a)).pop();
+  const T = LV_TITEL.find(t => t.id === w.titel && t.ok(a)) || LV_TITEL.filter(t => /^Level /.test(t.info) && t.ok(a)).pop();
   return {titel: T ? T.n : "", titelId: T ? T.id : "", titelS: T ? T.s : "", skin: S ? S.id : "holz"};
 }
 const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };
