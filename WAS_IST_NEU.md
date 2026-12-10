@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.23
+## 🆕 Was ist neu in 10.25.24
+
+- **1337tracker.com:** Handelsplatz: Zeitpunkt der Besitz-Bestätigung. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.23
 
 - **1337tracker.com:** Handelsplatz: entfernte Angebote verschwinden. Am Desktop-Tracker ändert sich nichts.
 

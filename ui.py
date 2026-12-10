@@ -4825,7 +4825,7 @@ function hdKarte(a) {
       : `<div class="hd-b vk">✅ ${arT("Verkauft für", "Sold for")} ${hdZahl(a.verkauft_preis)}</div>`)
     : a.status !== "offen" ? ""
     : a.art !== "pet" ? `<div class="hd-b nein">ℹ️ ${arT("Besitz nicht prüfbar", "Ownership can't be checked")}</div>`
-    : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}</div>`
+    : a.besitz ? `<div class="hd-b ja">✅ ${arT("Besitz bestätigt", "Ownership confirmed")}${a.besitz_zeit ? ` <span style="opacity:.75;font-weight:600">· ${vorZeit(hdIso(a.besitz_zeit))}</span>` : ""}</div>`
     : `<div class="hd-b nein">⏳ ${arT("Besitz nicht bestätigt", "Ownership not confirmed")}</div>${a.mein ? `<button class="hd-pruef" data-hdpruef="1">🔎 ${arT("Besitz jetzt prüfen", "Check ownership now")}</button>` : ""}`;
   const profil = `<a class="knopf" href="https://www.roblox.com/users/${encodeURIComponent(a.uid)}/profile" target="_blank" rel="noopener">${arT("Roblox-Profil", "Roblox profile")}</a>`;
   const weg = `<button class="knopf grau" data-hdweg="${a.id}">${arT("Entfernen", "Remove")}</button>`;
