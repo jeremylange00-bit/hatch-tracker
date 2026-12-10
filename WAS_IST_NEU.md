@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.17
+## 🆕 Was ist neu in 10.25.18
+
+- **1337tracker.com:** Multiplier: Relic-Stufe per Auswahl-Popup. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.17
 
 - **1337tracker.com:** Großes Multiplier-Update (Stufen-Auswahl, Ringe, Auras, Tap Skins, Relic-Tiers). Am Desktop-Tracker ändert sich nichts.
 

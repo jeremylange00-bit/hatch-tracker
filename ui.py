@@ -3223,7 +3223,15 @@ HTML = r"""<!DOCTYPE html>
   .mu-z .n em { font-style: normal; font-size: 10.5px; color: #ffd36b; } .mu-z .t { font-size: 10.5px; padding: 2px 8px; border-radius: 7px; background: var(--panel2); color: var(--grau); border: 1px solid var(--rand); white-space: nowrap; }
   .mu-z .t.kat { color: var(--text); }
   .mu-alle { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; flex-wrap: wrap; } .mu-alle span { color: #5fe0b0; cursor: pointer; } .mu-alle span[data-mukeine] { color: var(--grau); } .mu-alle span[data-mumehr] { color: #ffd36b; margin-left: auto; }
-  .mu-pips { display: flex; gap: 3px; flex: none; } .mu-pips i { width: 18px; height: 22px; border-radius: 5px; border: 2px solid var(--rand); cursor: pointer; transition: transform .1s;
+  .mu-rpop { position: absolute; z-index: 60; background: var(--panel); border: 1px solid rgba(255,211,107,.6); border-radius: 14px; padding: 10px 12px; box-shadow: 0 12px 32px rgba(0,0,0,.55); }
+  .mu-rpop-k { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--grau); margin-bottom: 8px; } .mu-rpop-k b { color: #ffd36b; } .mu-rpop-k .ch-x { margin-left: auto; }
+  .mu-rpop-o { display: flex; gap: 6px; } .mu-rpop-o button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 58px; padding: 7px 8px;
+    border-radius: 10px; border: 2px solid var(--rand); background: var(--panel2); color: var(--text); cursor: pointer; font: inherit; font-size: 12px; }
+  .mu-rpop-o button b { font-size: 14px; } .mu-rpop-o button small { font-size: 11px; color: var(--grau); } .mu-rpop-o button:hover { border-color: #5fe0b0; transform: translateY(-1px); }
+  .mu-rpop-o button.an { border-color: #ffd36b; background: rgba(255,211,107,.15); } .mu-rpop-o button.t5 b { color: #ffd36b; }
+  .mu-rpop-f { display: flex; gap: 8px; margin-top: 8px; } .mu-rpop-f button { flex: 1; background: none; border: 1px solid var(--rand); color: var(--grau); border-radius: 8px; padding: 5px; font: inherit; font-size: 11.5px; cursor: pointer; }
+  .mu-rpop-f button:hover { color: #5fe0b0; border-color: #5fe0b0; }
+  .mu-pips { display: flex; gap: 3px; flex: none; } .mu-pips i { width: 24px; height: 22px; border-radius: 5px; border: 2px solid var(--rand); cursor: pointer; transition: transform .1s;
     font: 900 10.5px/18px Inter, system-ui, sans-serif; font-style: normal; text-align: center; color: #04121a; user-select: none; }
   .mu-pips i:hover { transform: scale(1.15); border-color: #5fe0b0; } .mu-pips i.an { background: #5fe0b0; border-color: #5fe0b0; }
   .mu-pips i.t1 { background: #3d6b5c; border-color: #3d6b5c; color: #d8efe6; } .mu-pips i.t2 { background: #4f8f78; border-color: #4f8f78; } .mu-pips i.t3 { background: #5fb896; border-color: #5fb896; }
@@ -4630,7 +4638,7 @@ function muZeile(K, e, mitKat) {
   if (e.x) {   // Relics: jedes Stück einzeln
     const P = muPl(e), n = muMenge(e), voll = P.every(t => t === 5);
     return `<div class="mu-z relic ${voll ? "ok" : n ? "teil" : ""}" title="${esc(e.n)}"><span class="mu-pips">${P.map((t, i) =>
-      `<i data-mupip="${e.k}" data-i="${i}" class="${t ? "an t" + t : ""}" title="${arT("Platz", "Slot")} ${i + 1}: ${t ? "T" + t : arT("leer", "empty")}">${t ? t : ""}</i>`).join("")}</span><span class="v">${muWert(K.id, muRelicWert(e))}</span>
+      `<i data-mupip="${e.k}" data-i="${i}" class="${t ? "an t" + t : ""}" title="${arT("Platz", "Slot")} ${i + 1}: ${t ? "T" + t : arT("leer – klicken zum Auswählen", "empty – click to choose")}">${t ? "T" + t : "+"}</i>`).join("")}</span><span class="v">${muWert(K.id, muRelicWert(e))}</span>
       <span class="n">${esc(e.n.replace(/^\d+x\s*T5\s*/, "").replace(/^\d+x\s*/, ""))} <em class="anz">${n} / ${e.x} · T1–T5: ${e.st.map(w => muWert(K.id, w)).join(" / ")}</em></span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">Relic</span></div>`;
   }
   return `<div class="mu-z ${ok ? "ok" : ""} ${auto ? "auto" : ""}" data-muk="${e.k}" title="${esc(e.n)}"><span class="cb">${ok ? "✓" : ""}</span><span class="v">${muWert(K.id, e.w)}</span>
@@ -4684,9 +4692,8 @@ function multZeichnen() {
     const an = alle.filter(e => e.l <= L).map(e => e.k), aus = alle.filter(e => e.l > L).map(e => e.k);
     if (aus.length) await muSetzen(aus, false); if (an.length) await muSetzen(an, true); }));
   box.querySelectorAll("[data-mupip]").forEach(p => p.addEventListener("click", ev => { ev.stopPropagation();
-    const k = p.dataset.mupip, i = +p.dataset.i, e = MU.d.kategorien.flatMap(x => x.eintraege).find(x => x.k === k), P = muPl(e);
-    P[i] = P[i] === 0 ? 5 : P[i] - 1;   // Klick: leer → T5 → T4 → … → T1 → leer
-    muMengeSetzen(k, P); }));
+    const k = p.dataset.mupip, i = +p.dataset.i, K = MU.d.kategorien.find(x => x.eintraege.some(y => y.k === k)), e = K.eintraege.find(x => x.k === k);
+    muRelicPopup(p, K, e, i); }));
   box.querySelectorAll("[data-muk]").forEach(z => z.addEventListener("click", () => { const k = z.dataset.muk; if (z.classList.contains("auto")) return; muSetzen([k], !MU.haken.has(k)); }));
   const kat = id => muSicht(MU.d.kategorien.find(k => k.id === id)).filter(e => muPasst(e) && !muAuto(e)).map(e => e.k);
   box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mualle).forEach(k => { const e = MU.d.kategorien.flatMap(x => x.eintraege).find(x => x.k === k); if (e && e.x) MU.mengen[k] = Array(e.x).fill(5); })));
@@ -4699,6 +4706,25 @@ async function muSetzen(keys, an) {
   keys.forEach(k => an ? MU.haken.add(k) : MU.haken.delete(k)); multZeichnen();
   let r = null; try { r = await pywebview.api.multiplier_setzen(keys, an); } catch (e) {}
   if (r && r.haken) { MU.haken = new Set(r.haken); MU.mengen = r.mengen || MU.mengen; multZeichnen(); }
+}
+function muRelicPopup(el, K, e, i) {   // Auswahl-Popup für einen Relic-Platz
+  document.querySelectorAll(".mu-rpop").forEach(x => x.remove());
+  const P = muPl(e), name = e.n.replace(/^\d+x\s*T5\s*/, "").replace(/^\d+x\s*/, "").replace(/s$/, "");
+  const pop = document.createElement("div"); pop.className = "mu-rpop";
+  pop.innerHTML = `<div class="mu-rpop-k"><b>${arT("Platz", "Slot")} ${i + 1}</b> · ${esc(name)}<button class="ch-x" style="opacity:1" data-rz="1">✕</button></div>
+    <div class="mu-rpop-o"><button data-rt="0" class="${P[i] === 0 ? "an" : ""}">${arT("leer", "empty")}</button>${e.st.map((w, j) =>
+      `<button data-rt="${j + 1}" class="t${j + 1} ${P[i] === j + 1 ? "an" : ""}"><b>T${j + 1}</b><small>${muWert(K.id, w)}</small></button>`).join("")}</div>
+    <div class="mu-rpop-f"><button data-ralle="5">${arT("Alle Plätze T5", "All slots T5")}</button><button data-ralle="0">${arT("Alle leeren", "Clear all")}</button></div>`;
+  document.body.appendChild(pop);
+  const r = el.getBoundingClientRect(), pw = pop.offsetWidth;
+  pop.style.left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left + r.width / 2 - pw / 2)) + "px";
+  pop.style.top = (r.bottom + 8 + window.scrollY) + "px";
+  const zu = () => { pop.remove(); document.removeEventListener("mousedown", aussen, true); };
+  const aussen = ev => { if (!pop.contains(ev.target)) zu(); };
+  setTimeout(() => document.addEventListener("mousedown", aussen, true), 0);
+  pop.querySelector("[data-rz]").addEventListener("click", zu);
+  pop.querySelectorAll("[data-rt]").forEach(b => b.addEventListener("click", () => { const N = muPl(e); N[i] = +b.dataset.rt; zu(); muMengeSetzen(e.k, N); }));
+  pop.querySelectorAll("[data-ralle]").forEach(b => b.addEventListener("click", () => { zu(); muMengeSetzen(e.k, Array(e.x).fill(+b.dataset.ralle)); }));
 }
 async function muMengeSetzen(k, n) {
   if (Array.isArray(n) ? n.some(t => t) : n > 0) MU.mengen[k] = n; else delete MU.mengen[k]; multZeichnen();
