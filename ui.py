@@ -3315,6 +3315,19 @@ HTML = r"""<!DOCTYPE html>
   .wo-z { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 8px; } .wo-z:hover { background: rgba(255,255,255,.05); }
   .wo-z img, .wo-av { width: 28px; height: 28px; border-radius: 50%; background: var(--panel2); flex: none; }
   .wo-z b { display: block; font-size: 13px; } .wo-z small { font-size: 11.5px; color: var(--grau); }
+  #hd-pops { position: fixed; right: 20px; bottom: 20px; z-index: 9000; display: flex; flex-direction: column; gap: 10px; align-items: flex-end; pointer-events: none; }
+  .hd-pop { pointer-events: auto; width: 330px; background: #121a16; border: 2px solid #ffd36b; border-radius: 16px; padding: 12px 14px; box-shadow: 0 14px 40px rgba(0,0,0,.6), 0 0 0 4px rgba(255,211,107,.12); position: relative; animation: hdpop .45s cubic-bezier(.2,1.3,.4,1); }
+  .hd-pop.t2 { border-color: var(--gold); } .hd-pop.t3 { border-color: var(--toxic); } .hd-pop.t4 { border-color: #8e6bff; } .hd-pop.t5 { border-color: #ff6bd6; }
+  .hd-pop.weg { animation: hdpopweg .35s ease forwards; }
+  @keyframes hdpop { from { transform: translateX(120%) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes hdpopweg { to { transform: translateX(120%); opacity: 0; } }
+  .hd-pop-x { position: absolute; top: 6px; right: 8px; background: none; border: 0; color: var(--grau); font-size: 14px; cursor: pointer; }
+  .hd-pop-k { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: #ffd36b; margin-bottom: 6px; }
+  .hd-pop-i { display: flex; align-items: center; } .hd-pop-p { font-size: 20px; font-weight: 900; color: #ffd36b; margin-top: 2px; } .hd-pop-p small { font-size: 12px; color: var(--grau); }
+  .hd-pop-v { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--grau); margin-top: 8px; } .hd-pop-v img { width: 20px; height: 20px; border-radius: 50%; } .hd-pop-v b { color: var(--text); }
+  .hd-pop-a { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; } .hd-pop-a .knopf { padding: 6px 16px; font-size: 13px; }
+  .hd-pop-aus { background: none; border: 0; color: var(--grau); font: inherit; font-size: 11.5px; cursor: pointer; text-decoration: underline; }
+  @media (max-width: 600px) { #hd-pops { right: 10px; left: 10px; bottom: 10px; } .hd-pop { width: auto; } }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -4603,6 +4616,7 @@ async function chatHolen() {
   clearTimeout(CH.timer);
   if (!document.hidden) {
     let d = null; try { d = await pywebview.api.chat_holen(CH.nach); } catch (e) {}
+    if (d && d.handel_neu) try { hdPopupPruefen(d.handel_neu); } catch (e) { console.error(e); }
     if (d && d.nachrichten) {
       CH.d = d; const neu = d.nachrichten.filter(n => !CH.liste.some(x => x.id === n.id));
       const weg = new Set(d.geloescht || []); CH.liste = CH.liste.concat(neu).filter(n => !weg.has(n.id)).slice(-150);
@@ -5121,13 +5135,15 @@ function handelZeichnen() {
   }
   box.innerHTML = `<div class="mu-kopf"><h1>${arT("Handelsplatz", "Marketplace")}</h1>
       <input class="mu-such" id="hd-such" placeholder="${arT("Pet suchen …", "Search pet …")}" value="${esc(HD.such)}">
-      <button class="knopf" id="hd-neu" style="margin-left:auto">＋ ${arT("Verkaufen", "Sell")}</button></div>
+      <label class="hd-chk" style="margin:0 0 0 auto" title="${arT("Kleines Pop-up auf jeder Seite, wenn jemand etwas einstellt", "Small pop-up on every page when someone lists something")}"><input type="checkbox" id="hd-pop-an" ${hdPopupAn() ? "checked" : ""}> 🔔 ${arT("Pop-ups für neue Angebote", "Pop-ups for new offers")}</label>
+      <button class="knopf" id="hd-neu">＋ ${arT("Verkaufen", "Sell")}</button></div>
     <div class="hd-info">${arT("Gehandelt wird im Spiel über die Booth – hier findest du Angebote und echte Preise. ✅ heißt: Das Pet war im Team des Verkäufers. Verkäufe werden automatisch über die Booth-History bestätigt. Nur Tokens, kein Robux und kein Echtgeld.", "Trading happens in-game via the booth – here you find offers and real prices. ✅ means the pet was in the seller's team. Sales are confirmed automatically via the booth history. Tokens only, no Robux and no real money.")}</div>
     ${HD.msg ? `<div class="hd-msg ${HD.msg[0]}">${esc(HD.msg[1])}</div>` : ""}
     <div class="hd-tabs">${tabs.map(([k, t]) => `<button data-hdtab="${k}" class="${HD.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
     ${inhalt}`;
   const sf = $("hd-such"); sf.addEventListener("input", () => { HD.such = sf.value; const pos = sf.selectionStart; handelZeichnen(); const n = $("hd-such"); n.focus(); n.setSelectionRange(pos, pos); });
   $("hd-neu").addEventListener("click", hdForm);
+  $("hd-pop-an").addEventListener("change", ev => { try { localStorage.setItem("hd-popup", ev.target.checked ? "1" : "0"); } catch (e) {} });
   box.querySelectorAll("[data-hdtab]").forEach(b => b.addEventListener("click", () => { HD.tab = b.dataset.hdtab; handelZeichnen(); }));
   box.querySelectorAll("[data-hdf]").forEach(b => b.addEventListener("click", () => { const f = b.dataset.hdf; HD[f] = f === "tier" ? +b.dataset.v : b.dataset.v; handelZeichnen(); }));
   ["pmin", "pmax"].forEach(k => { const e = $("hd-" + k); if (e) e.addEventListener("change", () => { HD[k] = Math.max(0, Math.floor(+e.value) || 0); handelZeichnen(); }); });
@@ -5173,6 +5189,36 @@ async function hdPruefen(ev) {   // Teams live holen und Besitz bestätigen – 
   else HD.msg = ["ok", arT("Alles geprüft – nichts offen.", "All checked – nothing pending.")];
   clearTimeout(HD.msgT); HD.msgT = setTimeout(() => { HD.msg = null; handelZeichnen(); }, 15000);
   handelLaden();
+}
+// Pop-up für neue Angebote – auf jeder Seite, unten rechts, verschwindet nach ein paar Sekunden von selbst
+const hdPopupAn = () => { try { return localStorage.getItem("hd-popup") !== "0"; } catch (e) { return true; } };
+async function hdPopupPruefen(liste) {
+  let gesehen = null; try { gesehen = localStorage.getItem("hd-gesehen"); } catch (e) {}
+  const max = Math.max(0, ...liste.map(a => a.id));
+  if (gesehen === null) { try { localStorage.setItem("hd-gesehen", max); } catch (e) {} return; }   // erster Besuch: nichts Altes zeigen
+  const neu = liste.filter(a => a.id > +gesehen).sort((a, b) => a.id - b.id);
+  if (!neu.length) return;
+  try { localStorage.setItem("hd-gesehen", Math.max(+gesehen, max)); } catch (e) {}
+  if (!hdPopupAn()) return;
+  await hdVlLaden();
+  neu.slice(-2).forEach((a, i) => setTimeout(() => hdPopup(a), i * 1200));
+}
+function hdPopup(a) {
+  let stapel = $("hd-pops"); if (!stapel) { stapel = document.createElement("div"); stapel.id = "hd-pops"; document.body.appendChild(stapel); }
+  const el = document.createElement("div"); el.className = "hd-pop t" + a.tier;
+  el.innerHTML = `<button class="hd-pop-x" aria-label="✕">✕</button>
+    <div class="hd-pop-k">🆕 ${arT("Neues Angebot", "New offer")}</div>
+    <div class="hd-pop-i">${hdBildHtml(a, "hd-ti")}<div class="hd-tn"><b>${hdName(a)}</b><small>${a.art === "pet" ? hdInfoHtml(a) || "&nbsp;" : esc(hdArtName(a.art))}${a.menge > 1 ? ` · ×${a.menge}` : ""}</small>
+      <span class="hd-pop-p">${hdZahl(a.preis)} <small>Tokens</small></span></div></div>
+    <div class="hd-pop-v">${a.avatar ? `<img src="${esc(a.avatar)}" alt="">` : ""}<b>${esc(a.verkaeufer)}</b>${a.plaza ? `<span>· 🏪 Plaza ${esc(a.plaza)}</span>` : ""}</div>
+    <div class="hd-pop-a"><button class="knopf" data-p="ansehen">${arT("Ansehen", "View")}</button><button class="hd-pop-aus" data-p="aus">${arT("Keine Pop-ups mehr", "No more pop-ups")}</button></div>`;
+  stapel.appendChild(el);
+  let timer = null; const weg = () => { el.classList.add("weg"); setTimeout(() => el.remove(), 350); };
+  const start = () => { clearTimeout(timer); timer = setTimeout(weg, 9000); };
+  el.addEventListener("mouseenter", () => clearTimeout(timer)); el.addEventListener("mouseleave", start); start();
+  el.querySelector(".hd-pop-x").addEventListener("click", weg);
+  el.querySelector('[data-p="ansehen"]').addEventListener("click", () => { HD.tab = "angebote"; HD.such = a.name; zeige("handel"); weg(); });
+  el.querySelector('[data-p="aus"]').addEventListener("click", () => { try { localStorage.setItem("hd-popup", "0"); } catch (e) {} stapel.querySelectorAll(".hd-pop").forEach(x => x.remove()); });
 }
 function confirm2(b) {   // zweimal klicken statt Browser-Dialog
   if (b.dataset.sicher) return true;

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.32
+## 🆕 Was ist neu in 10.25.33
+
+- **1337tracker.com:** Pop-up für neue Angebote. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.32
 
 - **1337tracker.com:** Online-Anzeige für den Admin. Am Desktop-Tracker ändert sich nichts.
 
