@@ -3242,13 +3242,13 @@ HTML = r"""<!DOCTYPE html>
   .hd-tn { display: flex; flex-direction: column; } .hd-tn small { font-size: 11.5px; font-weight: 700; margin-top: 2px; color: var(--grau); }
   .hd-n small { text-transform: none; letter-spacing: 0; font-size: 12px; }
   .hd-bk { position: relative; display: inline-block; }
-  .hd-bw { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: 15px; color: #fff;
+  .hd-bw { position: absolute; left: 50%; bottom: 2px; transform: translateX(-50%); white-space: nowrap; font-weight: 900; font-size: 19px; color: #fff;
            text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 4px #000, 0 0 4px #000; pointer-events: none; }
-  .hd-bw.pz { color: #8fd3ff; }
   .hd-ti { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin-right: 10px; flex: none; }
   .hd-ti img { width: 52px !important; height: 52px !important; margin: 0 !important; object-fit: contain; }
   .hd-ti .leer { font-size: 26px; }
-  .hd-ti .hd-bw { font-size: 11px; bottom: 0; }
+  .hd-ti .hd-bw { font-size: 13.5px; bottom: -1px; }
+  .hd-ti.gross .hd-bw { font-size: 16px; }
   .hd-proz { color: #8fd3ff; font-weight: 800; white-space: nowrap; background: rgba(80,170,255,.12); border-radius: 6px; padding: 1px 6px; }
   .hd-shiny { color: #ffe27a; }
   .hd-tab .zahl { font-weight: 900; color: #ffd36b; white-space: nowrap; }

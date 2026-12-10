@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.28
+## 🆕 Was ist neu in 10.25.29
+
+- **1337tracker.com:** Handelsplatz: Werte im Pet-Bild größer und weiß. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.28
 
 - **1337tracker.com:** Handelsplatz: Filter „Prozent-Pets“ entfernt. Am Desktop-Tracker ändert sich nichts.
 
