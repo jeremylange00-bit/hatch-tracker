@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.12
+## 🆕 Was ist neu in 10.25.13
+
+- **1337tracker.com:** Neue Multiplier-Checkliste (nur Web). Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.12
 
 - **Rangliste:** Das Pet „The Admin“ bringt keine Ranglisten-Punkte mehr, weil es zu leicht zu bekommen ist.
 

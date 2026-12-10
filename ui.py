@@ -3197,6 +3197,34 @@ HTML = r"""<!DOCTYPE html>
   html.web .ch-auf { display: block; } html.web.chat-auf .ch-auf { display: none; }
   .ch-auf i { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; border-radius: 9px; background: #ff4d6d; color: #fff; font: 900 11px/18px Inter, system-ui, sans-serif; font-style: normal; padding: 0 4px; }
   @media (max-width: 800px) { html.chat-auf .seite { left: 0; } .ch { width: 100%; } }
+  /* ---------- Multiplier-Checkliste (nur Web) ---------- */
+  html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
+  .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
+  .mu-kopf h1 { margin: 0; font-size: 26px; background: linear-gradient(90deg, #ffd36b, #e6a817); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .mu-such { flex: 1; min-width: 200px; max-width: 360px; background: var(--panel2); border: 1px solid var(--rand); border-radius: 10px; padding: 9px 12px; color: var(--text); font: inherit; font-size: 13px; }
+  .mu-such:focus { outline: none; border-color: #ffd36b; }
+  .mu-fl { display: flex; gap: 6px; flex-wrap: wrap; } .mu-fl span { font-size: 12px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--rand); color: var(--grau); cursor: pointer; user-select: none; }
+  .mu-fl span:hover { border-color: rgba(255,211,107,.5); } .mu-fl span.a { background: rgba(255,211,107,.15); color: #ffd36b; border-color: rgba(255,211,107,.5); }
+  .mu-arten { margin-bottom: 14px; }
+  .mu-ges { display: flex; align-items: center; gap: 14px; padding: 12px 16px; margin-bottom: 16px; flex-wrap: wrap; } .mu-ges b { font-size: 22px; color: #ffd36b; }
+  .mu-ges .bal { flex: 1; min-width: 120px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.08); overflow: hidden; } .mu-ges .bal i { display: block; height: 100%; background: linear-gradient(90deg, #5fe0b0, #ffd36b); }
+  .mu-pass { color: var(--grau); font-size: 12px; }
+  .mu-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; align-items: start; grid-auto-flow: dense; }
+  .mu-k { padding: 12px 14px; border: 1px solid var(--rand); } .mu-k.auf { grid-column: 1 / -1; border-color: rgba(255,211,107,.55); box-shadow: 0 0 18px rgba(255,211,107,.12); }
+  @media (min-width: 900px) { .mu-k.auf { grid-column: span 2; } }
+  .mu-kh { display: flex; align-items: center; gap: 10px; cursor: pointer; } .mu-kh .ic { font-size: 22px; } .mu-kh b { flex: 1; font-size: 15px; }
+  .mu-kh .w { font-weight: 900; color: #ffd36b; font-size: 15px; white-space: nowrap; } .mu-kh .w small { color: var(--grau); font-weight: 700; font-size: 11px; } .mu-kh .pf { color: var(--grau); }
+  .mu-bal { height: 7px; border-radius: 4px; background: rgba(255,255,255,.08); margin: 9px 0 6px; overflow: hidden; } .mu-bal i { display: block; height: 100%; background: linear-gradient(90deg, #5fe0b0, #9ef0c8); transition: width .3s; }
+  .mu-k.voll .mu-bal i { background: linear-gradient(90deg, #ffd36b, #e6a817); } .mu-u { font-size: 12px; color: var(--grau); display: flex; justify-content: space-between; }
+  .mu-z { display: flex; align-items: center; gap: 10px; padding: 7px 6px; border-top: 1px solid var(--rand); font-size: 13.5px; cursor: pointer; border-radius: 6px; } .mu-z:hover { background: rgba(255,255,255,.03); }
+  .mu-z .cb { width: 20px; height: 20px; border-radius: 6px; border: 2px solid var(--rand); display: grid; place-items: center; font-size: 12px; flex: none; color: #04121a; font-weight: 900; }
+  .mu-z.ok .cb { background: #5fe0b0; border-color: #5fe0b0; } .mu-z.auto { cursor: default; } .mu-z.auto .cb { background: #ffd36b; border-color: #ffd36b; }
+  .mu-z .v { min-width: 66px; font-weight: 900; color: #ffd36b; } .mu-z.ok .v { color: #5fe0b0; } .mu-z .n { flex: 1; min-width: 0; } .mu-z.ok .n { color: var(--grau); }
+  .mu-z .n em { font-style: normal; font-size: 10.5px; color: #ffd36b; } .mu-z .t { font-size: 10.5px; padding: 2px 8px; border-radius: 7px; background: var(--panel2); color: var(--grau); border: 1px solid var(--rand); white-space: nowrap; }
+  .mu-z .t.kat { color: var(--text); }
+  .mu-alle { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; flex-wrap: wrap; } .mu-alle span { color: #5fe0b0; cursor: pointer; } .mu-alle span[data-mukeine] { color: var(--grau); } .mu-alle span[data-mumehr] { color: #ffd36b; margin-left: auto; }
+  .mu-fehlt { padding: 12px 14px; } .mu-mehr { margin-top: 10px; width: 100%; }
+  .mu-quelle { margin-top: 18px; font-size: 11.5px; color: var(--grau); text-align: center; }
   .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
   .ar-rl { display: flex; align-items: center; gap: 10px; padding: 7px 4px; border-top: 1px solid var(--rand); font-size: 13px; } .ar-rl:first-child { border-top: 0; }
   .ar-rl .p { width: 26px; text-align: center; font-weight: 900; color: var(--grau); } .ar-rl img { width: 26px; height: 26px; border-radius: 50%; } .ar-rl .n { flex: 1; font-weight: 700; }
@@ -3930,6 +3958,7 @@ HTML = r"""<!DOCTYPE html>
   </section>
 
   <section class="seite" id="seite-arena"><div id="arena"></div></section>
+  <section class="seite" id="seite-mult"><div id="mult"></div></section>
   <section class="seite" id="seite-hilfe"><div class="hilfe" id="hilfe-inhalt"></div></section>
   <section class="seite" id="seite-einstellungen">
     <div class="formular">
@@ -4016,6 +4045,7 @@ if (WEB) {
   const lg = document.createElement("img"); lg.className = "web-logo"; lg.src = "/static/logo.svg"; lg.alt = "1337 Tracker"; l.prepend(lg);
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
   const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
+  const mb = document.createElement("button"); mb.dataset.seite = "mult"; mb.textContent = "Multiplier"; n.appendChild(mb);
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
@@ -4508,6 +4538,78 @@ function chatZeichnen(neuIn) {
     });
   }
 }
+// ---------------- Multiplier-Checkliste (nur Web) – Daten: Liste von forshadow124, Gamepässe automatisch über die API
+const MU = {d: null, haken: new Set(), auf: "luck", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
+const MU_IC = {hatch_speed: "⚡", luck: "🍀", click: "👆", golden_luck: "🟡", toxic_luck: "🟢", galaxy_luck: "🟣", shiny_luck: "✨", secret_luck: "🔴",
+  divine_luck: "🌟", mysterious_luck: "❓", gems: "💎", egg_hatch: "🥚", pet_equip: "🐾"};
+const MU_ART = {gamepass: ["Gamepass", "Gamepass"], relic: ["Relic", "Relic"], aura: ["Aura", "Aura"], potion: ["Potion", "Potion"], erfolg: ["Erfolg", "Achievement"],
+  index: ["Index", "Index"], clan: ["Clan", "Clan"], prestige: ["Prestige", "Prestige"], upgrade: ["Upgrade", "Upgrade"], event: ["Event", "Event"], item: ["Item", "Item"]};
+async function multLaden() {
+  const box = $("mult"); if (!box) return;
+  if (!MU.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Multiplier …", "Loading multipliers …")}</div>`;
+  let d = null; try { d = await pywebview.api.multiplier_daten(); } catch (e) {}
+  if (!d || !d.kategorien) { box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
+  MU.d = d; MU.haken = new Set(d.haken || []); multZeichnen();
+}
+const muAuto = e => !!(e.p && MU.d.passes && MU.d.passes.includes(e.p));
+const muHat = e => muAuto(e) || MU.haken.has(e.k);
+const muZahl = x => { const r = Math.round(x * 100) / 100; return r.toLocaleString(arEn() ? "en-US" : "de-DE", {maximumFractionDigits: 2}); };
+const muStk = id => id === "egg_hatch" || id === "pet_equip";
+const muWert = (id, w) => muStk(id) ? `+${muZahl(w)}` : `+${muZahl(w * 100)}%`;
+function muSumme(K) {
+  const sum = K.eintraege.reduce((a, e) => a + (muHat(e) ? e.w : 0), 0), max = K.eintraege.reduce((a, e) => a + e.w, 0), ges = K.basis + sum, gmax = K.basis + max;
+  const txt = K.id === "hatch_speed" ? [`${muZahl(4.11 / ges)}s`, `${muZahl(4.11 / gmax)}s`] : muStk(K.id) ? [muZahl(ges), muZahl(gmax)] : [`${muZahl(ges * 100)}%`, `${muZahl(gmax * 100)}%`];
+  return {sum, max, p: max ? sum / max : 0, txt, n: K.eintraege.filter(muHat).length};
+}
+function muPasst(e) { return (!MU.art || e.a === MU.art) && (!MU.suche || e.n.toLowerCase().includes(MU.suche)); }
+function muZeile(K, e, mitKat) {
+  const auto = muAuto(e), ok = muHat(e);
+  return `<div class="mu-z ${ok ? "ok" : ""} ${auto ? "auto" : ""}" data-muk="${e.k}" title="${esc(e.n)}"><span class="cb">${ok ? "✓" : ""}</span><span class="v">${muWert(K.id, e.w)}</span>
+    <span class="n">${esc(e.n)}${auto ? ` <em>🔒 ${arT("automatisch", "automatic")}</em>` : ""}</span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">${arT(...MU_ART[e.a] || ["Item", "Item"])}</span></div>`;
+}
+function multZeichnen() {
+  const box = $("mult"), d = MU.d; if (!box || !d) return;
+  const K = d.kategorien, alle = K.reduce((a, k) => a + k.eintraege.length, 0), hat = K.reduce((a, k) => a + k.eintraege.filter(muHat).length, 0);
+  const pz = d.passes ? K.reduce((a, k) => a + k.eintraege.filter(muAuto).length, 0) : 0;
+  const kopf = `<div class="mu-kopf"><h1>🚀 Multiplier</h1><div class="mu-fl"><span data-muv="uebersicht" class="${MU.ansicht === "uebersicht" ? "a" : ""}">${arT("Übersicht", "Overview")}</span><span data-muv="fehlt" class="${MU.ansicht === "fehlt" ? "a" : ""}">${arT("Fehlt noch", "Missing")}</span></div>
+    <input class="mu-such" id="mu-such" placeholder="🔍 ${arT("Boost suchen …", "Search boosts …")}" value="${esc(MU.suche)}" autocomplete="off"></div>
+    <div class="mu-fl mu-arten"><span data-mua="" class="${!MU.art ? "a" : ""}">${arT("Alle", "All")}</span>${Object.keys(MU_ART).map(a => `<span data-mua="${a}" class="${MU.art === a ? "a" : ""}">${arT(...MU_ART[a])}</span>`).join("")}</div>
+    <div class="karte mu-ges"><span>${arT("Dein Fortschritt", "Your progress")}</span><b>${hat} / ${alle}</b><div class="bal"><i style="width:${alle ? hat / alle * 100 : 0}%"></i></div>
+      <span class="mu-pass">${d.passes ? `🎟️ ${arT(`${pz} Gamepass-Boosts automatisch erkannt`, `${pz} gamepass boosts detected automatically`)}` : `🔑 ${arT("Verbinde deinen Token, damit Gamepässe automatisch abgehakt werden.", "Connect your token to tick gamepasses automatically.")}`}</span></div>`;
+  let inhalt;
+  if (MU.ansicht === "fehlt") {
+    const L = []; K.forEach(k => { const m = k.eintraege.reduce((a, e) => a + e.w, 0) || 1; k.eintraege.forEach(e => { if (!muHat(e) && muPasst(e)) L.push([k, e, e.w / m]); }); });
+    L.sort((a, b) => b[2] - a[2]); const n = MU.mehr.fehlt ? L.length : 60;
+    inhalt = `<div class="karte mu-fehlt"><div class="hinweis" style="margin-bottom:6px">${arT("Größter Gewinn zuerst – gemessen am Anteil der jeweiligen Kategorie.", "Biggest gain first – measured as a share of its category.")}</div>
+      ${L.slice(0, n).map(([k, e]) => muZeile(k, e, true)).join("") || `<div class="hinweis">${arT("Nichts offen – stark!", "Nothing missing – nice!")}</div>`}
+      ${L.length > n ? `<button class="knopf klein mu-mehr" data-mumehr="fehlt">${arT(`Alle ${L.length} anzeigen`, `Show all ${L.length}`)}</button>` : ""}</div>`;
+  } else {
+    const filt = !!(MU.suche || MU.art);
+    inhalt = `<div class="mu-raster">${K.map(k => { const S = muSumme(k), treffer = k.eintraege.filter(muPasst), offen = filt ? treffer.length > 0 : MU.auf === k.id;
+      if (filt && !treffer.length) return "";
+      const n = MU.mehr[k.id] ? treffer.length : 25;
+      return `<div class="karte mu-k ${offen ? "auf" : ""} ${S.p >= 1 ? "voll" : ""}"><div class="mu-kh" data-muauf="${k.id}"><span class="ic">${MU_IC[k.id] || "•"}</span><b>${esc(k.name)}</b><span class="w">${S.txt[0]} <small>/ ${S.txt[1]}</small></span><span class="pf">${offen ? "▴" : "▾"}</span></div>
+        <div class="mu-bal"><i style="width:${S.p * 100}%"></i></div><div class="mu-u"><span>${arT(`${S.n} von ${k.eintraege.length} abgehakt`, `${S.n} of ${k.eintraege.length} ticked`)}</span><span>${Math.round(S.p * 100)}%</span></div>
+        ${offen ? treffer.slice(0, n).map(e => muZeile(k, e)).join("") + `<div class="mu-alle"><span data-mualle="${k.id}">✓ ${arT("Alle abhaken", "Tick all")}</span><span data-mukeine="${k.id}">✕ ${arT("Alle entfernen", "Untick all")}</span>
+          ${treffer.length > n ? `<span data-mumehr="${k.id}">${arT(`Alle ${treffer.length} anzeigen`, `Show all ${treffer.length}`)}</span>` : `<span style="color:var(--grau)">${arT("Sortiert nach Wert", "Sorted by value")}</span>`}</div>` : ""}</div>`; }).join("")}</div>`;
+  }
+  box.innerHTML = kopf + inhalt + `<div class="mu-quelle">${arT("Daten: Multiplier-Liste von", "Data: multiplier list by")} forshadow124 · ${arT("Gamepässe werden automatisch erkannt, alles andere hakst du selbst ab.", "Gamepasses are detected automatically, you tick everything else yourself.")}</div>`;
+  const su = $("mu-such"); su.addEventListener("input", () => { MU.suche = su.value.trim().toLowerCase(); const pos = su.selectionStart; multZeichnen(); const n = $("mu-such"); n.focus(); n.setSelectionRange(pos, pos); });
+  box.querySelectorAll("[data-muv]").forEach(b => b.addEventListener("click", () => { MU.ansicht = b.dataset.muv; multZeichnen(); }));
+  box.querySelectorAll("[data-mua]").forEach(b => b.addEventListener("click", () => { MU.art = b.dataset.mua; multZeichnen(); }));
+  box.querySelectorAll("[data-muauf]").forEach(b => b.addEventListener("click", () => { MU.auf = MU.auf === b.dataset.muauf ? "" : b.dataset.muauf; multZeichnen(); }));
+  box.querySelectorAll("[data-mumehr]").forEach(b => b.addEventListener("click", () => { MU.mehr[b.dataset.mumehr] = true; multZeichnen(); }));
+  box.querySelectorAll("[data-muk]").forEach(z => z.addEventListener("click", () => { const k = z.dataset.muk; if (z.classList.contains("auto")) return; muSetzen([k], !MU.haken.has(k)); }));
+  const kat = id => MU.d.kategorien.find(k => k.id === id).eintraege.filter(e => muPasst(e) && !muAuto(e)).map(e => e.k);
+  box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mualle), true)));
+  box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mukeine), false)));
+}
+async function muSetzen(keys, an) {
+  if (!keys.length) return;
+  keys.forEach(k => an ? MU.haken.add(k) : MU.haken.delete(k)); multZeichnen();
+  let r = null; try { r = await pywebview.api.multiplier_setzen(keys, an); } catch (e) {}
+  if (r && r.haken) { MU.haken = new Set(r.haken); multZeichnen(); }
+}
 function hilfeZeichnen() {
   const box = $("hilfe-inhalt"); if (!box) return;
   const en = ((document.querySelector('meta[name="sprache"]') || {}).content || "de") === "en";
@@ -4586,6 +4688,7 @@ function zeige(name) {
   document.querySelectorAll(".seite").forEach(s => s.classList.toggle("aktiv", s.id === "seite-" + name));
   if (name === "index") zeichneIndex();
   if (name === "arena" && WEB) arenaLaden();
+  if (name === "mult" && WEB) multLaden();
   if (name === "clans") zeichneClans();
   if (name === "hatches") zeichneHatches(true);
   if (name === "teams") zeichneTeams();
