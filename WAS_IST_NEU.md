@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.13
+## 🆕 Was ist neu in 10.25.14
+
+- **1337tracker.com:** Multiplier: Relics lassen sich einzeln abhaken. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.13
 
 - **1337tracker.com:** Neue Multiplier-Checkliste (nur Web). Am Desktop-Tracker ändert sich nichts.
 

@@ -3223,6 +3223,9 @@ HTML = r"""<!DOCTYPE html>
   .mu-z .n em { font-style: normal; font-size: 10.5px; color: #ffd36b; } .mu-z .t { font-size: 10.5px; padding: 2px 8px; border-radius: 7px; background: var(--panel2); color: var(--grau); border: 1px solid var(--rand); white-space: nowrap; }
   .mu-z .t.kat { color: var(--text); }
   .mu-alle { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; flex-wrap: wrap; } .mu-alle span { color: #5fe0b0; cursor: pointer; } .mu-alle span[data-mukeine] { color: var(--grau); } .mu-alle span[data-mumehr] { color: #ffd36b; margin-left: auto; }
+  .mu-pips { display: flex; gap: 3px; flex: none; } .mu-pips i { width: 14px; height: 20px; border-radius: 4px; border: 2px solid var(--rand); cursor: pointer; transition: transform .1s; }
+  .mu-pips i:hover { transform: scale(1.15); border-color: #5fe0b0; } .mu-pips i.an { background: #5fe0b0; border-color: #5fe0b0; }
+  .mu-z.relic { cursor: default; } .mu-z.teil .v { color: #9ef0c8; } .mu-z .n em.anz { color: var(--grau); font-size: 11px; margin-left: 4px; } .mu-z.ok .n em.anz { color: #5fe0b0; }
   .mu-fehlt { padding: 12px 14px; } .mu-mehr { margin-top: 10px; width: 100%; }
   .mu-quelle { margin-top: 18px; font-size: 11.5px; color: var(--grau); text-align: center; }
   .ar-geg button:disabled { opacity: .4; cursor: not-allowed; }
@@ -4539,7 +4542,7 @@ function chatZeichnen(neuIn) {
   }
 }
 // ---------------- Multiplier-Checkliste (nur Web) – Daten: Liste von forshadow124, Gamepässe automatisch über die API
-const MU = {d: null, haken: new Set(), auf: "luck", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
+const MU = {d: null, haken: new Set(), mengen: {}, auf: "luck", ansicht: "uebersicht", art: "", suche: "", mehr: {}};
 const MU_IC = {hatch_speed: "⚡", luck: "🍀", click: "👆", golden_luck: "🟡", toxic_luck: "🟢", galaxy_luck: "🟣", shiny_luck: "✨", secret_luck: "🔴",
   divine_luck: "🌟", mysterious_luck: "❓", gems: "💎", egg_hatch: "🥚", pet_equip: "🐾"};
 const MU_ART = {gamepass: ["Gamepass", "Gamepass"], relic: ["Relic", "Relic"], aura: ["Aura", "Aura"], potion: ["Potion", "Potion"], erfolg: ["Erfolg", "Achievement"],
@@ -4549,21 +4552,29 @@ async function multLaden() {
   if (!MU.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Multiplier …", "Loading multipliers …")}</div>`;
   let d = null; try { d = await pywebview.api.multiplier_daten(); } catch (e) {}
   if (!d || !d.kategorien) { box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
-  MU.d = d; MU.haken = new Set(d.haken || []); multZeichnen();
+  MU.d = d; MU.haken = new Set(d.haken || []); MU.mengen = d.mengen || {}; multZeichnen();
 }
 const muAuto = e => !!(e.p && MU.d.passes && MU.d.passes.includes(e.p));
-const muHat = e => muAuto(e) || MU.haken.has(e.k);
+const muMenge = e => e.x ? (MU.mengen[e.k] || 0) : (muAuto(e) || MU.haken.has(e.k) ? 1 : 0);
+const muAnteil = e => e.x ? muMenge(e) / e.x : muMenge(e);   // 0..1
+const muHat = e => muMenge(e) > 0;
 const muZahl = x => { const r = Math.round(x * 100) / 100; return r.toLocaleString(arEn() ? "en-US" : "de-DE", {maximumFractionDigits: 2}); };
 const muStk = id => id === "egg_hatch" || id === "pet_equip";
 const muWert = (id, w) => muStk(id) ? `+${muZahl(w)}` : `+${muZahl(w * 100)}%`;
 function muSumme(K) {
-  const sum = K.eintraege.reduce((a, e) => a + (muHat(e) ? e.w : 0), 0), max = K.eintraege.reduce((a, e) => a + e.w, 0), ges = K.basis + sum, gmax = K.basis + max;
+  const sum = K.eintraege.reduce((a, e) => a + e.w * muAnteil(e), 0), max = K.eintraege.reduce((a, e) => a + e.w, 0), ges = K.basis + sum, gmax = K.basis + max;
   const txt = K.id === "hatch_speed" ? [`${muZahl(4.11 / ges)}s`, `${muZahl(4.11 / gmax)}s`] : muStk(K.id) ? [muZahl(ges), muZahl(gmax)] : [`${muZahl(ges * 100)}%`, `${muZahl(gmax * 100)}%`];
   return {sum, max, p: max ? sum / max : 0, txt, n: K.eintraege.filter(muHat).length};
 }
 function muPasst(e) { return (!MU.art || e.a === MU.art) && (!MU.suche || e.n.toLowerCase().includes(MU.suche)); }
 function muZeile(K, e, mitKat) {
   const auto = muAuto(e), ok = muHat(e);
+  if (e.x) {   // Relics: jedes Stück einzeln
+    const n = muMenge(e), voll = n >= e.x;
+    return `<div class="mu-z relic ${voll ? "ok" : n ? "teil" : ""}" title="${esc(e.n)}"><span class="mu-pips">${Array.from({length: e.x}, (_, i) =>
+      `<i data-mupip="${e.k}" data-n="${i + 1}" class="${i < n ? "an" : ""}" title="${i + 1}×"></i>`).join("")}</span><span class="v">${muWert(K.id, e.w * n / e.x)}</span>
+      <span class="n">${esc(e.n.replace(/^\d+x\s*/, ""))} <em class="anz">${n} / ${e.x} · ${arT("je", "each")} ${muWert(K.id, e.w / e.x)}</em></span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">Relic</span></div>`;
+  }
   return `<div class="mu-z ${ok ? "ok" : ""} ${auto ? "auto" : ""}" data-muk="${e.k}" title="${esc(e.n)}"><span class="cb">${ok ? "✓" : ""}</span><span class="v">${muWert(K.id, e.w)}</span>
     <span class="n">${esc(e.n)}${auto ? ` <em>🔒 ${arT("automatisch", "automatic")}</em>` : ""}</span>${mitKat ? `<span class="t kat">${MU_IC[K.id]} ${esc(K.name)}</span>` : ""}<span class="t">${arT(...MU_ART[e.a] || ["Item", "Item"])}</span></div>`;
 }
@@ -4578,7 +4589,7 @@ function multZeichnen() {
       <span class="mu-pass">${d.passes ? `🎟️ ${arT(`${pz} Gamepass-Boosts automatisch erkannt`, `${pz} gamepass boosts detected automatically`)}` : `🔑 ${arT("Verbinde deinen Token, damit Gamepässe automatisch abgehakt werden.", "Connect your token to tick gamepasses automatically.")}`}</span></div>`;
   let inhalt;
   if (MU.ansicht === "fehlt") {
-    const L = []; K.forEach(k => { const m = k.eintraege.reduce((a, e) => a + e.w, 0) || 1; k.eintraege.forEach(e => { if (!muHat(e) && muPasst(e)) L.push([k, e, e.w / m]); }); });
+    const L = []; K.forEach(k => { const m = k.eintraege.reduce((a, e) => a + e.w, 0) || 1; k.eintraege.forEach(e => { const rest = 1 - muAnteil(e); if (rest > 0 && muPasst(e)) L.push([k, e, e.w * rest / m]); }); });
     L.sort((a, b) => b[2] - a[2]); const n = MU.mehr.fehlt ? L.length : 60;
     inhalt = `<div class="karte mu-fehlt"><div class="hinweis" style="margin-bottom:6px">${arT("Größter Gewinn zuerst – gemessen am Anteil der jeweiligen Kategorie.", "Biggest gain first – measured as a share of its category.")}</div>
       ${L.slice(0, n).map(([k, e]) => muZeile(k, e, true)).join("") || `<div class="hinweis">${arT("Nichts offen – stark!", "Nothing missing – nice!")}</div>`}
@@ -4599,8 +4610,12 @@ function multZeichnen() {
   box.querySelectorAll("[data-mua]").forEach(b => b.addEventListener("click", () => { MU.art = b.dataset.mua; multZeichnen(); }));
   box.querySelectorAll("[data-muauf]").forEach(b => b.addEventListener("click", () => { MU.auf = MU.auf === b.dataset.muauf ? "" : b.dataset.muauf; multZeichnen(); }));
   box.querySelectorAll("[data-mumehr]").forEach(b => b.addEventListener("click", () => { MU.mehr[b.dataset.mumehr] = true; multZeichnen(); }));
+  box.querySelectorAll("[data-mupip]").forEach(p => p.addEventListener("click", ev => { ev.stopPropagation();
+    const k = p.dataset.mupip, n = +p.dataset.n; muMengeSetzen(k, (MU.mengen[k] || 0) === n ? n - 1 : n); }));
   box.querySelectorAll("[data-muk]").forEach(z => z.addEventListener("click", () => { const k = z.dataset.muk; if (z.classList.contains("auto")) return; muSetzen([k], !MU.haken.has(k)); }));
   const kat = id => MU.d.kategorien.find(k => k.id === id).eintraege.filter(e => muPasst(e) && !muAuto(e)).map(e => e.k);
+  box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mualle).forEach(k => { const e = MU.d.kategorien.flatMap(x => x.eintraege).find(x => x.k === k); if (e && e.x) MU.mengen[k] = e.x; })));
+  box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => kat(b.dataset.mukeine).forEach(k => { delete MU.mengen[k]; })));
   box.querySelectorAll("[data-mualle]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mualle), true)));
   box.querySelectorAll("[data-mukeine]").forEach(b => b.addEventListener("click", () => muSetzen(kat(b.dataset.mukeine), false)));
 }
@@ -4608,7 +4623,12 @@ async function muSetzen(keys, an) {
   if (!keys.length) return;
   keys.forEach(k => an ? MU.haken.add(k) : MU.haken.delete(k)); multZeichnen();
   let r = null; try { r = await pywebview.api.multiplier_setzen(keys, an); } catch (e) {}
-  if (r && r.haken) { MU.haken = new Set(r.haken); multZeichnen(); }
+  if (r && r.haken) { MU.haken = new Set(r.haken); MU.mengen = r.mengen || MU.mengen; multZeichnen(); }
+}
+async function muMengeSetzen(k, n) {
+  if (n > 0) MU.mengen[k] = n; else delete MU.mengen[k]; multZeichnen();
+  let r = null; try { r = await pywebview.api.multiplier_menge(k, n); } catch (e) {}
+  if (r && r.mengen) { MU.mengen = r.mengen; multZeichnen(); }
 }
 function hilfeZeichnen() {
   const box = $("hilfe-inhalt"); if (!box) return;
