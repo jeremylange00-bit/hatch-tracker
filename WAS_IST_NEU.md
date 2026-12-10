@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.11
+## 🆕 Was ist neu in 10.25.12
+
+- **Rangliste:** Das Pet „The Admin“ bringt keine Ranglisten-Punkte mehr, weil es zu leicht zu bekommen ist.
+
+## Was war neu in 10.25.11
 
 - **1337tracker.com:** Weihnachtsmützen auf dem Ranglisten-Podest, ruhigerer Glanz bei Admin/Moderator, keine automatischen Rollen-Abzeichen mehr. Am Desktop-Tracker ändert sich nichts.
 

@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.25.11"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.25.12"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -101,6 +101,7 @@ PUNKTE_TABELLEN = {
     "divine": {"Normal": 5, "Golden": 10, "Toxic": 15, "Galaxy": 20},
 }
 NICHT_GEWERTET = {"exclusive", "eternal"}
+PETS_OHNE_PUNKTE = {"the admin"}   # zu leicht zu bekommen – zählt nicht für die Rangliste
 SHINY_FAKTOR = 2
 SYSTEM_REIHENFOLGE = ["ultimate", "mysterious", "supreme", "divine", "secret"]
 RESET_WOCHENTAG, RESET_STUNDE, RESET_MINUTE = 4, 19, 59   # Freitag 19:59 (Uhrzeit des PCs)   # so oft wird nachgeschaut (zusätzlich bei jedem Start)
@@ -1129,7 +1130,7 @@ class Tracker:
         stat = {}
         for e in woche:
             rar = self.rar(e["n"])
-            if rar in NICHT_GEWERTET or not rar:
+            if rar in NICHT_GEWERTET or not rar or (e["n"] or "").strip().lower() in PETS_OHNE_PUNKTE:
                 continue
             stufe = TIER_NAMEN.get(e["t"], "Normal")
             p = self.punkte(rar, stufe, bool(e["s"]))
