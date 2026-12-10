@@ -4591,7 +4591,7 @@ async function onlineStart() {
     const tab = s => { const b = s && document.querySelector(`nav button[data-seite="${CSS.escape(s)}"]`); return b ? b.textContent.trim() : ""; };
     $("wo-liste").innerHTML = `<div class="wo-kopf">${arT("Gerade online", "Online now")} · ${d.online.length}</div>` + d.online.map(e => `<div class="wo-z">
       ${e.avatar ? `<img src="${esc(e.avatar)}" alt="">` : "<span class='wo-av'></span>"}<div><b>${esc(e.name)}</b><small>${esc(tab(e.seite) || "–")}${e.hinten ? " · 💤" : ""} · ${arT("seit", "for")} ${Math.max(1, Math.round((Date.now() / 1000 - e.seit) / 60))} min</small>
-      <small class="wo-diag">${e.spiel === "spiel" ? "🟢 RCU" : e.spiel === "online" ? "🔵 Roblox" : e.spiel === "offline" ? "⚫ offline" : "❔ Presence"} · ${e.abruf ? `API vor ${e.abruf.vor}s${e.abruf.fehler ? ` · ⚠️ ${esc(e.abruf.fehler)}` : e.abruf.presence ? "" : " · ohne presence"}` : "kein Token/Abruf"}</small></div></div>`).join("");
+      <small class="wo-diag">${e.spiel === "spiel" ? "🟢 RCU" : e.spiel === "online" ? `🔵 Roblox ${e.place ? "(" + esc(e.place) + ")" : ""}` : e.spiel === "offline" ? "⚫ offline" : "❔ Presence"} · ${e.abruf ? `API vor ${e.abruf.vor}s${e.abruf.fehler ? ` · ⚠️ ${esc(e.abruf.fehler)}` : e.abruf.presence ? "" : " · ohne presence"}` : "kein Token/Abruf"}</small></div></div>`).join("");
   };
   zeichnen(d);
   setInterval(async () => { if (document.hidden) return; let n = null; try { n = await pywebview.api.online_liste(); } catch (e) {} if (n && n.online) zeichnen(n); }, 20000);
@@ -4945,13 +4945,22 @@ const hdStand = () => HD.vl && HD.vl.stand ? new Date(HD.vl.stand).toLocaleDateS
 const hdItemBild = name => HD.vl && HD.vl.b[hdNorm(name)] ? "/static/items/" + HD.vl.b[hdNorm(name)] : "";
 const hdAltHtml = (art, name, tier, shiny) => { const v = hdAlt(art, name, tier, shiny);
   return v == null ? "" : `<div class="hd-alt" title="${arT("Alte PowerfulStudio Value List – wird nicht mehr aktualisiert, Werte können stark abweichen.", "Old PowerfulStudio value list – no longer updated, values may be way off.")}">📜 <span>${arT("Alte Value List", "Old value list")}</span> (${hdStand()}): ~${hdAltZahl(v)}</div>`; };
+// Solange der Handel-Tab offen ist, alle 15 Sekunden neu laden (neue Angebote, Verkäufe, Online-Status) –
+// aber nicht, während man tippt oder ein Fenster offen hat
+setInterval(() => {
+  const s = $("seite-handel");
+  if (!WEB || !HD.d || document.hidden || !s || !s.classList.contains("aktiv") || document.querySelector(".mu-mform")) return;
+  const f = document.activeElement; if (f && s.contains(f) && /INPUT|SELECT|TEXTAREA/.test(f.tagName)) return;
+  handelLaden();
+}, 15000);
 async function handelLaden() {
   const box = $("handel"); if (!box) return;
   await hdVlLaden();
   if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Lade Handelsplatz …", "Loading marketplace …")}</div>`;
   let d = null; try { d = await pywebview.api.handel_liste(); } catch (e) {}
   if (!d || !d.angebote) { if (!HD.d) box.innerHTML = `<div class="hinweis" style="padding:30px;text-align:center">${arT("Konnte nicht geladen werden.", "Couldn't load.")}</div>`; return; }
-  HD.d = d; handelZeichnen();
+  const neu = JSON.stringify(d); if (neu === HD.roh) return;   // nichts geändert: nicht neu zeichnen
+  HD.roh = neu; HD.d = d; const y = window.scrollY; handelZeichnen(); window.scrollTo(0, y);
 }
 function hdKarte(a) {
   const img = a.art === "pet" ? bild(a.bild) : hdItemBild(a.name), mod = HD.d.mod && !a.mein;
