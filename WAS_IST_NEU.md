@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.14
+## 🆕 Was ist neu in 10.25.15
+
+- **1337tracker.com:** Multiplier: Schalter für zeitweise Boosts. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.14
 
 - **1337tracker.com:** Multiplier: Relics lassen sich einzeln abhaken. Am Desktop-Tracker ändert sich nichts.
 
