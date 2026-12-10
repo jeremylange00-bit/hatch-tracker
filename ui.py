@@ -3385,6 +3385,10 @@ HTML = r"""<!DOCTYPE html>
   .mu-tip { display: none; position: absolute; right: -6px; bottom: calc(100% + 8px); z-index: 50; width: 240px; padding: 8px 10px; border-radius: 9px;
             background: #15161c; border: 1px solid rgba(255,211,107,.4); color: var(--text); font-size: 12px; line-height: 1.45; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: normal; }
   .mu-hoeher:hover .mu-tip, .mu-hoeher:focus .mu-tip { display: block; }
+  /* Web: alle Info-Texte (title) als eigene Box im Stil des Multiplier-Tabs – erscheint sofort */
+  .tt-box { display: none; position: fixed; z-index: 10000; max-width: 280px; padding: 8px 10px; border-radius: 9px; pointer-events: none;
+            background: #15161c; border: 1px solid rgba(255,211,107,.4); color: var(--text); font: 600 12px/1.45 "Segoe UI", system-ui, sans-serif;
+            box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: pre-line; text-align: left; }
   /* ---------- Multiplier-Checkliste (nur Web) ---------- */
   html.web #seite-mult { max-width: 1320px; margin-left: auto; margin-right: auto; }
   .mu-kopf { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; flex-wrap: wrap; }
@@ -4305,6 +4309,29 @@ if (WEB) {
   const ab = document.getElementById("web-abmelden");
   if (ab) ab.onsubmit = () => { ab.csrf_token.value = (document.querySelector('meta[name="csrf"]') || {}).content || ""; };
   setTimeout(kwStart, 0);
+  setTimeout(ttStart, 0);
+}
+// 0.29.1 (Web): Browser-Tooltips (title) durch eine sofort erscheinende Box im Multiplier-Stil ersetzen
+function ttStart() {
+  const box = document.createElement("div"); box.className = "tt-box"; document.body.appendChild(box);
+  let ziel = null;
+  const weg = () => { ziel = null; box.style.display = "none"; };
+  const zeigen = el => {
+    const t = el.getAttribute("title"); if (t) { el.dataset.tt = t; el.removeAttribute("title"); }   // Browser-Tooltip abschalten
+    const txt = el.dataset.tt; if (!txt) return weg();
+    ziel = el; box.textContent = txt; box.style.display = "block"; box.style.left = "0px"; box.style.top = "0px";
+    const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(), rand = 8;
+    let x = r.left + r.width / 2 - b.width / 2; x = Math.max(rand, Math.min(x, innerWidth - b.width - rand));
+    let y = r.top - b.height - 8; if (y < rand) y = r.bottom + 8;
+    box.style.left = x + "px"; box.style.top = y + "px";
+  };
+  const finden = t => t && t.closest ? t.closest("[title],[data-tt]") : null;
+  document.addEventListener("mouseover", ev => { const el = finden(ev.target); if (el === ziel) return; if (el) zeigen(el); else weg(); });
+  document.addEventListener("focusin", ev => { const el = finden(ev.target); if (el) zeigen(el); });
+  document.addEventListener("focusout", weg);
+  ["mousedown", "keydown"].forEach(e => addEventListener(e, weg, true));
+  addEventListener("scroll", ev => { const t = ev.target; if (ziel && (t === document || (t.contains && t.contains(ziel)))) weg(); }, true);   // Laufbänder scrollen ständig – nur echtes Scrollen schließt
+  setInterval(() => { if (ziel && !document.body.contains(ziel)) weg(); }, 500);
 }
 // 0.28 (Web): schnell zwischen Accounts wechseln, die sich in diesem Browser per Roblox angemeldet haben (Alt-Accounts)
 const KW = {liste: null};

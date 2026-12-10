@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.45
+## 🆕 Was ist neu in 10.25.46
+
+- **1337tracker.com:** Info-Texte erscheinen sofort im Multiplier-Stil. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.45
 
 - **1337tracker.com:** Fairere Marktpreise (Ausreißer-Filter, ⚠ bei wenig Daten oder nur einem Käufer). Am Desktop-Tracker ändert sich nichts.
 
