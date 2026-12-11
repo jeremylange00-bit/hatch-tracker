@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.51
+## 🆕 Was ist neu in 10.25.52
+
+- **1337tracker.com:** Gift-Map: Wege zu Gifts, Classes und Snowman wie im Spiel. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.51
 
 - **1337tracker.com:** Gift-Map: ein Knopf „Alle Gifts abgegeben“ statt einzelner Häkchen. Am Desktop-Tracker ändert sich nichts.
 

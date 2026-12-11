@@ -5642,8 +5642,8 @@ const P2 = randPkt(70), JAHR = randPkt(-70), SPAWN = randPkt(0);
 const STRASSEN = {rand: randLinie, s0: SPEICHEN[0], s1: SPEICHEN[1], s2: SPEICHEN[2], s3: SPEICHEN[3], s4: SPEICHEN[4],
   sl: schleifeL, sr: schleifeR, p2: [P2, [P2[0] + 70, P2[1]]]};
 const GERADE = new Set(["s0", "s1", "s2", "s3", "s4", "p2"]);
-const SCHNEEMANN = [[486, 140], [454, 114], [440, 90], [436, 74]];
-const ORTE = [["Gifts", [286, 48]], ["Classes", [272, 94]], ["Snowman", [500, 40]], ["Eggs", [400, 204]], ["Leaderboard", [660, 204]],
+const SCHNEEMANN = [[530, 140], [530, 108], [566, 92], [606, 90]];   // vom Baum nach oben, dann rechts zum Snowman
+const ORTE = [["Gifts", [386, 76]], ["Classes", [530, 34]], ["Snowman", [688, 68]], ["Eggs", [400, 204]], ["Leaderboard", [660, 204]],
   ["Spawn", [SPAWN[0], SPAWN[1] + 42]], ["2027", [JAHR[0] - 34, JAHR[1] - 24]], ["Part 2 →", [P2[0] + 50, P2[1] + 30]]];
 
 // ---------- Geometrie ----------
@@ -5668,7 +5668,7 @@ const spawnK = naechster(SPAWN);
 // Nebenwege (Snowman, Gifts, Classes) gehören auch zum Netz – Häuser hängen aber nur an den Hauptstraßen
 const HAUPT = knoten.length;
 const naechsterHaupt = p => { let best = 0, bd = 1e9; for (let i = 0; i < HAUPT; i++) { const d = dist(knoten[i], p); if (d < bd) { bd = d; best = i; } } return best; };
-const WEG_GIFTS = [[440, 88], [402, 64], [352, 50]], WEG_CLASSES = [[452, 110], [412, 99], [364, 93]];
+const WEG_GIFTS = [[530, 108], [494, 92], [456, 86]], WEG_CLASSES = [[530, 108], [530, 96], [530, 84]];   // Abzweig links Gifts, Mitte Classes
 const kette = pts => { let vor = null, erste = null; for (const p of kurve(pts)) { const k = knoten_von(p); if (vor !== null) verbinde(vor, k); else erste = k; vor = k; } return [erste, vor]; };
 const [schneeA, schneeE] = kette(SCHNEEMANN); verbinde(hub, schneeA);
 const astAn = pts => { const nah = (() => { let best = HAUPT, bd = 1e9; for (let i = HAUPT; i < knoten.length; i++) { const d = dist(knoten[i], pts[0]); if (d < bd) { bd = d; best = i; } } return best; })();
@@ -5718,13 +5718,13 @@ function planen(startK, ziele, anker) {
       <circle cx="-9" cy="2" r="2.6" fill="#ff4d5e"/><circle cx="10" cy="-8" r="2.4" fill="#4dc3ff"/><circle cx="6" cy="16" r="2.6" fill="#ffc83d"/><circle cx="-14" cy="20" r="2.4" fill="#4dc3ff"/><circle cx="17" cy="21" r="2.4" fill="#ff4d5e"/>
       <path d="M0,-44 l3,7 7,0 -5.5,4.5 2,7 -6.5,-4 -6.5,4 2,-7 -5.5,-4.5 7,0 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
     </g>
-    <g transform="translate(436,50)">
+    <g transform="translate(620,68)">
       <circle cy="10" r="12" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/><circle cy="-8" r="8.5" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/>
       <rect x="-7" y="-23" width="14" height="4" rx="1" fill="#222b36"/><rect x="-5" y="-31" width="10" height="9" rx="1.5" fill="#222b36"/>
       <circle cx="-3" cy="-10" r="1.3" fill="#222b36"/><circle cx="3" cy="-10" r="1.3" fill="#222b36"/><path d="M0,-7 l7,1.5 -7,1.5 Z" fill="#ff8a3d"/>
       <path d="M-8,-1 h16 v4 h-16 Z" fill="#d6283f"/><circle cy="7" r="1.4" fill="#222b36"/><circle cy="13" r="1.4" fill="#222b36"/>
     </g>
-    <g transform="translate(336,50)">
+    <g transform="translate(440,78)">
       <rect x="-13" y="-6" width="26" height="19" rx="2.5" fill="#d6283f" stroke="#8e1426" stroke-width="1.5"/>
       <rect x="-15" y="-12" width="30" height="7" rx="2" fill="#e8394f" stroke="#8e1426" stroke-width="1.5"/>
       <rect x="-3" y="-12" width="6" height="25" fill="#ffc83d"/>
@@ -5741,7 +5741,7 @@ function planen(startK, ziele, anker) {
       <rect x="-3" y="7" width="6" height="5" fill="#d99a00"/><rect x="-9" y="12" width="18" height="4" rx="1.5" fill="#b07d00"/>
       <path d="M0,-10 l1.8,3.6 4,.5 -2.9,2.8 .7,4 -3.6,-1.9 -3.6,1.9 .7,-4 -2.9,-2.8 4,-.5 Z" fill="#fff6cf"/>
     </g>
-    <g transform="translate(348,93)">
+    <g transform="translate(530,64)">
       <path d="M0,-15 L13,-10 L12,3 C11,10 6,14 0,17 C-6,14 -11,10 -12,3 L-13,-10 Z" fill="#7c8cff" stroke="#3d47a8" stroke-width="1.8" stroke-linejoin="round"/>
       <path d="M0,-9 L0,11 M-7,-2 L7,-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
     </g>`);
