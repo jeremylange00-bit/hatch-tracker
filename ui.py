@@ -3025,6 +3025,55 @@ HTML = r"""<!DOCTYPE html>
   .nur-web-knopf { display: none !important; } .web nav .nur-web-knopf { display: inline-block !important; }
   @property --wc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
   html.web .kopf-links { display: flex; align-items: center; gap: 14px; flex: 1 1 0; }
+  /* Christmas Event: Gift-Map (Häuser 1–38, Route über die Straßen) */
+  .gm { max-width: 1240px; margin: 0 auto; }
+  .gm-kopf h2 { margin: 0; font-size: 30px; } .gm-kopf p { margin: 4px 0 14px; color: var(--grau); }
+  .gm-app { display: grid; grid-template-columns: 320px minmax(0,1fr); gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .gm-app { grid-template-columns: minmax(0,1fr); } .gm-karte { order: -1; } }
+  .gm-panel { background: var(--karte, rgba(255,255,255,.04)); border: 1px solid var(--rand); border-radius: 16px; padding: 14px; display: grid; gap: 12px; }
+  .gm-panel label { font-weight: 700; font-size: 14px; display: grid; gap: 6px; }
+  .gm-panel input { width: 100%; box-sizing: border-box; font-size: 18px; font-weight: 800; padding: 9px 12px; border-radius: 12px; border: 2px solid var(--rand); background: rgba(0,0,0,.25); color: var(--text); }
+  .gm-panel input:focus { border-color: #ffc83d; outline: 0; }
+  .gm-chips { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 5px; }
+  .gm-chips button { height: 34px; border-radius: 9px; border: 1px solid var(--rand); background: rgba(0,0,0,.2); color: var(--text); font-weight: 800; cursor: pointer; padding: 0; }
+  .gm-chips button.an { background: #ffc83d; border-color: #ffc83d; color: #2a1d00; }
+  .gm-chips button.ok { opacity: .5; text-decoration: line-through; }
+  .gm-reihe { display: flex; gap: 8px; flex-wrap: wrap; }
+  .gm-reihe select, .gm-reihe button { min-height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--rand); background: rgba(0,0,0,.2); color: var(--text); font-weight: 700; cursor: pointer; }
+  .gm-gesamt { font-size: 13px; color: var(--grau); font-weight: 700; }
+  .gm-stopps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .gm-stopps li { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 7px 9px; border-radius: 12px; border: 1px solid var(--rand); background: rgba(0,0,0,.18); }
+  .gm-stopps li.jetzt { border-color: #ffc83d; box-shadow: 0 0 0 1px #ffc83d; }
+  .gm-stopps .nr { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #d6283f; color: #fff; }
+  .gm-stopps li.jetzt .nr { background: #ffc83d; color: #2a1d00; }
+  .gm-stopps small { display: block; color: var(--grau); font-size: 12px; }
+  .gm-stopps button { min-height: 36px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--rand); background: rgba(255,255,255,.05); color: var(--text); font-weight: 700; cursor: pointer; }
+  .gm-stopps button:hover { border-color: #2fa86a; color: #7fe0ad; }
+  .gm-fertig { padding: 12px; border-radius: 12px; background: rgba(47,168,106,.15); color: #7fe0ad; font-weight: 800; text-align: center; }
+  .gm-tipp { font-size: 12.5px; color: var(--grau); margin: 0; }
+  .gm-karte { position: relative; border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; }
+  .gm-karte svg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 55% 35%, #17304a, #0c1a29 75%); touch-action: none; }
+  .gm-karte .strasse { fill: none; stroke: #2c4660; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+  .gm-karte .strasse-k { fill: none; stroke: #3a5a78; stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
+  .gm-karte .route { fill: none; stroke: #ffc83d; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: gmLauf 1s linear infinite; filter: drop-shadow(0 0 6px rgba(255,200,61,.8)); }
+  @keyframes gmLauf { to { stroke-dashoffset: -24; } }
+  .gm-karte .haus { cursor: pointer; }
+  .gm-karte .haus .dach { fill: #41607c; } .gm-karte .haus .wand { fill: #1d3550; stroke: #41607c; stroke-width: 1.5; }
+  .gm-karte .haus text { font: 700 12px "Segoe UI", sans-serif; fill: #e8f1f8; text-anchor: middle; dominant-baseline: central; }
+  .gm-karte .haus .stiel { stroke: #41607c; stroke-width: 1.5; stroke-dasharray: 2 3; }
+  .gm-karte .haus.an .dach { fill: #d6283f; } .gm-karte .haus.an .wand { fill: #ffc83d; stroke: #b07d00; } .gm-karte .haus.an text { fill: #2a1d00; }
+  .gm-karte .haus.ok .wand { fill: #1d4a35; stroke: #2fa86a; } .gm-karte .haus.ok .dach { fill: #2fa86a; } .gm-karte .haus.ok text { fill: #bff0d4; }
+  .gm-karte .haus .glow { fill: none; stroke: #ffc83d; stroke-width: 3; opacity: 0; }
+  .gm-karte .haus.an .glow { animation: gmPuls 1.6s ease-out infinite; }
+  @keyframes gmPuls { 0% { opacity: .9; r: 14; } 100% { opacity: 0; r: 34; } }
+  .gm-karte .haus .marke { fill: #d6283f; stroke: #fff; stroke-width: 2; } .gm-karte .haus .marke-t { fill: #fff; font-size: 11px; }
+  .gm-karte .ort text { font: 700 15px "Segoe UI", sans-serif; fill: #e8f1f8; paint-order: stroke; stroke: #10233a; stroke-width: 4px; }
+  .gm-karte .platz { fill: #1a3450; stroke: #2c4660; stroke-width: 10; }
+  .gm-karte .flocke { fill: #fff; opacity: .5; }
+  .gm-lupe { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; }
+  .gm-lupe button { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--rand); background: #122233; color: #e8f1f8; font: 800 19px "Segoe UI", sans-serif; cursor: pointer; }
+  @media (max-width: 600px) { .gm-lupe { grid-auto-flow: column; } }
+  @media (prefers-reduced-motion: reduce) { .gm-karte .route, .gm-karte .haus.an .glow { animation: none; } }
   /* Account-Wechsel (Alt-Accounts) */
   .kw { position: relative; }
   .kw-knopf { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); color: var(--text); border-radius: 10px; padding: 5px 9px; font: 700 15px "Segoe UI", sans-serif; cursor: pointer; line-height: 1; }
@@ -3040,10 +3089,11 @@ HTML = r"""<!DOCTYPE html>
   .kw-neu { display: block; margin-top: 6px; padding: 9px 8px; border-radius: 10px; border: 1px dashed rgba(255,255,255,.2); color: var(--text); text-decoration: none; font-weight: 700; font-size: 13.5px; text-align: center; }
   .kw-neu:hover { border-color: #5865f2; background: rgba(88,101,242,.12); }
   .kw-tipp { font-size: 11.5px; color: var(--grau); margin: 8px 6px 2px; line-height: 1.4; }
-  html.web header nav { margin-left: 0; flex: none; }
+  html.web header nav { margin-left: 0; flex: 0 1 auto; min-width: 0; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
   html.web header nav.nav-rechts { flex: 1 1 0; justify-content: flex-end; align-items: center; }
   @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
-  @media (max-width: 1380px) { html.web header nav button { padding: 7px 8px; font-size: 13px; } html.web header { gap: 10px; padding: 12px 14px; } }
+  @media (max-width: 1500px) { html.web header nav button { padding: 7px 8px; font-size: 14px; } html.web header { gap: 10px; } html.web .kopf-links { gap: 10px; } }
+  @media (max-width: 1380px) { html.web header nav button { padding: 6px 6px; font-size: 13px; } html.web header { gap: 8px; padding: 12px 12px; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
   /* ---------- Spiele: Pet-Duelle (nur Web) ---------- */
@@ -4199,6 +4249,7 @@ HTML = r"""<!DOCTYPE html>
   <section class="seite" id="seite-arena"><div id="arena"></div></section>
   <section class="seite" id="seite-mult"><div id="mult"></div></section>
   <section class="seite" id="seite-handel"><div id="handel"></div></section>
+  <section class="seite" id="seite-event"><div id="gm" class="gm"></div></section>
   <section class="seite" id="seite-hilfe"><div class="hilfe" id="hilfe-inhalt"></div></section>
   <section class="seite" id="seite-einstellungen">
     <div class="formular">
@@ -4287,6 +4338,7 @@ if (WEB) {
   const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
   const mb = document.createElement("button"); mb.dataset.seite = "mult"; mb.textContent = "Multiplier"; n.appendChild(mb);
   const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
+  if (document.documentElement.classList.contains("xmas")) { const evb = document.createElement("button"); evb.dataset.seite = "event"; evb.textContent = "Event"; n.appendChild(evb); }
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
@@ -5558,6 +5610,190 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if (b.dataset.seite === "clans" && typeof CL !== "undefined") { CL.id = null; CL.daten = null; }   // "Spiele" führt zu den Spielen, nicht zum Kalender
   zeige(b.dataset.seite);
 });
+// 0.30 (Web): Christmas Event – Gift-Map. Nummern eingeben, Häuser leuchten, Route über die Straßen (kürzeste Reihenfolge)
+const GM = {fertig: false};
+function gmStart() {
+  if (GM.fertig) return; GM.fertig = true;
+  const box = $("gm"); if (!box) return;
+  box.innerHTML = `<div class="gm-kopf"><h2>🎁 Gift-Map</h2><p>${arT("Nummern deiner Geschenke eingeben – die Häuser leuchten auf, und die Route zeigt dir den kürzesten Weg von Haus zu Haus.", "Enter your gift numbers – the houses light up and the route shows the shortest way from house to house.")}</p></div>
+  <div class="gm-app"><div class="gm-panel">
+    <label>${arT("Deine Nummern", "Your numbers")}<input type="text" id="gm-eingabe" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>
+    <div class="gm-chips" id="gm-chips"></div>
+    <div class="gm-reihe"><select id="gm-start"><option value="gifts">Start: Gifts</option><option value="spawn">Start: Spawn</option></select><button id="gm-leeren">${arT("Leeren", "Clear")}</button></div>
+    <div class="gm-gesamt" id="gm-gesamt"></div>
+    <ol class="gm-stopps" id="gm-stopps"></ol>
+    <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen. „Abgegeben“ hakt ein Haus ab, und die Route geht von dort weiter.", "Tap houses on the map to add them. “Delivered” ticks a house off and the route continues from there.")}</p>
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div>`;
+// ---------- Karte: symmetrischer Fächer wie im Spiel ----------
+const HUB = [530, 170];
+const RAND = {cx: 530, cy: 170, rx: 380, ry: 345};
+const randPkt = g => { const r = g * Math.PI / 180; return [RAND.cx + RAND.rx * Math.sin(r), RAND.cy + RAND.ry * Math.cos(r)]; };
+const spiegel = p => [2 * HUB[0] - p[0], p[1]];
+const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+const WINKEL = [-70, -35, 0, 35, 70];
+const SPEICHEN = WINKEL.map(g => [HUB, randPkt(g)]);
+const KNICK = 0.6;   // dort treffen die Außenschleifen auf die äußeren Speichen (Haus 18 / Haus 24)
+const schleifeL = [[474, 160], [392, 126], [306, 134], [258, 180], lerp(HUB, randPkt(-70), KNICK)];
+const schleifeR = schleifeL.map(spiegel);
+const randLinie = []; for (let g = -70; g <= 70; g += 5) randLinie.push(randPkt(g));
+const P2 = randPkt(70), JAHR = randPkt(-70), SPAWN = randPkt(0);
+const STRASSEN = {rand: randLinie, s0: SPEICHEN[0], s1: SPEICHEN[1], s2: SPEICHEN[2], s3: SPEICHEN[3], s4: SPEICHEN[4],
+  sl: schleifeL, sr: schleifeR, p2: [P2, [P2[0] + 70, P2[1]]]};
+const GERADE = new Set(["s0", "s1", "s2", "s3", "s4", "p2"]);
+const SCHNEEMANN = [[486, 140], [454, 114], [440, 90], [436, 74]];
+const ORTE = [["Gifts", [286, 48]], ["Classes", [272, 94]], ["Snowman", [500, 40]], ["Eggs", [400, 204]], ["Leaderboard", [660, 204]],
+  ["Spawn", [SPAWN[0], SPAWN[1] + 42]], ["2027", [JAHR[0] - 34, JAHR[1] - 24]], ["Part 2 →", [P2[0] + 50, P2[1] + 30]]];
+
+// ---------- Geometrie ----------
+const kurve = (p, n = 12) => { const out = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
+  for (let s = 0; s < n; s++) { const t = s / n, t2 = t * t, t3 = t2 * t;
+    out.push([0, 1].map(k => .5 * (2 * b[k] + (-a[k] + c[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (-a[k] + 3 * b[k] - 3 * c[k] + d[k]) * t3))); } }
+  out.push(p[p.length - 1]); return out; };
+const gerade = (p, n = 24) => { const out = []; for (let i = 0; i <= n; i++) out.push(lerp(p[0], p[1], i / n)); return out; };
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const pfad = pts => "M" + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join("L");
+const DICHT = {}; for (const [k, s] of Object.entries(STRASSEN)) DICHT[k] = GERADE.has(k) ? gerade(s) : kurve(s);
+
+const POS = {"1":[727,359],"2":[893,332],"3":[795,449],"4":[706,263],"5":[813,364],"6":[564,490],"7":[919,264],"8":[497,404],"9":[216,238],"10":[273,464],"11":[506,237],"12":[483,536],"13":[357,337],"14":[182,357],"15":[420,467],"16":[747,500],"17":[239,209],"18":[323,264],"19":[810,296],"20":[245,290],"21":[306,415],"22":[496,490],"23":[646,234],"24":[863,248],"25":[752,421],"26":[263,363],"27":[666,399],"28":[558,240],"29":[788,112],"30":[862,380],"31":[403,376],"32":[694,455],"33":[577,536],"34":[831,187],"35":[342,512],"36":[560,396],"37":[209,413],"38":[467,212]};
+// ---------- Straßennetz für die Route ----------
+const knoten = [], nach = [];
+const knoten_von = p => { for (let i = 0; i < knoten.length; i++) if (dist(knoten[i], p) < 7) return i; knoten.push(p); nach.push([]); return knoten.length - 1; };
+const verbinde = (a, b) => { if (a === b) return; const d = dist(knoten[a], knoten[b]); nach[a].push([b, d]); nach[b].push([a, d]); };
+for (const s of Object.values(DICHT)) { let vor = null; for (const p of s) { const k = knoten_von(p); if (vor !== null) verbinde(vor, k); vor = k; } }
+const hub = knoten_von(HUB); for (const s of Object.values(DICHT)) for (const p of [s[0], s[s.length - 1]]) if (dist(p, HUB) < 75) verbinde(hub, knoten_von(p));
+const naechster = p => { let best = 0, bd = 1e9; knoten.forEach((k, i) => { const d = dist(k, p); if (d < bd) { bd = d; best = i; } }); return best; };
+const spawnK = naechster(SPAWN);
+const dijkstra = von => { const d = knoten.map(() => Infinity), vor = knoten.map(() => -1), fertig = new Uint8Array(knoten.length); d[von] = 0;
+  while (true) { let u = -1, m = Infinity; for (let i = 0; i < d.length; i++) if (!fertig[i] && d[i] < m) { m = d[i]; u = i; }
+    if (u < 0) break; fertig[u] = 1; for (const [v, w] of nach[u]) if (d[u] + w < d[v]) { d[v] = d[u] + w; vor[v] = u; } }
+  return {d, vor}; };
+const cache = new Map(); const dj = k => { if (!cache.has(k)) cache.set(k, dijkstra(k)); return cache.get(k); };
+const weg = (a, b) => { const {vor} = dj(a), l = []; for (let v = b; v !== -1; v = vor[v]) l.push(knoten[v]); return l.reverse(); };
+function planen(startK, ziele, anker) {
+  const k = ziele.map(n => anker[n]), D = (a, b) => dj(a).d[b];
+  let rest = ziele.map((n, i) => i), ord = [], cur = startK;
+  while (rest.length) { rest.sort((a, b) => D(cur, k[a]) - D(cur, k[b])); const i = rest.shift(); ord.push(i); cur = k[i]; }
+  const laenge = o => o.reduce((s, i, j) => s + D(j ? k[o[j - 1]] : startK, k[i]), 0);
+  let besser = true; while (besser) { besser = false;
+    for (let i = 0; i < ord.length - 1; i++) for (let j = i + 1; j < ord.length; j++) { const neu = [...ord.slice(0, i), ...ord.slice(i, j + 1).reverse(), ...ord.slice(j + 1)];
+      if (laenge(neu) + .01 < laenge(ord)) { ord = neu; besser = true; } } }
+  return ord.map(i => ziele[i]);
+}
+
+
+  let gewaehlt = [], erledigt = [];
+  try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) { gewaehlt = s.g || []; erledigt = s.e || []; } } catch (e) {}
+  const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt, e: erledigt})); } catch (e) {} };
+  const lage = n => POS[n];
+  const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechster(POS[n]);
+  const svg = $("gm-svg"), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, at, eltern = svg) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) e.setAttribute(a, v); eltern.appendChild(e); return e; };
+  let flocken = ""; for (let i = 0; i < 80; i++) { const x = 100 + ((i * 137) % 880), y = 20 + ((i * 89 + i * i * 7) % 540); flocken += `<circle class="flocke" cx="${x}" cy="${y}" r="${1 + (i % 3) * .7}"/>`; }
+  svg.insertAdjacentHTML("beforeend", flocken);
+  el("path", {d: pfad(kurve(SCHNEEMANN)), class: "strasse", style: "stroke-width:7"});
+  for (const w of [[[440, 88], [402, 64], [352, 50]], [[452, 110], [412, 99], [364, 93]]]) el("path", {d: pfad(kurve(w)), class: "strasse", style: "stroke-width:6"});   // Wege zu Gifts und Classes
+  for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse"});
+  for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse-k"});
+  el("ellipse", {cx: HUB[0], cy: HUB[1], rx: 58, ry: 44, class: "platz"});
+  el("circle", {cx: JAHR[0], cy: JAHR[1], r: 20, class: "platz", style: "stroke-width:7"});
+  el("path", {d: `M${SPAWN[0] - 26},${SPAWN[1] + 12} Q${SPAWN[0]},${SPAWN[1] - 30} ${SPAWN[0] + 26},${SPAWN[1] + 12}`, class: "platz", style: "stroke-width:6;fill:none"});
+  // Symbole: Tannenbaum in der Mitte, Schneemann, Geschenk, Classes (Schild)
+  svg.insertAdjacentHTML("beforeend", `
+    <g transform="translate(${HUB[0]},${HUB[1] + 4})">
+      <rect x="-5" y="22" width="10" height="10" rx="2" fill="#7a4a24"/>
+      <path d="M0,-34 L-20,-6 L-11,-6 L-26,12 L-14,12 L-30,26 L30,26 L14,12 L26,12 L11,-6 L20,-6 Z" fill="#1f8a4c" stroke="#145c33" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="-9" cy="2" r="2.6" fill="#ff4d5e"/><circle cx="10" cy="-8" r="2.4" fill="#4dc3ff"/><circle cx="6" cy="16" r="2.6" fill="#ffc83d"/><circle cx="-14" cy="20" r="2.4" fill="#4dc3ff"/><circle cx="17" cy="21" r="2.4" fill="#ff4d5e"/>
+      <path d="M0,-44 l3,7 7,0 -5.5,4.5 2,7 -6.5,-4 -6.5,4 2,-7 -5.5,-4.5 7,0 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
+    </g>
+    <g transform="translate(436,50)">
+      <circle cy="10" r="12" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/><circle cy="-8" r="8.5" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/>
+      <rect x="-7" y="-23" width="14" height="4" rx="1" fill="#222b36"/><rect x="-5" y="-31" width="10" height="9" rx="1.5" fill="#222b36"/>
+      <circle cx="-3" cy="-10" r="1.3" fill="#222b36"/><circle cx="3" cy="-10" r="1.3" fill="#222b36"/><path d="M0,-7 l7,1.5 -7,1.5 Z" fill="#ff8a3d"/>
+      <path d="M-8,-1 h16 v4 h-16 Z" fill="#d6283f"/><circle cy="7" r="1.4" fill="#222b36"/><circle cy="13" r="1.4" fill="#222b36"/>
+    </g>
+    <g transform="translate(336,50)">
+      <rect x="-13" y="-6" width="26" height="19" rx="2.5" fill="#d6283f" stroke="#8e1426" stroke-width="1.5"/>
+      <rect x="-15" y="-12" width="30" height="7" rx="2" fill="#e8394f" stroke="#8e1426" stroke-width="1.5"/>
+      <rect x="-3" y="-12" width="6" height="25" fill="#ffc83d"/>
+      <path d="M0,-12 c-4,-9 -13,-8 -10,-2 2,3 7,2 10,2 Z M0,-12 c4,-9 13,-8 10,-2 -2,3 -7,2 -10,2 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
+    </g>
+    <g transform="translate(400,176)">
+      <ellipse cy="1" rx="11" ry="14" fill="#fff3d6" stroke="#c9a25a" stroke-width="1.5"/>
+      <path d="M-10,-2 l5,-4 5,4 5,-4 5,4" fill="none" stroke="#4dc3ff" stroke-width="2.2" stroke-linejoin="round"/>
+      <circle cx="-4" cy="7" r="2" fill="#ff4d5e"/><circle cx="4" cy="8" r="1.6" fill="#7c8cff"/>
+    </g>
+    <g transform="translate(660,176)">
+      <path d="M-11,-13 h22 v6 c0,9 -5,14 -11,14 c-6,0 -11,-5 -11,-14 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1.5"/>
+      <path d="M-11,-10 c-8,0 -8,10 1,10 M11,-10 c8,0 8,10 -1,10" fill="none" stroke="#b07d00" stroke-width="2"/>
+      <rect x="-3" y="7" width="6" height="5" fill="#d99a00"/><rect x="-9" y="12" width="18" height="4" rx="1.5" fill="#b07d00"/>
+      <path d="M0,-10 l1.8,3.6 4,.5 -2.9,2.8 .7,4 -3.6,-1.9 -3.6,1.9 .7,-4 -2.9,-2.8 4,-.5 Z" fill="#fff6cf"/>
+    </g>
+    <g transform="translate(348,93)">
+      <path d="M0,-15 L13,-10 L12,3 C11,10 6,14 0,17 C-6,14 -11,10 -12,3 L-13,-10 Z" fill="#7c8cff" stroke="#3d47a8" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M0,-9 L0,11 M-7,-2 L7,-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+    </g>`);
+  const routeEl = el("path", {d: "", class: "route"});
+  for (const [name, [x, y]] of ORTE) { const t = el("text", {x, y, "text-anchor": "middle", "dominant-baseline": "central"}, el("g", {class: "ort"})); t.textContent = name; }
+  const HAUS = {};
+  for (const n of Object.keys(POS)) {
+    const [x, y] = POS[n], a = knoten[ANKER[n]];
+    const g = el("g", {class: "haus", tabindex: 0, role: "button", "aria-label": "House " + n});
+    el("line", {x1: x, y1: y, x2: a[0], y2: a[1], class: "stiel"}, g);
+    const k = el("g", {transform: `translate(${x},${y})`}, g);
+    el("circle", {cx: 0, cy: 0, r: 14, class: "glow"}, k);
+    el("path", {d: "M-15,-4 L0,-16 L15,-4 Z", class: "dach"}, k);
+    el("rect", {x: -12, y: -5, width: 24, height: 17, rx: 3, class: "wand"}, k);
+    el("text", {x: 0, y: 4}, k).textContent = n;
+    const m = el("g", {style: "display:none"}, k); el("circle", {cx: 15, cy: -16, r: 9, class: "marke"}, m);
+    HAUS[n] = {g, m, mt: el("text", {x: 15, y: -16, class: "marke-t"}, m)};
+    g.addEventListener("click", () => umschalten(+n));
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); umschalten(+n); } });
+  }
+  const eingabe = $("gm-eingabe"), chips = $("gm-chips"), startSel = $("gm-start");
+  chips.innerHTML = Array.from({length: 38}, (_, i) => `<button data-n="${i + 1}">${i + 1}</button>`).join("");
+  function umschalten(n) {
+    if (erledigt.includes(n)) erledigt = erledigt.filter(x => x !== n);
+    else if (gewaehlt.includes(n)) gewaehlt = gewaehlt.filter(x => x !== n); else gewaehlt.push(n);
+    eingabe.value = gewaehlt.join(" "); neu();
+  }
+  chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) umschalten(+b.dataset.n); });
+  eingabe.addEventListener("input", () => { gewaehlt = [...new Set((eingabe.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; erledigt = erledigt.filter(n => gewaehlt.includes(n)); neu(); });
+  startSel.addEventListener("change", () => neu());
+  $("gm-leeren").addEventListener("click", () => { gewaehlt = []; erledigt = []; eingabe.value = ""; neu(); eingabe.focus(); });
+  $("gm-stopps").addEventListener("click", e => { const b = e.target.closest("button[data-ok]"); if (!b) return; erledigt.push(+b.dataset.ok); neu(); });
+  function neu() {
+    const offen = gewaehlt.filter(n => !erledigt.includes(n));
+    const letzter = erledigt.length ? ANKER[erledigt[erledigt.length - 1]] : startSel.value === "spawn" ? spawnK : hub;
+    const ord = planen(letzter, offen, ANKER);
+    let pts = [], cur = letzter;
+    for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
+    routeEl.setAttribute("d", pts.length ? pfad(pts) : "");
+    for (const [n, h] of Object.entries(HAUS)) { const i = ord.indexOf(+n);
+      h.g.classList.toggle("an", i >= 0); h.g.classList.toggle("ok", erledigt.includes(+n)); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
+    for (const b of chips.children) { const n = +b.dataset.n; b.classList.toggle("an", offen.includes(n)); b.classList.toggle("ok", erledigt.includes(n)); }
+    if (document.activeElement !== eingabe) eingabe.value = gewaehlt.join(" ");
+    $("gm-gesamt").innerHTML = gewaehlt.length ? `<b>${erledigt.length} / ${gewaehlt.length}</b> <span>${arT("abgegeben", "delivered")}</span>` : "";
+    $("gm-stopps").innerHTML = !gewaehlt.length ? "" : !ord.length ? `<li class="gm-fertig" style="display:block">${arT("Alle Geschenke abgegeben!", "All gifts delivered!")}</li>`
+      : ord.map((n, i) => `<li class="${i ? "" : "jetzt"}"><span class="nr">${i + 1}</span><div><b><span>${arT("Haus", "House")}</span> ${n}</b><small>${i ? arT("danach", "after that") : arT("als Nächstes", "next")}</small></div><button data-ok="${n}">${arT("Abgegeben", "Delivered")}</button></li>`).join("");
+    merken();
+  }
+  eingabe.value = gewaehlt.join(" ");
+  neu();
+  // Zoom & Verschieben
+  const voll = [100, 10, 880, 560]; let vb = [...voll];
+  const setzen = () => svg.setAttribute("viewBox", vb.join(" "));
+  const svgPunkt = e => { const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
+  const klemmen = () => { vb[0] = Math.max(voll[0], Math.min(vb[0], voll[0] + voll[2] - vb[2])); vb[1] = Math.max(voll[1], Math.min(vb[1], voll[1] + voll[3] - vb[3])); };
+  const zoom = (f, cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2) => { const w = Math.min(voll[2], Math.max(220, vb[2] * f)), h = w * voll[3] / voll[2];
+    vb = [cx - (cx - vb[0]) * w / vb[2], cy - (cy - vb[1]) * h / vb[3], w, h]; klemmen(); setzen(); };
+  $("gm-rein").addEventListener("click", () => zoom(.7));
+  $("gm-raus").addEventListener("click", () => zoom(1 / .7));
+  svg.addEventListener("wheel", e => { e.preventDefault(); const [x, y] = svgPunkt(e); zoom(e.deltaY < 0 ? .85 : 1 / .85, x, y); }, {passive: false});
+  let ziehen = null;
+  svg.addEventListener("pointerdown", e => { if (vb[2] >= voll[2]) return; ziehen = [e.clientX, e.clientY, vb[0], vb[1]]; });
+  addEventListener("pointermove", e => { if (!ziehen) return; const r = svg.getBoundingClientRect(); vb[0] = ziehen[2] - (e.clientX - ziehen[0]) / r.width * vb[2]; vb[1] = ziehen[3] - (e.clientY - ziehen[1]) / r.height * vb[3]; klemmen(); setzen(); });
+  addEventListener("pointerup", () => { ziehen = null; });
+}
 function zeige(name) {
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktiv", b.dataset.seite === name));
   $("kopf-tickets").classList.toggle("aktiv", name === "tickets");
@@ -5569,6 +5805,7 @@ function zeige(name) {
   if (name === "arena" && WEB) arenaLaden();
   if (name === "mult" && WEB) multLaden();
   if (name === "handel" && WEB) handelLaden();
+  if (name === "event" && WEB) gmStart();
   if (name === "clans") zeichneClans();
   if (name === "hatches") zeichneHatches(true);
   if (name === "teams") zeichneTeams();
