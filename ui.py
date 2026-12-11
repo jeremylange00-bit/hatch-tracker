@@ -3049,6 +3049,9 @@ HTML = r"""<!DOCTYPE html>
   .gm-ov-kopf { padding: 10px 12px; background: linear-gradient(135deg, #8e1426, #d6283f); display: grid; gap: 8px; }
   .gm-ov-ziel small { display: block; font-size: 12px; opacity: .85; } .gm-ov-ziel b { font-size: 26px; line-height: 1.1; display: block; }
   .gm-ov-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .gm-ov-ein { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+  .gm-ov-ein input { flex: 1; min-width: 0; font: 800 17px "Segoe UI", sans-serif; padding: 7px 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.25); color: #fff; }
+  .gm-ov-ein input:focus { outline: 0; border-color: #ffc83d; }
   .gm-ov-zeile button { min-height: 38px; padding: 0 16px; border-radius: 11px; border: 0; background: #ffc83d; color: #2a1d00; font: 800 15px "Segoe UI", sans-serif; cursor: pointer; }
   /* Christmas Event: Gift-Map (Häuser 1–38, Route über die Straßen) */
   .gm { max-width: 1240px; margin: 0 auto; }
@@ -5863,16 +5866,19 @@ function planen(startK, ziele, anker) {
   }
   // Overlay (Document Picture-in-Picture): Karte + nächstes Haus in einem kleinen Fenster, das immer im Vordergrund bleibt
   const ovKopf = document.createElement("div"); ovKopf.className = "gm-ov-kopf";
+  ovKopf.innerHTML = `<div class="gm-ov-dyn"></div><label class="gm-ov-ein"><span>${arT("Nummern", "Numbers")}</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>`;
+  const ovDyn = ovKopf.querySelector(".gm-ov-dyn"), ovEin = ovKopf.querySelector("input");
+  ovEin.addEventListener("input", () => { gewaehlt = [...new Set((ovEin.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; eingabe.value = gewaehlt.join(" "); neu(); });
   function weiter() { const n = letzteOrd[0]; if (n == null) return; gewaehlt = gewaehlt.filter(x => x !== n); vonHaus = ANKER[n]; eingabe.value = gewaehlt.join(" "); neu(); }
   function ovZeichnen() {
     if (!PIP) return;
     const [n, ...rest] = letzteOrd;
-    ovKopf.innerHTML = n == null
-      ? `<div class="gm-ov-ziel"><b>✓ ${arT("Alles abgeliefert!", "All delivered!")}</b></div><div class="gm-ov-zeile"><span>🎁 <span id="gm-ov-zeit"></span></span><button id="gm-ov-neu">${arT("Neue Nummern", "New numbers")}</button></div>`
+    if (PIP.document.activeElement !== ovEin) ovEin.value = gewaehlt.join(" ");
+    ovDyn.innerHTML = n == null
+      ? `<div class="gm-ov-ziel"><b>${gewaehlt.length ? "" : "✓ "}${arT("Neue Nummern eingeben ⬇", "Enter new numbers ⬇")}</b></div><div class="gm-ov-zeile"><span>🎁 <span id="gm-ov-zeit"></span></span></div>`
       : `<div class="gm-ov-ziel"><small>${arT("Als Nächstes", "Next")}</small><b>➜ <span>${arT("Haus", "House")}</span> ${n}</b>${rest.length ? `<small>${arT("danach", "after that")}: ${rest.slice(0, 6).join(" · ")}${rest.length > 6 ? " …" : ""}</small>` : ""}</div>
          <div class="gm-ov-zeile"><span>🎁 <span id="gm-ov-zeit"></span></span><button class="gm-ov-weiter" id="gm-ov-weiter">✓ ${arT("Weiter", "Next house")}</button></div>`;
-    const w = ovKopf.querySelector("#gm-ov-weiter"); if (w) w.addEventListener("click", weiter);
-    const nn = ovKopf.querySelector("#gm-ov-neu"); if (nn) nn.addEventListener("click", () => { try { PIP.close(); } catch (e) {} window.focus(); eingabe.focus(); });
+    const w = ovDyn.querySelector("#gm-ov-weiter"); if (w) w.addEventListener("click", weiter);
     ovZeit();
   }
   function ovZeit() { const z = PIP && ovKopf.querySelector("#gm-ov-zeit"), q = $("gt-rest"); if (z) z.textContent = q ? q.textContent : ""; }

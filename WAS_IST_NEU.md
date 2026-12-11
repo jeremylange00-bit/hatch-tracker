@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.54
+## 🆕 Was ist neu in 10.25.55
+
+- **1337tracker.com:** Nummern direkt im Gift-Map-Overlay eingeben. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.54
 
 - **1337tracker.com:** Gift-Map-Overlay (Bild im Bild). Am Desktop-Tracker ändert sich nichts.
 
