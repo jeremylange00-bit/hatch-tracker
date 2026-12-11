@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.49
+## 🆕 Was ist neu in 10.25.50
+
+- **1337tracker.com:** Gift-Map: Startpunkt frei wählbar (Gifts, Classes, Snowman, Baum, Eggs, Leaderboard, Spawn, 2027, Part 2). Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.49
 
 - **1337tracker.com:** Gift-Map fürs Christmas Event (Tab „Event“), Kopfzeile bricht auf kleineren Bildschirmen um. Am Desktop-Tracker ändert sich nichts.
 

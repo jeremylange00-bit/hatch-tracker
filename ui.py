@@ -5619,7 +5619,7 @@ function gmStart() {
   <div class="gm-app"><div class="gm-panel">
     <label>${arT("Deine Nummern", "Your numbers")}<input type="text" id="gm-eingabe" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>
     <div class="gm-chips" id="gm-chips"></div>
-    <div class="gm-reihe"><select id="gm-start"><option value="gifts">Start: Gifts</option><option value="spawn">Start: Spawn</option></select><button id="gm-leeren">${arT("Leeren", "Clear")}</button></div>
+    <div class="gm-reihe"><select id="gm-start">${[["gifts", "Gifts"], ["classes", "Classes"], ["snowman", "Snowman"], ["baum", arT("Baum (Mitte)", "Tree (middle)")], ["eggs", "Eggs"], ["leaderboard", "Leaderboard"], ["spawn", "Spawn"], ["j2027", "2027"], ["part2", "Part 2"]].map(([v, t]) => `<option value="${v}">Start: ${t}</option>`).join("")}</select><button id="gm-leeren">${arT("Leeren", "Clear")}</button></div>
     <div class="gm-gesamt" id="gm-gesamt"></div>
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen. „Abgegeben“ hakt ein Haus ab, und die Route geht von dort weiter.", "Tap houses on the map to add them. “Delivered” ticks a house off and the route continues from there.")}</p>
@@ -5663,6 +5663,17 @@ for (const s of Object.values(DICHT)) { let vor = null; for (const p of s) { con
 const hub = knoten_von(HUB); for (const s of Object.values(DICHT)) for (const p of [s[0], s[s.length - 1]]) if (dist(p, HUB) < 75) verbinde(hub, knoten_von(p));
 const naechster = p => { let best = 0, bd = 1e9; knoten.forEach((k, i) => { const d = dist(k, p); if (d < bd) { bd = d; best = i; } }); return best; };
 const spawnK = naechster(SPAWN);
+// Nebenwege (Snowman, Gifts, Classes) gehören auch zum Netz – Häuser hängen aber nur an den Hauptstraßen
+const HAUPT = knoten.length;
+const naechsterHaupt = p => { let best = 0, bd = 1e9; for (let i = 0; i < HAUPT; i++) { const d = dist(knoten[i], p); if (d < bd) { bd = d; best = i; } } return best; };
+const WEG_GIFTS = [[440, 88], [402, 64], [352, 50]], WEG_CLASSES = [[452, 110], [412, 99], [364, 93]];
+const kette = pts => { let vor = null, erste = null; for (const p of kurve(pts)) { const k = knoten_von(p); if (vor !== null) verbinde(vor, k); else erste = k; vor = k; } return [erste, vor]; };
+const [schneeA, schneeE] = kette(SCHNEEMANN); verbinde(hub, schneeA);
+const astAn = pts => { const nah = (() => { let best = HAUPT, bd = 1e9; for (let i = HAUPT; i < knoten.length; i++) { const d = dist(knoten[i], pts[0]); if (d < bd) { bd = d; best = i; } } return best; })();
+  const [a, e] = kette(pts); verbinde(nah, a); return e; };
+const giftsE = astAn(WEG_GIFTS), classesE = astAn(WEG_CLASSES);
+const STARTS = {gifts: giftsE, classes: classesE, snowman: schneeE, baum: hub, spawn: spawnK, j2027: naechsterHaupt(JAHR),
+  part2: naechsterHaupt([P2[0] + 70, P2[1]]), eggs: naechsterHaupt([400, 204]), leaderboard: naechsterHaupt([660, 204])};
 const dijkstra = von => { const d = knoten.map(() => Infinity), vor = knoten.map(() => -1), fertig = new Uint8Array(knoten.length); d[von] = 0;
   while (true) { let u = -1, m = Infinity; for (let i = 0; i < d.length; i++) if (!fertig[i] && d[i] < m) { m = d[i]; u = i; }
     if (u < 0) break; fertig[u] = 1; for (const [v, w] of nach[u]) if (d[u] + w < d[v]) { d[v] = d[u] + w; vor[v] = u; } }
@@ -5685,13 +5696,13 @@ function planen(startK, ziele, anker) {
   try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) { gewaehlt = s.g || []; erledigt = s.e || []; } } catch (e) {}
   const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt, e: erledigt})); } catch (e) {} };
   const lage = n => POS[n];
-  const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechster(POS[n]);
+  const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechsterHaupt(POS[n]);
   const svg = $("gm-svg"), NS = "http://www.w3.org/2000/svg";
   const el = (tag, at, eltern = svg) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) e.setAttribute(a, v); eltern.appendChild(e); return e; };
   let flocken = ""; for (let i = 0; i < 80; i++) { const x = 100 + ((i * 137) % 880), y = 20 + ((i * 89 + i * i * 7) % 540); flocken += `<circle class="flocke" cx="${x}" cy="${y}" r="${1 + (i % 3) * .7}"/>`; }
   svg.insertAdjacentHTML("beforeend", flocken);
   el("path", {d: pfad(kurve(SCHNEEMANN)), class: "strasse", style: "stroke-width:7"});
-  for (const w of [[[440, 88], [402, 64], [352, 50]], [[452, 110], [412, 99], [364, 93]]]) el("path", {d: pfad(kurve(w)), class: "strasse", style: "stroke-width:6"});   // Wege zu Gifts und Classes
+  for (const w of [WEG_GIFTS, WEG_CLASSES]) el("path", {d: pfad(kurve(w)), class: "strasse", style: "stroke-width:6"});   // Wege zu Gifts und Classes
   for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse"});
   for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse-k"});
   el("ellipse", {cx: HUB[0], cy: HUB[1], rx: 58, ry: 44, class: "platz"});
@@ -5733,6 +5744,7 @@ function planen(startK, ziele, anker) {
       <path d="M0,-9 L0,11 M-7,-2 L7,-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
     </g>`);
   const routeEl = el("path", {d: "", class: "route"});
+  const startEl = el("circle", {r: 8, fill: "#2fa86a", stroke: "#fff", "stroke-width": 3, style: "display:none"});
   for (const [name, [x, y]] of ORTE) { const t = el("text", {x, y, "text-anchor": "middle", "dominant-baseline": "central"}, el("g", {class: "ort"})); t.textContent = name; }
   const HAUS = {};
   for (const n of Object.keys(POS)) {
@@ -5758,16 +5770,18 @@ function planen(startK, ziele, anker) {
   }
   chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) umschalten(+b.dataset.n); });
   eingabe.addEventListener("input", () => { gewaehlt = [...new Set((eingabe.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; erledigt = erledigt.filter(n => gewaehlt.includes(n)); neu(); });
-  startSel.addEventListener("change", () => neu());
+  try { const st = localStorage.getItem("gm-start"); if (st && STARTS[st] != null) startSel.value = st; } catch (e) {}
+  startSel.addEventListener("change", () => { try { localStorage.setItem("gm-start", startSel.value); } catch (e) {} neu(); });
   $("gm-leeren").addEventListener("click", () => { gewaehlt = []; erledigt = []; eingabe.value = ""; neu(); eingabe.focus(); });
   $("gm-stopps").addEventListener("click", e => { const b = e.target.closest("button[data-ok]"); if (!b) return; erledigt.push(+b.dataset.ok); neu(); });
   function neu() {
     const offen = gewaehlt.filter(n => !erledigt.includes(n));
-    const letzter = erledigt.length ? ANKER[erledigt[erledigt.length - 1]] : startSel.value === "spawn" ? spawnK : hub;
+    const letzter = erledigt.length ? ANKER[erledigt[erledigt.length - 1]] : STARTS[startSel.value] ?? giftsE;
     const ord = planen(letzter, offen, ANKER);
     let pts = [], cur = letzter;
     for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
     routeEl.setAttribute("d", pts.length ? pfad(pts) : "");
+    const sp = knoten[letzter]; startEl.setAttribute("cx", sp[0]); startEl.setAttribute("cy", sp[1]); startEl.style.display = ord.length ? "" : "none";
     for (const [n, h] of Object.entries(HAUS)) { const i = ord.indexOf(+n);
       h.g.classList.toggle("an", i >= 0); h.g.classList.toggle("ok", erledigt.includes(+n)); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
     for (const b of chips.children) { const n = +b.dataset.n; b.classList.toggle("an", offen.includes(n)); b.classList.toggle("ok", erledigt.includes(n)); }
