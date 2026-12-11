@@ -3040,6 +3040,16 @@ HTML = r"""<!DOCTYPE html>
   .gt-toast.weg { opacity: 0; transform: translateY(8px); }
   @media (max-width: 600px) { .gt-chip { right: 10px; bottom: 10px; } .gt-zeit b { font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { .gt-chip.bereit { animation: none; } }
+  /* Gift-Map-Overlay (Bild im Bild) */
+  .gm-ov-knopf { background: #5865f2 !important; border-color: #5865f2 !important; color: #fff !important; }
+  body.gm-pip { margin: 0; background: #0b1622; color: #e8f1f8; display: flex; flex-direction: column; height: 100vh; overflow: hidden; font-family: "Segoe UI", sans-serif; }
+  body.gm-pip .gm-karte { flex: 1; border-radius: 0; border: 0; display: flex; align-items: center; justify-content: center; min-height: 0; }
+  body.gm-pip .gm-karte svg { max-height: 100%; height: 100%; width: 100%; }
+  body.gm-pip .gm-lupe button { width: 34px; height: 34px; font-size: 16px; }
+  .gm-ov-kopf { padding: 10px 12px; background: linear-gradient(135deg, #8e1426, #d6283f); display: grid; gap: 8px; }
+  .gm-ov-ziel small { display: block; font-size: 12px; opacity: .85; } .gm-ov-ziel b { font-size: 26px; line-height: 1.1; display: block; }
+  .gm-ov-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .gm-ov-zeile button { min-height: 38px; padding: 0 16px; border-radius: 11px; border: 0; background: #ffc83d; color: #2a1d00; font: 800 15px "Segoe UI", sans-serif; cursor: pointer; }
   /* Christmas Event: Gift-Map (Häuser 1–38, Route über die Straßen) */
   .gm { max-width: 1240px; margin: 0 auto; }
   .gm-kopf h2 { margin: 0; font-size: 30px; } .gm-kopf p { margin: 4px 0 14px; color: var(--grau); }
@@ -4403,7 +4413,7 @@ function gtStart() {
   glocke.addEventListener("click", async () => {
     if (!an && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch (e) {} }
     an = !an; try { localStorage.setItem("gt-melden", an ? "1" : "0"); } catch (e) {} glockeZeigen();
-    if (an) gtToast(arT("🔔 Du bekommst eine Meldung, sobald es neue Gifts gibt (solange 1337tracker offen ist).", "🔔 You'll get a notice when new gifts are ready (while 1337tracker is open)."));
+    if (an) gtToast(arT("🔔 Du bekommst eine Meldung, sobald es neue Gifts gibt (solange 1337tracker offen ist). Auch bei geschlossenem Browser: /giftping im Discord.", "🔔 You'll get a notice when new gifts are ready (while 1337tracker is open). Even with the browser closed: /giftping on Discord."));
   });
   $("gt-zeit").addEventListener("click", () => zeige("event"));
   const naechster = () => Math.ceil((Date.now() + 1) / GT_ABSTAND) * GT_ABSTAND;
@@ -5679,7 +5689,7 @@ function gmStart() {
   <div class="gm-app"><div class="gm-panel">
     <label>${arT("Deine Nummern", "Your numbers")}<input type="text" id="gm-eingabe" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>
     <div class="gm-chips" id="gm-chips"></div>
-    <div class="gm-reihe"><select id="gm-start">${[["gifts", "Gifts"], ["classes", "Classes"], ["snowman", "Snowman"], ["baum", arT("Baum (Mitte)", "Tree (middle)")], ["eggs", "Eggs"], ["leaderboard", "Leaderboard"], ["spawn", "Spawn"], ["j2027", "2027"], ["part2", "Part 2"]].map(([v, t]) => `<option value="${v}">Start: ${t}</option>`).join("")}</select></div>
+    <div class="gm-reihe"><select id="gm-start">${[["gifts", "Gifts"], ["classes", "Classes"], ["snowman", "Snowman"], ["baum", arT("Baum (Mitte)", "Tree (middle)")], ["eggs", "Eggs"], ["leaderboard", "Leaderboard"], ["spawn", "Spawn"], ["j2027", "2027"], ["part2", "Part 2"]].map(([v, t]) => `<option value="${v}">Start: ${t}</option>`).join("")}</select><button class="gm-ov-knopf" id="gm-overlay" title="${arT("Kleines Fenster, das immer über Roblox im Vordergrund bleibt (Chrome/Edge)", "Small window that stays on top of Roblox (Chrome/Edge)")}">⧉ Overlay</button></div>
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
@@ -5752,7 +5762,7 @@ function planen(startK, ziele, anker) {
 }
 
 
-  let gewaehlt = [];
+  let gewaehlt = [], vonHaus = null, letzteOrd = [], PIP = null;
   try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) gewaehlt = (s.g || []).filter(n => !(s.e || []).includes(n)); } catch (e) {}
   const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt})); } catch (e) {} };
   const lage = n => POS[n];
@@ -5832,12 +5842,12 @@ function planen(startK, ziele, anker) {
   chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) umschalten(+b.dataset.n); });
   eingabe.addEventListener("input", () => { gewaehlt = [...new Set((eingabe.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; neu(); });
   try { const st = localStorage.getItem("gm-start"); if (st && STARTS[st] != null) startSel.value = st; } catch (e) {}
-  startSel.addEventListener("change", () => { try { localStorage.setItem("gm-start", startSel.value); } catch (e) {} neu(); });
-  $("gm-alle").addEventListener("click", () => { gewaehlt = []; eingabe.value = ""; neu(); eingabe.focus(); });
+  startSel.addEventListener("change", () => { vonHaus = null; try { localStorage.setItem("gm-start", startSel.value); } catch (e) {} neu(); });
+  $("gm-alle").addEventListener("click", () => { gewaehlt = []; vonHaus = null; eingabe.value = ""; neu(); eingabe.focus(); });
   function neu() {
     const offen = gewaehlt;
-    const letzter = STARTS[startSel.value] ?? giftsE;
-    const ord = planen(letzter, offen, ANKER);
+    const letzter = vonHaus ?? STARTS[startSel.value] ?? giftsE;
+    const ord = planen(letzter, offen, ANKER); letzteOrd = ord;
     let pts = [], cur = letzter;
     for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
     routeEl.setAttribute("d", pts.length ? pfad(pts) : "");
@@ -5849,8 +5859,39 @@ function planen(startK, ziele, anker) {
     $("gm-alle").style.display = gewaehlt.length ? "" : "none";
     $("gm-stopps").innerHTML = !gewaehlt.length ? "" : !ord.length ? `<li class="gm-fertig" style="display:block">${arT("Alle Geschenke abgegeben!", "All gifts delivered!")}</li>`
       : ord.map((n, i) => `<li class="${i ? "" : "jetzt"}"><span class="nr">${i + 1}</span><div><b><span>${arT("Haus", "House")}</span> ${n}</b><small>${i ? arT("danach", "after that") : arT("als Nächstes", "next")}</small></div></li>`).join("");
-    merken();
+    merken(); ovZeichnen();
   }
+  // Overlay (Document Picture-in-Picture): Karte + nächstes Haus in einem kleinen Fenster, das immer im Vordergrund bleibt
+  const ovKopf = document.createElement("div"); ovKopf.className = "gm-ov-kopf";
+  function weiter() { const n = letzteOrd[0]; if (n == null) return; gewaehlt = gewaehlt.filter(x => x !== n); vonHaus = ANKER[n]; eingabe.value = gewaehlt.join(" "); neu(); }
+  function ovZeichnen() {
+    if (!PIP) return;
+    const [n, ...rest] = letzteOrd;
+    ovKopf.innerHTML = n == null
+      ? `<div class="gm-ov-ziel"><b>✓ ${arT("Alles abgeliefert!", "All delivered!")}</b></div><div class="gm-ov-zeile"><span>🎁 <span id="gm-ov-zeit"></span></span><button id="gm-ov-neu">${arT("Neue Nummern", "New numbers")}</button></div>`
+      : `<div class="gm-ov-ziel"><small>${arT("Als Nächstes", "Next")}</small><b>➜ <span>${arT("Haus", "House")}</span> ${n}</b>${rest.length ? `<small>${arT("danach", "after that")}: ${rest.slice(0, 6).join(" · ")}${rest.length > 6 ? " …" : ""}</small>` : ""}</div>
+         <div class="gm-ov-zeile"><span>🎁 <span id="gm-ov-zeit"></span></span><button class="gm-ov-weiter" id="gm-ov-weiter">✓ ${arT("Weiter", "Next house")}</button></div>`;
+    const w = ovKopf.querySelector("#gm-ov-weiter"); if (w) w.addEventListener("click", weiter);
+    const nn = ovKopf.querySelector("#gm-ov-neu"); if (nn) nn.addEventListener("click", () => { try { PIP.close(); } catch (e) {} window.focus(); eingabe.focus(); });
+    ovZeit();
+  }
+  function ovZeit() { const z = PIP && ovKopf.querySelector("#gm-ov-zeit"), q = $("gt-rest"); if (z) z.textContent = q ? q.textContent : ""; }
+  setInterval(ovZeit, 1000);
+  $("gm-overlay").addEventListener("click", async () => {
+    if (PIP) { try { PIP.focus(); } catch (e) {} return; }
+    if (!("documentPictureInPicture" in window)) { gtToast(arT("Das Overlay geht in Chrome und Edge am PC.", "The overlay works in Chrome and Edge on PC.")); return; }
+    let w; try { w = await documentPictureInPicture.requestWindow({width: 420, height: 580}); } catch (e) { return; }
+    PIP = w;
+    for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
+      catch (e) { if (ss.href) { const l = w.document.createElement("link"); l.rel = "stylesheet"; l.href = ss.href; w.document.head.appendChild(l); } } }
+    w.document.documentElement.className = document.documentElement.className;
+    w.document.title = "Gift-Map · 1337tracker";
+    w.document.body.className = "gm-pip";
+    const karte = box.querySelector(".gm-karte"), platz = document.createComment("karte");
+    karte.before(platz); w.document.body.append(ovKopf, karte);
+    ovZeichnen();
+    w.addEventListener("pagehide", () => { platz.replaceWith(karte); ovKopf.remove(); PIP = null; });
+  });
   eingabe.value = gewaehlt.join(" ");
   neu();
   // Zoom & Verschieben
