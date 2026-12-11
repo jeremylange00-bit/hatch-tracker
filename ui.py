@@ -3386,6 +3386,13 @@ HTML = r"""<!DOCTYPE html>
             background: #15161c; border: 1px solid rgba(255,211,107,.4); color: var(--text); font-size: 12px; line-height: 1.45; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: normal; }
   .mu-hoeher:hover .mu-tip, .mu-hoeher:focus .mu-tip { display: block; }
   /* Web: alle Info-Texte (title) als eigene Box im Stil des Multiplier-Tabs – erscheint sofort */
+  /* Spiel-Update: neue Pets, die die API noch nicht kennt */
+  .np-band { max-width: 1100px; margin: 12px auto 0; padding: 12px 44px 12px 16px; border-radius: 14px; position: relative;
+             background: linear-gradient(90deg, rgba(88,101,242,.2), rgba(255,211,107,.12)); border: 1px solid rgba(255,211,107,.35);
+             font: 13.5px/1.5 "Segoe UI", system-ui, sans-serif; color: var(--text); }
+  .np-band .np-namen b { color: #ffd36b; } .np-band .np-x { position: absolute; top: 8px; right: 10px; background: none; border: 0; color: var(--grau); font-size: 16px; cursor: pointer; }
+  .np-tag { display: inline-block; font: 700 10.5px "Segoe UI", sans-serif; padding: 1px 7px; border-radius: 6px; background: rgba(88,101,242,.25); color: #c9cffd; margin-left: 6px; vertical-align: middle; cursor: help; }
+  .kachel .np-ico { position: absolute; inset: 0; display: grid; place-items: center; font-size: 30px; }
   .tt-box { display: none; position: fixed; z-index: 10000; max-width: 280px; padding: 8px 10px; border-radius: 9px; pointer-events: none;
             background: #15161c; border: 1px solid rgba(255,211,107,.4); color: var(--text); font: 600 12px/1.45 "Segoe UI", system-ui, sans-serif;
             box-shadow: 0 8px 24px rgba(0,0,0,.5); white-space: pre-line; text-align: left; }
@@ -3667,6 +3674,7 @@ HTML = r"""<!DOCTYPE html>
   </nav>
 </header>
 <div class="live-band" id="live-band"><div class="lb-live"><i class="lb-dot"></i>LIVE</div><div class="lb-spur" id="lb-spur"></div></div>
+<div class="np-band" id="np-band" style="display:none"></div>
 <main>
   <section class="seite aktiv" id="seite-start">
     <div class="start-kopf">
@@ -4744,11 +4752,27 @@ function chatUmschalten(auf, still) {
 }
 function chatBadge() { const b = $("ch-badge"); if (b) { b.textContent = CH.ungelesen > 9 ? "9+" : CH.ungelesen || ""; b.style.display = CH.ungelesen ? "" : "none"; } }
 function chatGesehen() { const l = CH.liste[CH.liste.length - 1]; if (l) { CH.gesehen = Math.max(CH.gesehen, l.id); try { localStorage.setItem("chat-gesehen", CH.gesehen); } catch (e) {} } }
+// 0.29.4 (Web): Hinweis bei einem Spiel-Update – neue Pets sind im Feed, aber noch nicht in der API
+var NP = new Set();
+function npZeigen(liste) {
+  const neu = new Set(liste || []), gleich = neu.size === NP.size && [...neu].every(n => NP.has(n));
+  NP = neu; if (!gleich) try { zeichneHatches(false); } catch (e) {}
+  const b = $("np-band"); if (!b) return;
+  let zu = ""; try { zu = localStorage.getItem("np-zu") || ""; } catch (e) {}
+  const schl = [...NP].sort().join("|");
+  if (!NP.size || zu === schl) { b.style.display = "none"; return; }
+  if (gleich && b.style.display !== "none") return;
+  b.innerHTML = `<button class="np-x" title="${arT("Ausblenden", "Hide")}">✕</button>🆕 <b>${arT("Neue Pets aus dem Update", "New pets from the update")}</b>: <span class="np-namen">${[...NP].map(n => `<b>${esc(n)}</b>`).join(", ")}</span><br>
+    <span>${arT("Diese Pets sind noch nicht in der PowerfulStudio-API. Bis dahin fehlen Bild, Seltenheit und Wert, und sie zählen noch nicht für Ranglisten und Punkte. Das wird automatisch nachgeholt, sobald sie drin sind – nichts geht verloren.", "These pets aren't in the PowerfulStudio API yet. Until then they have no image, rarity or value and don't count for leaderboards and points. This catches up automatically once they're added – nothing gets lost.")}</span>`;
+  b.style.display = "";
+  b.querySelector(".np-x").addEventListener("click", () => { b.style.display = "none"; try { localStorage.setItem("np-zu", schl); } catch (e) {} });
+}
 async function chatHolen() {
   clearTimeout(CH.timer);
   if (!document.hidden) {
     let d = null; try { d = await pywebview.api.chat_holen(CH.nach); } catch (e) {}
     if (d && d.handel_neu) try { hdPopupPruefen(d.handel_neu); } catch (e) { console.error(e); }
+    if (d && d.neue_pets) try { npZeigen(d.neue_pets); } catch (e) { console.error(e); }
     if (d && d.nachrichten) {
       CH.d = d; const neu = d.nachrichten.filter(n => !CH.liste.some(x => x.id === n.id));
       const weg = new Set(d.geloescht || []); CH.liste = CH.liste.concat(neu).filter(n => !weg.has(n.id)).slice(-150);
@@ -5829,11 +5853,11 @@ function karteHtml(e, neu) {
   teile.push(vorZeit(e.zeit));
   return `<div class="hatch b-${e.rar} ${neu ? "versteckt" : ""}" data-id="${esc(e.id)}">${e.shiny ? '<span class="schimmer"></span>' : ""}
     <div class="kachel t${e.tier}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
-      <img ${bild(e.bild) ? `src="${bild(e.bild)}"` : 'style="visibility:hidden"'} data-bild="${esc(e.bild || "")}">
+      <img ${bild(e.bild) ? `src="${bild(e.bild)}"` : 'style="visibility:hidden"'} data-bild="${esc(e.bild || "")}">${!bild(e.bild) && NP.has(e.name) ? '<span class="np-ico">🆕</span>' : ""}
       ${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}
       ${e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
     </div>
-    <div><div class="titel">${titel(e)}</div><div class="meta">${teile.join('<i class="sep"> · </i>')}</div></div></div>`;
+    <div><div class="titel">${titel(e)}${NP.has(e.name) ? `<span class="np-tag" title="${arT("Noch nicht in der API – zählt erst für Ranglisten, sobald es drin ist. Wird automatisch nachgeholt.", "Not in the API yet – counts for leaderboards once it's added. Catches up automatically.")}">${arT("Daten folgen", "Data coming")}</span>` : ""}</div><div class="meta">${teile.join('<i class="sep"> · </i>')}</div></div></div>`;
 }
 function zufallsBilder(n) {
   const alle = Object.values(D.bilder);

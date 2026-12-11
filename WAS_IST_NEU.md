@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.47
+## 🆕 Was ist neu in 10.25.48
+
+- **1337tracker.com:** Hinweis-Banner für neue Pets, die noch nicht in der API sind. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.47
 
 - **1337tracker.com:** Klarerer Hinweistext bei wenig Preisdaten. Am Desktop-Tracker ändert sich nichts.
 
