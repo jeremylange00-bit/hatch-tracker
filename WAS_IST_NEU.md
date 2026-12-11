@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.50
+## 🆕 Was ist neu in 10.25.51
+
+- **1337tracker.com:** Gift-Map: ein Knopf „Alle Gifts abgegeben“ statt einzelner Häkchen. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.50
 
 - **1337tracker.com:** Gift-Map: Startpunkt frei wählbar (Gifts, Classes, Snowman, Baum, Eggs, Leaderboard, Spawn, 2027, Part 2). Am Desktop-Tracker ändert sich nichts.
 

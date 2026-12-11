@@ -3042,7 +3042,9 @@ HTML = r"""<!DOCTYPE html>
   .gm-reihe select, .gm-reihe button { min-height: 40px; padding: 0 12px; border-radius: 11px; border: 1px solid var(--rand); background: rgba(0,0,0,.2); color: var(--text); font-weight: 700; cursor: pointer; }
   .gm-gesamt { font-size: 13px; color: var(--grau); font-weight: 700; }
   .gm-stopps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  .gm-stopps li { display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 7px 9px; border-radius: 12px; border: 1px solid var(--rand); background: rgba(0,0,0,.18); }
+  .gm-alle { min-height: 46px; border-radius: 12px; border: 0; background: #2fa86a; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .gm-alle:hover { background: #36c07a; }
+  .gm-stopps li { display: grid; grid-template-columns: 32px minmax(0,1fr); gap: 10px; align-items: center; padding: 7px 9px; border-radius: 12px; border: 1px solid var(--rand); background: rgba(0,0,0,.18); }
   .gm-stopps li.jetzt { border-color: #ffc83d; box-shadow: 0 0 0 1px #ffc83d; }
   .gm-stopps .nr { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: #d6283f; color: #fff; }
   .gm-stopps li.jetzt .nr { background: #ffc83d; color: #2a1d00; }
@@ -5619,10 +5621,10 @@ function gmStart() {
   <div class="gm-app"><div class="gm-panel">
     <label>${arT("Deine Nummern", "Your numbers")}<input type="text" id="gm-eingabe" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>
     <div class="gm-chips" id="gm-chips"></div>
-    <div class="gm-reihe"><select id="gm-start">${[["gifts", "Gifts"], ["classes", "Classes"], ["snowman", "Snowman"], ["baum", arT("Baum (Mitte)", "Tree (middle)")], ["eggs", "Eggs"], ["leaderboard", "Leaderboard"], ["spawn", "Spawn"], ["j2027", "2027"], ["part2", "Part 2"]].map(([v, t]) => `<option value="${v}">Start: ${t}</option>`).join("")}</select><button id="gm-leeren">${arT("Leeren", "Clear")}</button></div>
-    <div class="gm-gesamt" id="gm-gesamt"></div>
+    <div class="gm-reihe"><select id="gm-start">${[["gifts", "Gifts"], ["classes", "Classes"], ["snowman", "Snowman"], ["baum", arT("Baum (Mitte)", "Tree (middle)")], ["eggs", "Eggs"], ["leaderboard", "Leaderboard"], ["spawn", "Spawn"], ["j2027", "2027"], ["part2", "Part 2"]].map(([v, t]) => `<option value="${v}">Start: ${t}</option>`).join("")}</select></div>
     <ol class="gm-stopps" id="gm-stopps"></ol>
-    <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen. „Abgegeben“ hakt ein Haus ab, und die Route geht von dort weiter.", "Tap houses on the map to add them. “Delivered” ticks a house off and the route continues from there.")}</p>
+    <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
+    <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
   </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div>`;
 // ---------- Karte: symmetrischer Fächer wie im Spiel ----------
 const HUB = [530, 170];
@@ -5692,9 +5694,9 @@ function planen(startK, ziele, anker) {
 }
 
 
-  let gewaehlt = [], erledigt = [];
-  try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) { gewaehlt = s.g || []; erledigt = s.e || []; } } catch (e) {}
-  const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt, e: erledigt})); } catch (e) {} };
+  let gewaehlt = [];
+  try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) gewaehlt = (s.g || []).filter(n => !(s.e || []).includes(n)); } catch (e) {}
+  const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt})); } catch (e) {} };
   const lage = n => POS[n];
   const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechsterHaupt(POS[n]);
   const svg = $("gm-svg"), NS = "http://www.w3.org/2000/svg";
@@ -5764,31 +5766,29 @@ function planen(startK, ziele, anker) {
   const eingabe = $("gm-eingabe"), chips = $("gm-chips"), startSel = $("gm-start");
   chips.innerHTML = Array.from({length: 38}, (_, i) => `<button data-n="${i + 1}">${i + 1}</button>`).join("");
   function umschalten(n) {
-    if (erledigt.includes(n)) erledigt = erledigt.filter(x => x !== n);
-    else if (gewaehlt.includes(n)) gewaehlt = gewaehlt.filter(x => x !== n); else gewaehlt.push(n);
+    if (gewaehlt.includes(n)) gewaehlt = gewaehlt.filter(x => x !== n); else gewaehlt.push(n);
     eingabe.value = gewaehlt.join(" "); neu();
   }
   chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) umschalten(+b.dataset.n); });
-  eingabe.addEventListener("input", () => { gewaehlt = [...new Set((eingabe.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; erledigt = erledigt.filter(n => gewaehlt.includes(n)); neu(); });
+  eingabe.addEventListener("input", () => { gewaehlt = [...new Set((eingabe.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; neu(); });
   try { const st = localStorage.getItem("gm-start"); if (st && STARTS[st] != null) startSel.value = st; } catch (e) {}
   startSel.addEventListener("change", () => { try { localStorage.setItem("gm-start", startSel.value); } catch (e) {} neu(); });
-  $("gm-leeren").addEventListener("click", () => { gewaehlt = []; erledigt = []; eingabe.value = ""; neu(); eingabe.focus(); });
-  $("gm-stopps").addEventListener("click", e => { const b = e.target.closest("button[data-ok]"); if (!b) return; erledigt.push(+b.dataset.ok); neu(); });
+  $("gm-alle").addEventListener("click", () => { gewaehlt = []; eingabe.value = ""; neu(); eingabe.focus(); });
   function neu() {
-    const offen = gewaehlt.filter(n => !erledigt.includes(n));
-    const letzter = erledigt.length ? ANKER[erledigt[erledigt.length - 1]] : STARTS[startSel.value] ?? giftsE;
+    const offen = gewaehlt;
+    const letzter = STARTS[startSel.value] ?? giftsE;
     const ord = planen(letzter, offen, ANKER);
     let pts = [], cur = letzter;
     for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
     routeEl.setAttribute("d", pts.length ? pfad(pts) : "");
     const sp = knoten[letzter]; startEl.setAttribute("cx", sp[0]); startEl.setAttribute("cy", sp[1]); startEl.style.display = ord.length ? "" : "none";
     for (const [n, h] of Object.entries(HAUS)) { const i = ord.indexOf(+n);
-      h.g.classList.toggle("an", i >= 0); h.g.classList.toggle("ok", erledigt.includes(+n)); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
-    for (const b of chips.children) { const n = +b.dataset.n; b.classList.toggle("an", offen.includes(n)); b.classList.toggle("ok", erledigt.includes(n)); }
+      h.g.classList.toggle("an", i >= 0); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
+    for (const b of chips.children) { const n = +b.dataset.n; b.classList.toggle("an", offen.includes(n)); }
     if (document.activeElement !== eingabe) eingabe.value = gewaehlt.join(" ");
-    $("gm-gesamt").innerHTML = gewaehlt.length ? `<b>${erledigt.length} / ${gewaehlt.length}</b> <span>${arT("abgegeben", "delivered")}</span>` : "";
+    $("gm-alle").style.display = gewaehlt.length ? "" : "none";
     $("gm-stopps").innerHTML = !gewaehlt.length ? "" : !ord.length ? `<li class="gm-fertig" style="display:block">${arT("Alle Geschenke abgegeben!", "All gifts delivered!")}</li>`
-      : ord.map((n, i) => `<li class="${i ? "" : "jetzt"}"><span class="nr">${i + 1}</span><div><b><span>${arT("Haus", "House")}</span> ${n}</b><small>${i ? arT("danach", "after that") : arT("als Nächstes", "next")}</small></div><button data-ok="${n}">${arT("Abgegeben", "Delivered")}</button></li>`).join("");
+      : ord.map((n, i) => `<li class="${i ? "" : "jetzt"}"><span class="nr">${i + 1}</span><div><b><span>${arT("Haus", "House")}</span> ${n}</b><small>${i ? arT("danach", "after that") : arT("als Nächstes", "next")}</small></div></li>`).join("");
     merken();
   }
   eingabe.value = gewaehlt.join(" ");
