@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.52
+## 🆕 Was ist neu in 10.25.53
+
+- **1337tracker.com:** Gift-Timer auf jeder Seite, Gift-Map drehbar. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.52
 
 - **1337tracker.com:** Gift-Map: Wege zu Gifts, Classes und Snowman wie im Spiel. Am Desktop-Tracker ändert sich nichts.
 

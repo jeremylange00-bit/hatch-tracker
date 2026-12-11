@@ -3025,6 +3025,21 @@ HTML = r"""<!DOCTYPE html>
   .nur-web-knopf { display: none !important; } .web nav .nur-web-knopf { display: inline-block !important; }
   @property --wc-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
   html.web .kopf-links { display: flex; align-items: center; gap: 14px; flex: 1 1 0; }
+  /* Christmas Event: Gift-Timer (auf jeder Seite unten rechts) */
+  .gt-chip { position: fixed; right: 16px; bottom: 16px; z-index: 350; display: flex; align-items: stretch; border-radius: 16px; overflow: hidden;
+             background: linear-gradient(135deg, #8e1426, #d6283f); box-shadow: 0 8px 24px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.2); font-family: "Segoe UI", sans-serif; }
+  .gt-chip button { background: none; border: 0; color: #fff; cursor: pointer; font: inherit; }
+  .gt-zeit { display: flex; align-items: center; gap: 9px; padding: 8px 12px 8px 10px; text-align: left; }
+  .gt-zeit .gt-ico { font-size: 24px; } .gt-zeit small { display: block; font-size: 11px; opacity: .85; font-weight: 600; } .gt-zeit b { font-size: 18px; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+  .gt-glocke { padding: 0 12px; border-left: 1px solid rgba(255,255,255,.2) !important; font-size: 17px !important; opacity: .7; } .gt-glocke.an { opacity: 1; }
+  .gt-chip:hover { filter: brightness(1.08); }
+  .gt-chip.bereit { background: linear-gradient(135deg, #b07d00, #ffc83d); animation: gtPuls 1.4s ease-in-out infinite; } .gt-chip.bereit button { color: #2a1d00; }
+  @keyframes gtPuls { 50% { box-shadow: 0 0 0 6px rgba(255,200,61,.35), 0 8px 24px rgba(0,0,0,.45); } }
+  .gt-toast { position: fixed; right: 16px; bottom: 84px; z-index: 351; max-width: 320px; padding: 12px 14px; border-radius: 12px; background: #15161c; color: var(--text);
+              border: 1px solid rgba(255,211,107,.45); box-shadow: 0 8px 24px rgba(0,0,0,.5); font: 600 13.5px/1.4 "Segoe UI", sans-serif; transition: opacity .6s, transform .6s; }
+  .gt-toast.weg { opacity: 0; transform: translateY(8px); }
+  @media (max-width: 600px) { .gt-chip { right: 10px; bottom: 10px; } .gt-zeit b { font-size: 16px; } }
+  @media (prefers-reduced-motion: reduce) { .gt-chip.bereit { animation: none; } }
   /* Christmas Event: Gift-Map (Häuser 1–38, Route über die Straßen) */
   .gm { max-width: 1240px; margin: 0 auto; }
   .gm-kopf h2 { margin: 0; font-size: 30px; } .gm-kopf p { margin: 4px 0 14px; color: var(--grau); }
@@ -3054,7 +3069,7 @@ HTML = r"""<!DOCTYPE html>
   .gm-fertig { padding: 12px; border-radius: 12px; background: rgba(47,168,106,.15); color: #7fe0ad; font-weight: 800; text-align: center; }
   .gm-tipp { font-size: 12.5px; color: var(--grau); margin: 0; }
   .gm-karte { position: relative; border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; }
-  .gm-karte svg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 55% 35%, #17304a, #0c1a29 75%); touch-action: none; }
+  .gm-karte svg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 55% 35%, #17304a, #0c1a29 75%); touch-action: none; max-height: 80vh; }
   .gm-karte .strasse { fill: none; stroke: #2c4660; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
   .gm-karte .strasse-k { fill: none; stroke: #3a5a78; stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
   .gm-karte .route { fill: none; stroke: #ffc83d; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: gmLauf 1s linear infinite; filter: drop-shadow(0 0 6px rgba(255,200,61,.8)); }
@@ -3072,7 +3087,7 @@ HTML = r"""<!DOCTYPE html>
   .gm-karte .ort text { font: 700 15px "Segoe UI", sans-serif; fill: #e8f1f8; paint-order: stroke; stroke: #10233a; stroke-width: 4px; }
   .gm-karte .platz { fill: #1a3450; stroke: #2c4660; stroke-width: 10; }
   .gm-karte .flocke { fill: #fff; opacity: .5; }
-  .gm-lupe { position: absolute; right: 10px; bottom: 10px; display: grid; gap: 6px; }
+  .gm-lupe { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
   .gm-lupe button { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--rand); background: #122233; color: #e8f1f8; font: 800 19px "Segoe UI", sans-serif; cursor: pointer; }
   @media (max-width: 600px) { .gm-lupe { grid-auto-flow: column; } }
   @media (prefers-reduced-motion: reduce) { .gm-karte .route, .gm-karte .haus.an .glow { animation: none; } }
@@ -4372,6 +4387,49 @@ if (WEB) {
   if (ab) ab.onsubmit = () => { ab.csrf_token.value = (document.querySelector('meta[name="csrf"]') || {}).content || ""; };
   setTimeout(kwStart, 0);
   setTimeout(ttStart, 0);
+  if (document.documentElement.classList.contains("xmas")) setTimeout(gtStart, 0);
+}
+// 0.31 (Web): Christmas Event – Gift-Timer auf jeder Seite. Geschenke gibt es alle 3 Stunden neu (00:00, 03:00 … UTC = 1, 4, 7 … Uhr deutscher Zeit)
+const GT_ABSTAND = 3 * 3600 * 1000;
+function gtStart() {
+  const box = document.createElement("div"); box.className = "gt-chip"; box.id = "gt-chip";
+  box.innerHTML = `<button class="gt-zeit" id="gt-zeit"><span class="gt-ico">🎁</span><span><small>${arT("Neue Gifts in", "New gifts in")}</small><b id="gt-rest">–</b></span></button><button class="gt-glocke" id="gt-glocke"></button>`;
+  document.body.appendChild(box);
+  let an = false; try { an = localStorage.getItem("gt-melden") === "1"; } catch (e) {}
+  const glocke = $("gt-glocke");
+  const glockeZeigen = () => { glocke.textContent = an ? "🔔" : "🔕"; glocke.classList.toggle("an", an);
+    glocke.title = an ? arT("Benachrichtigung ist an – klicken zum Ausschalten", "Notification is on – click to turn off") : arT("Benachrichtigen, wenn es neue Gifts gibt", "Notify me when new gifts are ready"); };
+  glockeZeigen();
+  glocke.addEventListener("click", async () => {
+    if (!an && "Notification" in window && Notification.permission === "default") { try { await Notification.requestPermission(); } catch (e) {} }
+    an = !an; try { localStorage.setItem("gt-melden", an ? "1" : "0"); } catch (e) {} glockeZeigen();
+    if (an) gtToast(arT("🔔 Du bekommst eine Meldung, sobald es neue Gifts gibt (solange 1337tracker offen ist).", "🔔 You'll get a notice when new gifts are ready (while 1337tracker is open)."));
+  });
+  $("gt-zeit").addEventListener("click", () => zeige("event"));
+  const naechster = () => Math.ceil((Date.now() + 1) / GT_ABSTAND) * GT_ABSTAND;
+  let ziel = naechster(), bereitBis = 0;
+  const zz = n => String(n).padStart(2, "0");
+  const tick = () => {
+    const jetzt = Date.now();
+    if (jetzt >= ziel) { bereitBis = ziel + 10 * 60 * 1000; if (an) gtMelden(); ziel = naechster(); }
+    const rest = Math.max(0, Math.round((ziel - jetzt) / 1000)), h = Math.floor(rest / 3600), m = Math.floor(rest % 3600 / 60), sek = rest % 60;
+    $("gt-rest").textContent = `${h}:${zz(m)}:${zz(sek)}`;
+    box.classList.toggle("bereit", jetzt < bereitBis);
+    box.title = `${arT("Gifts gibt es alle 3 Stunden neu. Nächstes Mal:", "Gifts reset every 3 hours. Next time:")} ${new Date(ziel).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}`;
+  };
+  tick(); setInterval(tick, 1000);
+}
+function gtToast(text) {
+  const t = document.createElement("div"); t.className = "gt-toast"; t.textContent = text; document.body.appendChild(t);
+  setTimeout(() => t.classList.add("weg"), 6000); setTimeout(() => t.remove(), 6800);
+}
+function gtMelden() {
+  const text = arT("🎁 Neue Gifts! Du kannst wieder Geschenke ausliefern.", "🎁 New gifts! You can deliver presents again.");
+  gtToast(text);
+  try { if ("Notification" in window && Notification.permission === "granted") new Notification("1337tracker", {body: text, icon: "/static/logo.svg", tag: "gifts"}); } catch (e) {}
+  try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); [880, 1175, 1568].forEach((f, i) => { const o = ctx.createOscillator(), g = ctx.createGain();
+    o.frequency.value = f; g.gain.setValueAtTime(.12, ctx.currentTime + i * .15); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + i * .15 + .35);
+    o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * .15); o.stop(ctx.currentTime + i * .15 + .4); }); } catch (e) {}
 }
 // 0.29.1 (Web): Browser-Tooltips (title) durch eine sofort erscheinende Box im Multiplier-Stil ersetzen
 function ttStart() {
@@ -5625,7 +5683,7 @@ function gmStart() {
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
-  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div>`;
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div>`;
 // ---------- Karte: symmetrischer Fächer wie im Spiel ----------
 const HUB = [530, 170];
 const RAND = {cx: 530, cy: 170, rx: 380, ry: 345};
@@ -5700,9 +5758,11 @@ function planen(startK, ziele, anker) {
   const lage = n => POS[n];
   const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechsterHaupt(POS[n]);
   const svg = $("gm-svg"), NS = "http://www.w3.org/2000/svg";
-  const el = (tag, at, eltern = svg) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) e.setAttribute(a, v); eltern.appendChild(e); return e; };
+  let ziel = svg;
+  const el = (tag, at, eltern = ziel) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) e.setAttribute(a, v); eltern.appendChild(e); return e; };
   let flocken = ""; for (let i = 0; i < 80; i++) { const x = 100 + ((i * 137) % 880), y = 20 + ((i * 89 + i * i * 7) % 540); flocken += `<circle class="flocke" cx="${x}" cy="${y}" r="${1 + (i % 3) * .7}"/>`; }
   svg.insertAdjacentHTML("beforeend", flocken);
+  const welt = el("g", {}); ziel = welt;   // alles, was sich beim Drehen mitdreht
   el("path", {d: pfad(kurve(SCHNEEMANN)), class: "strasse", style: "stroke-width:7"});
   for (const w of [WEG_GIFTS, WEG_CLASSES]) el("path", {d: pfad(kurve(w)), class: "strasse", style: "stroke-width:6"});   // Wege zu Gifts und Classes
   for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse"});
@@ -5711,49 +5771,49 @@ function planen(startK, ziele, anker) {
   el("circle", {cx: JAHR[0], cy: JAHR[1], r: 20, class: "platz", style: "stroke-width:7"});
   el("path", {d: `M${SPAWN[0] - 26},${SPAWN[1] + 12} Q${SPAWN[0]},${SPAWN[1] - 30} ${SPAWN[0] + 26},${SPAWN[1] + 12}`, class: "platz", style: "stroke-width:6;fill:none"});
   // Symbole: Tannenbaum in der Mitte, Schneemann, Geschenk, Classes (Schild)
-  svg.insertAdjacentHTML("beforeend", `
-    <g transform="translate(${HUB[0]},${HUB[1] + 4})">
+  welt.insertAdjacentHTML("beforeend", `
+    <g class="gm-auf" data-x="${HUB[0]}" data-y="${HUB[1] + 4}" transform="translate(${HUB[0]},${HUB[1] + 4})">
       <rect x="-5" y="22" width="10" height="10" rx="2" fill="#7a4a24"/>
       <path d="M0,-34 L-20,-6 L-11,-6 L-26,12 L-14,12 L-30,26 L30,26 L14,12 L26,12 L11,-6 L20,-6 Z" fill="#1f8a4c" stroke="#145c33" stroke-width="2" stroke-linejoin="round"/>
       <circle cx="-9" cy="2" r="2.6" fill="#ff4d5e"/><circle cx="10" cy="-8" r="2.4" fill="#4dc3ff"/><circle cx="6" cy="16" r="2.6" fill="#ffc83d"/><circle cx="-14" cy="20" r="2.4" fill="#4dc3ff"/><circle cx="17" cy="21" r="2.4" fill="#ff4d5e"/>
       <path d="M0,-44 l3,7 7,0 -5.5,4.5 2,7 -6.5,-4 -6.5,4 2,-7 -5.5,-4.5 7,0 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
     </g>
-    <g transform="translate(620,68)">
+    <g class="gm-auf" data-x="620" data-y="68" transform="translate(620,68)">
       <circle cy="10" r="12" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/><circle cy="-8" r="8.5" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/>
       <rect x="-7" y="-23" width="14" height="4" rx="1" fill="#222b36"/><rect x="-5" y="-31" width="10" height="9" rx="1.5" fill="#222b36"/>
       <circle cx="-3" cy="-10" r="1.3" fill="#222b36"/><circle cx="3" cy="-10" r="1.3" fill="#222b36"/><path d="M0,-7 l7,1.5 -7,1.5 Z" fill="#ff8a3d"/>
       <path d="M-8,-1 h16 v4 h-16 Z" fill="#d6283f"/><circle cy="7" r="1.4" fill="#222b36"/><circle cy="13" r="1.4" fill="#222b36"/>
     </g>
-    <g transform="translate(440,78)">
+    <g class="gm-auf" data-x="440" data-y="78" transform="translate(440,78)">
       <rect x="-13" y="-6" width="26" height="19" rx="2.5" fill="#d6283f" stroke="#8e1426" stroke-width="1.5"/>
       <rect x="-15" y="-12" width="30" height="7" rx="2" fill="#e8394f" stroke="#8e1426" stroke-width="1.5"/>
       <rect x="-3" y="-12" width="6" height="25" fill="#ffc83d"/>
       <path d="M0,-12 c-4,-9 -13,-8 -10,-2 2,3 7,2 10,2 Z M0,-12 c4,-9 13,-8 10,-2 -2,3 -7,2 -10,2 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
     </g>
-    <g transform="translate(400,176)">
+    <g class="gm-auf" data-x="400" data-y="176" transform="translate(400,176)">
       <ellipse cy="1" rx="11" ry="14" fill="#fff3d6" stroke="#c9a25a" stroke-width="1.5"/>
       <path d="M-10,-2 l5,-4 5,4 5,-4 5,4" fill="none" stroke="#4dc3ff" stroke-width="2.2" stroke-linejoin="round"/>
       <circle cx="-4" cy="7" r="2" fill="#ff4d5e"/><circle cx="4" cy="8" r="1.6" fill="#7c8cff"/>
     </g>
-    <g transform="translate(660,176)">
+    <g class="gm-auf" data-x="660" data-y="176" transform="translate(660,176)">
       <path d="M-11,-13 h22 v6 c0,9 -5,14 -11,14 c-6,0 -11,-5 -11,-14 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1.5"/>
       <path d="M-11,-10 c-8,0 -8,10 1,10 M11,-10 c8,0 8,10 -1,10" fill="none" stroke="#b07d00" stroke-width="2"/>
       <rect x="-3" y="7" width="6" height="5" fill="#d99a00"/><rect x="-9" y="12" width="18" height="4" rx="1.5" fill="#b07d00"/>
       <path d="M0,-10 l1.8,3.6 4,.5 -2.9,2.8 .7,4 -3.6,-1.9 -3.6,1.9 .7,-4 -2.9,-2.8 4,-.5 Z" fill="#fff6cf"/>
     </g>
-    <g transform="translate(530,64)">
+    <g class="gm-auf" data-x="530" data-y="64" transform="translate(530,64)">
       <path d="M0,-15 L13,-10 L12,3 C11,10 6,14 0,17 C-6,14 -11,10 -12,3 L-13,-10 Z" fill="#7c8cff" stroke="#3d47a8" stroke-width="1.8" stroke-linejoin="round"/>
       <path d="M0,-9 L0,11 M-7,-2 L7,-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
     </g>`);
   const routeEl = el("path", {d: "", class: "route"});
   const startEl = el("circle", {r: 8, fill: "#2fa86a", stroke: "#fff", "stroke-width": 3, style: "display:none"});
-  for (const [name, [x, y]] of ORTE) { const t = el("text", {x, y, "text-anchor": "middle", "dominant-baseline": "central"}, el("g", {class: "ort"})); t.textContent = name; }
+  for (const [name, [x, y]] of ORTE) { const t = el("text", {x, y, "text-anchor": "middle", "dominant-baseline": "central", class: "gm-auf-t", "data-x": x, "data-y": y}, el("g", {class: "ort"})); t.textContent = name; }
   const HAUS = {};
   for (const n of Object.keys(POS)) {
     const [x, y] = POS[n], a = knoten[ANKER[n]];
     const g = el("g", {class: "haus", tabindex: 0, role: "button", "aria-label": "House " + n});
     el("line", {x1: x, y1: y, x2: a[0], y2: a[1], class: "stiel"}, g);
-    const k = el("g", {transform: `translate(${x},${y})`}, g);
+    const k = el("g", {class: "gm-auf", "data-x": x, "data-y": y, transform: `translate(${x},${y})`}, g);
     el("circle", {cx: 0, cy: 0, r: 14, class: "glow"}, k);
     el("path", {d: "M-15,-4 L0,-16 L15,-4 Z", class: "dach"}, k);
     el("rect", {x: -12, y: -5, width: 24, height: 17, rx: 3, class: "wand"}, k);
@@ -5794,12 +5854,29 @@ function planen(startK, ziele, anker) {
   eingabe.value = gewaehlt.join(" ");
   neu();
   // Zoom & Verschieben
-  const voll = [100, 10, 880, 560]; let vb = [...voll];
+  const BASIS = [100, 10, 880, 560], MITTE = [540, 290];
+  let voll = [...BASIS], vb = [...voll], winkel = 0;
   const setzen = () => svg.setAttribute("viewBox", vb.join(" "));
   const svgPunkt = e => { const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
   const klemmen = () => { vb[0] = Math.max(voll[0], Math.min(vb[0], voll[0] + voll[2] - vb[2])); vb[1] = Math.max(voll[1], Math.min(vb[1], voll[1] + voll[3] - vb[3])); };
   const zoom = (f, cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2) => { const w = Math.min(voll[2], Math.max(220, vb[2] * f)), h = w * voll[3] / voll[2];
     vb = [cx - (cx - vb[0]) * w / vb[2], cy - (cy - vb[1]) * h / vb[3], w, h]; klemmen(); setzen(); };
+  // Drehen: die Karte dreht sich, Häuser, Namen und Symbole bleiben aufrecht
+  function drehen(w) {
+    winkel = ((w % 360) + 360) % 360;
+    welt.setAttribute("transform", `rotate(${winkel} ${MITTE[0]} ${MITTE[1]})`);
+    svg.querySelectorAll(".gm-auf").forEach(e => e.setAttribute("transform", `translate(${e.dataset.x},${e.dataset.y}) rotate(${-winkel})`));
+    svg.querySelectorAll(".gm-auf-t").forEach(e => e.setAttribute("transform", `rotate(${-winkel} ${e.dataset.x} ${e.dataset.y})`));
+    const r = winkel * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), xs = [], ys = [];
+    for (const [x, y] of [[BASIS[0], BASIS[1]], [BASIS[0] + BASIS[2], BASIS[1]], [BASIS[0], BASIS[1] + BASIS[3]], [BASIS[0] + BASIS[2], BASIS[1] + BASIS[3]]]) {
+      const dx = x - MITTE[0], dy = y - MITTE[1]; xs.push(MITTE[0] + dx * c - dy * s); ys.push(MITTE[1] + dx * s + dy * c); }
+    voll = [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)];
+    vb = [...voll]; setzen();
+    try { localStorage.setItem("gm-winkel", winkel); } catch (e) {}
+  }
+  $("gm-links").addEventListener("click", () => drehen(winkel - 45));
+  $("gm-rechts").addEventListener("click", () => drehen(winkel + 45));
+  try { const w = +localStorage.getItem("gm-winkel"); if (w) drehen(w); } catch (e) {}
   $("gm-rein").addEventListener("click", () => zoom(.7));
   $("gm-raus").addEventListener("click", () => zoom(1 / .7));
   svg.addEventListener("wheel", e => { e.preventDefault(); const [x, y] = svgPunkt(e); zoom(e.deltaY < 0 ? .85 : 1 / .85, x, y); }, {passive: false});
