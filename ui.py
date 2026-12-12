@@ -3048,12 +3048,40 @@ HTML = r"""<!DOCTYPE html>
   .ev-k small { display: block; color: var(--grau); font-weight: 700; font-size: 12.5px; }
   .ev-k b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
   .ev-h { color: #7fe0ad; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-  .ev-jetzt { display: block; color: var(--grau); font-size: 12px; margin-top: 2px; }
+  .ev-fenster { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; margin-top: 8px; }
+  .ev-fenster span { background: rgba(0,0,0,.22); border-radius: 9px; padding: 5px 8px; font-weight: 800; font-variant-numeric: tabular-nums; color: #7fe0ad; }
+  .ev-fenster small { display: block; color: var(--grau); font-size: 11px; font-weight: 700; }
   .ev-info { color: var(--grau); font-size: 12.5px; margin: 8px 0; }
   .ev-leiste { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 14px; }
   .ev-tabs { display: flex; gap: 4px; background: rgba(0,0,0,.2); border: 1px solid var(--rand); border-radius: 12px; padding: 3px; }
   .ev-tabs button { border: 0; background: none; color: var(--text); font-weight: 700; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
   .ev-tabs button.an { background: #d6283f; color: #fff; } .ev-tabs.klein button.an { background: rgba(255,255,255,.14); }
+  .evc-liste { display: grid; gap: 8px; }
+  .evc { display: grid; grid-template-columns: 34px 38px minmax(0,1fr) 110px 110px minmax(80px, 220px); gap: 14px; align-items: center; padding: 10px 16px;
+         border: 1px solid var(--rand); border-radius: 14px; background: rgba(255,255,255,.03); }
+  .evc.klick { cursor: pointer; } .evc.klick:hover { border-color: rgba(255,200,61,.5); }
+  .evc.eins { border-color: #ffc83d; background: linear-gradient(90deg, rgba(255,200,61,.14), rgba(255,255,255,.03)); }
+  .evc.ich { box-shadow: inset 4px 0 0 #5865f2; } .evc.offen { border-color: #ffc83d; border-bottom-left-radius: 4px; border-bottom-right-radius: 4px; }
+  .evc-p { font-size: 22px; font-weight: 800; text-align: center; color: var(--grau); }
+  .evc:nth-child(1) .evc-p { color: #ffc83d; }
+  .evc img, .evc > i, .evm img, .evm > i { width: 38px; height: 38px; border-radius: 11px; background: rgba(255,255,255,.08); object-fit: cover; }
+  .evc-n { min-width: 0; } .evc-n b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .evc-n small { color: var(--grau); font-size: 12.5px; }
+  .evc-w { text-align: center; } .evc-w b { display: block; font-size: 19px; font-variant-numeric: tabular-nums; } .evc-w small { color: var(--grau); font-size: 11.5px; }
+  .evc-w.gruen b, .evm-w.gruen { color: #7fe0ad; }
+  .evc-bar { height: 10px; border-radius: 9px; background: rgba(255,255,255,.07); } .evc-bar i { display: block; height: 100%; border-radius: 9px; background: linear-gradient(90deg, #ff7f50, #ffc83d); }
+  .evc-auf { margin: -8px 0 0; padding: 12px 14px; border: 1px solid #ffc83d; border-top: 0; border-radius: 0 0 14px 14px; background: rgba(0,0,0,.22); display: grid; gap: 6px; }
+  .evc-kopf { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 14px; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--rand); }
+  .evc-kopf b { font-size: 13px; color: var(--grau); }
+  .ev-fenster.fuenf { grid-template-columns: repeat(5, minmax(0,1fr)); } .ev-fenster em { display: block; font-style: normal; font-size: 10.5px; color: var(--grau); font-weight: 600; }
+  .ev-linie { width: 100%; height: 46px; } .ev-linie polyline { fill: none; stroke: #ffc83d; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+  .evm { display: grid; grid-template-columns: 26px 30px minmax(0,1fr) 90px 100px 18px; gap: 10px; align-items: center; padding: 6px 6px; border-radius: 10px; cursor: pointer; }
+  .evm:hover, .evm.offen { background: rgba(255,255,255,.05); } .evm img, .evm > i { width: 30px; height: 30px; border-radius: 50%; }
+  .evm .evc-p { font-size: 14px; } .evm-n { min-width: 0; } .evm-n b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .evm-n small { color: #ff8a7a; font-size: 11px; }
+  .evm-w { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; } .evm-pfeil { color: var(--grau); }
+  .evm-auf { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 14px; align-items: center; padding: 4px 6px 10px 42px; }
+  @media (max-width: 760px) { .evc { grid-template-columns: 28px 32px minmax(0,1fr) auto auto; gap: 8px; padding: 9px 10px; } .evc-bar { display: none; }
+    .evc-kopf, .evm-auf { grid-template-columns: minmax(0,1fr); padding-left: 6px; } .evm { grid-template-columns: 22px 26px minmax(0,1fr) auto auto 14px; }
+    .ev-fenster.fuenf { grid-template-columns: repeat(3, minmax(0,1fr)); } }
   .ev-liste { border: 1px solid var(--rand); border-radius: 14px; overflow: auto; max-height: 560px; }
   .ev-z { display: grid; grid-template-columns: 36px 30px minmax(0,1fr) auto 92px; gap: 10px; align-items: center; padding: 7px 12px; border-bottom: 1px solid var(--rand); }
   .ev-z:last-child { border-bottom: 0; } .ev-z.ich { background: rgba(255,200,61,.12); }
@@ -5729,6 +5757,8 @@ const evProH = n => n == null ? "–" : `+${evZahl(n)}/h`;
 async function evLaden() {
   let d = null; try { d = await pywebview.api.event_daten(); } catch (e) {}
   if (d) { EV.d = d; evZeichnen(); }
+  const cid = EV.offen || (EV.spieler && ((EV.d.candy || []).find(p => p.uid === EV.spieler) || {}).clan_id);
+  if (cid) evClanLaden(cid);
 }
 function evStart() {
   evLaden();
@@ -5737,27 +5767,73 @@ function evStart() {
 function evZeichnen() {
   const box = $("ev"), d = EV.d; if (!box || !d) return;
   const m = d.mein;
-  const kachel = (ico, titel, wert, h, jetzt) => `<div class="ev-k"><small>${ico} ${titel}</small><b>${evZahl(wert)}</b><span class="ev-h">${evProH(h)}</span>${jetzt != null ? `<span class="ev-jetzt">${arT("gerade", "right now")} ${evProH(jetzt)}</span>` : ""}</div>`;
-  const mein = m ? `<div class="ev-mein">${kachel("❄️", "Snowballs", m.snow, m.snow_h, m.snow_jetzt)}${kachel("🍬", "Christmas Candy", m.candy, m.candy_h, m.candy_jetzt)}
+  const plus = n => n == null ? "…" : "+" + evZahl(n);
+  const kachel = (ico, titel, wert, h, z10, z15) => `<div class="ev-k"><small>${ico} ${titel}</small><b>${evZahl(wert)}</b><span class="ev-h">${h == null ? `<span>${arT("pro Stunde …", "per hour …")}</span>` : evProH(h)}</span>
+      <div class="ev-fenster"><span><small>10 Min</small>${plus(z10)}</span><span><small>15 Min</small>${plus(z15)}</span><span><small>${arT("1 Std", "1 hr")}</small>${h == null ? "…" : "+" + evZahl(h)}</span></div></div>`;
+  const mein = m ? `<div class="ev-mein">${kachel("❄️", "Snowballs", m.snow, m.snow_h, m.snow_10, m.snow_15)}${kachel("🍬", "Christmas Candy", m.candy, m.candy_h, m.candy_10, m.candy_15)}
       ${m.beitrag != null ? `<div class="ev-k"><small>🏰 ${arT("Candy für deinen Clan", "Candy for your clan")}</small><b>${evZahl(m.beitrag)}</b><span class="ev-h">${arT("laut Clan", "per clan")}</span></div>` : ""}</div>
-      <p class="ev-info">${arT("Aktualisiert sich jede Minute, solange diese Seite offen ist. „pro Stunde“ zählt nur, was dazukommt – Ausgeben zieht nichts ab.", "Updates every minute while this page is open. “per hour” only counts what you gain – spending doesn't subtract.")}</p>`
+      <p class="ev-info">${arT("Aktualisiert sich jede Minute, solange diese Seite offen ist (10/15 Min brauchen dafür ein paar Minuten Anlauf). Gezählt wird nur, was dazukommt – Ausgeben zieht nichts ab.", "Updates every minute while this page is open (10/15 min need a few minutes to warm up). Only gains count – spending doesn't subtract.")}</p>`
     : `<p class="ev-info">${d.token ? arT("Dein Stand wird gerade geholt …", "Fetching your numbers …") : arT("Hinterlege deinen PowerfulStudio-Token unter Konto, dann siehst du hier deine Snowballs und Candy mit Tempo pro Stunde.", "Add your PowerfulStudio token under Account to see your snowballs and candy with your rate per hour here.")}</p>`;
   const tabs = [["candy", "🍬 Candy"], ["snow", "❄️ Snow"], ["clans", "🏰 Clans"]];
   let zeilen = [];
-  if (EV.tab === "clans") zeilen = (d.clans || []).map(c => ({id: "c" + c.id, ich: false, bild: c.bild, name: c.tag || "?", unter: c.mitglieder ? `${c.mitglieder} ${arT("Mitglieder", "members")}` : "", wert: c.candy, h: c.candy_h}));
-  else zeilen = (d[EV.tab] || []).map(p => ({id: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan, wert: p[EV.tab], h: p[EV.tab + "_h"]}));
+  if (EV.tab === "clans") zeilen = (d.clans || []).map(c => ({key: "c" + c.id, cid: c.id, ich: false, bild: c.bild, name: `[${c.tag || "?"}]`, unter: c.mitglieder ? `${c.mitglieder} ${arT("Mitglieder", "members")}` : "", wert: c.candy, h: c.candy_h}));
+  else zeilen = (d[EV.tab] || []).map(p => ({key: "u" + p.uid, uid: p.uid, cid: EV.tab === "candy" ? p.clan_id : null, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan ? `[${p.clan}]` : "", wert: p[EV.tab], h: p[EV.tab + "_h"]}));
   if (EV.nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0)); else zeilen.sort((a, b) => (b.wert || 0) - (a.wert || 0));
+  const max = Math.max(1, ...zeilen.map(z => (EV.nach === "h" ? z.h : z.wert) || 0));
+  const einheit = EV.tab === "snow" ? "Snowballs" : "Candy";
   const hinweis = EV.tab === "snow" ? arT("Snowballs gibt es nur von Spielern, die ihren Token im Tracker hinterlegt haben.", "Snowballs only come from players who added their token to the tracker.")
-    : EV.tab === "clans" ? arT("Offizieller Candy-Stand aller Clans aus der Top 100 und der Clans unserer Spieler – direkt von PowerfulStudio, alle ~10 Minuten.", "Official candy of all top-100 clans and our players' clans – straight from PowerfulStudio, every ~10 minutes.")
-    : arT("Candy, das die Spieler für ihren Clan gesammelt haben – für alle Mitglieder der bekannten Clans, alle ~10 Minuten.", "Candy the players collected for their clan – for all members of the known clans, every ~10 minutes.");
+    : EV.tab === "clans" ? arT("Offizieller Candy-Stand aller Clans aus der Top 100 und der Clans unserer Spieler – direkt von PowerfulStudio, alle ~10 Minuten. Klick auf einen Clan für die Mitglieder.", "Official candy of all top-100 clans and our players' clans – straight from PowerfulStudio, every ~10 minutes. Click a clan to see its members.")
+    : arT("Candy, das die Spieler für ihren Clan gesammelt haben – alle ~10 Minuten. Klick auf einen Spieler für seinen Verlauf.", "Candy the players collected for their clan – every ~10 minutes. Click a player for their history.");
+  const zeile = (z, i) => `<div class="evc${i === 0 ? " eins" : ""}${z.ich ? " ich" : ""}${(z.cid && EV.tab === "clans") || z.cid ? " klick" : ""}${(EV.tab === "clans" ? EV.offen === z.cid : EV.spieler === z.uid) ? " offen" : ""}" data-evk="${esc(z.key)}">
+      <b class="evc-p">${i + 1}</b>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</div>
+      <div class="evc-w"><b>${evZahl(z.wert)}</b><small>${einheit}</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
+      <div class="evc-bar"><i style="width:${Math.max(2, ((EV.nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>
+      ${EV.tab === "clans" && EV.offen === z.cid ? evClanHtml() : ""}${EV.tab === "candy" && EV.spieler === z.uid ? evSpielerHtml(z.uid) : ""}`;
   box.innerHTML = `<h3 class="ev-titel">❄️ Snow & 🍬 Candy</h3>${mein}
     <div class="ev-leiste"><div class="ev-tabs">${tabs.map(([k, t]) => `<button data-evtab="${k}" class="${EV.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
       <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
     <p class="ev-info">${hinweis}</p>
-    <div class="ev-liste">${zeilen.length ? zeilen.map((z, i) => `<div class="ev-z${z.ich ? " ich" : ""}"><span class="ev-p">${i + 1}</span>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<span class="ev-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</span><span class="ev-w${EV.nach === "gesamt" ? " an" : ""}">${evZahl(z.wert)}</span><span class="ev-w${EV.nach === "h" ? " an" : ""}">${evProH(z.h)}</span></div>`).join("")
-      : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
-  box.querySelectorAll("[data-evtab]").forEach(b => b.addEventListener("click", () => { EV.tab = b.dataset.evtab; evZeichnen(); }));
+    <div class="evc-liste">${zeilen.length ? zeilen.map(zeile).join("") : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
+  box.querySelectorAll("[data-evtab]").forEach(b => b.addEventListener("click", () => { EV.tab = b.dataset.evtab; EV.offen = EV.spieler = null; evZeichnen(); }));
   box.querySelectorAll("[data-evnach]").forEach(b => b.addEventListener("click", () => { EV.nach = b.dataset.evnach; evZeichnen(); }));
+  box.querySelectorAll(".evc.klick").forEach(r => r.addEventListener("click", () => {
+    const z = zeilen.find(x => x.key === r.dataset.evk); if (!z) return;
+    if (EV.tab === "clans") { EV.offen = EV.offen === z.cid ? null : z.cid; EV.mitglied = null; if (EV.offen) evClanLaden(z.cid); }
+    else { EV.spieler = EV.spieler === z.uid ? null : z.uid; if (EV.spieler && z.cid) evClanLaden(z.cid); }
+    evZeichnen();
+  }));
+  box.querySelectorAll("[data-evm]").forEach(r => r.addEventListener("click", e => { e.stopPropagation(); const u = +r.dataset.evm; EV.mitglied = EV.mitglied === u ? null : u; evZeichnen(); }));
+}
+// Aufklappen: Mitglieder eines Clans und Verlauf eines Spielers (15 Min / 1 / 6 / 12 / 24 Std)
+EV.clans = {};
+async function evClanLaden(cid) {
+  let d = null; try { d = await pywebview.api.event_clan(cid); } catch (e) {}
+  if (d) { EV.clans[cid] = d; evZeichnen(); }
+}
+function evLinie(werte) {
+  if (!werte || werte.length < 2) return "";
+  const lo = Math.min(...werte), hi = Math.max(...werte), w = 260, h = 46;
+  const pts = werte.map((v, i) => `${(i / (werte.length - 1) * w).toFixed(1)},${(h - 4 - (hi > lo ? (v - lo) / (hi - lo) : .5) * (h - 8)).toFixed(1)}`).join(" ");
+  return `<svg class="ev-linie" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}"/></svg>`;
+}
+function evFensterHtml(f) {
+  const namen = [["15m", "15 Min"], ["1h", arT("1 Std", "1 hr")], ["6h", arT("6 Std", "6 hrs")], ["12h", arT("12 Std", "12 hrs")], ["24h", arT("24 Std", "24 hrs")]];
+  return `<div class="ev-fenster fuenf">${namen.map(([k, t]) => { const x = (f || {})[k];
+    return `<span><small>${t}</small>${x ? "+" + evZahl(x.w) : "…"}${x && !x.voll ? `<em>${arT("seit", "since")} ${x.seit} h</em>` : ""}</span>`; }).join("")}</div>`;
+}
+function evClanHtml() {
+  const c = EV.clans[EV.offen];
+  if (!c) return `<div class="evc-auf"><div class="ev-info">${arT("Lade Mitglieder …", "Loading members …")}</div></div>`;
+  return `<div class="evc-auf"><div class="evc-kopf"><div><b>${arT("Ganzer Clan", "Whole clan")}</b>${evFensterHtml(c.fenster)}</div>${evLinie(c.kurve)}</div>
+    ${c.mitglieder.map((m, i) => `<div class="evm${EV.mitglied === m.uid ? " offen" : ""}" data-evm="${m.uid}"><span class="evc-p">${i + 1}</span>${m.avatar ? `<img src="${esc(m.avatar)}" alt="">` : "<i></i>"}
+        <span class="evm-n"><b>${esc(m.name)}</b>${m.im_clan ? "" : `<small>${arT("nicht mehr im Clan", "left the clan")}</small>`}</span><span class="evm-w">${evZahl(m.candy)}</span><span class="evm-w gruen">${m.fenster["1h"] ? "+" + evZahl(m.fenster["1h"].w) + "/h" : "–"}</span><span class="evm-pfeil">${EV.mitglied === m.uid ? "▴" : "▾"}</span></div>
+      ${EV.mitglied === m.uid ? `<div class="evm-auf">${evFensterHtml(m.fenster)}${evLinie(m.kurve)}</div>` : ""}`).join("")}</div>`;
+}
+function evSpielerHtml(uid) {
+  const z = (EV.d.candy || []).find(p => p.uid === uid), c = z && z.clan_id && EV.clans[z.clan_id];
+  const m = c && c.mitglieder.find(x => x.uid === uid);
+  if (!m) return `<div class="evc-auf"><div class="ev-info">${c ? arT("Noch kein Verlauf.", "No history yet.") : arT("Lade Verlauf …", "Loading history …")}</div></div>`;
+  return `<div class="evc-auf"><div class="evc-kopf"><div><b>${arT("Candy für", "Candy for")} [${esc(c.tag)}]</b>${evFensterHtml(m.fenster)}</div>${evLinie(m.kurve)}</div></div>`;
 }
 function gmStart() {
   if (GM.fertig) { evLaden(); return; } GM.fertig = true;

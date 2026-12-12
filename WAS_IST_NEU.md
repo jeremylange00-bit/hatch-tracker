@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.57
+## 🆕 Was ist neu in 10.25.58
+
+- **1337tracker.com:** Snow & Candy: neue Ranglisten, Clans aufklappbar, Zuwachs pro 10/15 Min. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.57
 
 - **1337tracker.com:** Snow & Candy mit Tempo und Ranglisten im Event-Tab. Am Desktop-Tracker ändert sich nichts.
 
