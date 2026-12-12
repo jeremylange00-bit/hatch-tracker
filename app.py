@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.25.69"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.26.0"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -103,6 +103,9 @@ PUNKTE_TABELLEN = {
 NICHT_GEWERTET = {"exclusive", "eternal"}
 PETS_OHNE_PUNKTE = {"the admin"}   # zu leicht zu bekommen – zählt nicht für die Rangliste
 SHINY_FAKTOR = 2
+# 10.26: Supremes und Ultimates mit Prozentwert bringen mehr Punkte, je höher der Prozentwert der Pet-Art ist:
+# Punkte × Prozent ÷ Bezugswert (Supreme 100 %, Ultimate 400 %) – ein 200%-Supreme bringt also doppelt so viel wie ein 100%-Supreme.
+PROZENT_BEZUG = {"supreme": 100, "ultimate": 400}
 SYSTEM_REIHENFOLGE = ["ultimate", "mysterious", "supreme", "divine", "secret"]
 RESET_WOCHENTAG, RESET_STUNDE, RESET_MINUTE = 4, 19, 59   # Freitag 19:59 (Uhrzeit des PCs)   # so oft wird nachgeschaut (zusätzlich bei jedem Start)
 BASIS = "https://public-api.powerfulstudio.xyz/rcu/v1"
@@ -1120,10 +1123,18 @@ class Tracker:
             self.wuensche_bild([self.asset_id(sp.get("best_name", ""), int(sp.get("best_tier") or 1))])
         self.stoss("rangliste", *(["hatches"] if neu_gesehen else []))
 
-    def punkte(self, rar, stufe, shiny):
+    def prozent_basis(self, name):
+        """Prozentwert der Pet-Art (ohne Golden/Toxic/Galaxy/Shiny), z. B. 200 – oder None."""
+        p = ((self.pets.get(name) or {}).get("multipliers") or {}).get("percent")
+        return round(p) if p else None
+
+    def punkte(self, rar, stufe, shiny, name=None):
         if rar in NICHT_GEWERTET:
             return 0
         p = PUNKTE_TABELLEN.get(rar, PUNKTE_NORMAL).get(stufe, 1)
+        pz = self.prozent_basis(name) if name and rar in PROZENT_BEZUG else None
+        if pz:
+            p = round(p * pz / PROZENT_BEZUG[rar])
         return p * SHINY_FAKTOR if shiny else p
 
     def berechne_rangliste(self, woche):
@@ -1133,16 +1144,20 @@ class Tracker:
             if rar in NICHT_GEWERTET or not rar or (e["n"] or "").strip().lower() in PETS_OHNE_PUNKTE:
                 continue
             stufe = TIER_NAMEN.get(e["t"], "Normal")
-            p = self.punkte(rar, stufe, bool(e["s"]))
-            d = stat.setdefault(e["u"], {"punkte": 0, "gesamt": 0, "divine": 0, "kombis": {}, "best": None, "serials": {}})
+            p = self.punkte(rar, stufe, bool(e["s"]), e["n"])
+            d = stat.setdefault(e["u"], {"punkte": 0, "gesamt": 0, "divine": 0, "kombis": {}, "pets": {}, "best": None, "serials": {}})
             d["punkte"] += p
             d["gesamt"] += 1
             if rar == "divine":
                 d["divine"] += 1
-            k = d["kombis"].setdefault((rar, stufe), [0, 0])
+            k = d["kombis"].setdefault((rar, stufe), [0, 0, 0])
             k[0] += 1
+            k[2] += p
             if e["s"]:
                 k[1] += 1
+            if rar in ("ultimate", "mysterious", "supreme"):   # für die Punkte-Aufschlüsselung: einzeln je Pet
+                pe = d["pets"].setdefault((e["n"], e["t"], bool(e["s"])), [0, p, rar])
+                pe[0] += 1
             kandidat = (p, e["n"], stufe, bool(e["s"]), rar, e["t"])
             if d["best"] is None or kandidat[:2] > d["best"][:2]:
                 d["best"] = kandidat
@@ -1158,8 +1173,11 @@ class Tracker:
             spieler.append({
                 "platz": platz, "uid": uid, "name": prof.get("name") or str(uid), "anzeige": prof.get("anzeige") or prof.get("name") or str(uid),
                 "avatar_url": prof.get("avatar"), "punkte": f"{d['punkte']:,}", "punkte_roh": d["punkte"], "gesamt": d["gesamt"], "divine": d["divine"],
-                "kombis": [[r_, s_, n_, sh_] for (r_, s_), (n_, sh_) in sorted(d["kombis"].items(),
+                "kombis": [[r_, s_, n_, sh_, pk_] for (r_, s_), (n_, sh_, pk_) in sorted(d["kombis"].items(),
                            key=lambda kv: (rpos.get(kv[0][0], 99), spos.get(kv[0][1], 99)))],
+                "pets": [{"name": n_, "tier": t_, "stufe": TIER_NAMEN.get(t_, "Normal"), "shiny": sh_, "rar": r_, "n": c_, "pkt": pk_,
+                          "wert": self.wert(n_, t_, sh_), "pz": self.prozent_basis(n_) if r_ in PROZENT_BEZUG else None, "bild": self.asset_id(n_, t_)}
+                         for (n_, t_, sh_), (c_, pk_, r_) in sorted(d["pets"].items(), key=lambda kv: -kv[1][0] * kv[1][1])[:40]],
                 "best_name": name, "best_stufe": stufe, "best_shiny": shiny, "best_rar": rar, "best_tier": tier,
                 "best_punkte": f"{p:,}", "best_wert": self.wert(name, tier, shiny), "best_exist": None,
                 "serial": d["serials"].get((name, tier, shiny)),
@@ -1169,7 +1187,7 @@ class Tracker:
                 "naechster_reset": (self.letzter_reset() + timedelta(days=7)).isoformat(),
                 "zaehlt_ab": self.zaehlt_ab().isoformat(),
                 "manuell_reset": self.manuell_reset if self.zaehlt_ab() > self.letzter_reset() else None,
-                "regeln": regeln, "stufen": list(PUNKTE_NORMAL), "shiny_faktor": SHINY_FAKTOR, "spieler": spieler}
+                "regeln": regeln, "stufen": list(PUNKTE_NORMAL), "shiny_faktor": SHINY_FAKTOR, "prozent_bezug": PROZENT_BEZUG, "spieler": spieler}
 
     @staticmethod
     def _rad_mischen(ziel, quelle):

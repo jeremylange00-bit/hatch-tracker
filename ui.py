@@ -3078,6 +3078,9 @@ HTML = r"""<!DOCTYPE html>
   .podest.pv .p1 .sockel .pnm { font-size: 21px; }
   .podest.pv .sockel .pat { color: rgba(0,0,0,.65); }
   .podest.pv .sockel .lvt { background-color: #1b1d25; }   /* Titel auf hellem Sockel lesbar */
+  /* Level-Abzeichen auf den Podesten: dunkler Rand, damit es sich vom Gold/Silber/Bronze abhebt */
+  .lvsch { display: inline-flex; align-items: center; justify-content: center; padding: 3px; margin: 0 4px; border-radius: 9px; background: #15161c; box-shadow: 0 2px 6px rgba(0,0,0,.45); vertical-align: middle; }
+  .lvsch:empty { display: none; } .lvsch .lv-chip { margin: 0; --ag: 1.1; }
   .podest.pv .sockel .nr { margin-top: 6px; font-size: 40px; }
   .podest.pv .p1 .sockel { height: 205px; } .podest.pv .p2 .sockel { height: 170px; } .podest.pv .p3 .sockel { height: 145px; }
   .lvp { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 46px auto 10px; }
@@ -3808,6 +3811,20 @@ HTML = r"""<!DOCTYPE html>
   .rl-p { text-align: right; font-weight: 900; font-size: 17px; } .rl-p small { display: block; font-size: 11px; color: var(--grau); font-weight: 600; }
   .rl-auf { display: none; grid-column: 1 / -1; flex-wrap: wrap; gap: 8px; padding: 8px 0 4px 96px; }
   .rl-z.auf .rl-auf { display: flex; }
+  .pa { flex: 1; min-width: 0; max-width: 760px; background: rgba(0,0,0,.22); border: 1px solid var(--rand); border-radius: 14px; padding: 12px 14px; cursor: default; }
+  .pa-kopf { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; } .pa-kopf b { font-size: 14px; } .pa-kopf span { font-weight: 900; color: var(--gold, #f1c40f); }
+  .pa-balken { display: flex; height: 10px; border-radius: 6px; overflow: hidden; gap: 2px; background: rgba(255,255,255,.06); }
+  .pa-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 10px; font-size: 12px; color: var(--grau); } .pa-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; } .pa-leg b { color: #fff; }
+  .pa-ultimate { background: var(--regenbogen); } .pa-mysterious { background: var(--mysterious); } .pa-supreme { background: var(--supreme); } .pa-divine { background: var(--divine); } .pa-secret { background: var(--secret); }
+  .pa-liste { display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
+  .pa-z { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .pa-z .kachel { width: 44px; height: 44px; border-radius: 9px; } .pa-z .kachel img { width: 100%; height: 100%; object-fit: contain; }
+  .pa-n { min-width: 0; } .pa-n b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pa-n small { font-size: 12px; color: var(--grau); }
+  .pa-w { color: #fff; font-weight: 800; } .pa-f { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; font-weight: 900; font-size: 11px; color: #1a1205; background: linear-gradient(90deg, #ffd34a, #f39c12); }
+  .pa-r { text-align: right; } .pa-r small { display: block; font-size: 11px; color: var(--grau); } .pa-r b { font-size: 15px; color: #7ee2a8; }
+  .pa-sum { grid-template-columns: minmax(0,1fr) auto; } .pa-st { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .pa-st span { padding: 0 7px; border-radius: 6px; border-left: 3px solid var(--tf); background: rgba(255,255,255,.06); color: #dfe3ea; }
+  @media (max-width: 700px) { .rl-auf { padding-left: 0; } }
   .rl-ich { position: sticky; bottom: 12px; z-index: 5; max-width: 980px; margin: 14px auto 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
     border-radius: 14px; background: #1b1d3a; border: 1px solid #5865f2; box-shadow: 0 8px 30px rgba(0,0,0,.6); font-weight: 700; cursor: pointer; }
   .rl-ich .nr { font-size: 22px; font-weight: 900; color: #8f9bff; } .rl-ich .rest { margin-left: auto; color: var(--grau); font-weight: 600; }
@@ -7007,9 +7024,29 @@ function rlZeile(sp, i, platz, kacheln, alle) {
     <div class="rl-p">${esc(sp.punkte)}<small>Pkt</small></div>
     <div class="rl-auf">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div></div>`;
 }
+// 0.37: Punkte-Aufschlüsselung beim Aufklappen – jedes Supreme/Mysterious/Ultimate einzeln (mit Prozentwert und Faktor),
+// Divines und Secrets zusammengefasst; oben ein Balken, welche Seltenheit wie viel beiträgt.
+const SYSTEM_RAR = ["ultimate", "mysterious", "supreme", "divine", "secret"];
+function rlAufschl(sp, daten, tf) {
+  const bezug = daten.prozent_bezug || {supreme: 100, ultimate: 400}, gesamt = sp.punkte_roh || 1, zahl = x => x.toLocaleString("de-DE");
+  const proRar = {}; (sp.kombis || []).forEach(([r, , , , pk]) => { proRar[r] = (proRar[r] || 0) + (pk || 0); });
+  const balken = SYSTEM_RAR.filter(r => proRar[r]).map(r => `<i class="pa-${r}" style="flex:${proRar[r]}" title="${cap(r)}: ${zahl(proRar[r])}"></i>`).join("");
+  const legende = SYSTEM_RAR.filter(r => proRar[r]).map(r => `<span><i class="pa-${r}"></i>${cap(r)} <b>${Math.round(100 * proRar[r] / gesamt)}%</b></span>`).join("");
+  const pets = (sp.pets || []).map(pe => {
+    const b = bild(pe.bild), f = pe.pz && bezug[pe.rar] ? pe.pz / bezug[pe.rar] : 1;
+    const fx = f !== 1 ? `<span class="pa-f" title="${pe.pz}% ÷ ${bezug[pe.rar]}%">×${+f.toFixed(2)}</span>` : "";
+    return `<div class="pa-z"><div class="kachel t${pe.tier}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}</div>
+      <div class="pa-n"><b>${esc(pe.name)}</b><small>${pe.shiny ? '<span style="color:#fff">Shiny</span> ' : ""}${pe.stufe !== "Normal" ? `<span class="${stufeKlasse(pe.stufe)}">${pe.stufe}</span> ` : ""}<span class="r-${pe.rar}">${cap(pe.rar)}</span>${pe.wert ? ` · <span class="pa-w">${esc(pe.wert)}</span>` : ""}${fx}</small></div>
+      <div class="pa-r">${pe.n > 1 ? `<small>${pe.n} × ${zahl(pe.pkt)}</small>` : ""}<b>+${zahl(pe.n * pe.pkt)}</b></div></div>`; }).join("");
+  const rest = SYSTEM_RAR.filter(r => !["ultimate", "mysterious", "supreme"].includes(r) && proRar[r] != null).map(r => {
+    const teile = (sp.kombis || []).filter(k => k[0] === r).map(([, st, n, sh]) => `<span style="--tf:${tf[st] || "#9a9aa6"}">${n}× ${st}${sh ? ` (✨${sh})` : ""}</span>`).join("");
+    return `<div class="pa-z pa-sum"><div class="pa-n"><b class="r-${r}">${cap(r)}</b><small class="pa-st">${teile}</small></div><div class="pa-r"><b>+${zahl(proRar[r])}</b></div></div>`; }).join("");
+  return `<div class="pa"><div class="pa-kopf"><b>Punkte-Aufschlüsselung</b><span>${esc(sp.punkte)} Pkt</span></div>
+    <div class="pa-balken">${balken}</div><div class="pa-leg">${legende}</div><div class="pa-liste">${pets}${rest}</div></div>`;
+}
 function rlWebFertig(spieler, raenge) {
   if (!RL.start) RL.start = Object.fromEntries(spieler.map((sp, i) => [String(sp.uid), raenge[i]]));
-  $("rang-liste").querySelectorAll("[data-rl]").forEach(z => z.onclick = () => { const u = z.dataset.rl; RL.offen.has(u) ? RL.offen.delete(u) : RL.offen.add(u); z.classList.toggle("auf"); });
+  $("rang-liste").querySelectorAll("[data-rl]").forEach(z => z.onclick = ev => { if (ev.target.closest(".pa")) return; const u = z.dataset.rl; RL.offen.has(u) ? RL.offen.delete(u) : RL.offen.add(u); z.classList.toggle("auf"); });
   let bar = $("rl-ich"); if (!bar) { bar = document.createElement("div"); bar.id = "rl-ich"; bar.className = "rl-ich"; $("rang-liste").after(bar); }
   const ich = lvIch(), i = spieler.findIndex(sp => String(sp.uid) === ich);
   if (i < 0) { bar.innerHTML = `<span>Du stehst noch nicht in der Rangliste – hinterleg deinen PowerfulStudio-Token unter Einstellungen → Konto und hatch etwas Seltenes.</span>`; return; }
@@ -7082,7 +7119,7 @@ function lvrZeichnen() {
   box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel">${arT("TOP LEVEL", "TOP LEVEL")}</div><div class="rang-unter">${arT("Alle Tracker-Spieler nach XP", "All tracker players by XP")} · ${d.gesamt} ${arT("Spieler", "players")}${meinPlatz ? ` · ${arT("Dein Platz", "Your place")} <b>#${meinPlatz}</b>` : ""}</div></div></div>
     ${document.documentElement.classList.contains("xmas") && d.liste.length >= 3 ? `<div class="lvp">${[1, 0, 2].map(i => { const sp = d.liste[i], R = lvRang(sp.level);
       return `<div class="lvp-p p${i + 1}" data-profil="${sp.uid}">${kopfVoll(sp.uid, i + 1, sp.avatar)}
-        <div class="lvp-sockel"><i></i><b>${i + 1}</b><span>${esc(sp.anzeige || sp.name)}</span><em><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span> ${sp.xp.toLocaleString("de-DE")} XP</em></div></div>`; }).join("")}</div>` : ""}
+        <div class="lvp-sockel"><i></i><b>${i + 1}</b><span>${esc(sp.anzeige || sp.name)}</span><em><span class="lvsch"><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></span> ${sp.xp.toLocaleString("de-DE")} XP</em></div></div>`; }).join("")}</div>` : ""}
     <div class="lvr-liste">${d.liste.map((sp, i) => { const R = lvRang(sp.level); lvChip(sp.uid, {anzeige: sp.anzeige, name: sp.name, avatar_url: sp.avatar});
       return `<div class="lvr-z${String(sp.uid) === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${sp.uid}" style="--lc:${R.farbe}">
         <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige || sp.name)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
@@ -7152,7 +7189,7 @@ function zeichneRangliste() {
         <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}${p > 1 && top != null && sp.punkte_roh != null ? ` · <span class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</span>` : ""}</div>
         ${kopfVoll(sp.uid, p, sp.avatar_url)}
         <div class="sockel"><i class="schnee"></i>
-          <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid, sp)}</div>
+          <div class="pnm">${esc(sp.anzeige || sp.name)}<span class="lvsch">${lvChip(sp.uid, sp)}</span></div>
           ${titel ? `<div class="pat lv-rt">${lvTitelHTML(titel)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""}
           <div class="nr">${p}</div>${p === 1 && preis ? `<div class="gewinn">🏆 ${esc(preis)} Tokens</div>` : ""}${p !== i + 1 ? '<div class="gleich">Gleichstand</div>' : ""}
         </div>
@@ -7166,16 +7203,16 @@ function zeichneRangliste() {
     const tabelle = Object.fromEntries((daten.regeln || []).map(([r, w]) => [r, w]));
     const tf = {Normal: "#9a9aa6", Golden: "#f1c40f", Toxic: "#2ecc71", Galaxy: "#af6edc", Rainbow: "#e74c3c"};
     $("rang-liste").innerHTML = spieler.map((sp, i) => {
-      const kacheln = (sp.kombis || []).map(([rar, st, n, sh]) => {
+      const kacheln = (sp.kombis || []).map(([rar, st, n, sh, pk]) => {
         const basis = (tabelle[rar] || [])[stufenL.indexOf(st)];
-        const pkt = typeof basis === "number" ? basis * (n - sh) + basis * (daten.shiny_faktor || 2) * sh : null;
+        const pkt = typeof pk === "number" ? pk : typeof basis === "number" ? basis * (n - sh) + basis * (daten.shiny_faktor || 2) * sh : null;
         return {rar, st, n, sh, pkt};
       }).sort((a, b) => (b.pkt || 0) - (a.pkt || 0)).map(k => `<div class="kt" style="--tf:${tf[k.st] || "#9a9aa6"}">
           ${k.sh ? `<span class="ksh">✨ ${k.sh} Shiny</span>` : ""}
           <div class="kz">${k.n}<small>×</small></div>
           <div class="kl">${k.st !== "Normal" ? `<span class="${stufeKlasse(k.st)}">${k.st}</span> ` : ""}<span class="r-${k.rar}">${cap(k.rar)}</span></div>
           ${k.pkt != null ? `<div class="kp">${k.pkt.toLocaleString("de-DE")} Pkt</div>` : ""}</div>`).join("");
-      if (WEB) return rlZeile(sp, i, raenge[i], kacheln, spieler);
+      if (WEB) return rlZeile(sp, i, raenge[i], sp.pets ? rlAufschl(sp, daten, tf) : kacheln, spieler);
       return `<div class="rz p${raenge[i]}"><div class="nr">${raenge[i]}</div>
         <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid, sp)}</div><div class="unter">${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? lvTitelHTML(t) + " " : ""; })()}${sp.gesamt} Hatches</div></div>
         <div class="kacheln">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div>
@@ -7186,6 +7223,7 @@ function zeichneRangliste() {
   zeichneRanglistenVerlauf();
   const stufen = daten.stufen || ["Normal", "Golden", "Toxic", "Galaxy"];
   $("rang-regeln").innerHTML = `<div class="hinweis">Shiny = ${daten.shiny_faktor || 2}x Punkte</div>
+    ${daten.prozent_bezug ? `<div class="hinweis">Supremes und Ultimates mit Prozentwert: Punkte × Prozentwert ÷ 100 % (Supreme) bzw. ÷ 400 % (Ultimate) – ein 200%-Supreme bringt doppelt so viele Punkte wie ein 100%-Supreme.</div>` : ""}
     <table class="vergleich"><tr><th></th>${stufen.map(s => `<th><span class="${stufeKlasse(s)}">${s}</span></th>`).join("")}</tr>
     ${(daten.regeln || []).map(([rar, werte]) => `<tr><td><span class="r-${rar}">${cap(rar)}</span></td>${werte.map(w => `<td>${w}</td>`).join("")}</tr>`).join("")}</table>`;
 }
