@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.28.0
+## 🆕 Was ist neu in 10.28.1
+
+- **1337tracker.com:** Index nach Eggs vorerst nur Welt 1, dafür mit vollständigem Egg-Inhalt. Welt-Balken mit allen Pets, Index-Fenster repariert, Supremes vorerst ausgeblendet.
+
+## Was war neu in 10.28.0
 
 - **1337tracker.com:** Neuer Index nach Eggs und Welten mit echten Egg-Bildern, Stufen-Bildern und einem Index-Fenster im Bild-im-Bild. Shinies zählen im Index nicht extra.
 
