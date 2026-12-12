@@ -3040,6 +3040,30 @@ HTML = r"""<!DOCTYPE html>
   .gt-toast.weg { opacity: 0; transform: translateY(8px); }
   @media (max-width: 600px) { .gt-chip { right: 10px; bottom: 10px; } .gt-zeit b { font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { .gt-chip.bereit { animation: none; } }
+  /* Christmas Event: Snow & Candy */
+  .ev { margin-top: 22px; }
+  .ev-titel { margin: 0 0 10px; font-size: 22px; }
+  .ev-mein { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .ev-k { border: 1px solid var(--rand); border-radius: 14px; padding: 12px 14px; background: linear-gradient(135deg, rgba(88,101,242,.14), rgba(255,255,255,.03)); }
+  .ev-k small { display: block; color: var(--grau); font-weight: 700; font-size: 12.5px; }
+  .ev-k b { display: block; font-size: 30px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .ev-h { color: #7fe0ad; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .ev-jetzt { display: block; color: var(--grau); font-size: 12px; margin-top: 2px; }
+  .ev-info { color: var(--grau); font-size: 12.5px; margin: 8px 0; }
+  .ev-leiste { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 14px; }
+  .ev-tabs { display: flex; gap: 4px; background: rgba(0,0,0,.2); border: 1px solid var(--rand); border-radius: 12px; padding: 3px; }
+  .ev-tabs button { border: 0; background: none; color: var(--text); font-weight: 700; padding: 7px 12px; border-radius: 9px; cursor: pointer; }
+  .ev-tabs button.an { background: #d6283f; color: #fff; } .ev-tabs.klein button.an { background: rgba(255,255,255,.14); }
+  .ev-liste { border: 1px solid var(--rand); border-radius: 14px; overflow: auto; max-height: 560px; }
+  .ev-z { display: grid; grid-template-columns: 36px 30px minmax(0,1fr) auto 92px; gap: 10px; align-items: center; padding: 7px 12px; border-bottom: 1px solid var(--rand); }
+  .ev-z:last-child { border-bottom: 0; } .ev-z.ich { background: rgba(255,200,61,.12); }
+  .ev-p { font-weight: 800; color: var(--grau); text-align: right; font-variant-numeric: tabular-nums; }
+  .ev-z:nth-child(1) .ev-p { color: #ffc83d; } .ev-z:nth-child(2) .ev-p { color: #d6dee6; } .ev-z:nth-child(3) .ev-p { color: #e0915a; }
+  .ev-z img, .ev-z > i { width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.08); object-fit: cover; }
+  .ev-n { min-width: 0; } .ev-n b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ev-n small { color: var(--grau); font-size: 11.5px; }
+  .ev-w { font-variant-numeric: tabular-nums; color: var(--grau); text-align: right; font-weight: 700; } .ev-w.an { color: var(--text); font-size: 15px; }
+  .ev-w + .ev-w { color: #7fe0ad; } .ev-w + .ev-w:not(.an) { opacity: .75; }
+  @media (max-width: 600px) { .ev-z { grid-template-columns: 28px 26px minmax(0,1fr) auto; } .ev-w:not(.an) { display: none; } }
   /* Gift-Map-Overlay (Bild im Bild) */
   .gm-ov-knopf { background: #5865f2 !important; border-color: #5865f2 !important; color: #fff !important; }
   body.gm-pip { margin: 0; background: #0b1622; color: #e8f1f8; display: flex; flex-direction: column; height: 100vh; overflow: hidden; font-family: "Segoe UI", sans-serif; }
@@ -5691,8 +5715,52 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 });
 // 0.30 (Web): Christmas Event – Gift-Map. Nummern eingeben, Häuser leuchten, Route über die Straßen (kürzeste Reihenfolge)
 const GM = {fertig: false};
+// 0.33 (Web): Christmas Event – Snowballs & Christmas Candy: eigener Stand mit Tempo, Ranglisten für Spieler und Clans
+const EV = {d: null, tab: "candy", nach: "gesamt", timer: null};
+const EV_ENDUNG = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
+function evZahl(n) {
+  if (n == null || !isFinite(n)) return "–";
+  if (Math.abs(n) < 1000) return String(Math.round(n));
+  const e = Math.min(EV_ENDUNG.length - 1, Math.floor(Math.log10(Math.abs(n)) / 3));
+  const w = n / 10 ** (e * 3);
+  return (w >= 100 ? w.toFixed(0) : w >= 10 ? w.toFixed(1) : w.toFixed(2)).replace(/\.?0+$/, "") + EV_ENDUNG[e];
+}
+const evProH = n => n == null ? "–" : `+${evZahl(n)}/h`;
+async function evLaden() {
+  let d = null; try { d = await pywebview.api.event_daten(); } catch (e) {}
+  if (d) { EV.d = d; evZeichnen(); }
+}
+function evStart() {
+  evLaden();
+  if (!EV.timer) EV.timer = setInterval(() => { const s = $("seite-event"); if (s && s.classList.contains("aktiv") && !document.hidden) evLaden(); }, 30000);
+}
+function evZeichnen() {
+  const box = $("ev"), d = EV.d; if (!box || !d) return;
+  const m = d.mein;
+  const kachel = (ico, titel, wert, h, jetzt) => `<div class="ev-k"><small>${ico} ${titel}</small><b>${evZahl(wert)}</b><span class="ev-h">${evProH(h)}</span>${jetzt != null ? `<span class="ev-jetzt">${arT("gerade", "right now")} ${evProH(jetzt)}</span>` : ""}</div>`;
+  const mein = m ? `<div class="ev-mein">${kachel("❄️", "Snowballs", m.snow, m.snow_h, m.snow_jetzt)}${kachel("🍬", "Christmas Candy", m.candy, m.candy_h, m.candy_jetzt)}
+      ${m.beitrag != null ? `<div class="ev-k"><small>🏰 ${arT("Candy für deinen Clan", "Candy for your clan")}</small><b>${evZahl(m.beitrag)}</b><span class="ev-h">${arT("laut Clan", "per clan")}</span></div>` : ""}</div>
+      <p class="ev-info">${arT("Aktualisiert sich jede Minute, solange diese Seite offen ist. „pro Stunde“ zählt nur, was dazukommt – Ausgeben zieht nichts ab.", "Updates every minute while this page is open. “per hour” only counts what you gain – spending doesn't subtract.")}</p>`
+    : `<p class="ev-info">${d.token ? arT("Dein Stand wird gerade geholt …", "Fetching your numbers …") : arT("Hinterlege deinen PowerfulStudio-Token unter Konto, dann siehst du hier deine Snowballs und Candy mit Tempo pro Stunde.", "Add your PowerfulStudio token under Account to see your snowballs and candy with your rate per hour here.")}</p>`;
+  const tabs = [["candy", "🍬 Candy"], ["snow", "❄️ Snow"], ["clans", "🏰 Clans"]];
+  let zeilen = [];
+  if (EV.tab === "clans") zeilen = (d.clans || []).map(c => ({id: "c" + c.id, ich: false, bild: c.bild, name: c.tag || "?", unter: c.mitglieder ? `${c.mitglieder} ${arT("Mitglieder", "members")}` : "", wert: c.candy, h: c.candy_h}));
+  else zeilen = (d[EV.tab] || []).map(p => ({id: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan, wert: p[EV.tab], h: p[EV.tab + "_h"]}));
+  if (EV.nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0)); else zeilen.sort((a, b) => (b.wert || 0) - (a.wert || 0));
+  const hinweis = EV.tab === "snow" ? arT("Snowballs gibt es nur von Spielern, die ihren Token im Tracker hinterlegt haben.", "Snowballs only come from players who added their token to the tracker.")
+    : EV.tab === "clans" ? arT("Offizieller Candy-Stand aller Clans aus der Top 100 und der Clans unserer Spieler – direkt von PowerfulStudio, alle ~10 Minuten.", "Official candy of all top-100 clans and our players' clans – straight from PowerfulStudio, every ~10 minutes.")
+    : arT("Candy, das die Spieler für ihren Clan gesammelt haben – für alle Mitglieder der bekannten Clans, alle ~10 Minuten.", "Candy the players collected for their clan – for all members of the known clans, every ~10 minutes.");
+  box.innerHTML = `<h3 class="ev-titel">❄️ Snow & 🍬 Candy</h3>${mein}
+    <div class="ev-leiste"><div class="ev-tabs">${tabs.map(([k, t]) => `<button data-evtab="${k}" class="${EV.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
+      <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
+    <p class="ev-info">${hinweis}</p>
+    <div class="ev-liste">${zeilen.length ? zeilen.map((z, i) => `<div class="ev-z${z.ich ? " ich" : ""}"><span class="ev-p">${i + 1}</span>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<span class="ev-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</span><span class="ev-w${EV.nach === "gesamt" ? " an" : ""}">${evZahl(z.wert)}</span><span class="ev-w${EV.nach === "h" ? " an" : ""}">${evProH(z.h)}</span></div>`).join("")
+      : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
+  box.querySelectorAll("[data-evtab]").forEach(b => b.addEventListener("click", () => { EV.tab = b.dataset.evtab; evZeichnen(); }));
+  box.querySelectorAll("[data-evnach]").forEach(b => b.addEventListener("click", () => { EV.nach = b.dataset.evnach; evZeichnen(); }));
+}
 function gmStart() {
-  if (GM.fertig) return; GM.fertig = true;
+  if (GM.fertig) { evLaden(); return; } GM.fertig = true;
   const box = $("gm"); if (!box) return;
   box.innerHTML = `<div class="gm-kopf"><h2>🎁 Gift-Map</h2><p>${arT("Nummern deiner Geschenke eingeben – die Häuser leuchten auf, und die Route zeigt dir den kürzesten Weg von Haus zu Haus.", "Enter your gift numbers – the houses light up and the route shows the shortest way from house to house.")}</p></div>
   <div class="gm-app"><div class="gm-panel">
@@ -5702,7 +5770,8 @@ function gmStart() {
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
-  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div>`;
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div>`;
+  evStart();
 // ---------- Karte: symmetrischer Fächer wie im Spiel ----------
 const HUB = [530, 170];
 const RAND = {cx: 530, cy: 170, rx: 380, ry: 345};

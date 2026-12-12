@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.56
+## 🆕 Was ist neu in 10.25.57
+
+- **1337tracker.com:** Snow & Candy mit Tempo und Ranglisten im Event-Tab. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.56
 
 - **1337tracker.com:** Gift-Map-Overlay mit Startpunkt und Zahlenfeld. Am Desktop-Tracker ändert sich nichts.
 
