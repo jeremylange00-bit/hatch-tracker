@@ -3147,8 +3147,8 @@ HTML = r"""<!DOCTYPE html>
   .gm-karte .route { fill: none; stroke: #ffc83d; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: gmLauf 1s linear infinite; filter: drop-shadow(0 0 6px rgba(255,200,61,.8)); }
   @keyframes gmLauf { to { stroke-dashoffset: -24; } }
   .gm-karte .haus { cursor: pointer; }
-  .gm-karte .haus .dach { fill: #41607c; } .gm-karte .haus .wand { fill: #1d3550; stroke: #41607c; stroke-width: 1.5; }
-  .gm-karte .haus text { font: 700 12px "Segoe UI", sans-serif; fill: #e8f1f8; text-anchor: middle; dominant-baseline: central; }
+  .gm-karte .haus .dach { fill: #6f8fac; } .gm-karte .haus .wand { fill: #eef4f9; stroke: #6f8fac; stroke-width: 1.5; }
+  .gm-karte .haus text { font: 800 12.5px "Segoe UI", sans-serif; fill: #0b1622; text-anchor: middle; dominant-baseline: central; }
   .gm-karte .haus .stiel { stroke: #41607c; stroke-width: 1.5; stroke-dasharray: 2 3; }
   .gm-karte .haus.an .dach { fill: #d6283f; } .gm-karte .haus.an .wand { fill: #ffc83d; stroke: #b07d00; } .gm-karte .haus.an text { fill: #2a1d00; }
   .gm-karte .haus.ok .wand { fill: #1d4a35; stroke: #2fa86a; } .gm-karte .haus.ok .dach { fill: #2fa86a; } .gm-karte .haus.ok text { fill: #bff0d4; }

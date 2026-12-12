@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.61
+## 🆕 Was ist neu in 10.25.62
+
+- **1337tracker.com:** Gift-Map: besser lesbare Hausnummern. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.61
 
 - **1337tracker.com:** Gift-Map: Haus 7 und Part 2 korrigiert. Am Desktop-Tracker ändert sich nichts.
 
