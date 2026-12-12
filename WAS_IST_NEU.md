@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.63
+## 🆕 Was ist neu in 10.25.64
+
+- **1337tracker.com:** Level-Rangliste (Umschalter in der Rangliste), Platz und richtiger Name in der Profilkarte. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.63
 
 - **1337tracker.com:** Dunkelmodus-Add-ons (z. B. Dark Reader) verfälschen die Farben nicht mehr. Am Desktop-Tracker ändert sich nichts.
 

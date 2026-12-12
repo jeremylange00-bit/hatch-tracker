@@ -3042,6 +3042,24 @@ HTML = r"""<!DOCTYPE html>
   .gt-toast.weg { opacity: 0; transform: translateY(8px); }
   @media (max-width: 600px) { .gt-chip { right: 10px; bottom: 10px; } .gt-zeit b { font-size: 16px; } }
   @media (prefers-reduced-motion: reduce) { .gt-chip.bereit { animation: none; } }
+  /* Level-Rangliste (Umschalter in der Rangliste) */
+  .rl-umschalter { display: flex; gap: 4px; width: max-content; margin: 0 auto 14px; padding: 4px; border-radius: 14px; background: rgba(0,0,0,.25); border: 1px solid var(--rand); }
+  .rl-umschalter button { border: 0; background: none; color: var(--text); font: 800 14px "Segoe UI", sans-serif; padding: 8px 18px; border-radius: 10px; cursor: pointer; }
+  .rl-umschalter button.an { background: linear-gradient(135deg, #ffd36b, #f0a020); color: #2a1d00; }
+  #seite-rangliste.lvmodus > :not(.rl-umschalter):not(#lv-rangliste) { display: none !important; }
+  .lvr { max-width: 980px; margin: 0 auto; } .lvr-liste { display: grid; gap: 8px; margin-top: 14px; }
+  .lvr-z { display: grid; grid-template-columns: 40px 42px minmax(0,1fr) 110px 130px 52px; gap: 14px; align-items: center; padding: 10px 16px; border-radius: 14px;
+           border: 1px solid var(--rand); background: rgba(255,255,255,.03); cursor: pointer; }
+  .lvr-z:hover { border-color: var(--lc); } .lvr-z.ich { box-shadow: inset 4px 0 0 #5865f2; }
+  .lvr-z.p1 { border-color: #ffc83d; background: linear-gradient(90deg, rgba(255,200,61,.14), rgba(255,255,255,.03)); }
+  .lvr-p { font-size: 22px; text-align: center; color: var(--grau); } .lvr-z.p1 .lvr-p { color: #ffc83d; } .lvr-z.p2 .lvr-p { color: #d6dee6; } .lvr-z.p3 .lvr-p { color: #e0915a; }
+  .lvr-z img, .lvr-z > i { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.08); object-fit: cover; border: 2px solid var(--lc); }
+  .lvr-n { min-width: 0; } .lvr-n b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvr-r { color: var(--lc); font-weight: 800; text-align: center; } .lvr-xp { text-align: right; } .lvr-xp b { font-size: 17px; font-variant-numeric: tabular-nums; } .lvr-xp small { color: var(--grau); margin-left: 4px; }
+  .lvr-lv { font-size: 16px !important; min-width: 40px; justify-self: end; }
+  .lv-p-platz { margin-top: 6px; border: 1px solid var(--lc); background: rgba(255,255,255,.05); color: var(--text); border-radius: 10px; padding: 5px 10px; font: 800 13px "Segoe UI", sans-serif; cursor: pointer; }
+  .lv-p-platz:hover { background: rgba(255,255,255,.1); }
+  @media (max-width: 700px) { .lvr-z { grid-template-columns: 30px 36px minmax(0,1fr) auto; gap: 8px; } .lvr-r, .lvr-xp { display: none; } }
   /* Christmas Event: Snow & Candy */
   .ev { margin-top: 22px; }
   .ev-titel { margin: 0 0 10px; font-size: 22px; }
@@ -3883,6 +3901,8 @@ HTML = r"""<!DOCTYPE html>
   </section>
 
   <section class="seite" id="seite-rangliste">
+    <div class="rl-umschalter" id="rl-umschalter" style="display:none"><button data-rlart="hatches" class="an">🏆 Hatches</button><button data-rlart="level">⭐ Level</button></div>
+    <div id="lv-rangliste" class="lvr" style="display:none"></div>
     <div class="rang-kopf">
       <div><div class="rang-titel">TOP HATCHER</div><div class="rang-unter" id="r-info"></div></div>
       <div class="countdown"><div class="l">Reset in</div><div class="z" id="r-countdown">–</div>
@@ -6943,7 +6963,7 @@ function rlZeile(sp, i, platz, kacheln, alle) {
   const b = bild(sp.bild), name = [sp.best_shiny ? "Shiny" : "", sp.best_stufe && sp.best_stufe !== "Normal" ? sp.best_stufe : "", sp.best_name].filter(Boolean).join(" ");
   return `<div class="rl-z p${platz} ${uid === lvIch() ? "ich" : ""} ${RL.offen.has(uid) ? "auf" : ""} ${RL.start ? "" : "rein"}" style="--i:${i}" data-rl="${esc(uid)}">
     <div class="rl-nr">${platz}</div>${sp.avatar_url ? `<img class="rl-ava" src="${esc(sp.avatar_url)}" alt="">` : '<span class="rl-ava"></span>'}
-    <div class="rl-n"><div><b>${esc(sp.anzeige || sp.name)}</b>${lvChip(uid)}${trend}</div><small>${t ? lvTitelHTML(t) + " " : ""}${sp.gesamt} Hatches</small></div>
+    <div class="rl-n"><div><b>${esc(sp.anzeige || sp.name)}</b>${lvChip(uid, sp)}${trend}</div><small>${t ? lvTitelHTML(t) + " " : ""}${sp.gesamt} Hatches</small></div>
     <div class="rl-best"><div class="kachel t${sp.best_tier || 1}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${sp.best_wert ? `<span class="wert">${esc(sp.best_wert)}</span>` : ""}</div>
       <span><span class="r-${sp.best_rar}">${cap(sp.best_rar)}</span> ${esc(name)}</span></div>
     <div class="rl-bar"><i style="width:${(100 * (sp.punkte_roh || 0) / max).toFixed(1)}%"></i></div>
@@ -6961,8 +6981,34 @@ function rlWebFertig(spieler, raenge) {
     <span class="rest">${vor ? `noch ${((vor.punkte_roh || 0) - (spieler[i].punkte_roh || 0)).toLocaleString("de-DE")} Pkt bis Platz ${raenge[i - 1]}` : "👑 Du bist auf Platz 1!"}</span>`;
   bar.onclick = () => { const z = $("rang-liste").querySelector(`[data-rl="${ich}"]`); if (z) z.scrollIntoView({behavior: "smooth", block: "center"}); };
 }
+// 0.35 (Web): Level-Rangliste als Umschalter in der Rangliste (kein neuer Tab) + Platz in jeder Profilkarte
+const LVR = {d: null, t: 0, laedt: null};
+async function lvrLaden(neu) {
+  if (!WEB) return null;
+  if (LVR.d && !neu && Date.now() - LVR.t < 60000) return LVR.d;
+  if (!LVR.laedt) LVR.laedt = (async () => { try { const d = await pywebview.api.level_rangliste(); if (d) { LVR.d = d; LVR.t = Date.now(); lvCache.t = 0; } } catch (e) {} LVR.laedt = null; return LVR.d; })();
+  return LVR.laedt;
+}
+function rlArt(art) {
+  const sek = $("seite-rangliste"); sek.classList.toggle("lvmodus", art === "level");
+  document.querySelectorAll("[data-rlart]").forEach(b => b.classList.toggle("an", b.dataset.rlart === art));
+  $("lv-rangliste").style.display = art === "level" ? "" : "none";
+  if (art === "level") { lvrZeichnen(); lvrLaden(true).then(lvrZeichnen); }
+}
+function lvrZeichnen() {
+  const box = $("lv-rangliste"), d = LVR.d; if (!box) return;
+  if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Level-Rangliste …", "Loading level leaderboard …")}</div>`; return; }
+  const ich = String(lvIch()), meinPlatz = d.plaetze[ich];
+  box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel">${arT("TOP LEVEL", "TOP LEVEL")}</div><div class="rang-unter">${arT("Alle Tracker-Spieler nach XP", "All tracker players by XP")} · ${d.gesamt} ${arT("Spieler", "players")}${meinPlatz ? ` · ${arT("Dein Platz", "Your place")} <b>#${meinPlatz}</b>` : ""}</div></div></div>
+    <div class="lvr-liste">${d.liste.map((sp, i) => { const R = lvRang(sp.level); lvChip(sp.uid, {anzeige: sp.anzeige, name: sp.name, avatar_url: sp.avatar});
+      return `<div class="lvr-z${String(sp.uid) === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${sp.uid}" style="--lc:${R.farbe}">
+        <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige || sp.name)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
+        <div class="lvr-r">${R.name}</div><div class="lvr-xp"><b>${sp.xp.toLocaleString("de-DE")}</b><small>XP</small></div><span class="lv-chip ${lvAbzKl(R)} lvr-lv" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></div>`; }).join("")}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-rlart]"); if (b) rlArt(b.dataset.rlart); });
 function zeichneRangliste() {
   if (!$("seite-rangliste").classList.contains("aktiv")) return;
+  if (WEB) $("rl-umschalter").style.display = "";
   const R = D.rangliste || {}, daten = R.daten || {}, bel = R.belohnung || {};
   const c = D.config || {};
   const preis = String((bel.platz || {})["1"] || "").trim();
@@ -6995,7 +7041,7 @@ function zeichneRangliste() {
       const abst = p > 1 && top != null && sp.punkte_roh != null ? `<div class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</div>` : "";
       return `<div class="pod p${p}">
         <div class="kopf">${document.documentElement.classList.contains("xmas") ? xmasMuetze(p) : p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
-        <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div>${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? `<div class="pat lv-rt">${lvTitelHTML(t)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""; })()}
+        <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid, sp)}</div>${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? `<div class="pat lv-rt">${lvTitelHTML(t)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""; })()}
         <div class="ppk">${esc(sp.punkte)}<small>Pkt</small></div>
         <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}</div>${abst}
         <div class="pbest" style="border-color:${rand}">
@@ -7022,7 +7068,7 @@ function zeichneRangliste() {
           ${k.pkt != null ? `<div class="kp">${k.pkt.toLocaleString("de-DE")} Pkt</div>` : ""}</div>`).join("");
       if (WEB) return rlZeile(sp, i, raenge[i], kacheln, spieler);
       return `<div class="rz p${raenge[i]}"><div class="nr">${raenge[i]}</div>
-        <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid)}</div><div class="unter">${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? lvTitelHTML(t) + " " : ""; })()}${sp.gesamt} Hatches</div></div>
+        <div class="wer"><div class="nm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid, sp)}</div><div class="unter">${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? lvTitelHTML(t) + " " : ""; })()}${sp.gesamt} Hatches</div></div>
         <div class="kacheln">${kacheln || '<span class="hinweis" style="margin:0">–</span>'}</div>
         <div class="pk">${esc(sp.punkte)}<small>Punkte</small></div></div>`;
     }).join("");
@@ -13488,8 +13534,9 @@ let lvCache = {t: 0, d: null};
 function lvDatenWeb() {
   if (lvCache.d && Date.now() - lvCache.t < 3000) return lvCache.d;
   const A = {}, leer = {pkSpiele: 0, pkSiege: 0, endbosse: 0, minis: 0, besteWelle: 0, maxAkt: 0, duelle: 0, akte20: 0, glueck: 0, bingo: 0, schiffe: 0, htag: 0, hmonat: 0, index: 0, hatches: 0, fam: {}};
-  const ids = new Set([...D.konten.map(k => String(k.id)), ...Object.keys(D.level || {})]);
-  ids.forEach(uid => { const x = (D.level || {})[uid] || {xp: 0, q: [], st: {}};
+  const lvr = {}; ((LVR.d || {}).liste || []).forEach(sp => { lvr[String(sp.uid)] = {xp: sp.xp, q: [], st: {}, titel: sp.titel}; });   // Spieler aus der Level-Rangliste
+  const ids = new Set([...D.konten.map(k => String(k.id)), ...Object.keys(D.level || {}), ...Object.keys(lvr)]);
+  ids.forEach(uid => { const x = (D.level || {})[uid] || lvr[uid] || {xp: 0, q: [], st: {}};
     const a = {xp: x.xp || 0, q: (x.q || []).map(q => ({t: q.t * 1000, xp: q.xp, text: q.text})), st: {...leer, ...(x.st || {})}, titelWahl: x.titel || null, tage: new Set(), gTag: {}};
     Object.assign(a, lvAus(a.xp)); a.rang = lvRang(a.l); A[uid] = a; });
   lvCache = {t: Date.now(), d: A}; return A;
@@ -13636,7 +13683,8 @@ function lvProfil(uid) {   // gewählter Titel und Turm-Skin (als Ereignis im Pe
   return {titel: T ? T.n : "", titelId: T ? T.id : "", titelS: T ? T.s : "", skin: S ? S.id : "holz"};
 }
 const pkSkin = uid => { try { return lvProfil(uid).skin; } catch (e) { return "holz"; } };
-const lvChip = uid => { const a = lvVon(uid); return `<span class="lv-chip ${lvAbzKl(a.rang)}" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
+const LV_NAMEN = {};   // Name/Avatar fremder Spieler aus Ranglisten – für die Profilkarte
+const lvChip = (uid, info) => { if (info) LV_NAMEN[String(uid)] = {anzeige: info.anzeige || info.name, name: info.name, avatar: info.avatar_url || info.avatar}; const a = lvVon(uid); return `<span class="lv-chip ${lvAbzKl(a.rang)}" data-profil="${esc(String(uid))}" style="--lc:${a.rang.farbe};--ld:${a.rang.dunkel}" title="Level ${a.l} · ${a.rang.name}">${a.l}</span>`; };
 
 // 10.15: Level-Kisten (alle 5 Level) und Meilenstein-Banner
 const LV_KISTEN = [{n: "Gewöhnlich", c: "#c8ccd4", m: 1}, {n: "Selten", c: "#4facfe", m: 2}, {n: "Episch", c: "#b98cff", m: 4}, {n: "Legendär", c: "#ffc34a", m: 10}];
@@ -13736,7 +13784,7 @@ function lvAufstieg(a, vor) {
 // Profilkarte
 let lvProfilReiter = "uebersicht", lvAlbumLauf = 0, lvAlbumBeob = null;   // 10.18: Profil mit Reitern
 function lvProfilZeigen(uid, reiter) {
-  uid = String(uid); const k = konto(uid), a = lvVon(uid), R = a.rang, P = lvProfil(uid), ich = uid === lvIch(), st = a.st;
+  uid = String(uid); const k = {...(LV_NAMEN[uid] || {}), ...konto(uid)}, a = lvVon(uid), R = a.rang, P = lvProfil(uid), ich = uid === lvIch(), st = a.st;
   if (reiter) lvProfilReiter = reiter; if (!ich) lvProfilReiter = "uebersicht";
   let o = $("lv-profil"); if (!o) { o = document.createElement("div"); o.id = "lv-profil"; document.body.appendChild(o); o.addEventListener("mousedown", e => { if (e.target === o) o.classList.remove("an"); }); }
   const fam = Object.entries(st.fam || {}).sort((x, y) => y[1] - x[1])[0], famT = fam && PK_EL[fam[0]] ? `${PK_EL[fam[0]].icon} ${PK_EL[fam[0]].name}` : "–";
@@ -13771,12 +13819,14 @@ function lvProfilZeigen(uid, reiter) {
   }
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
     <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
-      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>
+      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>${WEB ? (LVR.d && LVR.d.plaetze[uid] ? `<button class="lv-p-platz" data-lvrl="1">🏅 ${arT("Platz", "Place")} #${LVR.d.plaetze[uid]} ${arT("im Level-Ranking", "in the level ranking")} →</button>` : "") : ""}
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl"><b class="lv-fehlt">Noch ${fehlt.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</b><span>${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP</span></div></div></div>
     ${ich ? `<div class="lv-tabs">${reiterK("uebersicht", "Übersicht")}${WEB ? "" : reiterK("tuerme", "Türme", ` <span class="lv-tz">${skinsOk}/${LV_SKINS.length}</span>`)}${reiterK("titel", "Titel", ` <span class="lv-tz">${titelOk}/${LV_TITEL.length}</span>`)}${WEB ? "" : reiterK("kisten", "Kisten", kistenZu ? `<i class="lv-tpunkt">${kistenZu}</i>` : "")}</div>` : ""}
     <div class="lv-reiter">${inhalt}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
   o.querySelectorAll("[data-lvtab]").forEach(b => b.onclick = () => lvProfilZeigen(uid, b.dataset.lvtab));
+  o.querySelectorAll("[data-lvrl]").forEach(b => b.onclick = () => { o.classList.remove("an"); zeige("rangliste"); rlArt("level"); });
+  if (WEB && !LVR.d) lvrLaden().then(d => { if (d && d.plaetze[uid] && o.classList.contains("an")) lvProfilZeigen(uid); });
   // 10.18.1: Türme im Album stückweise einsetzen (Reiter geht sofort auf) und nur sichtbare animieren
   const plaetze = [...o.querySelectorAll(".lv-tplatz")], lauf = ++lvAlbumLauf;
   const fuellen = () => { if (lauf !== lvAlbumLauf) return; plaetze.splice(0, 3).forEach(p => p.outerHTML = turm(p.dataset.sk)); if (plaetze.length) requestAnimationFrame(fuellen); };
