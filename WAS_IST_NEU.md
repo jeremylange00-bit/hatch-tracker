@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.26.0
+## 🆕 Was ist neu in 10.26.1
+
+- **Teams:** Pets mit Event-Währung zeigen sie unter dem Wert an, z. B. 🍬 Christmas Candies.
+- **1337tracker.com:** Punkte-Aufschlüsselung zeigt die Anzahl deutlich links, Level-Abzeichen auf den Podesten mit dunkler Kontur.
+
+## Was war neu in 10.26.0
 
 - **Rangliste:** Supremes und Ultimates bringen mehr Punkte, je höher ihr Prozentwert ist (Punkte × Prozent ÷ 100 % bzw. 400 %). Ein 200%-Supreme zählt doppelt so viel wie ein 100%-Supreme.
 - **1337tracker.com:** Beim Aufklappen eines Spielers gibt es eine Punkte-Aufschlüsselung, Level-Abzeichen auf den Podesten sind besser lesbar.

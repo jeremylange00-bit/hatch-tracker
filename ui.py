@@ -387,6 +387,7 @@ HTML = r"""<!DOCTYPE html>
   .tp .stern { position: absolute; top: 2px; right: 5px; color: #ffd700; font-size: 14px; text-shadow: 0 0 3px #000; }
   .tp .w { font-weight: 800; font-size: 13px; color: #fff; margin-top: -6px; position: relative;
            text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; }
+  .tp .spz { font-weight: 800; font-size: 12px; color: #ffd1dc; position: relative; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
   .tp .nm { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .tp .ar { font-size: 10px; font-weight: 700; }
 
@@ -3079,7 +3080,8 @@ HTML = r"""<!DOCTYPE html>
   .podest.pv .sockel .pat { color: rgba(0,0,0,.65); }
   .podest.pv .sockel .lvt { background-color: #1b1d25; }   /* Titel auf hellem Sockel lesbar */
   /* Level-Abzeichen auf den Podesten: dunkler Rand, damit es sich vom Gold/Silber/Bronze abhebt */
-  .lvsch { display: inline-flex; align-items: center; justify-content: center; padding: 3px; margin: 0 4px; border-radius: 9px; background: #15161c; box-shadow: 0 2px 6px rgba(0,0,0,.45); vertical-align: middle; }
+  .lvsch { display: inline-flex; align-items: center; justify-content: center; margin: 0 4px; vertical-align: middle;
+           filter: drop-shadow(0 0 1px rgba(0,0,0,.95)) drop-shadow(0 0 1px rgba(0,0,0,.8)) drop-shadow(0 2px 3px rgba(0,0,0,.45)); }
   .lvsch:empty { display: none; } .lvsch .lv-chip { margin: 0; --ag: 1.1; }
   .podest.pv .sockel .nr { margin-top: 6px; font-size: 40px; }
   .podest.pv .p1 .sockel { height: 205px; } .podest.pv .p2 .sockel { height: 170px; } .podest.pv .p3 .sockel { height: 145px; }
@@ -3817,12 +3819,14 @@ HTML = r"""<!DOCTYPE html>
   .pa-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0 10px; font-size: 12px; color: var(--grau); } .pa-leg i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; } .pa-leg b { color: #fff; }
   .pa-ultimate { background: var(--regenbogen); } .pa-mysterious { background: var(--mysterious); } .pa-supreme { background: var(--supreme); } .pa-divine { background: var(--divine); } .pa-secret { background: var(--secret); }
   .pa-liste { display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
-  .pa-z { display: grid; grid-template-columns: 44px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 10px; background: rgba(255,255,255,.035); }
+  .pa-z { display: grid; grid-template-columns: 46px 44px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 5px 8px; border-radius: 10px; background: rgba(255,255,255,.035); }
   .pa-z .kachel { width: 44px; height: 44px; border-radius: 9px; } .pa-z .kachel img { width: 100%; height: 100%; object-fit: contain; }
   .pa-n { min-width: 0; } .pa-n b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .pa-n small { font-size: 12px; color: var(--grau); }
   .pa-w { color: #fff; font-weight: 800; } .pa-f { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 6px; font-weight: 900; font-size: 11px; color: #1a1205; background: linear-gradient(90deg, #ffd34a, #f39c12); }
   .pa-r { text-align: right; } .pa-r small { display: block; font-size: 11px; color: var(--grau); } .pa-r b { font-size: 15px; color: #7ee2a8; }
-  .pa-sum { grid-template-columns: minmax(0,1fr) auto; } .pa-st { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+  .pa-sum { grid-template-columns: 46px minmax(0,1fr) auto; }
+  .pa-anz { font-size: 22px; font-weight: 900; text-align: center; color: #9aa3b2; line-height: 1; } .pa-anz small { font-size: 14px; margin-left: 1px; }
+  .pa-anz.mehr { color: #ffd34a; }   /* mehrfach gezogen: gleiche Form wie 1×, nur goldene Zahl */ .pa-st { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
   .pa-st span { padding: 0 7px; border-radius: 6px; border-left: 3px solid var(--tf); background: rgba(255,255,255,.06); color: #dfe3ea; }
   @media (max-width: 700px) { .rl-auf { padding-left: 0; } }
   .rl-ich { position: sticky; bottom: 12px; z-index: 5; max-width: 980px; margin: 14px auto 0; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
@@ -6880,7 +6884,7 @@ function zeichneTeams() {
       return `<div class="tp t${e.tier}" title="${esc(e.name)}">
         ${e.anzahl > 1 ? `<span class="anz">x${e.anzahl}</span>` : ""}${e.shiny ? '<span class="stern">★</span>' : ""}
         ${bild(e.bild) ? `<img src="${bild(e.bild)}" loading="lazy">` : '<div style="height:64px"></div>'}
-        ${e.wert ? `<div class="w">${esc(e.wert)}</div>` : ""}
+        ${e.wert ? `<div class="w">${esc(e.wert)}</div>` : ""}${e.spezial ? `<div class="spz" title="${esc(spezialName(e.spezial.name))}">${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</div>` : ""}
         <div class="nm">${esc(e.name)}</div>
         <div class="ar"><span class="s${e.tier}">${e.tier === 1 ? "" : STUFE[e.tier] + " "}</span><span class="r-${e.rar}">${esc(cap(e.rar))}</span></div>
       </div>`;
@@ -6889,6 +6893,14 @@ function zeichneTeams() {
       ${liste.length ? `<div class="team-raster">${kacheln}</div>` : '<div class="leer" style="padding:30px">In diesem Team ist nichts ausgerüstet.</div>'}</div>`;
   }).join("");
   if (fehlt.length) pywebview.api.bilder_anfordern([...new Set(fehlt)]);
+}
+// Event-Währungen der Pets (multipliers.special), z. B. christmasCandies → 🍬 Christmas Candies
+function spezialName(n) { return String(n || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c => c.toUpperCase()); }
+function spezialIcon(n) {
+  const k = String(n || "").toLowerCase();
+  for (const [t, i] of [["candycorn", "🌽"], ["candy", "🍬"], ["snow", "❄️"], ["heart", "❤️"], ["pumpkin", "🎃"], ["skull", "💀"], ["easteregg", "🥚"], ["carrot", "🥕"], ["shell", "🐚"],
+    ["acorn", "🌰"], ["cupcake", "🧁"], ["cake", "🎂"], ["fish", "🐟"], ["pickaxe", "⛏️"], ["damage", "⚔️"], ["cash", "💵"], ["coin", "🪙"]]) if (k.includes(t)) return i;
+  return "✦";
 }
 function stapeln(liste) {
   const gruppen = new Map();
@@ -7035,12 +7047,12 @@ function rlAufschl(sp, daten, tf) {
   const pets = (sp.pets || []).map(pe => {
     const b = bild(pe.bild), f = pe.pz && bezug[pe.rar] ? pe.pz / bezug[pe.rar] : 1;
     const fx = f !== 1 ? `<span class="pa-f" title="${pe.pz}% ÷ ${bezug[pe.rar]}%">×${+f.toFixed(2)}</span>` : "";
-    return `<div class="pa-z"><div class="kachel t${pe.tier}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}</div>
+    return `<div class="pa-z"><div class="pa-anz${pe.n > 1 ? " mehr" : ""}">${pe.n}<small>×</small></div><div class="kachel t${pe.tier}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}</div>
       <div class="pa-n"><b>${esc(pe.name)}</b><small>${pe.shiny ? '<span style="color:#fff">Shiny</span> ' : ""}${pe.stufe !== "Normal" ? `<span class="${stufeKlasse(pe.stufe)}">${pe.stufe}</span> ` : ""}<span class="r-${pe.rar}">${cap(pe.rar)}</span>${pe.wert ? ` · <span class="pa-w">${esc(pe.wert)}</span>` : ""}${fx}</small></div>
-      <div class="pa-r">${pe.n > 1 ? `<small>${pe.n} × ${zahl(pe.pkt)}</small>` : ""}<b>+${zahl(pe.n * pe.pkt)}</b></div></div>`; }).join("");
+      <div class="pa-r"><small>${pe.n > 1 ? `${pe.n} × ${zahl(pe.pkt)} Pkt` : `${zahl(pe.pkt)} Pkt`}</small><b>+${zahl(pe.n * pe.pkt)}</b></div></div>`; }).join("");
   const rest = SYSTEM_RAR.filter(r => !["ultimate", "mysterious", "supreme"].includes(r) && proRar[r] != null).map(r => {
     const teile = (sp.kombis || []).filter(k => k[0] === r).map(([, st, n, sh]) => `<span style="--tf:${tf[st] || "#9a9aa6"}">${n}× ${st}${sh ? ` (✨${sh})` : ""}</span>`).join("");
-    return `<div class="pa-z pa-sum"><div class="pa-n"><b class="r-${r}">${cap(r)}</b><small class="pa-st">${teile}</small></div><div class="pa-r"><b>+${zahl(proRar[r])}</b></div></div>`; }).join("");
+    return `<div class="pa-z pa-sum"><div class="pa-anz">${(sp.kombis || []).filter(k => k[0] === r).reduce((a, k) => a + k[2], 0)}<small>×</small></div><div class="pa-n"><b class="r-${r}">${cap(r)}</b><small class="pa-st">${teile}</small></div><div class="pa-r"><b>+${zahl(proRar[r])}</b></div></div>`; }).join("");
   return `<div class="pa"><div class="pa-kopf"><b>Punkte-Aufschlüsselung</b><span>${esc(sp.punkte)} Pkt</span></div>
     <div class="pa-balken">${balken}</div><div class="pa-leg">${legende}</div><div class="pa-liste">${pets}${rest}</div></div>`;
 }

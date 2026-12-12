@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.26.0"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.26.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -966,8 +966,13 @@ class Tracker:
                 sortierung = (1, -(m["base"] * f))
             else:
                 sortierung = (2, 0)
+            sp = m.get("special") or {}
+            spezial = None
+            if sp.get("name") and sp.get("amount"):   # Event-Währung (z. B. Christmas Candies) – wächst mit der Stufe wie der Grundwert
+                f = WERT_TIER_FAKTOR.get(tier, 1) * (WERT_SHINY_FAKTOR if shiny else 1)
+                spezial = {"name": sp["name"], "wert": gross_zahl(sp["amount"] * f)}
             aus.append({"name": name, "tier": tier, "shiny": shiny, "anzahl": n, "rar": self.rar(name),
-                        "wert": wert, "bild": self.asset_id(name, tier), "_s": sortierung})
+                        "wert": wert, "bild": self.asset_id(name, tier), "spezial": spezial, "_s": sortierung})
         aus.sort(key=lambda e: (e["_s"], e["name"]))
         for e in aus:
             e.pop("_s")
