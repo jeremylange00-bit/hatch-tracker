@@ -394,7 +394,11 @@ HTML = r"""<!DOCTYPE html>
   .ixm { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; font-size: 9px; font-weight: 900; color: rgba(255,255,255,.35);
          background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08); }
   .ixm img { width: 26px; height: 26px; object-fit: contain; filter: grayscale(1) brightness(.35); opacity: .7; }
-  .ixm.ja img { filter: none; opacity: 1; } .ixm.ja.t1 { box-shadow: inset 0 0 0 1.5px #d9dde4; } .ixm.ja.t2 { box-shadow: inset 0 0 0 1.5px #f1c40f; background: rgba(241,196,15,.12); }
+  .ixm.ja img { filter: none; opacity: 1; }
+  /* fehlt das Stufen-Bild in der Pet-Liste: Grundbild golden / toxisch / lila einfärben */
+  .ixm.t2 img.tint { filter: sepia(1) saturate(3.2) hue-rotate(-8deg) brightness(1.08); } .ixm.t3 img.tint { filter: sepia(1) saturate(4) hue-rotate(55deg) brightness(1.02); }
+  .ixm.t4 img.tint { filter: sepia(1) saturate(3.5) hue-rotate(225deg) brightness(.95); } .ixm.t5 img.tint { filter: saturate(2) hue-rotate(90deg); }
+  .ixm:not(.ja) img.tint { opacity: .45; } .ixm:not(.ja).t2 img.tint, .ixm:not(.ja).t3 img.tint, .ixm:not(.ja).t4 img.tint { filter: sepia(1) saturate(1.5) brightness(.45) grayscale(.4); } .ixm.ja.t1 { box-shadow: inset 0 0 0 1.5px #d9dde4; } .ixm.ja.t2 { box-shadow: inset 0 0 0 1.5px #f1c40f; background: rgba(241,196,15,.12); }
   .ixm.ja.t3 { box-shadow: inset 0 0 0 1.5px #2ecc71; background: rgba(46,204,113,.12); } .ixm.ja.t4 { box-shadow: inset 0 0 0 1.5px #af6edc; background: rgba(175,110,220,.14); }
   .ixm.ja.t5 { box-shadow: inset 0 0 0 1.5px #fff; } .ixm.blitz { animation: ixBlitz .6s ease-in-out 6 alternate; }
   .ixw-raster .ixm { width: 20px; height: 20px; border-radius: 5px; } .ixw-raster .ixm img { width: 17px; height: 17px; } .ixw-raster .ixm-reihe { gap: 3px; }
@@ -14375,9 +14379,11 @@ function ixEggStand(e, staende) {
   return {pets, hat, v, vmax, fehlt: vmax - v};
 }
 function ixStufenBild(p, t) { return t === 1 ? p.bild : ((p.bilder || [])[t - 2] || p.bild); }
+const ixGefaerbt = (p, t) => t > 1 && !(p.bilder || [])[t - 2];   // kein eigenes Stufen-Bild -> Grundbild einfärben
 function ixPunkte(s, p) {   // die echten Stufen-Bilder (Normal, Golden, Toxic, Galaxy) – was man hat, ist farbig, was fehlt, blass
-  return `<div class="ixm-reihe">${s.st.filter(x => x.t <= p.stufen || x.a || x.b).map(x => { const b = bild(ixStufenBild(p, x.t)), da = x.a || x.b;
-    return `<span class="ixm t${x.t}${da ? " ja" : ""}${IX.blitz.has(x.k) || IX.blitz.has(x.k + ":s") ? " blitz" : ""}" title="${STUFE[x.t]}${da ? " ✓" : ""}">${b ? `<img src="${esc(b)}" alt="" loading="lazy">` : KURZ[x.t]}</span>`; }).join("")}</div>`;
+  return `<div class="ixm-reihe">${s.st.filter(x => x.t <= p.stufen || x.a || x.b).map(x => { const eigen = bild(ixStufenBild(p, x.t)), gef = x.t > 1 && (ixGefaerbt(p, x.t) || !eigen),
+      b = gef ? bild(p.bild) : eigen, da = x.a || x.b;
+    return `<span class="ixm t${x.t}${da ? " ja" : ""}${IX.blitz.has(x.k) || IX.blitz.has(x.k + ":s") ? " blitz" : ""}" title="${STUFE[x.t]}${da ? " ✓" : ""}">${b ? `<img src="${esc(b)}" alt="" loading="lazy"${gef ? ' class="tint"' : ""}>` : KURZ[x.t]}</span>`; }).join("")}</div>`;
 }
 function ixKachel(x, klein) {
   const p = x.p, s = x.s, b = bild(p.bild), voll = s.n === s.max;

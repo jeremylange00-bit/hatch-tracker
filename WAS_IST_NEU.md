@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.28.1
+## 🆕 Was ist neu in 10.28.2
+
+- **1337tracker.com:** Index: fehlt ein Golden-/Toxic-/Galaxy-Bild, wird das normale Pet-Bild passend eingefärbt.
+
+## Was war neu in 10.28.1
 
 - **1337tracker.com:** Index nach Eggs vorerst nur Welt 1, dafür mit vollständigem Egg-Inhalt. Welt-Balken mit allen Pets, Index-Fenster repariert, Supremes vorerst ausgeblendet.
 
