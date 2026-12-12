@@ -3084,7 +3084,7 @@ HTML = r"""<!DOCTYPE html>
   .kopf .kwarte { width: 36%; height: 78%; margin-bottom: 4%; border-radius: 40% 40% 12% 12%; background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.13), rgba(255,255,255,.05)) 0 0 / 200% 100%; animation: kwarte 1.4s linear infinite; }
   @keyframes kwarte { to { background-position: -200% 0; } }
   /* Weihnachts-Podest der Hatch-Rangliste: Best Hatch + Punkte oben, Avatar steht auf dem Sockel, Name + Titel auf dem Sockel */
-  .podest.pv { margin-top: 30px; }
+  .podest.pv { margin-top: 30px; } .podest.lvpod { margin: 10px auto 18px; } .lvpod .pod { cursor: pointer; }
   .podest.pv .pbest { margin-bottom: 6px; }
   .podest.pv .pst { margin-bottom: 0; } .podest.pv .pst .abst { font-size: inherit; }
   .podest.pv .kopf { margin: 14px auto 6px; } .podest.pv .kopf.voll { margin: 0 auto -6px; position: relative; z-index: 1; }
@@ -3109,7 +3109,7 @@ HTML = r"""<!DOCTYPE html>
   .lvp-sockel { position: relative; border-radius: 16px 16px 4px 4px; display: grid; place-items: center; align-content: center; gap: 3px; padding: 12px 8px; background: linear-gradient(var(--lr), rgba(0,0,0,.4)); }
   .lvp-p.p1 .lvp-sockel { min-height: 150px; } .lvp-p.p2 .lvp-sockel { min-height: 115px; } .lvp-p.p3 .lvp-sockel { min-height: 95px; }
   .lvp-sockel > i { position: absolute; top: -8px; left: -4px; right: -4px; height: 20px; background: #fff; border-radius: 14px; }
-  .lvp-sockel b { font-size: 36px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.3); line-height: 1; } .lvp-sockel span { font-weight: 800; color: #fff; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lvp-sockel b { font-size: 36px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.3); line-height: 1; } .lvp-sockel > span { font-weight: 800; color: #fff; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lvp-sockel em { font-style: normal; color: #fff3c4; font-weight: 700; font-size: 13px; }
   @media (max-width: 700px) { .lvp-p { width: 31%; } .kopf.voll, .lvp-p .kopf.voll { width: 110px; height: 110px; } .pod.p1 .kopf.voll, .lvp-p.p1 .kopf.voll { width: 130px; height: 130px; } }
   .lv-p-platz { margin-top: 6px; border: 1px solid var(--lc); background: rgba(255,255,255,.05); color: var(--text); border-radius: 10px; padding: 5px 10px; font: 800 13px "Segoe UI", sans-serif; cursor: pointer; }
@@ -7060,8 +7060,7 @@ function rlAufschl(sp, daten, tf) {
   const balken = SYSTEM_RAR.filter(r => proRar[r]).map(r => `<i class="pa-${r}" style="flex:${proRar[r]}" title="${cap(r)}: ${zahl(proRar[r])}"></i>`).join("");
   const legende = SYSTEM_RAR.filter(r => proRar[r]).map(r => `<span><i class="pa-${r}"></i>${cap(r)} <b>${Math.round(100 * proRar[r] / gesamt)}%</b></span>`).join("");
   const pets = (sp.pets || []).map(pe => {
-    const b = bild(pe.bild), f = pe.pz && bezug[pe.rar] ? pe.pz / bezug[pe.rar] : 1;
-    const fx = f !== 1 ? `<span class="pa-f" title="${pe.pz}% ÷ ${bezug[pe.rar]}%">×${+f.toFixed(2)}</span>` : "";
+    const b = bild(pe.bild), fx = "";
     return `<div class="pa-z"><div class="pa-anz${pe.n > 1 ? " mehr" : ""}">${pe.n}<small>×</small></div><div class="kachel t${pe.tier}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}</div>
       <div class="pa-n"><b>${esc(pe.name)}</b><small>${pe.shiny ? '<span style="color:#fff">Shiny</span> ' : ""}${pe.stufe !== "Normal" ? `<span class="${stufeKlasse(pe.stufe)}">${pe.stufe}</span> ` : ""}<span class="r-${pe.rar}">${cap(pe.rar)}</span>${pe.wert ? ` · <span class="pa-w">${esc(pe.wert)}</span>` : ""}${fx}</small></div>
       <div class="pa-r"><small>${pe.n > 1 ? `${pe.n} × ${zahl(pe.pkt)} Pkt` : `${zahl(pe.pkt)} Pkt`}</small><b>+${zahl(pe.n * pe.pkt)}</b></div></div>`; }).join("");
@@ -7144,9 +7143,15 @@ function lvrZeichnen() {
   if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Level-Rangliste …", "Loading level leaderboard …")}</div>`; return; }
   const ich = String(lvIch()), meinPlatz = d.plaetze[ich];
   box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel">${arT("TOP LEVEL", "TOP LEVEL")}</div><div class="rang-unter">${arT("Alle Tracker-Spieler nach XP", "All tracker players by XP")} · ${d.gesamt} ${arT("Spieler", "players")}${meinPlatz ? ` · ${arT("Dein Platz", "Your place")} <b>#${meinPlatz}</b>` : ""}</div></div></div>
-    ${document.documentElement.classList.contains("xmas") && d.liste.length >= 3 ? `<div class="lvp">${[1, 0, 2].map(i => { const sp = d.liste[i], R = lvRang(sp.level);
-      return `<div class="lvp-p p${i + 1}" data-profil="${sp.uid}">${kopfVoll(sp.uid, i + 1, sp.avatar)}
-        <div class="lvp-sockel"><i></i><b>${i + 1}</b><span>${esc(sp.anzeige || sp.name)}</span><em><span class="lvsch"><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></span> ${sp.xp.toLocaleString("de-DE")} XP</em></div></div>`; }).join("")}</div>` : ""}
+    ${document.documentElement.classList.contains("xmas") && d.liste.length >= 3 ? `<div class="podest pv lvpod">${[1, 0, 2].map(i => { const sp = d.liste[i], R = lvRang(sp.level), p = i + 1;
+      return `<div class="pod p${p}" data-profil="${sp.uid}">
+        <div class="ppk">${sp.xp.toLocaleString("de-DE")}<small>XP</small></div>
+        ${kopfVoll(sp.uid, p, sp.avatar)}
+        <div class="sockel"><i class="schnee"></i>
+          <div class="pnm">${esc(sp.anzeige || sp.name)}<span class="lvsch"><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></span></div>
+          ${sp.titel ? `<div class="pat lv-rt">${lvTitelHTML(sp.titel)}</div>` : ""}
+          <div class="nr">${p}</div>
+        </div></div>`; }).join("")}</div>` : ""}
     <div class="lvr-liste">${d.liste.map((sp, i) => { const R = lvRang(sp.level); lvChip(sp.uid, {anzeige: sp.anzeige, name: sp.name, avatar_url: sp.avatar});
       return `<div class="lvr-z${String(sp.uid) === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${sp.uid}" style="--lc:${R.farbe}">
         <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige || sp.name)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>

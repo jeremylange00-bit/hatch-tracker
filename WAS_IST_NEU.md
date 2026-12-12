@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.27.0
+## 🆕 Was ist neu in 10.27.1
+
+- **1337tracker.com:** Level-Podest im gleichen Stil wie das Hatch-Podest, Level-Zahlen wieder lesbar, Faktor-Schilder in der Punkte-Aufschlüsselung entfernt.
+
+## Was war neu in 10.27.0
 
 - **Rangliste:** „📊 Punktesystem“ oben öffnet ein verschiebbares Fenster mit Grundpunkten und Tabellen für Supremes und Ultimates nach Prozentwert.
 - **Hatches:** Bei Pets mit Event-Währung wechseln sich Wert und z. B. 🍬 Christmas Candies ab.
