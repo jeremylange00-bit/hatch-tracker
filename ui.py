@@ -3046,10 +3046,16 @@ HTML = r"""<!DOCTYPE html>
   body.gm-pip .gm-karte { flex: 1; border-radius: 0; border: 0; display: flex; align-items: center; justify-content: center; min-height: 0; }
   body.gm-pip .gm-karte svg { max-height: 100%; height: 100%; width: 100%; }
   body.gm-pip .gm-lupe button { width: 34px; height: 34px; font-size: 16px; }
-  .gm-ov-kopf { padding: 10px 12px; background: linear-gradient(135deg, #8e1426, #d6283f); display: grid; gap: 8px; }
+  .gm-ov-kopf { padding: 10px 12px; background: linear-gradient(135deg, #8e1426, #d6283f); display: grid; grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .gm-ov-ein input { width: 0; }
   .gm-ov-ziel small { display: block; font-size: 12px; opacity: .85; } .gm-ov-ziel b { font-size: 26px; line-height: 1.1; display: block; }
   .gm-ov-zeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .gm-ov-ein { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; }
+  .gm-ov-ein select { flex: none; max-width: 46%; min-height: 38px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.25); color: #fff; font: 700 13px "Segoe UI", sans-serif; padding: 0 6px; }
+  .gm-ov-ein select option { background: #15161c; }
+  .gm-ov-chips { display: grid; grid-template-columns: repeat(10, minmax(0,1fr)); gap: 3px; }
+  .gm-ov-chips button { height: 26px; padding: 0; border-radius: 7px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.2); color: #fff; font: 800 12px "Segoe UI", sans-serif; cursor: pointer; }
+  .gm-ov-chips button.an { background: #ffc83d; border-color: #ffc83d; color: #2a1d00; }
   .gm-ov-ein input { flex: 1; min-width: 0; font: 800 17px "Segoe UI", sans-serif; padding: 7px 10px; border-radius: 10px; border: 2px solid rgba(255,255,255,.35); background: rgba(0,0,0,.25); color: #fff; }
   .gm-ov-ein input:focus { outline: 0; border-color: #ffc83d; }
   .gm-ov-zeile button { min-height: 38px; padding: 0 16px; border-radius: 11px; border: 0; background: #ffc83d; color: #2a1d00; font: 800 15px "Segoe UI", sans-serif; cursor: pointer; }
@@ -5866,14 +5872,20 @@ function planen(startK, ziele, anker) {
   }
   // Overlay (Document Picture-in-Picture): Karte + nächstes Haus in einem kleinen Fenster, das immer im Vordergrund bleibt
   const ovKopf = document.createElement("div"); ovKopf.className = "gm-ov-kopf";
-  ovKopf.innerHTML = `<div class="gm-ov-dyn"></div><label class="gm-ov-ein"><span>${arT("Nummern", "Numbers")}</span><input type="text" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>`;
-  const ovDyn = ovKopf.querySelector(".gm-ov-dyn"), ovEin = ovKopf.querySelector("input");
+  ovKopf.innerHTML = `<div class="gm-ov-dyn"></div>
+    <div class="gm-ov-ein"><input type="text" inputmode="numeric" autocomplete="off" placeholder="${arT("Nummern, z. B. 9 8 7", "Numbers, e.g. 9 8 7")}"><select>${startSel.innerHTML}</select></div>
+    <div class="gm-ov-chips">${Array.from({length: 38}, (_, i) => `<button data-n="${i + 1}">${i + 1}</button>`).join("")}</div>`;
+  const ovDyn = ovKopf.querySelector(".gm-ov-dyn"), ovEin = ovKopf.querySelector("input"), ovStart = ovKopf.querySelector("select"), ovChips = ovKopf.querySelector(".gm-ov-chips");
+  ovStart.addEventListener("change", () => { startSel.value = ovStart.value; startSel.dispatchEvent(new Event("change")); });
+  ovChips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) umschalten(+b.dataset.n); });
   ovEin.addEventListener("input", () => { gewaehlt = [...new Set((ovEin.value.match(/\d+/g) || []).map(Number).filter(n => POS[n]))]; eingabe.value = gewaehlt.join(" "); neu(); });
   function weiter() { const n = letzteOrd[0]; if (n == null) return; gewaehlt = gewaehlt.filter(x => x !== n); vonHaus = ANKER[n]; eingabe.value = gewaehlt.join(" "); neu(); }
   function ovZeichnen() {
     if (!PIP) return;
     const [n, ...rest] = letzteOrd;
     if (PIP.document.activeElement !== ovEin) ovEin.value = gewaehlt.join(" ");
+    ovStart.value = startSel.value;
+    for (const b of ovChips.children) b.classList.toggle("an", gewaehlt.includes(+b.dataset.n));
     ovDyn.innerHTML = n == null
       ? `<div class="gm-ov-ziel"><b>${gewaehlt.length ? "" : "✓ "}${arT("Neue Nummern eingeben ⬇", "Enter new numbers ⬇")}</b></div><div class="gm-ov-zeile"><span>🎁 <span id="gm-ov-zeit"></span></span></div>`
       : `<div class="gm-ov-ziel"><small>${arT("Als Nächstes", "Next")}</small><b>➜ <span>${arT("Haus", "House")}</span> ${n}</b>${rest.length ? `<small>${arT("danach", "after that")}: ${rest.slice(0, 6).join(" · ")}${rest.length > 6 ? " …" : ""}</small>` : ""}</div>
@@ -5886,7 +5898,7 @@ function planen(startK, ziele, anker) {
   $("gm-overlay").addEventListener("click", async () => {
     if (PIP) { try { PIP.focus(); } catch (e) {} return; }
     if (!("documentPictureInPicture" in window)) { gtToast(arT("Das Overlay geht in Chrome und Edge am PC.", "The overlay works in Chrome and Edge on PC.")); return; }
-    let w; try { w = await documentPictureInPicture.requestWindow({width: 420, height: 580}); } catch (e) { return; }
+    let w; try { w = await documentPictureInPicture.requestWindow({width: 430, height: 720}); } catch (e) { return; }
     PIP = w;
     for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
       catch (e) { if (ss.href) { const l = w.document.createElement("link"); l.rel = "stylesheet"; l.href = ss.href; w.document.head.appendChild(l); } } }
