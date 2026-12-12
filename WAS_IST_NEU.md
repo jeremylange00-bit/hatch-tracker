@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.60
+## 🆕 Was ist neu in 10.25.61
+
+- **1337tracker.com:** Gift-Map: Haus 7 und Part 2 korrigiert. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.60
 
 - **1337tracker.com:** Gift-Map: Kreis bei Part 2 wie im Spiel. Am Desktop-Tracker ändert sich nichts.
 

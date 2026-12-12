@@ -5870,11 +5870,11 @@ const schleifeR = schleifeL.map(spiegel);
 const randLinie = []; for (let g = -70; g <= 70; g += 5) randLinie.push(randPkt(g));
 const P2 = randPkt(70), JAHR = randPkt(-70), SPAWN = randPkt(0);
 const STRASSEN = {rand: randLinie, s0: SPEICHEN[0], s1: SPEICHEN[1], s2: SPEICHEN[2], s3: SPEICHEN[3], s4: SPEICHEN[4],
-  sl: schleifeL, sr: schleifeR, p2: [P2, [P2[0] + 70, P2[1]]]};
-const GERADE = new Set(["s0", "s1", "s2", "s3", "s4", "p2"]);
+  sl: schleifeL, sr: schleifeR};
+const GERADE = new Set(["s0", "s1", "s2", "s3", "s4"]);
 const SCHNEEMANN = [[530, 140], [530, 108], [566, 92], [606, 90]];   // vom Baum nach oben, dann rechts zum Snowman
 const ORTE = [["Gifts", [386, 76]], ["Classes", [530, 34]], ["Snowman", [688, 68]], ["Eggs", [400, 204]], ["Leaderboard", [660, 204]],
-  ["Spawn", [SPAWN[0], SPAWN[1] + 42]], ["2027", [JAHR[0] - 34, JAHR[1] - 24]], ["Part 2 →", [P2[0] + 50, P2[1] + 30]]];
+  ["Spawn", [SPAWN[0], SPAWN[1] + 42]], ["2027", [JAHR[0] - 34, JAHR[1] - 24]], ["Part 2 →", [P2[0] + 64, P2[1]]]];
 
 // ---------- Geometrie ----------
 const kurve = (p, n = 12) => { const out = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
@@ -5886,7 +5886,7 @@ const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const pfad = pts => "M" + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join("L");
 const DICHT = {}; for (const [k, s] of Object.entries(STRASSEN)) DICHT[k] = GERADE.has(k) ? gerade(s) : kurve(s);
 
-const POS = {"1":[727,359],"2":[893,332],"3":[795,449],"4":[706,263],"5":[813,364],"6":[564,490],"7":[919,264],"8":[497,404],"9":[216,238],"10":[273,464],"11":[506,237],"12":[483,536],"13":[357,337],"14":[182,357],"15":[420,467],"16":[747,500],"17":[239,209],"18":[323,264],"19":[810,296],"20":[245,290],"21":[306,415],"22":[496,490],"23":[646,234],"24":[863,248],"25":[752,421],"26":[263,363],"27":[666,399],"28":[558,240],"29":[788,112],"30":[862,380],"31":[403,376],"32":[694,455],"33":[577,536],"34":[831,187],"35":[342,512],"36":[560,396],"37":[209,413],"38":[467,212]};
+const POS = {"1":[727,359],"2":[893,332],"3":[795,449],"4":[706,263],"5":[813,364],"6":[564,490],"7":[898,250],"8":[497,404],"9":[216,238],"10":[273,464],"11":[506,237],"12":[483,536],"13":[357,337],"14":[182,357],"15":[420,467],"16":[747,500],"17":[239,209],"18":[323,264],"19":[810,296],"20":[245,290],"21":[306,415],"22":[496,490],"23":[646,234],"24":[863,248],"25":[752,421],"26":[263,363],"27":[666,399],"28":[558,240],"29":[788,112],"30":[862,380],"31":[403,376],"32":[694,455],"33":[577,536],"34":[831,187],"35":[342,512],"36":[560,396],"37":[209,413],"38":[467,212]};
 // ---------- Straßennetz für die Route ----------
 const knoten = [], nach = [];
 const knoten_von = p => { for (let i = 0; i < knoten.length; i++) if (dist(knoten[i], p) < 7) return i; knoten.push(p); nach.push([]); return knoten.length - 1; };
@@ -5905,7 +5905,7 @@ const astAn = pts => { const nah = (() => { let best = HAUPT, bd = 1e9; for (let
   const [a, e] = kette(pts); verbinde(nah, a); return e; };
 const giftsE = astAn(WEG_GIFTS), classesE = astAn(WEG_CLASSES);
 const STARTS = {gifts: giftsE, classes: classesE, snowman: schneeE, baum: hub, spawn: spawnK, j2027: naechsterHaupt(JAHR),
-  part2: naechsterHaupt([P2[0] + 70, P2[1]]), eggs: naechsterHaupt([400, 204]), leaderboard: naechsterHaupt([660, 204])};
+  part2: naechsterHaupt(P2), eggs: naechsterHaupt([400, 204]), leaderboard: naechsterHaupt([660, 204])};
 const dijkstra = von => { const d = knoten.map(() => Infinity), vor = knoten.map(() => -1), fertig = new Uint8Array(knoten.length); d[von] = 0;
   while (true) { let u = -1, m = Infinity; for (let i = 0; i < d.length; i++) if (!fertig[i] && d[i] < m) { m = d[i]; u = i; }
     if (u < 0) break; fertig[u] = 1; for (const [v, w] of nach[u]) if (d[u] + w < d[v]) { d[v] = d[u] + w; vor[v] = u; } }
