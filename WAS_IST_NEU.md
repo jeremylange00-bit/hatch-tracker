@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.27.1
+## 🆕 Was ist neu in 10.27.2
+
+- **1337tracker.com:** Level-Podest mit dem Level über den XP, die Leiste mit dem eigenen Platz unter der Rangliste ist weg.
+
+## Was war neu in 10.27.1
 
 - **1337tracker.com:** Level-Podest im gleichen Stil wie das Hatch-Podest, Level-Zahlen wieder lesbar, Faktor-Schilder in der Punkte-Aufschlüsselung entfernt.
 

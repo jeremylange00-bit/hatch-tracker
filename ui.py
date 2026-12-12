@@ -3085,6 +3085,8 @@ HTML = r"""<!DOCTYPE html>
   @keyframes kwarte { to { background-position: -200% 0; } }
   /* Weihnachts-Podest der Hatch-Rangliste: Best Hatch + Punkte oben, Avatar steht auf dem Sockel, Name + Titel auf dem Sockel */
   .podest.pv { margin-top: 30px; } .podest.lvpod { margin: 10px auto 18px; } .lvpod .pod { cursor: pointer; }
+  .lvpod .plv { margin-bottom: 2px; } .lvpod .plv .lv-chip { --ag: 1.3; margin: 0; font-size: 14px; } .lvpod .p1 .plv .lv-chip { --ag: 1.5; font-size: 16px; }
+  .lvpod .ppk { margin-top: 0; }
   .podest.pv .pbest { margin-bottom: 6px; }
   .podest.pv .pst { margin-bottom: 0; } .podest.pv .pst .abst { font-size: inherit; }
   .podest.pv .kopf { margin: 14px auto 6px; } .podest.pv .kopf.voll { margin: 0 auto -6px; position: relative; z-index: 1; }
@@ -7073,13 +7075,7 @@ function rlAufschl(sp, daten, tf) {
 function rlWebFertig(spieler, raenge) {
   if (!RL.start) RL.start = Object.fromEntries(spieler.map((sp, i) => [String(sp.uid), raenge[i]]));
   $("rang-liste").querySelectorAll("[data-rl]").forEach(z => z.onclick = ev => { if (ev.target.closest(".pa")) return; const u = z.dataset.rl; RL.offen.has(u) ? RL.offen.delete(u) : RL.offen.add(u); z.classList.toggle("auf"); });
-  let bar = $("rl-ich"); if (!bar) { bar = document.createElement("div"); bar.id = "rl-ich"; bar.className = "rl-ich"; $("rang-liste").after(bar); }
-  const ich = lvIch(), i = spieler.findIndex(sp => String(sp.uid) === ich);
-  if (i < 0) { bar.innerHTML = `<span>Du stehst noch nicht in der Rangliste – hinterleg deinen PowerfulStudio-Token unter Einstellungen → Konto und hatch etwas Seltenes.</span>`; return; }
-  const vor = spieler[i - 1];
-  bar.innerHTML = `<span class="nr">#${raenge[i]}</span><b>Du</b> · ${esc(spieler[i].punkte)} Pkt
-    <span class="rest">${vor ? `noch ${((vor.punkte_roh || 0) - (spieler[i].punkte_roh || 0)).toLocaleString("de-DE")} Pkt bis Platz ${raenge[i - 1]}` : "👑 Du bist auf Platz 1!"}</span>`;
-  bar.onclick = () => { const z = $("rang-liste").querySelector(`[data-rl="${ich}"]`); if (z) z.scrollIntoView({behavior: "smooth", block: "center"}); };
+  const bar = $("rl-ich"); if (bar) bar.remove();   // 0.38.2: Leiste „Du · Platz“ entfernt – der eigene Account ist in der Liste markiert
 }
 let PV_LEVEL = false;
 function podestVorladen() {   // Weihnachten (Web): Top 3 beider Ranglisten schon laden, bevor jemand die Rangliste öffnet
@@ -7145,10 +7141,11 @@ function lvrZeichnen() {
   box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel">${arT("TOP LEVEL", "TOP LEVEL")}</div><div class="rang-unter">${arT("Alle Tracker-Spieler nach XP", "All tracker players by XP")} · ${d.gesamt} ${arT("Spieler", "players")}${meinPlatz ? ` · ${arT("Dein Platz", "Your place")} <b>#${meinPlatz}</b>` : ""}</div></div></div>
     ${document.documentElement.classList.contains("xmas") && d.liste.length >= 3 ? `<div class="podest pv lvpod">${[1, 0, 2].map(i => { const sp = d.liste[i], R = lvRang(sp.level), p = i + 1;
       return `<div class="pod p${p}" data-profil="${sp.uid}">
+        <div class="plv"><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></div>
         <div class="ppk">${sp.xp.toLocaleString("de-DE")}<small>XP</small></div>
         ${kopfVoll(sp.uid, p, sp.avatar)}
         <div class="sockel"><i class="schnee"></i>
-          <div class="pnm">${esc(sp.anzeige || sp.name)}<span class="lvsch"><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></span></div>
+          <div class="pnm">${esc(sp.anzeige || sp.name)}</div>
           ${sp.titel ? `<div class="pat lv-rt">${lvTitelHTML(sp.titel)}</div>` : ""}
           <div class="nr">${p}</div>
         </div></div>`; }).join("")}</div>` : ""}
