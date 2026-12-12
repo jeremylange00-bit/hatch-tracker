@@ -3062,15 +3062,6 @@ HTML = r"""<!DOCTYPE html>
   .kopf.voll { width: 170px; height: 170px; margin: -40px auto 0; }
   .pod.p1 .kopf.voll, .lvp-p.p1 .kopf.voll { width: 210px; height: 210px; margin-top: -56px; }
   .kopf.voll .kfig { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
-  /* Die Figuren tanzen: Platz 1 hüpft, Platz 2 wippt hin und her, Platz 3 schunkelt – Mütze tanzt mit */
-  .kopf.voll { transform-origin: 50% 100%; }
-  [data-p="1"].kopf.voll { animation: tanzHuepf 1.1s cubic-bezier(.3,.7,.4,1) infinite; }
-  [data-p="2"].kopf.voll { animation: tanzWipp 1.4s ease-in-out infinite; }
-  [data-p="3"].kopf.voll { animation: tanzSchunkel 1.25s ease-in-out infinite; }
-  @keyframes tanzHuepf { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 15% { transform: translateY(0) scale(.96, 1.05); } 45% { transform: translateY(-22px) scale(1, 1) rotate(-3deg); } 60% { transform: translateY(-22px) rotate(3deg); } 85% { transform: translateY(0) scale(1.05, .95); } }
-  @keyframes tanzWipp { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-  @keyframes tanzSchunkel { 0%, 100% { transform: translateX(-6px) rotate(-4deg); } 25% { transform: translateX(0) translateY(-8px); } 50% { transform: translateX(6px) rotate(4deg); } 75% { transform: translateX(0) translateY(-8px); } }
-  @media (prefers-reduced-motion: reduce) { .kopf.voll { animation: none !important; } }
   .kopf.voll .xmas-muetze { top: 0; width: 25%; height: auto; left: 52%; transform: translateX(-56%) rotate(-12deg); }
   .lvp { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 46px auto 10px; }
   .lvp-p { width: 220px; text-align: center; cursor: pointer; } .lvp-p .kopf { position: relative; margin: 0 auto -4px; width: max-content; }

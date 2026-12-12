@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.66
+## 🆕 Was ist neu in 10.25.67
+
+- **1337tracker.com:** Podest-Figuren stehen wieder ruhig. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.66
 
 - **1337tracker.com:** Weihnachts-Podest mit tanzenden Ganzkörper-Avataren. Am Desktop-Tracker ändert sich nichts.
 
