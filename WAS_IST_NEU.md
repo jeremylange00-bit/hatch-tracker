@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.65
+## 🆕 Was ist neu in 10.25.66
+
+- **1337tracker.com:** Weihnachts-Podest mit tanzenden Ganzkörper-Avataren. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.65
 
 - **1337tracker.com:** Kleinere Titel in der Level-Rangliste. Am Desktop-Tracker ändert sich nichts.
 

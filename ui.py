@@ -3058,6 +3058,32 @@ HTML = r"""<!DOCTYPE html>
   .lvr-n .lvt { font-size: 10.5px; line-height: 15px; padding: 0 7px; margin-top: 2px; } .lvr-n .lvt b { font-size: inherit; }
   .lvr-r { color: var(--lc); font-weight: 800; text-align: center; } .lvr-xp { text-align: right; } .lvr-xp b { font-size: 17px; font-variant-numeric: tabular-nums; } .lvr-xp small { color: var(--grau); margin-left: 4px; }
   .lvr-lv { font-size: 16px !important; min-width: 40px; justify-self: end; }
+  /* Weihnachts-Podest: ganzer Avatar mit roter Mütze */
+  .kopf.voll { width: 170px; height: 170px; margin: -40px auto 0; }
+  .pod.p1 .kopf.voll, .lvp-p.p1 .kopf.voll { width: 210px; height: 210px; margin-top: -56px; }
+  .kopf.voll .kfig { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
+  /* Die Figuren tanzen: Platz 1 hüpft, Platz 2 wippt hin und her, Platz 3 schunkelt – Mütze tanzt mit */
+  .kopf.voll { transform-origin: 50% 100%; }
+  [data-p="1"].kopf.voll { animation: tanzHuepf 1.1s cubic-bezier(.3,.7,.4,1) infinite; }
+  [data-p="2"].kopf.voll { animation: tanzWipp 1.4s ease-in-out infinite; }
+  [data-p="3"].kopf.voll { animation: tanzSchunkel 1.25s ease-in-out infinite; }
+  @keyframes tanzHuepf { 0%, 100% { transform: translateY(0) scale(1.04, .96); } 15% { transform: translateY(0) scale(.96, 1.05); } 45% { transform: translateY(-22px) scale(1, 1) rotate(-3deg); } 60% { transform: translateY(-22px) rotate(3deg); } 85% { transform: translateY(0) scale(1.05, .95); } }
+  @keyframes tanzWipp { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+  @keyframes tanzSchunkel { 0%, 100% { transform: translateX(-6px) rotate(-4deg); } 25% { transform: translateX(0) translateY(-8px); } 50% { transform: translateX(6px) rotate(4deg); } 75% { transform: translateX(0) translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .kopf.voll { animation: none !important; } }
+  .kopf.voll .xmas-muetze { top: 0; width: 25%; height: auto; left: 52%; transform: translateX(-56%) rotate(-12deg); }
+  .lvp { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 46px auto 10px; }
+  .lvp-p { width: 220px; text-align: center; cursor: pointer; } .lvp-p .kopf { position: relative; margin: 0 auto -4px; width: max-content; }
+  .lvp-p .pav { width: 92px; height: 92px; border-radius: 50%; background: #333; object-fit: cover; display: block; border: 4px solid var(--lr); }
+  .lvp-p.p1 .pav { width: 120px; height: 120px; }
+  .lvp-p .xmas-muetze { position: absolute; top: -34px; left: 50%; width: 76px; height: 61px; transform: translateX(-56%) rotate(-12deg); z-index: 2; filter: drop-shadow(0 3px 4px rgba(0,0,0,.55)); }
+  .lvp-p.p1 { --lr: #ffd700; } .lvp-p.p2 { --lr: #cfd6dc; } .lvp-p.p3 { --lr: #cd7f32; }
+  .lvp-sockel { position: relative; border-radius: 16px 16px 4px 4px; display: grid; place-items: center; align-content: center; gap: 3px; padding: 12px 8px; background: linear-gradient(var(--lr), rgba(0,0,0,.4)); }
+  .lvp-p.p1 .lvp-sockel { min-height: 150px; } .lvp-p.p2 .lvp-sockel { min-height: 115px; } .lvp-p.p3 .lvp-sockel { min-height: 95px; }
+  .lvp-sockel > i { position: absolute; top: -8px; left: -4px; right: -4px; height: 20px; background: #fff; border-radius: 14px; }
+  .lvp-sockel b { font-size: 36px; color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,.3); line-height: 1; } .lvp-sockel span { font-weight: 800; color: #fff; font-size: 15px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lvp-sockel em { font-style: normal; color: #fff3c4; font-weight: 700; font-size: 13px; }
+  @media (max-width: 700px) { .lvp-p { width: 31%; } .kopf.voll { width: 110px; height: 110px; } .pod.p1 .kopf.voll, .lvp-p.p1 .kopf.voll { width: 130px; height: 130px; } }
   .lv-p-platz { margin-top: 6px; border: 1px solid var(--lc); background: rgba(255,255,255,.05); color: var(--text); border-radius: 10px; padding: 5px 10px; font: 800 13px "Segoe UI", sans-serif; cursor: pointer; }
   .lv-p-platz:hover { background: rgba(255,255,255,.1); }
   @media (max-width: 700px) { .lvr-z { grid-template-columns: 30px 36px minmax(0,1fr) auto; gap: 8px; } .lvr-r, .lvr-xp { display: none; } }
@@ -6982,6 +7008,16 @@ function rlWebFertig(spieler, raenge) {
     <span class="rest">${vor ? `noch ${((vor.punkte_roh || 0) - (spieler[i].punkte_roh || 0)).toLocaleString("de-DE")} Pkt bis Platz ${raenge[i - 1]}` : "👑 Du bist auf Platz 1!"}</span>`;
   bar.onclick = () => { const z = $("rang-liste").querySelector(`[data-rl="${ich}"]`); if (z) z.scrollIntoView({behavior: "smooth", block: "center"}); };
 }
+// 0.36 (Web): Weihnachten – auf den Podesten steht der ganze Roblox-Avatar mit roter Mütze (Platzhalter: Kopf-Avatar)
+const KOERPER = {};
+async function koerperLaden(box) {
+  if (!WEB || !box) return;
+  const els = [...box.querySelectorAll("[data-koerper]")]; if (!els.length) return;
+  const fehlt = [...new Set(els.map(e => e.dataset.koerper))].filter(u => !(u in KOERPER));
+  if (fehlt.length) { try { Object.assign(KOERPER, await pywebview.api.koerper(fehlt)); } catch (e) {} fehlt.forEach(u => { if (!(u in KOERPER)) KOERPER[u] = ""; }); }
+  els.forEach(e => { const url = KOERPER[e.dataset.koerper]; if (!url || e.classList.contains("voll")) return;
+    const img = new Image(); img.onload = () => { e.classList.add("voll"); e.innerHTML = `<img class="kfig" src="${esc(url)}" alt="">${xmasMuetze(0)}`; }; img.src = url; });
+}
 // 0.35 (Web): Level-Rangliste als Umschalter in der Rangliste (kein neuer Tab) + Platz in jeder Profilkarte
 const LVR = {d: null, t: 0, laedt: null};
 async function lvrLaden(neu) {
@@ -7001,10 +7037,14 @@ function lvrZeichnen() {
   if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Level-Rangliste …", "Loading level leaderboard …")}</div>`; return; }
   const ich = String(lvIch()), meinPlatz = d.plaetze[ich];
   box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel">${arT("TOP LEVEL", "TOP LEVEL")}</div><div class="rang-unter">${arT("Alle Tracker-Spieler nach XP", "All tracker players by XP")} · ${d.gesamt} ${arT("Spieler", "players")}${meinPlatz ? ` · ${arT("Dein Platz", "Your place")} <b>#${meinPlatz}</b>` : ""}</div></div></div>
+    ${document.documentElement.classList.contains("xmas") && d.liste.length >= 3 ? `<div class="lvp">${[1, 0, 2].map(i => { const sp = d.liste[i], R = lvRang(sp.level);
+      return `<div class="lvp-p p${i + 1}" data-profil="${sp.uid}"><div class="kopf" data-koerper="${sp.uid}" data-p="${i + 1}">${xmasMuetze(i + 1)}${sp.avatar ? `<img class="pav" src="${esc(sp.avatar)}">` : '<div class="pav"></div>'}</div>
+        <div class="lvp-sockel"><i></i><b>${i + 1}</b><span>${esc(sp.anzeige || sp.name)}</span><em><span class="lv-chip ${lvAbzKl(R)}" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span> ${sp.xp.toLocaleString("de-DE")} XP</em></div></div>`; }).join("")}</div>` : ""}
     <div class="lvr-liste">${d.liste.map((sp, i) => { const R = lvRang(sp.level); lvChip(sp.uid, {anzeige: sp.anzeige, name: sp.name, avatar_url: sp.avatar});
       return `<div class="lvr-z${String(sp.uid) === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${sp.uid}" style="--lc:${R.farbe}">
         <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige || sp.name)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
         <div class="lvr-r">${R.name}</div><div class="lvr-xp"><b>${sp.xp.toLocaleString("de-DE")}</b><small>XP</small></div><span class="lv-chip ${lvAbzKl(R)} lvr-lv" style="--lc:${R.farbe};--ld:${R.dunkel}">${sp.level}</span></div>`; }).join("")}</div>`;
+  koerperLaden(box);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rlart]"); if (b) rlArt(b.dataset.rlart); });
 function zeichneRangliste() {
@@ -7041,7 +7081,7 @@ function zeichneRangliste() {
       const rand = {1: "#888", 2: "#f1c40f", 3: "#2ecc71", 4: "#af6edc", 5: "#e74c3c"}[sp.best_tier] || "#888";
       const abst = p > 1 && top != null && sp.punkte_roh != null ? `<div class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</div>` : "";
       return `<div class="pod p${p}">
-        <div class="kopf">${document.documentElement.classList.contains("xmas") ? xmasMuetze(p) : p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
+        <div class="kopf"${WEB && document.documentElement.classList.contains("xmas") ? ` data-koerper="${sp.uid}" data-p="${p}"` : ""}>${document.documentElement.classList.contains("xmas") ? xmasMuetze(p) : p === 1 ? '<div class="krone">👑</div>' : ""}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
         <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid, sp)}</div>${(() => { let t = ""; try { t = lvProfil(sp.uid).titelId; } catch (e) {} return t ? `<div class="pat lv-rt">${lvTitelHTML(t)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""; })()}
         <div class="ppk">${esc(sp.punkte)}<small>Pkt</small></div>
         <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}</div>${abst}
@@ -7054,6 +7094,7 @@ function zeichneRangliste() {
       </div>`;
     };
     $("podest").innerHTML = pod(1) + pod(0) + pod(2);
+    koerperLaden($("podest"));
     const stufenL = daten.stufen || ["Normal", "Golden", "Toxic", "Galaxy"];
     const tabelle = Object.fromEntries((daten.regeln || []).map(([r, w]) => [r, w]));
     const tf = {Normal: "#9a9aa6", Golden: "#f1c40f", Toxic: "#2ecc71", Galaxy: "#af6edc", Rainbow: "#e74c3c"};
