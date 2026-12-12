@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.26.1
+## 🆕 Was ist neu in 10.27.0
+
+- **Rangliste:** „📊 Punktesystem“ oben öffnet ein verschiebbares Fenster mit Grundpunkten und Tabellen für Supremes und Ultimates nach Prozentwert.
+- **Hatches:** Bei Pets mit Event-Währung wechseln sich Wert und z. B. 🍬 Christmas Candies ab.
+
+## Was war neu in 10.26.1
 
 - **Teams:** Pets mit Event-Währung zeigen sie unter dem Wert an, z. B. 🍬 Christmas Candies.
 - **1337tracker.com:** Punkte-Aufschlüsselung zeigt die Anzahl deutlich links, Level-Abzeichen auf den Podesten mit dunkler Kontur.

@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.26.1"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.27.0"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -966,11 +966,7 @@ class Tracker:
                 sortierung = (1, -(m["base"] * f))
             else:
                 sortierung = (2, 0)
-            sp = m.get("special") or {}
-            spezial = None
-            if sp.get("name") and sp.get("amount"):   # Event-Währung (z. B. Christmas Candies) – wächst mit der Stufe wie der Grundwert
-                f = WERT_TIER_FAKTOR.get(tier, 1) * (WERT_SHINY_FAKTOR if shiny else 1)
-                spezial = {"name": sp["name"], "wert": gross_zahl(sp["amount"] * f)}
+            spezial = self.spezial(name, tier, shiny)
             aus.append({"name": name, "tier": tier, "shiny": shiny, "anzahl": n, "rar": self.rar(name),
                         "wert": wert, "bild": self.asset_id(name, tier), "spezial": spezial, "_s": sortierung})
         aus.sort(key=lambda e: (e["_s"], e["name"]))
@@ -1128,6 +1124,14 @@ class Tracker:
             self.wuensche_bild([self.asset_id(sp.get("best_name", ""), int(sp.get("best_tier") or 1))])
         self.stoss("rangliste", *(["hatches"] if neu_gesehen else []))
 
+    def spezial(self, name, tier, shiny):
+        """Event-Währung eines Pets (z. B. Christmas Candies) – wächst mit der Stufe wie der Grundwert."""
+        sp = ((self.pets.get(name) or {}).get("multipliers") or {}).get("special") or {}
+        if not sp.get("name") or not sp.get("amount"):
+            return None
+        f = WERT_TIER_FAKTOR.get(tier, 1) * (WERT_SHINY_FAKTOR if shiny else 1)
+        return {"name": sp["name"], "wert": gross_zahl(sp["amount"] * f)}
+
     def prozent_basis(self, name):
         """Prozentwert der Pet-Art (ohne Golden/Toxic/Galaxy/Shiny), z. B. 200 – oder None."""
         p = ((self.pets.get(name) or {}).get("multipliers") or {}).get("percent")
@@ -1192,7 +1196,11 @@ class Tracker:
                 "naechster_reset": (self.letzter_reset() + timedelta(days=7)).isoformat(),
                 "zaehlt_ab": self.zaehlt_ab().isoformat(),
                 "manuell_reset": self.manuell_reset if self.zaehlt_ab() > self.letzter_reset() else None,
-                "regeln": regeln, "stufen": list(PUNKTE_NORMAL), "shiny_faktor": SHINY_FAKTOR, "prozent_bezug": PROZENT_BEZUG, "spieler": spieler}
+                "regeln": regeln, "stufen": list(PUNKTE_NORMAL), "shiny_faktor": SHINY_FAKTOR, "prozent_bezug": PROZENT_BEZUG,
+                "prozent_werte": {r_: sorted({round(p_["multipliers"]["percent"]) for p_ in self.pets.values()
+                                              if (p_.get("rarity") or "").lower() == r_ and ((p_.get("multipliers") or {}).get("percent"))})
+                                  for r_ in PROZENT_BEZUG},
+                "spieler": spieler}
 
     @staticmethod
     def _rad_mischen(ziel, quelle):
@@ -2132,7 +2140,7 @@ class Api:
             if versionen.get("hatches") != t.version["hatches"]:
                 antwort["hatches"] = {
                     str(uid): [{**e, "rar": t.rar(e["name"]), "wert": t.wert(e["name"], e["tier"], e["shiny"]),
-                                "bild": t.asset_id(e["name"], e["tier"])}
+                                "spezial": t.spezial(e["name"], e["tier"], e["shiny"]), "bild": t.asset_id(e["name"], e["tier"])}
                                for e in (t.verlauf.get(str(uid)) or [])[:60]]
                     for uid in t.beobachtet()
                 }

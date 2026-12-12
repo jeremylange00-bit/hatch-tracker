@@ -387,6 +387,10 @@ HTML = r"""<!DOCTYPE html>
   .tp .stern { position: absolute; top: 2px; right: 5px; color: #ffd700; font-size: 14px; text-shadow: 0 0 3px #000; }
   .tp .w { font-weight: 800; font-size: 13px; color: #fff; margin-top: -6px; position: relative;
            text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 3px #000; }
+  .wert.wechsel { display: grid; } .wert.wechsel > b { grid-area: 1 / 1; font-weight: inherit; text-align: center; animation: wwA 6s ease-in-out infinite; }
+  .wert.wechsel > b + b { animation-name: wwB; }
+  @keyframes wwA { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes wwB { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
   .tp .spz { font-weight: 800; font-size: 12px; color: #ffd1dc; position: relative; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
   .tp .nm { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .tp .ar { font-size: 10px; font-weight: 700; }
@@ -500,6 +504,17 @@ HTML = r"""<!DOCTYPE html>
   .bel-felder label { display: flex; align-items: center; gap: 6px; font-weight: 700; }
   .bel-felder input[type=number] { width: 120px; }
   details.regeln { max-width: 980px; margin: 22px auto 0; }
+  .pf-knopf { margin-top: 8px; }
+  .pf { position: fixed; top: 110px; right: 24px; z-index: 900; width: min(430px, 94vw); max-height: 80vh; display: flex; flex-direction: column; background: rgba(16,20,24,.97);
+        border: 1px solid var(--rand); border-radius: 16px; box-shadow: 0 18px 50px rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+  .pf.zieht { opacity: .92; } .pf-kopf { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px 10px 16px; cursor: grab; user-select: none; touch-action: none; border-bottom: 1px solid var(--rand); }
+  .pf.zieht .pf-kopf { cursor: grabbing; } .pf-zu { background: none; border: 0; color: var(--grau); font-size: 16px; cursor: pointer; padding: 2px 6px; } .pf-zu:hover { color: #fff; }
+  .pf-reiter { display: flex; gap: 6px; padding: 10px 12px 0; flex-wrap: wrap; }
+  .pf-reiter button { background: rgba(255,255,255,.06); border: 1px solid var(--rand); color: #dfe3ea; border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 12px; cursor: pointer; }
+  .pf-reiter button.an { background: var(--akzent, #5865f2); border-color: transparent; color: #fff; }
+  .pf-inhalt { padding: 10px 12px 12px; overflow-y: auto; } .pf .pf-tab { width: 100%; max-width: 100%; min-width: 0; margin: 0; font-size: 13px; table-layout: fixed; box-sizing: border-box; }
+  .pf .pf-tab th, .pf .pf-tab td { padding: 6px 6px; } .pf .pf-tab th:first-child, .pf .pf-tab td:first-child { width: 28%; text-align: left; }
+  .pf-pz td { line-height: 1.15; } .pf-pz td small { display: block; font-size: 10px; color: var(--grau); }
   .rverlauf { max-width: 980px; margin: 28px auto 0; }
   .rverlauf h3 { margin: 0 0 10px; font-size: 13px; color: var(--grau); letter-spacing: .08em; text-transform: uppercase; }
   .rwoche { display: flex; align-items: center; gap: 14px; background: var(--panel); border: 1px solid var(--rand); border-radius: 14px;
@@ -3960,7 +3975,8 @@ HTML = r"""<!DOCTYPE html>
     <div class="rl-umschalter" id="rl-umschalter" style="display:none"><button data-rlart="hatches" class="an">🏆 Hatches</button><button data-rlart="level">⭐ Level</button></div>
     <div id="lv-rangliste" class="lvr" style="display:none"></div>
     <div class="rang-kopf">
-      <div><div class="rang-titel">TOP HATCHER</div><div class="rang-unter" id="r-info"></div></div>
+      <div><div class="rang-titel">TOP HATCHER</div><div class="rang-unter" id="r-info"></div>
+        <button class="knopf klein pf-knopf" id="r-punkte">📊 Punktesystem</button></div>
       <div class="countdown"><div class="l">Reset in</div><div class="z" id="r-countdown">–</div>
         <button class="knopf grau klein" id="r-jetzt" style="margin-top:6px">Jetzt aktualisieren</button></div>
     </div>
@@ -3983,7 +3999,6 @@ HTML = r"""<!DOCTYPE html>
       </div>
       <div class="meldung" id="r-reset-meldung" style="margin:8px 0 0"></div>
     </div>
-    <details class="regeln"><summary>Punktesystem</summary><div id="rang-regeln"></div></details>
     <div class="rverlauf"><h3>Verlauf der letzten Wochen</h3><div id="rang-verlauf"></div></div>
     <div class="hinweis" style="max-width:980px;margin:12px auto 0">Gezählt werden alle Hatches seit Freitag 19:59, solange mindestens einer von euch
       den 1337 Tracker offen hat. Die Tracker gleichen sich jede Minute ab. Alt-Accounts zählen für ihren Main.</div>
@@ -6476,7 +6491,7 @@ function karteHtml(e, neu) {
     <div class="kachel t${e.tier}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
       <img ${bild(e.bild) ? `src="${bild(e.bild)}"` : 'style="visibility:hidden"'} data-bild="${esc(e.bild || "")}">${!bild(e.bild) && NP.has(e.name) ? '<span class="np-ico">🆕</span>' : ""}
       ${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}
-      ${e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
+      ${e.wert && e.spezial ? `<span class="wert wechsel"><b>${esc(e.wert)}</b><b>${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</b></span>` : e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
     </div>
     <div><div class="titel">${titel(e)}${NP.has(e.name) ? `<span class="np-tag" title="${arT("Noch nicht in der API – zählt erst für Ranglisten, sobald es drin ist. Wird automatisch nachgeholt.", "Not in the API yet – counts for leaderboards once it's added. Catches up automatically.")}">${arT("Daten folgen", "Data coming")}</span>` : ""}</div><div class="meta">${teile.join('<i class="sep"> · </i>')}</div></div></div>`;
 }
@@ -6898,7 +6913,7 @@ function zeichneTeams() {
 function spezialName(n) { return String(n || "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c => c.toUpperCase()); }
 function spezialIcon(n) {
   const k = String(n || "").toLowerCase();
-  for (const [t, i] of [["candycorn", "🌽"], ["candy", "🍬"], ["snow", "❄️"], ["heart", "❤️"], ["pumpkin", "🎃"], ["skull", "💀"], ["easteregg", "🥚"], ["carrot", "🥕"], ["shell", "🐚"],
+  for (const [t, i] of [["candycorn", "🌽"], ["candy", "🍬"], ["candie", "🍬"], ["snow", "❄️"], ["heart", "❤️"], ["pumpkin", "🎃"], ["skull", "💀"], ["easteregg", "🥚"], ["carrot", "🥕"], ["shell", "🐚"],
     ["acorn", "🌰"], ["cupcake", "🧁"], ["cake", "🎂"], ["fish", "🐟"], ["pickaxe", "⛏️"], ["damage", "⚔️"], ["cash", "💵"], ["coin", "🪙"]]) if (k.includes(t)) return i;
   return "✦";
 }
@@ -7234,11 +7249,56 @@ function zeichneRangliste() {
   }
   zeichneRanglistenVerlauf();
   const stufen = daten.stufen || ["Normal", "Golden", "Toxic", "Galaxy"];
-  $("rang-regeln").innerHTML = `<div class="hinweis">Shiny = ${daten.shiny_faktor || 2}x Punkte</div>
-    ${daten.prozent_bezug ? `<div class="hinweis">Supremes und Ultimates mit Prozentwert: Punkte × Prozentwert ÷ 100 % (Supreme) bzw. ÷ 400 % (Ultimate) – ein 200%-Supreme bringt doppelt so viele Punkte wie ein 100%-Supreme.</div>` : ""}
-    <table class="vergleich"><tr><th></th>${stufen.map(s => `<th><span class="${stufeKlasse(s)}">${s}</span></th>`).join("")}</tr>
-    ${(daten.regeln || []).map(([rar, werte]) => `<tr><td><span class="r-${rar}">${cap(rar)}</span></td>${werte.map(w => `<td>${w}</td>`).join("")}</tr>`).join("")}</table>`;
+  PF.daten = daten; if (PF.offen) pfZeichnen();
 }
+// 0.38: Punktesystem als verschiebbares Fenster (oben in der Rangliste zu öffnen) – man kann es offen lassen und
+// nebenbei die Aufschlüsselungen der Spieler ansehen. Reiter: Grundpunkte, Supremes nach %, Ultimates nach %.
+const PF = {offen: false, reiter: "basis", daten: null};
+const PF_TIER = {Normal: 1, Golden: 1.1, Toxic: 1.25, Galaxy: 1.5};
+function pfOeffnen() {
+  let f = $("pkt-fenster");
+  if (!f) {
+    f = document.createElement("div"); f.id = "pkt-fenster"; f.className = "pf";
+    f.innerHTML = `<div class="pf-kopf"><b>📊 Punktesystem</b><button class="pf-zu" aria-label="✕">✕</button></div><div class="pf-reiter"></div><div class="pf-inhalt"></div>`;
+    document.body.appendChild(f);
+    f.querySelector(".pf-zu").onclick = () => { PF.offen = false; f.style.display = "none"; };
+    const kopf = f.querySelector(".pf-kopf");
+    kopf.addEventListener("pointerdown", ev => {
+      if (ev.target.closest("button")) return;
+      const r = f.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+      kopf.setPointerCapture(ev.pointerId); f.classList.add("zieht");
+      const zug = e => { f.style.left = Math.max(0, Math.min(innerWidth - 60, e.clientX - dx)) + "px"; f.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)) + "px"; f.style.right = "auto"; };
+      const los = () => { kopf.removeEventListener("pointermove", zug); f.classList.remove("zieht"); try { localStorage.setItem("pf-pos", JSON.stringify([f.style.left, f.style.top])); } catch (e) {} };
+      kopf.addEventListener("pointermove", zug); kopf.addEventListener("pointerup", los, {once: true});
+    });
+    try { const p = JSON.parse(localStorage.getItem("pf-pos") || "null"); if (p) { f.style.left = p[0]; f.style.top = p[1]; f.style.right = "auto"; } } catch (e) {}
+  }
+  PF.offen = true; f.style.display = ""; pfZeichnen();
+}
+function pfZeichnen() {
+  const f = $("pkt-fenster"); if (!f) return;
+  const d = PF.daten || ((D.rangliste || {}).daten) || {}, stufen = d.stufen || ["Normal", "Golden", "Toxic", "Galaxy"];
+  const bezug = d.prozent_bezug || {}, pw = d.prozent_werte || {}, tab = Object.fromEntries((d.regeln || []).map(([r, w]) => [r, w]));
+  const reiter = [["basis", "Grundpunkte"], ...Object.keys(bezug).filter(r => (pw[r] || []).length).map(r => [r, `${cap(r)}s nach %`])];
+  if (!reiter.some(([k]) => k === PF.reiter)) PF.reiter = "basis";
+  f.querySelector(".pf-reiter").innerHTML = reiter.map(([k, t]) => `<button data-pfr="${k}" class="${k === PF.reiter ? "an" : ""}">${t}</button>`).join("");
+  f.querySelectorAll("[data-pfr]").forEach(b => b.onclick = () => { PF.reiter = b.dataset.pfr; pfZeichnen(); });
+  const kopf = `<tr><th></th>${stufen.map(s => `<th><span class="${stufeKlasse(s)}">${s}</span></th>`).join("")}</tr>`;
+  let html;
+  if (PF.reiter === "basis") {
+    html = `<table class="vergleich pf-tab">${kopf}${(d.regeln || []).map(([rar, werte]) => `<tr><td><span class="r-${rar}">${cap(rar)}</span></td>${werte.map(w => `<td>${typeof w === "number" ? w.toLocaleString("de-DE") : w}</td>`).join("")}</tr>`).join("")}</table>
+      <div class="hinweis">Shiny = ${d.shiny_faktor || 2}x Punkte</div>
+      ${d.prozent_bezug ? `<div class="hinweis">Supremes und Ultimates mit Prozentwert: Punkte × Prozentwert ÷ 100 % (Supreme) bzw. ÷ 400 % (Ultimate) – ein 200%-Supreme bringt doppelt so viele Punkte wie ein 100%-Supreme.</div>` : ""}`;
+  } else {
+    const r = PF.reiter, basis = tab[r] || [];
+    html = `<div class="hinweis" style="margin-top:0">Pet-Wert im Spiel → Punkte</div><table class="vergleich pf-tab pf-pz">${kopf.replace("<th></th>", "<th>%</th>")}
+      ${pw[r].map(pz => `<tr><td><b class="r-${r}">${pz}%</b></td>${stufen.map((s, i) => { const b = basis[i]; if (typeof b !== "number") return "<td>–</td>";
+        return `<td><b>${Math.round(b * pz / bezug[r]).toLocaleString("de-DE")}</b><small>${Math.floor(pz * (PF_TIER[s] || 1) + 1e-9)}%</small></td>`; }).join("")}</tr>`).join("")}</table>
+      <div class="hinweis">Shiny = ${d.shiny_faktor || 2}x Punkte</div>`;
+  }
+  f.querySelector(".pf-inhalt").innerHTML = html;
+}
+$("r-punkte").onclick = () => PF.offen && $("pkt-fenster") && $("pkt-fenster").style.display !== "none" ? ($("pkt-fenster").style.display = "none", PF.offen = false) : pfOeffnen();
 $("r-jetzt").onclick = () => { pywebview.api.rangliste_aktualisieren(); $("r-info").textContent = "Wird aktualisiert ..."; };
 $("b-speichern").onclick = async () => {
   const m = $("b-meldung"); m.className = "meldung"; m.textContent = "Speichere ...";
