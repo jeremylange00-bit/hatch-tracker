@@ -4636,8 +4636,8 @@ if (WEB) {
   setTimeout(ttStart, 0);
   if (document.documentElement.classList.contains("xmas")) setTimeout(gtStart, 0);
 }
-// 0.31 (Web): Christmas Event – Gift-Timer auf jeder Seite. Geschenke gibt es alle 3 Stunden neu (00:00, 03:00 … UTC = 1, 4, 7 … Uhr deutscher Zeit)
-const GT_ABSTAND = 3 * 3600 * 1000;
+// 0.31 (Web): Christmas Event – Gift-Timer auf jeder Seite. Seit dem Spiel-Update vom 12.12.2026 gibt es jede volle Stunde neue Gifts
+const GT_ABSTAND = 3600 * 1000;
 function gtStart() {
   const box = document.createElement("div"); box.className = "gt-chip"; box.id = "gt-chip";
   box.innerHTML = `<button class="gt-zeit" id="gt-zeit"><span class="gt-ico">🎁</span><span><small>${arT("Neue Gifts in", "New gifts in")}</small><b id="gt-rest">–</b></span></button><button class="gt-glocke" id="gt-glocke"></button>`;
@@ -4662,7 +4662,7 @@ function gtStart() {
     const rest = Math.max(0, Math.round((ziel - jetzt) / 1000)), h = Math.floor(rest / 3600), m = Math.floor(rest % 3600 / 60), sek = rest % 60;
     $("gt-rest").textContent = `${h}:${zz(m)}:${zz(sek)}`;
     box.classList.toggle("bereit", jetzt < bereitBis);
-    box.title = `${arT("Gifts gibt es alle 3 Stunden neu. Nächstes Mal:", "Gifts reset every 3 hours. Next time:")} ${new Date(ziel).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}`;
+    box.title = `${arT("Gifts gibt es jede Stunde neu. Nächstes Mal:", "Gifts reset every hour. Next time:")} ${new Date(ziel).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"})}`;
   };
   tick(); setInterval(tick, 1000);
 }

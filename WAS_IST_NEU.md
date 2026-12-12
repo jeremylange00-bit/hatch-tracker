@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.28.2
+## 🆕 Was ist neu in 10.28.3
+
+- **1337tracker.com:** Gift-Timer zählt jetzt jede volle Stunde (Spiel-Update).
+
+## Was war neu in 10.28.2
 
 - **1337tracker.com:** Index: fehlt ein Golden-/Toxic-/Galaxy-Bild, wird das normale Pet-Bild passend eingefärbt.
 
