@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.58
+## 🆕 Was ist neu in 10.25.59
+
+- **1337tracker.com:** Clan-Mitglieder nach Candy pro Stunde sortieren. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.58
 
 - **1337tracker.com:** Snow & Candy: neue Ranglisten, Clans aufklappbar, Zuwachs pro 10/15 Min. Am Desktop-Tracker ändert sich nichts.
 

@@ -3078,6 +3078,7 @@ HTML = r"""<!DOCTYPE html>
   .evm:hover, .evm.offen { background: rgba(255,255,255,.05); } .evm img, .evm > i { width: 30px; height: 30px; border-radius: 50%; }
   .evm .evc-p { font-size: 14px; } .evm-n { min-width: 0; } .evm-n b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .evm-n small { color: #ff8a7a; font-size: 11px; }
   .evm-w { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; } .evm-pfeil { color: var(--grau); }
+  .evm-sort { justify-self: start; margin: 2px 0 4px; } .evm-sort button { font-size: 12.5px; padding: 6px 10px; }
   .evm-auf { display: grid; grid-template-columns: minmax(0,1fr) 260px; gap: 14px; align-items: center; padding: 4px 6px 10px 42px; }
   @media (max-width: 760px) { .evc { grid-template-columns: 28px 32px minmax(0,1fr) auto auto; gap: 8px; padding: 9px 10px; } .evc-bar { display: none; }
     .evc-kopf, .evm-auf { grid-template-columns: minmax(0,1fr); padding-left: 6px; } .evm { grid-template-columns: 22px 26px minmax(0,1fr) auto auto 14px; }
@@ -5802,6 +5803,7 @@ function evZeichnen() {
     else { EV.spieler = EV.spieler === z.uid ? null : z.uid; if (EV.spieler && z.cid) evClanLaden(z.cid); }
     evZeichnen();
   }));
+  box.querySelectorAll("[data-evms]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); EV.msort = b.dataset.evms; evZeichnen(); }));
   box.querySelectorAll("[data-evm]").forEach(r => r.addEventListener("click", e => { e.stopPropagation(); const u = +r.dataset.evm; EV.mitglied = EV.mitglied === u ? null : u; evZeichnen(); }));
 }
 // Aufklappen: Mitglieder eines Clans und Verlauf eines Spielers (15 Min / 1 / 6 / 12 / 24 Std)
@@ -5824,8 +5826,14 @@ function evFensterHtml(f) {
 function evClanHtml() {
   const c = EV.clans[EV.offen];
   if (!c) return `<div class="evc-auf"><div class="ev-info">${arT("Lade Mitglieder …", "Loading members …")}</div></div>`;
+  const proH = m => m.fenster["1h"] ? m.fenster["1h"].w : null;
+  const liste = [...c.mitglieder];
+  if (EV.msort === "h_ab") liste.sort((a, b) => (proH(b) ?? -1) - (proH(a) ?? -1));
+  else if (EV.msort === "h_auf") liste.sort((a, b) => (proH(a) ?? Infinity) - (proH(b) ?? Infinity));
+  const sorts = [["candy", "Candy"], ["h_ab", arT("Pro Stunde ↓ meiste", "Per hour ↓ most")], ["h_auf", arT("Pro Stunde ↑ wenigste", "Per hour ↑ least")]];
   return `<div class="evc-auf"><div class="evc-kopf"><div><b>${arT("Ganzer Clan", "Whole clan")}</b>${evFensterHtml(c.fenster)}</div>${evLinie(c.kurve)}</div>
-    ${c.mitglieder.map((m, i) => `<div class="evm${EV.mitglied === m.uid ? " offen" : ""}" data-evm="${m.uid}"><span class="evc-p">${i + 1}</span>${m.avatar ? `<img src="${esc(m.avatar)}" alt="">` : "<i></i>"}
+    <div class="ev-tabs klein evm-sort">${sorts.map(([k, t]) => `<button data-evms="${k}" class="${(EV.msort || "candy") === k ? "an" : ""}">${t}</button>`).join("")}</div>
+    ${liste.map((m, i) => `<div class="evm${EV.mitglied === m.uid ? " offen" : ""}" data-evm="${m.uid}"><span class="evc-p">${i + 1}</span>${m.avatar ? `<img src="${esc(m.avatar)}" alt="">` : "<i></i>"}
         <span class="evm-n"><b>${esc(m.name)}</b>${m.im_clan ? "" : `<small>${arT("nicht mehr im Clan", "left the clan")}</small>`}</span><span class="evm-w">${evZahl(m.candy)}</span><span class="evm-w gruen">${m.fenster["1h"] ? "+" + evZahl(m.fenster["1h"].w) + "/h" : "–"}</span><span class="evm-pfeil">${EV.mitglied === m.uid ? "▴" : "▾"}</span></div>
       ${EV.mitglied === m.uid ? `<div class="evm-auf">${evFensterHtml(m.fenster)}${evLinie(m.kurve)}</div>` : ""}`).join("")}</div>`;
 }
