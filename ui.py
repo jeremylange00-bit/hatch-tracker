@@ -5941,6 +5941,7 @@ function planen(startK, ziele, anker) {
   for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse-k"});
   el("ellipse", {cx: HUB[0], cy: HUB[1], rx: 58, ry: 44, class: "platz"});
   el("circle", {cx: JAHR[0], cy: JAHR[1], r: 20, class: "platz", style: "stroke-width:7"});
+  el("circle", {cx: P2[0], cy: P2[1], r: 20, class: "platz", style: "stroke-width:7"});   // rechts genauso ein Kreis wie bei 2027 (wie im Spiel)
   el("path", {d: `M${SPAWN[0] - 26},${SPAWN[1] + 12} Q${SPAWN[0]},${SPAWN[1] - 30} ${SPAWN[0] + 26},${SPAWN[1] + 12}`, class: "platz", style: "stroke-width:6;fill:none"});
   // Symbole: Tannenbaum in der Mitte, Schneemann, Geschenk, Classes (Schild)
   welt.insertAdjacentHTML("beforeend", `
