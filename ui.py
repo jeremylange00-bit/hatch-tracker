@@ -14419,29 +14419,29 @@ function ixEggsZeichnen(liste, staende) {
   const erlaubt = new Set(liste.map(p => p.name)), such = $("f-suche").value.trim().toLowerCase(), jetzt = ixAktuellesEgg();
   const eggs = IX.eggs.map(e => ({e, st: ixEggStand(e, staende)})).map(o => ({...o, sicht: o.st.pets.filter(x => erlaubt.has(x.name) || (such && o.e.egg.toLowerCase().includes(such)))}))
     .filter(o => o.st.pets.length && o.sicht.length);
-  if (!IX.wahl && jetzt) IX.wahl = jetzt;
+  if (IX.wahl === null && jetzt) IX.wahl = jetzt;   // null = noch nichts gewählt, "" = bewusst zugeklappt
   eggs.sort((a, b) => (b.e.egg === jetzt) - (a.e.egg === jetzt) || (!a.st.fehlt) - (!b.st.fehlt) || a.st.fehlt - b.st.fehlt || b.e.zuletzt - a.e.zuletzt);
   const fehlt = []; eggs.forEach(o => o.sicht.forEach(x => [x.p.bild, ...(o.e.egg === IX.wahl ? x.p.bilder || [] : [])].forEach(id => { if (id && !D.bilder[id]) fehlt.push(id); })));
   if (fehlt.length) pywebview.api.bilder_anfordern([...new Set(fehlt)].slice(0, 300));
   if (!eggs.length) { box.innerHTML = '<div class="leer">Keine Pets für diesen Filter.</div>'; return; }
-  if (!eggs.some(o => o.e.egg === IX.wahl)) IX.wahl = eggs[0].e.egg;
-  const w = eggs.find(o => o.e.egg === IX.wahl), wpz = w.st.vmax ? Math.round(100 * w.st.v / w.st.vmax) : 0;
+  if (IX.wahl && !eggs.some(o => o.e.egg === IX.wahl)) IX.wahl = "";
+  const w = eggs.find(o => o.e.egg === IX.wahl), wpz = w && w.st.vmax ? Math.round(100 * w.st.v / w.st.vmax) : 0;
   const welten = [...new Set(eggs.map(o => o.e.welt || 0))].sort((a, b) => (a || 999) - (b || 999));
   const eiKnopf = o => { const {e, st} = o;
-      const fertig = st.pets.filter(x => x.s.n > 0).length, fehltPets = st.pets.length - fertig,   // „5/10“ = 5 von 10 Pets im Index (egal welche Stufe)
-      pz = st.pets.length ? Math.round(100 * fertig / st.pets.length) : 0;
+      const fehltV = st.vmax - st.v;   // „41/72“ = 41 von 72 Varianten (alle Stufen aller Pets) im Index
+      const fehltPets = fehltV;
       return `<button class="ixei${e.egg === IX.wahl ? " an" : ""}${!fehltPets ? " fertig" : ""}" data-ixe="${esc(e.egg)}">
-        ${ixEggIcon(e, fertig, st.pets.length, e.egg === jetzt)}
-        <b>${esc(e.egg)}</b>${e.voll ? "" : '<span class="ixei-tag">ab Secret</span>'}<small class="${!fehltPets ? "ok" : ""}">${!fehltPets ? "✓ komplett" : `<em>${fehltPets}</em> ${fehltPets === 1 ? "Pet fehlt" : "Pets fehlen"}`}</small></button>`; };
+        ${ixEggIcon(e, st.v, st.vmax, e.egg === jetzt)}
+        <b>${esc(e.egg)}</b>${e.voll ? "" : '<span class="ixei-tag">ab Secret</span>'}<small class="${!fehltPets ? "ok" : ""}">${!fehltPets ? "✓ komplett" : `<em>${fehltV}</em> ${fehltV === 1 ? "Variante fehlt" : "Varianten fehlen"}`}</small></button>`; };
   box.innerHTML = `${eggs.some(o => !o.e.voll) ? '<div class="hinweis" style="margin:0 0 10px">Bei Eiern mit „ab Secret“ kennt die Seite bisher nur die seltenen Pets aus dem Hatch-Feed.</div>' : ""}
     ${welten.map(wn => `${wn ? ixWeltKopf(wn, staende) : welten.length > 1 ? '<div class="ixe-welt"><span>Weitere Eggs</span></div>' : ""}<div class="ixe-raster">${eggs.filter(o => (o.e.welt || 0) === wn).map(eiKnopf).join("")}</div>`).join("")}
-    <div class="ixe auf" data-ixe="${esc(w.e.egg)}"><div class="ixe-kopf">${ixEggIcon(w.e, w.st.pets.filter(x => x.s.n > 0).length, w.st.pets.length, false, true)}
+    ${w ? `<div class="ixe auf" data-ixe="${esc(w.e.egg)}"><div class="ixe-kopf">${ixEggIcon(w.e, w.st.v, w.st.vmax, false, true)}
       <div class="ixe-t"><b>${esc(w.e.egg)}</b>${w.e.egg === jetzt ? '<span class="ixe-jetzt">Gerade am Hatchen</span>' : ""}
         <small><b>${w.st.hat}/${w.st.pets.length}</b> Pets · <b>${w.st.v}/${w.st.vmax}</b> Varianten</small><div class="balken"><div style="width:${wpz}%"></div></div></div>
       <div class="ixe-pz">${!w.st.fehlt ? "✓" : wpz + "%"}</div></div>
       <div class="ixe-pets">${w.sicht.map(x => ixKachel(x)).join("")}</div>
-      <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span><span>Seltene Pets aus dem Hatch-Feed – gewöhnliche Pets tauchen dort nicht auf.</span></div></div>`;
-  box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = k.dataset.ixe; zeichneIndex(); });
+      <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span></div></div>` : ""}`;
+  box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = IX.wahl === k.dataset.ixe ? "" : k.dataset.ixe; zeichneIndex(); });   // nochmal klicken = zuklappen
   box.querySelectorAll("[data-ixw]").forEach(k => k.onclick = () => { const n = +k.dataset.ixw; IX.weltAuf.has(n) ? IX.weltAuf.delete(n) : IX.weltAuf.add(n); zeichneIndex(); });
 }
 // neue eigene Hatches sofort als Index-Eintrag werten (der echte Index kommt nur alle 5 Minuten)

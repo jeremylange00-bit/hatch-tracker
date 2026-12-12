@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.28.3
+## 🆕 Was ist neu in 10.28.4
+
+- **1337tracker.com:** Index-Eier zeigen alle Varianten und wie viele fehlen; nochmal auf ein Ei klicken klappt es zu.
+
+## Was war neu in 10.28.3
 
 - **1337tracker.com:** Gift-Timer zählt jetzt jede volle Stunde (Spiel-Update).
 
