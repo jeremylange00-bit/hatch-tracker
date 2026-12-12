@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.68
+## 🆕 Was ist neu in 10.25.69
+
+- **1337tracker.com:** Podest-Avatare laden schneller, die alten Kreis-Bilder blitzen nicht mehr auf. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.68
 
 - **1337tracker.com:** Weihnachts-Podest neu: Avatare stehen auf dem Podest, Name und Titel stehen auf dem Sockel, die Mütze sitzt auf dem Kopf. Am Desktop-Tracker ändert sich nichts.
 
