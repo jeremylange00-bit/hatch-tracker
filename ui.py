@@ -3062,7 +3062,21 @@ HTML = r"""<!DOCTYPE html>
   .kopf.voll { width: 170px; height: 170px; margin: -40px auto 0; }
   .pod.p1 .kopf.voll, .lvp-p.p1 .kopf.voll { width: 210px; height: 210px; margin-top: -56px; }
   .kopf.voll .kfig { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
-  .kopf.voll .xmas-muetze { top: 0; width: 25%; height: auto; left: 52%; transform: translateX(-56%) rotate(-12deg); }
+  .kopf.voll .xmas-muetze { top: 0; width: 25%; height: auto; left: 52%; transform: translateX(-56%) rotate(-12deg); animation: none; }
+  .kopf.voll { transform: translateY(calc(var(--fuss, 0) * 100%)); }
+  /* Weihnachts-Podest der Hatch-Rangliste: Best Hatch + Punkte oben, Avatar steht auf dem Sockel, Name + Titel auf dem Sockel */
+  .podest.pv { margin-top: 30px; }
+  .podest.pv .pbest { margin-bottom: 6px; }
+  .podest.pv .pst { margin-bottom: 0; } .podest.pv .pst .abst { font-size: inherit; }
+  .podest.pv .kopf { margin: 14px auto 6px; } .podest.pv .kopf.voll { margin: 0 auto -6px; position: relative; z-index: 1; }
+  .podest.pv .sockel { padding: 18px 10px 0; box-sizing: border-box; gap: 2px; }
+  .podest.pv .sockel .schnee { position: absolute; top: -8px; left: -4px; right: -4px; height: 20px; background: #fff; border-radius: 14px; box-shadow: 0 3px 6px rgba(0,0,0,.25); }
+  .podest.pv .sockel .pnm { color: #15161c; font-size: 18px; text-shadow: 0 1px 0 rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; gap: 6px; max-width: 100%; }
+  .podest.pv .p1 .sockel .pnm { font-size: 21px; }
+  .podest.pv .sockel .pat { color: rgba(0,0,0,.65); }
+  .podest.pv .sockel .lvt { background-color: #1b1d25; }   /* Titel auf hellem Sockel lesbar */
+  .podest.pv .sockel .nr { margin-top: 6px; font-size: 40px; }
+  .podest.pv .p1 .sockel { height: 205px; } .podest.pv .p2 .sockel { height: 170px; } .podest.pv .p3 .sockel { height: 145px; }
   .lvp { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 46px auto 10px; }
   .lvp-p { width: 220px; text-align: center; cursor: pointer; } .lvp-p .kopf { position: relative; margin: 0 auto -4px; width: max-content; }
   .lvp-p .pav { width: 92px; height: 92px; border-radius: 50%; background: #333; object-fit: cover; display: block; border: 4px solid var(--lr); }
@@ -5008,10 +5022,12 @@ async function chatHolen() {
   CH.timer = setTimeout(chatHolen, CH.offen ? 4000 : 30000);
 }
 // Weihnachtsmütze fürs Podest: Platz 1 Gold, 2 Silber, 3 Bronze
-function xmasMuetze(p) {
+let XM_NR = 0;
+function xmasMuetze(p, stil) {
+  const id = "xm" + p + "_" + (++XM_NR);
   const [h, d] = {1: ["#ffe27a", "#c8901a"], 2: ["#f4f7fa", "#8f9aa6"], 3: ["#f3b07c", "#9a5226"]}[p] || ["#e53935", "#8e1b1b"];
-  return `<svg class="xmas-muetze m${p}" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="xm${p}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>
-    <path d="M14 62 C18 40 30 18 50 10 C64 4 80 8 90 22 C94 28 94 34 92 40 C88 32 80 28 72 30 C76 40 80 52 84 62 Z" fill="url(#xm${p})" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
+  return `<svg class="xmas-muetze m${p}" viewBox="0 0 100 80" aria-hidden="true"${stil ? ` style="${stil}"` : ""}><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${h}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs>
+    <path d="M14 62 C18 40 30 18 50 10 C64 4 80 8 90 22 C94 28 94 34 92 40 C88 32 80 28 72 30 C76 40 80 52 84 62 Z" fill="url(#${id})" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/>
     <path d="M50 12 C40 22 34 36 32 52" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3" stroke-linecap="round"/>
     <rect x="6" y="56" width="84" height="18" rx="9" fill="#fff"/><rect x="6" y="56" width="84" height="18" rx="9" fill="none" stroke="rgba(0,0,0,.12)"/>
     <circle cx="92" cy="44" r="9" fill="#fff" stroke="rgba(0,0,0,.12)"/></svg>`;
@@ -6999,6 +7015,13 @@ function rlWebFertig(spieler, raenge) {
     <span class="rest">${vor ? `noch ${((vor.punkte_roh || 0) - (spieler[i].punkte_roh || 0)).toLocaleString("de-DE")} Pkt bis Platz ${raenge[i - 1]}` : "👑 Du bist auf Platz 1!"}</span>`;
   bar.onclick = () => { const z = $("rang-liste").querySelector(`[data-rl="${ich}"]`); if (z) z.scrollIntoView({behavior: "smooth", block: "center"}); };
 }
+// 0.36.2: Mütze dort, wo der Server den Kopf im Bild gefunden hat ([mitte_x, oben, kopfbreite, unten] als Anteile)
+function muetzeStil(kopf) {
+  if (!kopf) return "";
+  const [mx, oben, br] = kopf, w = br * 1.5, h = w * 0.8;          // Mütze etwas breiter als der Kopf, Seitenverhältnis 100:80
+  const links = mx - 0.48 * w, top = oben + 0.3 * br - 0.81 * h;     // Krempe (x 48, y 65 von 100x80) knapp unter der Kopf-Oberkante
+  return `left:${(links * 100).toFixed(2)}%;top:${(top * 100).toFixed(2)}%;width:${(w * 100).toFixed(2)}%;height:auto;transform:rotate(-10deg);transform-origin:48% 81%`;
+}
 // 0.36 (Web): Weihnachten – auf den Podesten steht der ganze Roblox-Avatar mit roter Mütze (Platzhalter: Kopf-Avatar)
 const KOERPER = {};
 async function koerperLaden(box) {
@@ -7006,8 +7029,10 @@ async function koerperLaden(box) {
   const els = [...box.querySelectorAll("[data-koerper]")]; if (!els.length) return;
   const fehlt = [...new Set(els.map(e => e.dataset.koerper))].filter(u => !(u in KOERPER));
   if (fehlt.length) { try { Object.assign(KOERPER, await pywebview.api.koerper(fehlt)); } catch (e) {} fehlt.forEach(u => { if (!(u in KOERPER)) KOERPER[u] = ""; }); }
-  els.forEach(e => { const url = KOERPER[e.dataset.koerper]; if (!url || e.classList.contains("voll")) return;
-    const img = new Image(); img.onload = () => { e.classList.add("voll"); e.innerHTML = `<img class="kfig" src="${esc(url)}" alt="">${xmasMuetze(0)}`; }; img.src = url; });
+  els.forEach(e => { const k = KOERPER[e.dataset.koerper]; if (!k || e.classList.contains("voll")) return;
+    const url = typeof k === "string" ? k : k.url, kopf = k.kopf;
+    const img = new Image(); img.onload = () => { e.classList.add("voll"); e.innerHTML = `<img class="kfig" src="${esc(url)}" alt="">${xmasMuetze(0, muetzeStil(kopf))}`;
+      if (kopf) e.style.setProperty("--fuss", Math.max(0, Math.min(0.2, 1 - kopf[3])).toFixed(3)); }; img.src = url; });
 }
 // 0.35 (Web): Level-Rangliste als Umschalter in der Rangliste (kein neuer Tab) + Platz in jeder Profilkarte
 const LVR = {d: null, t: 0, laedt: null};
@@ -7084,7 +7109,31 @@ function zeichneRangliste() {
         <div class="sockel"><div class="nr">${p}</div>${p === 1 && preis ? `<div class="gewinn">🏆 ${esc(preis)} Tokens</div>` : ""}${p !== i + 1 ? '<div class="gleich">Gleichstand</div>' : ""}</div>
       </div>`;
     };
-    $("podest").innerHTML = pod(1) + pod(0) + pod(2);
+    const podV = i => {   // Weihnachts-Podest (Web): ganzer Avatar steht auf dem Sockel
+      const sp = spieler[i], p = sp ? raenge[i] : i + 1;
+      if (!sp) return `<div class="pod p${p} frei"><div class="kopf"><div class="pav"></div></div><div class="sockel"><i class="schnee"></i><div class="pnm">noch frei</div><div class="nr">${p}</div></div></div>`;
+      const art = `${sp.best_shiny ? '<span style="color:#fff">Shiny</span> ' : ""}${sp.best_stufe !== "Normal" ? `<span class="${stufeKlasse(sp.best_stufe)}">${sp.best_stufe}</span> ` : ""}<span class="r-${sp.best_rar}">${cap(sp.best_rar)}</span>`;
+      const rand = {1: "#888", 2: "#f1c40f", 3: "#2ecc71", 4: "#af6edc", 5: "#e74c3c"}[sp.best_tier] || "#888";
+      let titel = ""; try { titel = lvProfil(sp.uid).titelId; } catch (e) {}
+      return `<div class="pod p${p}">
+        <div class="pbest" style="border-color:${rand}">
+          <div class="bb">${bild(sp.bild) ? `<img src="${bild(sp.bild)}">` : ""}${sp.serial ? `<span class="sr">#${sp.serial}</span>` : ""}</div>
+          <div style="min-width:0"><div class="l">BESTER HATCH</div><div class="bn">${esc(sp.best_name)}</div>
+            <div class="ba">${art}${sp.best_wert ? ` <span style="color:#fff">· ${esc(sp.best_wert)}</span>` : ""}</div></div>
+        </div>
+        <div class="ppk">${esc(sp.punkte)}<small>Pkt</small></div>
+        <div class="pst">${sp.gesamt} Hatches${sp.divine ? ` · ${sp.divine} Divine` : ""}${p > 1 && top != null && sp.punkte_roh != null ? ` · <span class="abst">−${(top - sp.punkte_roh).toLocaleString("de-DE")} zu Platz 1</span>` : ""}</div>
+        <div class="kopf" data-koerper="${sp.uid}" data-p="${p}">${xmasMuetze(p)}${sp.avatar_url ? `<img class="pav" src="${sp.avatar_url}">` : '<div class="pav"></div>'}</div>
+        <div class="sockel"><i class="schnee"></i>
+          <div class="pnm">${esc(sp.anzeige || sp.name)}${lvChip(sp.uid, sp)}</div>
+          ${titel ? `<div class="pat lv-rt">${lvTitelHTML(titel)}</div>` : sp.name && sp.name !== sp.anzeige ? `<div class="pat">@${esc(sp.name)}</div>` : ""}
+          <div class="nr">${p}</div>${p === 1 && preis ? `<div class="gewinn">🏆 ${esc(preis)} Tokens</div>` : ""}${p !== i + 1 ? '<div class="gleich">Gleichstand</div>' : ""}
+        </div>
+      </div>`;
+    };
+    const voll = WEB && document.documentElement.classList.contains("xmas");
+    $("podest").classList.toggle("pv", voll);
+    $("podest").innerHTML = voll ? podV(1) + podV(0) + podV(2) : pod(1) + pod(0) + pod(2);
     koerperLaden($("podest"));
     const stufenL = daten.stufen || ["Normal", "Golden", "Toxic", "Galaxy"];
     const tabelle = Object.fromEntries((daten.regeln || []).map(([r, w]) => [r, w]));

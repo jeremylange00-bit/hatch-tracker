@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.67
+## 🆕 Was ist neu in 10.25.68
+
+- **1337tracker.com:** Weihnachts-Podest neu: Avatare stehen auf dem Podest, Name und Titel stehen auf dem Sockel, die Mütze sitzt auf dem Kopf. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.67
 
 - **1337tracker.com:** Podest-Figuren stehen wieder ruhig. Am Desktop-Tracker ändert sich nichts.
 
