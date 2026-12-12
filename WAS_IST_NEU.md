@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.27.2
+## 🆕 Was ist neu in 10.28.0
+
+- **1337tracker.com:** Neuer Index nach Eggs und Welten mit echten Egg-Bildern, Stufen-Bildern und einem Index-Fenster im Bild-im-Bild. Shinies zählen im Index nicht extra.
+
+## Was war neu in 10.27.2
 
 - **1337tracker.com:** Level-Podest mit dem Level über den XP, die Leiste mit dem eigenen Platz unter der Rangliste ist weg.
 

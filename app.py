@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.27.2"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.28.0"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -2134,7 +2134,9 @@ class Api:
                 antwort["pets"] = [
                     {"name": n, "slug": slug(n), "rar": (i.get("rarity") or "").lower(),
                      "kat": i.get("category") or "", "stufen": sum(1 for b in (i.get("images") or []) if b) or 1,
-                     "bild": self._t.asset_id(n)}
+                     "bild": self._t.asset_id(n),
+                     # Bilder der weiteren Stufen (Golden, Toxic, Galaxy …) für den Index
+                     "bilder": [(b or "").replace("rbxassetid://", "") for b in (i.get("images") or [])][1:] or None}
                     for n, i in t.pets.items()
                 ]
             if versionen.get("hatches") != t.version["hatches"]:

@@ -359,6 +359,70 @@ HTML = r"""<!DOCTYPE html>
   .filter { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 18px 0 12px; }
   .raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
   .pet { background: var(--panel); border: 2px solid var(--rand); border-radius: 12px; padding: 8px; text-align: center; }
+  /* Index nach Eggs */
+  .ix-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 6px; } .ix-kopf .rl-umschalter { margin: 0; }
+  .ix-pip-knopf { background: linear-gradient(90deg, #5865f2, #9b59b6); }
+  .ix-eggs { display: grid; gap: 10px; margin-top: 10px; }
+  .ixe { background: var(--panel); border: 1px solid var(--rand); border-radius: 14px; overflow: hidden; } .ixe.fertig { border-color: rgba(59,165,93,.6); }
+  .ixe-kopf { display: grid; grid-template-columns: 52px minmax(0,1fr) auto; gap: 12px; align-items: center; padding: 10px 14px; cursor: pointer; }
+  .ixe-kopf:hover { background: rgba(255,255,255,.03); } .ixe-kopf > img { width: 52px; height: 52px; object-fit: contain; } .ixe-ei { font-size: 34px; text-align: center; }
+  .ixe-t b { font-size: 16px; } .ixe-t small { display: block; color: var(--grau); font-size: 12px; margin: 2px 0 5px; } .ixe-t small b { font-size: 12px; color: #fff; }
+  .ixe-jetzt { margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #5865f2; color: #fff; vertical-align: 2px; }
+  .ixe .balken { height: 6px; } .ixe .balken div { background: linear-gradient(90deg, #f1c40f, #2ecc71); }
+  .ixe-pz { font-weight: 900; font-size: 18px; } .ixe.fertig .ixe-pz { color: #2ecc71; }
+  .ixe-pfeil { color: var(--grau); transition: transform .2s; } .ixe.auf .ixe-pfeil { transform: rotate(180deg); }
+  .ixe-pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; padding: 4px 14px 14px; }
+  .ixk { background: rgba(0,0,0,.22); border: 2px solid var(--rand); border-radius: 12px; padding: 8px 6px; text-align: center; min-width: 0; }
+  .ixk.voll { border-color: #3ba55d; } .ixk.nichts img { filter: grayscale(1) brightness(.4); }
+  .ixk img, .ixk-l { width: 64px; height: 64px; object-fit: contain; display: block; margin: 0 auto; }
+  .ixk .n { font-weight: 800; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; } .ixk .r { font-size: 11px; font-weight: 700; } .ixx { color: var(--grau); font-weight: 600; }
+  .ixp { display: grid; gap: 4px; margin-top: 6px; justify-items: center; } .ixp > div { display: flex; gap: 5px; }
+  .ixp > div { align-items: center; } .ixp-l { width: 14px; font-size: 11px; text-align: center; }
+  .ixd { min-width: 20px; height: 17px; padding: 0 3px; box-sizing: border-box; border-radius: 5px; font-style: normal; font-size: 10px; font-weight: 900; line-height: 17px; text-align: center;
+         color: rgba(255,255,255,.28); background: rgba(255,255,255,.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+  .ixd.ja { color: #10140f; box-shadow: none; } .ixd.ja.t1 { background: #d9dde4; } .ixd.ja.t2 { background: #f1c40f; } .ixd.ja.t3 { background: #2ecc71; } .ixd.ja.t4 { background: #af6edc; color: #fff; } .ixd.ja.t5 { background: var(--regenbogen); }
+  .ixp .sh .ixd.ja { box-shadow: 0 0 7px rgba(255,255,255,.55); }
+  .ixegg-echt { position: relative; width: 78px; height: 86px; display: grid; place-items: center; } .ixegg-echt.klein { width: 46px; height: 52px; }
+  .ixegg-echt img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .ixegg-echt img.grau { filter: grayscale(1) brightness(.45); }
+  .ixegg-echt img.farbe { filter: drop-shadow(0 0 6px rgba(255,255,255,.15)); }
+  .ixegg-zahl { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); text-align: center; font-weight: 900; font-size: 16px; color: #fff;
+                text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; pointer-events: none; }
+  .ixegg-echt .ixegg-jetzt { top: 2px; right: 2px; }
+  .ixegg-balken { width: 80%; height: 5px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; } .ixegg-balken i { display: block; height: 100%; background: linear-gradient(90deg, #f1c40f, #2ecc71); }
+  .ixei.fertig .ixegg-balken i { background: #2ecc71; }
+  .ixm-reihe { display: flex; gap: 4px; justify-content: center; margin-top: 6px; flex-wrap: wrap; }
+  .ixm { width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center; font-size: 9px; font-weight: 900; color: rgba(255,255,255,.35);
+         background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.08); }
+  .ixm img { width: 26px; height: 26px; object-fit: contain; filter: grayscale(1) brightness(.35); opacity: .7; }
+  .ixm.ja img { filter: none; opacity: 1; } .ixm.ja.t1 { box-shadow: inset 0 0 0 1.5px #d9dde4; } .ixm.ja.t2 { box-shadow: inset 0 0 0 1.5px #f1c40f; background: rgba(241,196,15,.12); }
+  .ixm.ja.t3 { box-shadow: inset 0 0 0 1.5px #2ecc71; background: rgba(46,204,113,.12); } .ixm.ja.t4 { box-shadow: inset 0 0 0 1.5px #af6edc; background: rgba(175,110,220,.14); }
+  .ixm.ja.t5 { box-shadow: inset 0 0 0 1.5px #fff; } .ixm.blitz { animation: ixBlitz .6s ease-in-out 6 alternate; }
+  .ixw-raster .ixm { width: 22px; height: 22px; } .ixw-raster .ixm img { width: 18px; height: 18px; }
+  .ixe-leg { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 14px 12px; margin: 0; align-items: center; } .ixe-leg .ixd { display: inline-block; margin-right: 3px; }
+  /* Eier-Icons: Füllstand = Fortschritt */
+  .ixe-welt { font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--grau); margin: 4px 0 8px; }
+  .ixe-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .ixei { display: grid; justify-items: center; gap: 3px; padding: 10px 6px 9px; border-radius: 14px; background: var(--panel); border: 2px solid var(--rand); color: #fff; cursor: pointer; font: inherit; min-width: 0; }
+  .ixei:hover { border-color: rgba(255,255,255,.25); } .ixei.an { border-color: #f1c40f; box-shadow: 0 0 0 3px rgba(241,196,15,.18); } .ixei.fertig { border-color: rgba(59,165,93,.55); }
+  .ixei b { font-size: 13px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ixei small { font-size: 11px; color: var(--grau); } .ixei small em { font-style: normal; font-weight: 900; color: #ff8a8a; } .ixei small.ok { color: #2ecc71; font-weight: 800; }
+  .ixegg { position: relative; flex: none; width: 62px; height: 78px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; overflow: hidden; display: grid; place-items: center;
+        background: linear-gradient(0deg, rgba(46,204,113,.55) var(--f), rgba(255,255,255,.07) var(--f)); box-shadow: inset 0 0 0 2.5px rgba(255,255,255,.22), inset -6px -8px 14px rgba(0,0,0,.3); }
+  .ixei.fertig .ixegg { background: linear-gradient(160deg, #2ecc71, #1e8f4e); }
+  .ixegg .ixegg-zahl { font-size: 15px; } .ixegg img { width: 44px; height: 44px; object-fit: contain; margin-top: 6px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.5)); }
+  .ixegg.klein { width: 40px; height: 50px; } .ixegg-jetzt { position: absolute; top: 6px; right: 8px; font-size: 10px; color: #fff; background: #5865f2; border-radius: 50%; width: 16px; height: 16px; line-height: 16px; text-align: center; }
+  .ixe-kopf { cursor: default; } .ixe-kopf:hover { background: none; }
+  .ixd.blitz { animation: ixBlitz .6s ease-in-out 6 alternate; } @keyframes ixBlitz { to { transform: scale(1.6); box-shadow: 0 0 12px #fff; } }
+  .ix-toast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 2000; display: grid; text-align: center; padding: 10px 18px; border-radius: 14px;
+              background: linear-gradient(90deg, #f1c40f, #2ecc71); color: #0d1410; box-shadow: 0 10px 30px rgba(0,0,0,.5); animation: ixToast 4.2s ease forwards; }
+  .ix-toast b { font-size: 15px; letter-spacing: .05em; } @keyframes ixToast { 0% { opacity: 0; transform: translate(-50%, -14px) scale(.9); } 8%, 85% { opacity: 1; transform: translate(-50%, 0) scale(1); } 100% { opacity: 0; } }
+  /* Index-Fenster (Bild im Bild) */
+  .ixw .ix-toast { top: auto; bottom: 14px; }
+  body.ixw { margin: 0; padding: 10px; background: #0d1512; min-height: 100vh; box-sizing: border-box; }
+  .ixw-kopf { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; } .ixw-kopf select { flex: 1; min-width: 0; }
+  .ixw-stand { margin-bottom: 8px; } .ixw-stand b { display: block; font-size: 15px; } .ixw-stand span { font-size: 12px; color: var(--grau); } .ixw-stand .balken { height: 6px; margin-top: 4px; }
+  .ixw-stand .balken div { background: linear-gradient(90deg, #f1c40f, #2ecc71); }
+  .ixw-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; } .ixw-raster .ixk img, .ixw-raster .ixk-l { width: 52px; height: 52px; } .ixw-raster .ixd { width: 11px; height: 11px; }
   .pet.komplett { border-color: #3ba55d; }
   .pet.nichts img { filter: grayscale(1) brightness(.45); }
   .pet img { width: 72px; height: 72px; object-fit: contain; }
@@ -4353,6 +4417,10 @@ HTML = r"""<!DOCTYPE html>
     <div class="balken-reihe" id="index-balken"></div>
     <h2>Zuletzt neu im Index</h2>
     <div class="neu-liste" id="index-neu"></div>
+    <div class="ix-kopf" id="ix-kopf" style="display:none">
+      <div class="rl-umschalter ix-ansicht"><button data-ixa="eggs" class="an">🥚 Nach Eggs</button><button data-ixa="alle">🐾 Alle Pets</button></div>
+      <button class="knopf ix-pip-knopf" id="ix-pip">📺 Index-Fenster</button>
+    </div>
     <div class="filter">
       <input id="f-suche" type="text" placeholder="Pet suchen ..." style="flex:1;min-width:180px">
       <select id="f-welt"></select>
@@ -4366,6 +4434,7 @@ HTML = r"""<!DOCTYPE html>
       <button class="knopf grau" id="index-jetzt">Jetzt aktualisieren</button>
     </div>
     <div class="hinweis" id="index-info"></div>
+    <div id="index-eggs" class="ix-eggs" style="display:none"></div>
     <div class="raster" id="index-raster" style="margin-top:10px"></div>
     <button class="knopf grau mehr" id="index-mehr">Mehr anzeigen</button>
   </section>
@@ -14215,7 +14284,7 @@ function petStand(p) {
     if (t > p.stufen && t !== 5) continue;
     const a = D.index.has(`${p.slug}:${t}`), b = D.index.has(`${p.slug}:${t}:s`);
     st.push({t, a, b});
-    if (t <= p.stufen) { if (a) n++; if (b) s++; }
+    if (t <= p.stufen) { if (a || b) n++; if (b) s++; }   // 0.39: Shinies zählen nicht extra für den Index
   }
   return {st, n, s, max: p.stufen};
 }
@@ -14243,8 +14312,7 @@ function zeichneIndex() {
   const balken = (label, a, b, farbe) => `<div class="karte"><div class="label">${label}</div>
      <div class="gross">${prozent(a, b)}% <span style="font-size:14px;color:var(--grau)">${a.toLocaleString("de-DE")} / ${b.toLocaleString("de-DE")}</span></div>
      <div class="balken"><div style="width:${prozent(a, b)}%;background:${farbe}"></div></div></div>`;
-  $("index-balken").innerHTML = balken("Pets entdeckt", pets, D.pets.length, "#5865f2") +
-    balken("Varianten (ohne Shiny)", pn, pmax, "#f1c40f") + balken("Shiny-Varianten", ps, pmax, "#ff5fc8");
+  $("index-balken").innerHTML = balken("Pets entdeckt", pets, D.pets.length, "#5865f2") + balken("Varianten", pn, pmax, "#f1c40f");
   $("index-neu").innerHTML = D.index_neu.length ? D.index_neu.slice(0, 20).map(n =>
     `<span class="chip">${esc(n.text)} <span style="color:var(--grau);font-weight:400">${vorZeit(n.zeit)}</span></span>`).join("")
     : '<span class="hinweis">Noch nichts – neue Einträge seit dem Start erscheinen hier.</span>';
@@ -14253,13 +14321,16 @@ function zeichneIndex() {
   const rang = r => { const i = RAR_REIHE.indexOf(r); return i < 0 ? 99 : i; };
   let liste = D.pets.filter(p => (!such || p.name.toLowerCase().includes(such)) && (!welt || p.kat === welt) && (!rar || p.rar === rar));
   liste = liste.filter(p => {
-    const s = staende.get(p.name), voll = s.n === s.max && s.s === s.max;
-    if (zeig === "fehlt") return !voll && (s.n || s.s);
-    if (zeig === "keins") return !s.n && !s.s;
+    const s = staende.get(p.name), voll = s.n === s.max;
+    if (zeig === "fehlt") return !voll && s.n;
+    if (zeig === "keins") return !s.n;
     if (zeig === "komplett") return voll;
     return true;
   });
   liste.sort((a, b) => rang(a.rar) - rang(b.rar) || a.name.localeCompare(b.name));
+  if (WEB) { $("ix-kopf").style.display = ""; const eg = IX.ansicht === "eggs";
+    $("index-eggs").style.display = eg ? "" : "none"; $("index-raster").style.display = eg ? "none" : "";
+    if (eg) { $("index-mehr").style.display = "none"; ixEggsZeichnen(liste, staende); return; } }
   const sichtbar = liste.slice(0, indexLimit);
   $("index-mehr").style.display = liste.length > indexLimit ? "block" : "none";
   $("index-mehr").textContent = `Mehr anzeigen (${liste.length - indexLimit} weitere)`;
@@ -14267,13 +14338,139 @@ function zeichneIndex() {
   const fehlt = sichtbar.map(p => p.bild).filter(id => id && !D.bilder[id]);
   if (fehlt.length) pywebview.api.bilder_anfordern(fehlt);
   $("index-raster").innerHTML = sichtbar.map(p => {
-    const s = staende.get(p.name), voll = s.n === s.max && s.s === s.max;
+    const s = staende.get(p.name), voll = s.n === s.max;
     return `<div class="pet ${voll ? "komplett" : ""} ${!s.n && !s.s ? "nichts" : ""}" title="${esc(p.name)}">
       ${bild(p.bild) ? `<img src="${bild(p.bild)}" loading="lazy">` : '<div style="height:72px"></div>'}
       <div class="n">${esc(p.name)}</div><div class="r r-${p.rar}">${cap(p.rar)}</div>
-      <div class="stufen">${s.st.map(x => `<div class="st t${x.t}" title="${STUFE[x.t]}"><div class="${x.a ? "ja" : ""}">${KURZ[x.t]}</div><div class="${x.b ? "ja" : ""}">✦</div></div>`).join("")}</div>
+      <div class="stufen">${s.st.map(x => `<div class="st t${x.t}" title="${STUFE[x.t]}"><div class="${x.a || x.b ? "ja" : ""}">${KURZ[x.t]}</div></div>`).join("")}</div>
     </div>`;
   }).join("");
+}
+// ---------------- 0.39 (Web): Index nach Eggs + Index-Fenster (Bild im Bild)
+// Welche Pets in welchem Egg sind, weiß der Server aus allen gespeicherten Hatches (RPC index_eggs; nur seltene Pets,
+// der Feed zeigt keine gewöhnlichen). Das Index-Fenster schwebt über Roblox und hakt neue Varianten sofort ab.
+const IX = {wahl: null, ansicht: "eggs", eggs: null, laedt: false, offen: new Set(), pipEgg: "auto", pip: null, lokal: new Map(), gesehen: null, blitz: new Map()};
+try { IX.ansicht = localStorage.getItem("ix-ansicht") || "eggs"; IX.pipEgg = localStorage.getItem("ix-pip-egg") || "auto"; } catch (e) {}
+async function ixEggsLaden(neu) {
+  if (IX.laedt || (IX.eggs && !neu)) return; IX.laedt = true;
+  try { IX.eggs = await pywebview.api.index_eggs() || []; } catch (e) { IX.eggs = IX.eggs || []; }
+  IX.laedt = false; zeichneIndex(); ixPipZeichnen();
+}
+const ixPetNamen = () => { if (!IX.petMap || IX.petMap.n !== D.pets.length) { IX.petMap = new Map(D.pets.map(p => [p.name, p])); IX.petMap.n = D.pets.length; } return IX.petMap; };
+function ixAktuellesEgg() {   // Egg des letzten eigenen Hatches
+  const ich = String((D.config || {}).user_id || ""), l = (D.hatches || {})[ich] || [];
+  const h = l.find(x => x.egg); return h ? h.egg : null;
+}
+function ixEggStand(e, staende) {
+  const pm = ixPetNamen(), pets = e.pets.map(x => ({...x, p: pm.get(x.name)})).filter(x => x.p);
+  let hat = 0, v = 0, vmax = 0;
+  pets.forEach(x => { const s = staende ? staende.get(x.name) : petStand(x.p); x.s = s; if (s.n) hat++; v += s.n; vmax += s.max; });
+  return {pets, hat, v, vmax, fehlt: vmax - v};
+}
+function ixStufenBild(p, t) { return t === 1 ? p.bild : ((p.bilder || [])[t - 2] || p.bild); }
+function ixPunkte(s, p) {   // die echten Stufen-Bilder (Normal, Golden, Toxic, Galaxy) – was man hat, ist farbig, was fehlt, blass
+  return `<div class="ixm-reihe">${s.st.filter(x => x.t <= p.stufen || x.a || x.b).map(x => { const b = bild(ixStufenBild(p, x.t)), da = x.a || x.b;
+    return `<span class="ixm t${x.t}${da ? " ja" : ""}${IX.blitz.has(x.k) || IX.blitz.has(x.k + ":s") ? " blitz" : ""}" title="${STUFE[x.t]}${da ? " ✓" : ""}">${b ? `<img src="${esc(b)}" alt="" loading="lazy">` : KURZ[x.t]}</span>`; }).join("")}</div>`;
+}
+function ixKachel(x, klein) {
+  const p = x.p, s = x.s, b = bild(p.bild), voll = s.n === s.max;
+  s.st.forEach(y => y.k = `${p.slug}:${y.t}`);
+  return `<div class="ixk${voll ? " voll" : ""}${!s.n ? " nichts" : ""}" title="${esc(p.name)}">
+    ${b ? `<img src="${esc(b)}" loading="lazy" alt="">` : '<div class="ixk-l"></div>'}
+    <div class="n">${esc(p.name)}</div>${klein ? "" : `<div class="r r-${p.rar}">${cap(p.rar)}${x.x ? ` <span class="ixx">· 1 in ${x.x.toLocaleString("de-DE")}</span>` : ""}</div>`}
+    ${ixPunkte(s, p)}</div>`;
+}
+// Egg-Icon: graues Ei, das sich von unten nach oben farbig füllt (Anteil fertiger Pets), mit „5/10“ darauf
+function ixEggIcon(e, fertig, gesamt, jetzt, klein) {
+  const pz = gesamt ? Math.round(100 * fertig / gesamt) : 0, kl = klein ? " klein" : "";
+  const zahl = klein ? "" : `<span class="ixegg-zahl">${fertig}/${gesamt}</span>`, an = jetzt && !klein ? '<span class="ixegg-jetzt" title="Gerade am Hatchen">▶</span>' : "";
+  if (e.bild) return `<span class="ixegg-echt${kl}"><img class="grau" src="${esc(e.bild)}" alt=""><img class="farbe" src="${esc(e.bild)}" alt="" style="clip-path:inset(${100 - pz}% 0 0 0)">${zahl}${an}</span>`;
+  return `<span class="ixegg${kl}" style="--f:${pz}%">${zahl}${an}</span>`;
+}
+function ixEggsZeichnen(liste, staende) {
+  const box = $("index-eggs");
+  if (!IX.eggs) { box.innerHTML = '<div class="leer">Eggs werden geladen ...</div>'; ixEggsLaden(); return; }
+  if (!IX.eggs.length) { box.innerHTML = '<div class="leer">Noch keine Egg-Daten.</div>'; return; }
+  const erlaubt = new Set(liste.map(p => p.name)), such = $("f-suche").value.trim().toLowerCase(), jetzt = ixAktuellesEgg();
+  const eggs = IX.eggs.map(e => ({e, st: ixEggStand(e, staende)})).map(o => ({...o, sicht: o.st.pets.filter(x => erlaubt.has(x.name) || (such && o.e.egg.toLowerCase().includes(such)))}))
+    .filter(o => o.st.pets.length && o.sicht.length);
+  if (!IX.wahl && jetzt) IX.wahl = jetzt;
+  eggs.sort((a, b) => (b.e.egg === jetzt) - (a.e.egg === jetzt) || (!a.st.fehlt) - (!b.st.fehlt) || a.st.fehlt - b.st.fehlt || b.e.zuletzt - a.e.zuletzt);
+  const fehlt = []; eggs.forEach(o => o.sicht.forEach(x => [x.p.bild, ...(o.e.egg === IX.wahl ? x.p.bilder || [] : [])].forEach(id => { if (id && !D.bilder[id]) fehlt.push(id); })));
+  if (fehlt.length) pywebview.api.bilder_anfordern([...new Set(fehlt)].slice(0, 300));
+  if (!eggs.length) { box.innerHTML = '<div class="leer">Keine Pets für diesen Filter.</div>'; return; }
+  if (!eggs.some(o => o.e.egg === IX.wahl)) IX.wahl = eggs[0].e.egg;
+  const w = eggs.find(o => o.e.egg === IX.wahl), wpz = w.st.vmax ? Math.round(100 * w.st.v / w.st.vmax) : 0;
+  const welten = [...new Set(eggs.map(o => o.e.welt || 0))].sort((a, b) => (a || 999) - (b || 999));
+  const eiKnopf = o => { const {e, st} = o;
+      const fertig = st.pets.filter(x => x.s.n >= x.s.max).length, fehltPets = st.pets.length - fertig, pz = st.pets.length ? Math.round(100 * fertig / st.pets.length) : 0;
+      return `<button class="ixei${e.egg === IX.wahl ? " an" : ""}${!fehltPets ? " fertig" : ""}" data-ixe="${esc(e.egg)}">
+        ${ixEggIcon(e, fertig, st.pets.length, e.egg === jetzt)}
+        <b>${esc(e.egg)}</b><small class="${!fehltPets ? "ok" : ""}">${!fehltPets ? "✓ komplett" : `<em>${fehltPets}</em> ${fehltPets === 1 ? "Pet fehlt" : "Pets fehlen"}`}</small></button>`; };
+  box.innerHTML = `${welten.map(wn => `${welten.length > 1 ? `<div class="ixe-welt">${wn ? `<span>Welt</span> ${wn}` : "<span>Weitere Eggs</span>"}</div>` : ""}<div class="ixe-raster">${eggs.filter(o => (o.e.welt || 0) === wn).map(eiKnopf).join("")}</div>`).join("")}
+    <div class="ixe auf" data-ixe="${esc(w.e.egg)}"><div class="ixe-kopf">${ixEggIcon(w.e, w.st.pets.filter(x => x.s.n >= x.s.max).length, w.st.pets.length, false, true)}
+      <div class="ixe-t"><b>${esc(w.e.egg)}</b>${w.e.egg === jetzt ? '<span class="ixe-jetzt">Gerade am Hatchen</span>' : ""}
+        <small><b>${w.st.hat}/${w.st.pets.length}</b> Pets · <b>${w.st.v}/${w.st.vmax}</b> Varianten</small><div class="balken"><div style="width:${wpz}%"></div></div></div>
+      <div class="ixe-pz">${!w.st.fehlt ? "✓" : wpz + "%"}</div></div>
+      <div class="ixe-pets">${w.sicht.map(x => ixKachel(x)).join("")}</div>
+      <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span><span>Seltene Pets aus dem Hatch-Feed – gewöhnliche Pets tauchen dort nicht auf.</span></div></div>`;
+  box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = k.dataset.ixe; zeichneIndex(); });
+}
+// neue eigene Hatches sofort als Index-Eintrag werten (der echte Index kommt nur alle 5 Minuten)
+function ixNeueHatches() {
+  const ich = String((D.config || {}).user_id || ""), l = (D.hatches || {})[ich] || [], pm = ixPetNamen();
+  if (!IX.gesehen) { IX.gesehen = new Set(l.map(h => h.id)); return; }
+  let neu = false;
+  l.forEach(h => { if (IX.gesehen.has(h.id)) return; IX.gesehen.add(h.id); const p = pm.get(h.name); if (!p) return;
+    const k = `${p.slug}:${h.tier}`; if (D.index.has(k) || D.index.has(k + ":s")) return;   // Shinies zählen nicht extra
+    D.index.add(k); IX.lokal.set(k, Date.now()); IX.blitz.set(k, Date.now()); neu = true;
+    ixToast(`${h.tier > 1 ? STUFE[h.tier] + " " : ""}${h.name}`); });
+  if (neu) { zeichneIndex(); ixPipZeichnen(); setTimeout(() => { const t = Date.now(); IX.blitz.forEach((z, k) => { if (t - z > 7000) IX.blitz.delete(k); }); ixPipZeichnen(); zeichneIndex(); }, 7500); }
+}
+function ixIndexNeu() { const t = Date.now(); IX.lokal.forEach((z, k) => { if (t - z < 15 * 60000) D.index.add(k); else IX.lokal.delete(k); }); }
+function ixToast(text) {
+  const doc = IX.pip ? IX.pip.document : document, ziel = IX.pip ? doc.body : document.body;
+  const t = doc.createElement("div"); t.className = "ix-toast"; t.innerHTML = `<b>${arT("NEU IM INDEX!", "NEW IN INDEX!")}</b><span>${esc(text)}</span>`;
+  ziel.appendChild(t); setTimeout(() => t.remove(), 4200);
+}
+function ixPipEggs() { return (IX.eggs || []).map(e => e.egg); }
+function ixPipZeichnen() {
+  const w = IX.pip; if (!w) return; const doc = w.document, kopf = doc.getElementById("ixw-kopf"), inhalt = doc.getElementById("ixw-inhalt");
+  if (!kopf) return;
+  const sel = doc.getElementById("ixw-egg"), auto = ixAktuellesEgg();
+  const opts = `<option value="auto">${arT("Automatisch", "Automatic")}${auto ? " · " + esc(auto) : ""}</option>` + ixPipEggs().map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  if (sel.dataset.o !== opts) { sel.innerHTML = opts; sel.dataset.o = opts; }
+  sel.value = ixPipEggs().includes(IX.pipEgg) ? IX.pipEgg : "auto";
+  const name = sel.value === "auto" ? auto : sel.value, e = (IX.eggs || []).find(x => x.egg === name);
+  if (!IX.eggs) { inhalt.innerHTML = `<div class="leer">${arT("Lädt ...", "Loading ...")}</div>`; return; }
+  if (!e) { inhalt.innerHTML = `<div class="leer">${auto ? arT("Für dieses Egg gibt es noch keine Daten.", "No data for this egg yet.") : arT("Hatch etwas oder wähl oben ein Egg.", "Hatch something or pick an egg above.")}</div>`; return; }
+  const st = ixEggStand(e), pz = st.vmax ? Math.round(100 * st.v / st.vmax) : 0;
+  const fb = []; st.pets.forEach(x => [x.p.bild, ...(x.p.bilder || [])].forEach(id => { if (id && !D.bilder[id]) fb.push(id); })); if (fb.length) pywebview.api.bilder_anfordern(fb);
+  inhalt.innerHTML = `<div class="ixw-stand"><b>${esc(e.egg)}</b><span>${st.hat}/${st.pets.length} Pets · ${st.v}/${st.vmax} ${arT("Varianten", "variants")}</span>
+      <div class="balken"><div style="width:${pz}%"></div></div></div>
+    <div class="ixw-raster">${st.pets.map(x => ixKachel(x, true)).join("")}</div>`;
+}
+async function ixPipOeffnen() {
+  if (IX.pip) { try { IX.pip.focus(); } catch (e) {} return; }
+  ixEggsLaden();
+  if (!("documentPictureInPicture" in window)) { gtToast(arT("Das Index-Fenster geht in Chrome und Edge am PC.", "The index window works in Chrome and Edge on PC.")); return; }
+  let w; try { w = await documentPictureInPicture.requestWindow({width: 380, height: 560}); } catch (e) { return; }
+  IX.pip = w;
+  for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
+    catch (e) { if (ss.href) { const l = w.document.createElement("link"); l.rel = "stylesheet"; l.href = ss.href; w.document.head.appendChild(l); } } }
+  w.document.documentElement.className = document.documentElement.className;
+  w.document.title = "Index · 1337tracker"; w.document.body.className = "ixw";
+  w.document.body.innerHTML = `<div id="ixw-kopf" class="ixw-kopf"><b>📺 Index</b><select id="ixw-egg"></select></div><div id="ixw-inhalt"></div>`;
+  w.document.getElementById("ixw-egg").addEventListener("change", ev => { IX.pipEgg = ev.target.value; try { localStorage.setItem("ix-pip-egg", IX.pipEgg); } catch (e) {} ixPipZeichnen(); });
+  w.addEventListener("pagehide", () => { IX.pip = null; });
+  ixPipZeichnen();
+}
+if (WEB) {
+  document.querySelectorAll("[data-ixa]").forEach(b => { b.classList.toggle("an", b.dataset.ixa === IX.ansicht);
+    b.onclick = () => { IX.ansicht = b.dataset.ixa; try { localStorage.setItem("ix-ansicht", IX.ansicht); } catch (e) {}
+      document.querySelectorAll("[data-ixa]").forEach(x => x.classList.toggle("an", x === b)); zeichneIndex(); }; });
+  $("ix-pip").onclick = ixPipOeffnen;
+  setInterval(() => { if (IX.pip || $("seite-index").classList.contains("aktiv")) ixEggsLaden(true); }, 10 * 60000);
 }
 ["f-suche", "f-welt", "f-rar", "f-zeige"].forEach(id => $(id).addEventListener("input", () => { indexLimit = 240; zeichneIndex(); }));
 $("index-mehr").onclick = () => { indexLimit += 240; zeichneIndex(); };
@@ -14418,7 +14615,8 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (a.hatches) { D.hatches = a.hatches; h = true; }
     if (a.hatches && D.config) neueJackpotsPruefen();
     if (a.hatches && WEB) wbHatches();
-    if (a.index) { D.index = new Set(a.index); D.index_neu = a.index_neu || []; D.index_zeit = a.index_zeit; i = true; }
+    if (a.index) { D.index = new Set(a.index); D.index_neu = a.index_neu || []; D.index_zeit = a.index_zeit; i = true; if (WEB) ixIndexNeu(); }
+    if (WEB && (a.hatches || a.index) && D.index) { try { ixNeueHatches(); ixPipZeichnen(); } catch (e) { console.error(e); } }
     if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
     if (a.update) { D.update = a.update; zeichneUpdate(); }
     if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
