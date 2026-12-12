@@ -2,9 +2,11 @@ HTML = r"""<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="darkreader-lock">
 <title>1337 Tracker</title>
 <style>
-  :root {
+  :root { color-scheme: dark;
     --bg: #18191e; --panel: #23252c; --panel2: #1c1d22; --rand: #383a44; --text: #ececf1; --grau: #9a9aa6;
     --secret: #ed4245; --divine: #f1c40f; --mysterious: #9b59b6; --supreme: #e67e22; --exclusive: #ff69b4;
     --eternal: #1abc9c; --gold: #f1c40f; --toxic: #2ecc71; --galaxy: #af6edc; --pink: #ff5fc8;

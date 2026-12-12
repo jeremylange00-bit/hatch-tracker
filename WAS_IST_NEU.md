@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.62
+## 🆕 Was ist neu in 10.25.63
+
+- **1337tracker.com:** Dunkelmodus-Add-ons (z. B. Dark Reader) verfälschen die Farben nicht mehr. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.62
 
 - **1337tracker.com:** Gift-Map: besser lesbare Hausnummern. Am Desktop-Tracker ändert sich nichts.
 
