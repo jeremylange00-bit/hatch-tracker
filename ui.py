@@ -3054,7 +3054,8 @@ HTML = r"""<!DOCTYPE html>
   .lvr-z.p1 { border-color: #ffc83d; background: linear-gradient(90deg, rgba(255,200,61,.14), rgba(255,255,255,.03)); }
   .lvr-p { font-size: 22px; text-align: center; color: var(--grau); } .lvr-z.p1 .lvr-p { color: #ffc83d; } .lvr-z.p2 .lvr-p { color: #d6dee6; } .lvr-z.p3 .lvr-p { color: #e0915a; }
   .lvr-z img, .lvr-z > i { width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,.08); object-fit: cover; border: 2px solid var(--lc); }
-  .lvr-n { min-width: 0; } .lvr-n b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvr-n { min-width: 0; } .lvr-n > b { display: block; font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lvr-n .lvt { font-size: 10.5px; line-height: 15px; padding: 0 7px; margin-top: 2px; } .lvr-n .lvt b { font-size: inherit; }
   .lvr-r { color: var(--lc); font-weight: 800; text-align: center; } .lvr-xp { text-align: right; } .lvr-xp b { font-size: 17px; font-variant-numeric: tabular-nums; } .lvr-xp small { color: var(--grau); margin-left: 4px; }
   .lvr-lv { font-size: 16px !important; min-width: 40px; justify-self: end; }
   .lv-p-platz { margin-top: 6px; border: 1px solid var(--lc); background: rgba(255,255,255,.05); color: var(--text); border-radius: 10px; padding: 5px 10px; font: 800 13px "Segoe UI", sans-serif; cursor: pointer; }

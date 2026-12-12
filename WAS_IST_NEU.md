@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.25.64
+## 🆕 Was ist neu in 10.25.65
+
+- **1337tracker.com:** Kleinere Titel in der Level-Rangliste. Am Desktop-Tracker ändert sich nichts.
+
+## Was war neu in 10.25.64
 
 - **1337tracker.com:** Level-Rangliste (Umschalter in der Rangliste), Platz und richtiger Name in der Profilkarte. Am Desktop-Tracker ändert sich nichts.
 
