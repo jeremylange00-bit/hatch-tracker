@@ -51,7 +51,7 @@ def _https_kontext(*args, **kwargs):
 
 ssl._create_default_https_context = _https_kontext
 
-VERSION = "10.28.4"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
+VERSION = "10.28.5"   # bei jedem Update erhöhen (z.B. 1.1), sonst merkt das Auto-Update nichts
 
 # ---- Auto-Update über GitHub ----
 # Hier dein GitHub-Repo eintragen, z.B. "deinname/hatch-tracker". Leer = kein Auto-Update.
@@ -1130,7 +1130,7 @@ class Tracker:
         if not sp.get("name") or not sp.get("amount"):
             return None
         f = WERT_TIER_FAKTOR.get(tier, 1) * (WERT_SHINY_FAKTOR if shiny else 1)
-        return {"name": sp["name"], "wert": gross_zahl(sp["amount"] * f)}
+        return {"name": sp["name"], "wert": gross_zahl(sp["amount"] * f), "roh": sp["amount"] * f}
 
     def prozent_basis(self, name):
         """Prozentwert der Pet-Art (ohne Golden/Toxic/Galaxy/Shiny), z. B. 200 – oder None."""

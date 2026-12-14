@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.28.4
+## 🆕 Was ist neu in 10.28.5
+
+- **1337tracker.com:** Hatches zeigt die Candy-Summe des ausgerüsteten Teams.
+
+## Was war neu in 10.28.4
 
 - **1337tracker.com:** Index-Eier zeigen alle Varianten und wie viele fehlen; nochmal auf ein Ei klicken klappt es zu.
 

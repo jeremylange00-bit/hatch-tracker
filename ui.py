@@ -466,6 +466,7 @@ HTML = r"""<!DOCTYPE html>
   .wert.wechsel > b + b { animation-name: wwB; }
   @keyframes wwA { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes wwB { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  .spalte-kopf .ts-zeile { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; } .spalte-kopf .ts-w { font-size: 12px; color: #ffd1dc; } .spalte-kopf .ts-w em { font-style: normal; font-weight: 800; color: #fff; }
   .tp .spz { font-weight: 800; font-size: 12px; color: #ffd1dc; position: relative; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
   .tp .nm { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .tp .ar { font-size: 10px; font-weight: 700; }
@@ -6878,6 +6879,13 @@ function webKontoLeiste(tab) {
     neu.querySelector("button").onclick = los; inp.onkeydown = e => { if (e.key === "Enter") los(); if (e.key === "Escape") { inp.blur(); box._sig = null; webKontoLeiste(tab); } };
   };
 }
+// 0.39.5 (Web): Summe der Event-Währung im ausgerüsteten Team (z. B. 🍬 Christmas Candies) im Kopf der Hatches-Spalte
+function teamSpezial(uid) {
+  const teams = (D.spieler[uid] || {}).teams || {}, liste = teams.default || teams[Object.keys(teams)[0]] || [], summe = {};
+  liste.forEach(e => { if (e.spezial && e.spezial.roh) summe[e.spezial.name] = (summe[e.spezial.name] || 0) + e.spezial.roh * (e.anzahl || 1); });
+  const teile = Object.entries(summe).map(([n, w]) => `<span class="ts-w" title="${esc(spezialName(n))} – ${arT("Summe deines ausgerüsteten Teams", "total of your equipped team")}">${spezialIcon(n)} ${arT("Team", "Team")}: <em>x${evZahl(w)}</em> ${esc(spezialName(n))}</span>`);
+  return teile.length ? `<span class="ts-zeile">${teile.join("")}</span>` : "";
+}
 function zeichneHatches(animieren) {
   if (!$("seite-hatches").classList.contains("aktiv")) return;
   if (wiederholungen && !animieren) { spaeterZeichnen = true; return; }
@@ -6903,7 +6911,7 @@ function zeichneHatches(animieren) {
     const kopf = $("kopf-" + uid);
     kopf.className = "spalte-kopf" + (k.eigen ? " eigen" : "");
     kopf.innerHTML = `${k.avatar ? `<img src="${k.avatar}">` : "<img>"}<div><b>${esc(k.anzeige || k.name)}</b>
-      <span>Heute: ${liste.filter(e => heute(e.zeit)).length} · Gesamt: ${liste.length}</span></div>`;
+      <span>Heute: ${liste.filter(e => heute(e.zeit)).length} · Gesamt: ${liste.length}</span>${teamSpezial(uid)}</div>`;
     const walze = $("walze-" + uid);
     const alt = bekannt[uid];
     const neue = alt && animieren ? liste.filter(e => !alt.has(e.id)) : [];
@@ -14647,7 +14655,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (WEB && (a.hatches || a.index) && D.index) { try { ixNeueHatches(); ixPipZeichnen(); } catch (e) { console.error(e); } }
     if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
     if (a.update) { D.update = a.update; zeichneUpdate(); }
-    if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
+    if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); if (WEB) zeichneHatches(false); }
     if (a.top) { D.top = a.top; b = true; }
     if (a.clans) { D.clans = a.clans; try { zeichneClanChip(); if ($("seite-clans").classList.contains("aktiv") && !CL.id) zeichneClans(); } catch (e) { console.error(e); } }
     if (a.live) { try { lbNeu(a.live); } catch (e) { console.error(e); } }
