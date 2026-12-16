@@ -467,6 +467,7 @@ HTML = r"""<!DOCTYPE html>
   @keyframes wwA { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes wwB { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
   .spalte-kopf .ts-zeile { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; } .spalte-kopf .ts-w { font-size: 12px; color: #ffd1dc; } .spalte-kopf .ts-w em { font-style: normal; font-weight: 800; color: #fff; }
+  .ar-serie b { color: #ff9f43; text-shadow: 0 0 10px rgba(255,140,40,.6); } .ak-serie { color: #ff9f43; font-weight: 800; }
   .tp .spz { font-weight: 800; font-size: 12px; color: #ffd1dc; position: relative; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
   .tp .nm { font-size: 11px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
   .tp .ar { font-size: 10px; font-weight: 700; }
@@ -4796,7 +4797,9 @@ const arT = (de, en) => arEn() ? en : de;
 const AR_ITEM = {
   holzschwert: ["🗡️", "Holzschwert", "Wooden Sword"], feuerklinge: ["🔥", "Feuerklinge", "Fire Blade"], frostbogen: ["🏹", "Frostbogen", "Frost Bow"], donnerstab: ["⚡", "Donnerstab", "Thunder Staff"],
   lederweste: ["🦺", "Lederweste", "Leather Vest"], eisenpanzer: ["🛡️", "Eisenpanzer", "Iron Armor"], drachenschuppe: ["🐉", "Drachenschuppe", "Dragon Scale"], sternenmantel: ["✨", "Sternenmantel", "Star Cloak"],
-  gluecksklee: ["🍀", "Glücksklee", "Lucky Clover"], federamulett: ["🪶", "Federamulett", "Feather Amulet"], herzstein: ["❤️", "Herzstein", "Heart Stone"], kristallauge: ["👁️", "Kristallauge", "Crystal Eye"]};
+  gluecksklee: ["🍀", "Glücksklee", "Lucky Clover"], federamulett: ["🪶", "Federamulett", "Feather Amulet"], herzstein: ["❤️", "Herzstein", "Heart Stone"], kristallauge: ["👁️", "Kristallauge", "Crystal Eye"],
+  jaegerdolch: ["🔪", "Jägerdolch", "Hunter's Dagger"], titanhammer: ["🔨", "Titanhammer", "Titan Hammer"], stachelschild: ["🦔", "Stachelschild", "Spiked Shield"],
+  phoenixfeder: ["🪽", "Phönixfeder", "Phoenix Feather"], berserkerring: ["💍", "Berserkerring", "Berserker Ring"]};
 const AR_SLOT = {waffe: ["⚔️", "Waffe", "Weapon"], ruestung: ["🛡️", "Rüstung", "Armor"], talisman: ["💠", "Talisman", "Charm"]};
 const AR_LIGA = {bronze: ["🥉", "Bronze", "Bronze", "#cd7f32"], silber: ["🥈", "Silber", "Silver", "#c0c8d4"], gold: ["🥇", "Gold", "Gold", "#f1c40f"],
   platin: ["💎", "Platin", "Platinum", "#7fe3e0"], diamant: ["💠", "Diamant", "Diamond", "#6fa8ff"], elite1337: ["👑", "1337", "1337", "#ff5fc8"]};
@@ -4806,8 +4809,10 @@ const arName = it => (AR_ITEM[it] || ["", it, it])[arEn() ? 2 : 1];
 const arLiga = l => { const x = AR_LIGA[l.id] || AR_LIGA.bronze; return {ic: x[0], name: x[arEn() ? 2 : 1], farbe: x[3]}; };
 const arPetName = p => { const st = ["", "", "Golden ", "Toxic ", "Galaxy ", "Rainbow "][p.tier] || ""; return `${p.shiny ? "Shiny " : ""}${st}${esc(p.name)}`; };
 const arBild = (p, cls = "") => p.bild ? `<img class="${cls}" src="${esc(p.bild)}" alt="">` : `<span class="${cls} ph">🥚</span>`;
-const arBonus = (it, st) => { const d = AR.st.katalog[it] || {}; return ["atk", "hp", "def", "spd", "crit", "leben"].filter(k => d[k]).map(k => {
-  const v = d[k] * st; return k === "crit" ? `+${(v * 100).toFixed(1)}% ${arT("Krit", "Crit")}` : k === "leben" ? `+${(v * 100).toFixed(1)}% ${arT("Lebensraub", "Lifesteal")}` : `+${Math.round(v * 10) / 10} ${k.toUpperCase()}`; }).join(" · "); };
+const arBonus = (it, st) => { const d = AR.st.katalog[it] || {}; return ["atk", "hp", "def", "spd", "crit", "critdmg", "leben"].filter(k => d[k]).map(k => {
+  const v = d[k] * st, vz = v < 0 ? "−" : "+", b = Math.abs(v);
+  return k === "crit" ? `${vz}${(b * 100).toFixed(1)}% ${arT("Krit", "Crit")}` : k === "critdmg" ? `${vz}${Math.round(b * 100)}% ${arT("Krit-Schaden", "Crit damage")}`
+    : k === "leben" ? `${vz}${(b * 100).toFixed(1)}% ${arT("Lebensraub", "Lifesteal")}` : `${vz}${Math.round(b * 10) / 10} ${k.toUpperCase()}`; }).join(" · "); };
 async function arRpc(name, ...a) { const r = await pywebview.api[name](...a); if (r && r.fehler) { arFehler(r.fehler); return null; } return r; }
 function arFehler(f) {
   const t = {splitter: arT("Nicht genug Splitter.", "Not enough shards."), liga: arT("Dafür brauchst du eine höhere Liga.", "You need a higher league for that."),
@@ -4832,9 +4837,10 @@ function zeichneArena() {
     <div class="ar-wert"><b>💎 ${s.splitter}</b><small>${arT("Splitter", "Shards")}</small></div>
     <div class="ar-wert"><b>⚡ ${s.macht}</b><small>${arT("Team-Stärke", "Team power")}</small></div>
     <div class="ar-wert"><b>⚔️ ${s.tag.kaempfe} / ${s.max_kaempfe}</b><small>${arT("Kämpfe heute", "Fights today")}</small></div>
+    <div class="ar-wert${s.serie >= (s.serie_ab || 3) ? " ar-serie" : ""}" title="${arT("Ab dem 3. Sieg in Folge gibt jeder weitere Sieg +1 bis +3 Splitter und Elo extra.", "From the 3rd win in a row, every further win gives +1 to +3 extra shards and Elo.")}"><b>🔥 ${s.serie || 0}</b><small>${s.serien_bonus_naechster ? arT(`Siegesserie · nächster Sieg +${s.serien_bonus_naechster}`, `Win streak · next win +${s.serien_bonus_naechster}`) : arT("Siegesserie", "Win streak")}</small></div>
     <div class="ar-wert" style="min-width:150px"><b>${s.tag.xp} / ${s.xp_tag_max} XP</b><small>${arT("heute aus Duellen", "today from duels")}</small><div class="ar-balken"><i style="width:${Math.min(100, s.tag.xp / s.xp_tag_max * 100)}%"></i></div></div>
     <div class="hinweis" style="flex:1 1 220px;margin:0">${arT("Stell dein Team aus deinen echten Pets auf, rüste sie aus und fordere andere heraus. Sieg: 30 XP + 6 💎 · Niederlage: 10 XP + 2 💎 · erster Sieg des Tages: +20 XP + 10 💎.",
-      "Build your team from your real pets, equip them and challenge others. Win: 30 XP + 6 💎 · Loss: 10 XP + 2 💎 · first win of the day: +20 XP + 10 💎.")}</div></div>`;
+      "Build your team from your real pets, equip them and challenge others. Win: 30 XP + 6 💎 · Loss: 10 XP + 2 💎 · first win of the day: +20 XP + 10 💎.")} ${arT("Ab 3 Siegen in Folge: +1 bis +3 💎 und Elo extra pro Sieg.", "From 3 wins in a row: +1 to +3 extra 💎 and Elo per win.")}</div></div>`;
   const team = `<div class="karte"><div class="label">${arT("Dein Team – klick auf ein Pet zum Tauschen, auf einen Platz zum Ausrüsten", "Your team – click a pet to swap it, a slot to equip it")}</div><div class="ar-team">${s.team.map((p, i) => {
     const K = AR_KLASSE[p.klasse] || ["", "", ""];
     return `<div class="ar-pet" style="--rf:${arRf(p.rar)}"><span class="ar-klasse">${K[0]} ${K[arEn() ? 2 : 1]}</span>
@@ -5041,7 +5047,7 @@ async function arKampf(id) {
     const m = mvpKey ? k.teams[mvpKey[0]][+mvpKey[1]] : null;
     const box = document.createElement("div"); box.className = "kb-ende " + (sieg ? "sieg" : "nied");
     box.innerHTML = `<div class="box"><div class="pokal">${sieg ? "🏆" : "💥"}</div><h2>${sieg ? T("SIEG!", "VICTORY!") : T("NIEDERLAGE", "DEFEAT")}</h2>
-      <div class="ak-lohn"><span>+${k.xp} XP</span><span>+${k.splitter} 💎</span><span>${k.elo_delta >= 0 ? "+" : ""}${Math.round(k.elo_delta)} Elo</span></div>
+      <div class="ak-lohn"><span>+${k.xp} XP</span><span>+${k.splitter} 💎</span><span>${k.elo_delta >= 0 ? "+" : ""}${Math.round(k.elo_delta)} Elo</span>${k.serien_bonus ? `<span class="ak-serie">🔥 ${k.serie} ${arT("in Folge", "in a row")} · +${k.serien_bonus}</span>` : ""}</div>
       ${k.xp === 0 ? `<div class="hinweis">${T("Tages-Grenze für Spiel-XP erreicht – morgen geht's weiter.", "Daily game XP limit reached – more tomorrow.")}</div>` : ""}
       ${m ? `<div class="kb-mvp">${m.bild ? `<img src="${esc(m.bild)}">` : `<span class="ph">🥚</span>`}<div><small>⭐ MVP</small><b>${arPetName(m)}</b><span style="color:#cfc7b0;font-size:12px">${Math.round(leistung[mvpKey])} ${T("Schaden & Heilung", "damage & healing")}</span></div></div>` : ""}
       <div class="ak-knoepfe"><button class="knopf" id="kb-weiter">${T("Weiter", "Continue")}</button></div></div>`;
@@ -6102,7 +6108,7 @@ function planen(startK, ziele, anker) {
 }
 
 
-  let gewaehlt = [], vonHaus = null, letzteOrd = [], PIP = null;
+  let gewaehlt = [], vonHaus = null, letzteOrd = [], PIP = null, VPIP = null;
   try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) gewaehlt = (s.g || []).filter(n => !(s.e || []).includes(n)); } catch (e) {}
   const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt})); } catch (e) {} };
   const lage = n => POS[n];
@@ -6200,7 +6206,7 @@ function planen(startK, ziele, anker) {
     $("gm-alle").style.display = gewaehlt.length ? "" : "none";
     $("gm-stopps").innerHTML = !gewaehlt.length ? "" : !ord.length ? `<li class="gm-fertig" style="display:block">${arT("Alle Geschenke abgegeben!", "All gifts delivered!")}</li>`
       : ord.map((n, i) => `<li class="${i ? "" : "jetzt"}"><span class="nr">${i + 1}</span><div><b><span>${arT("Haus", "House")}</span> ${n}</b><small>${i ? arT("danach", "after that") : arT("als Nächstes", "next")}</small></div></li>`).join("");
-    merken(); ovZeichnen();
+    merken(); ovZeichnen(); if (VPIP) vpZeichnen();
   }
   // Overlay (Document Picture-in-Picture): Karte + nächstes Haus in einem kleinen Fenster, das immer im Vordergrund bleibt
   const ovKopf = document.createElement("div"); ovKopf.className = "gm-ov-kopf";
@@ -6225,11 +6231,40 @@ function planen(startK, ziele, anker) {
     const w = ovDyn.querySelector("#gm-ov-weiter"); if (w) w.addEventListener("click", weiter);
     ovZeit();
   }
-  function ovZeit() { const z = PIP && ovKopf.querySelector("#gm-ov-zeit"), q = $("gt-rest"); if (z) z.textContent = q ? q.textContent : ""; }
+  function ovZeit() { const z = PIP && ovKopf.querySelector("#gm-ov-zeit"), q = $("gt-rest"); if (z) z.textContent = q ? q.textContent : ""; if (VPIP) vpZeichnen(); }
+  // Ersatz-Overlay für Browser ohne Document-PiP (z. B. Opera GX): ein gezeichnetes Video im normalen Bild-im-Bild.
+  // Klicken geht dort nicht – „Weiter“ ist die ⏭-Taste im Fenster (bzw. die Medientaste der Tastatur).
+  function vpZeichnen() {
+    const c = VPIP.c, g = c.getContext("2d"), [n, ...rest] = letzteOrd, q = $("gt-rest");
+    g.fillStyle = "#0d1512"; g.fillRect(0, 0, c.width, c.height);
+    g.textAlign = "center"; g.fillStyle = "#9aa3b2"; g.font = "600 22px system-ui, sans-serif";
+    g.fillText(n == null ? (gewaehlt.length ? "" : arT("Fertig! Neue Nummern auf der Seite eingeben", "Done! Enter new numbers on the page")) : arT("Als Nächstes", "Next"), c.width / 2, 52);
+    if (n != null) {
+      g.fillStyle = "#f1c40f"; g.font = "900 86px system-ui, sans-serif"; g.fillText(`${arT("Haus", "House")} ${n}`, c.width / 2, 150);
+      g.fillStyle = "#dfe3ea"; g.font = "600 24px system-ui, sans-serif";
+      if (rest.length) g.fillText(`${arT("danach", "after that")}: ${rest.slice(0, 7).join(" · ")}${rest.length > 7 ? " …" : ""}`, c.width / 2, 200);
+      g.fillStyle = "#7ee2a8"; g.font = "700 20px system-ui, sans-serif"; g.fillText(arT("⏭ = Haus erledigt, weiter", "⏭ = house done, next"), c.width / 2, 246);
+    }
+    g.fillStyle = "#ff8fa3"; g.font = "700 22px system-ui, sans-serif"; g.fillText(`🎁 ${q ? q.textContent : ""}`, c.width / 2, 286);
+  }
+  async function videoPip() {
+    if (VPIP) return;
+    const c = document.createElement("canvas"); c.width = 640; c.height = 310;
+    const v = document.createElement("video"); v.muted = true; v.playsInline = true;
+    VPIP = {c, v}; vpZeichnen();
+    v.srcObject = c.captureStream(2);
+    try { await v.play(); await v.requestPictureInPicture(); }
+    catch (e) { VPIP = null; gtToast(arT("Das Overlay konnte nicht geöffnet werden.", "The overlay couldn't be opened.")); return; }
+    try { navigator.mediaSession.setActionHandler("nexttrack", () => { weiter(); vpZeichnen(); }); } catch (e) {}
+    v.addEventListener("leavepictureinpicture", () => { try { navigator.mediaSession.setActionHandler("nexttrack", null); } catch (e) {} v.srcObject = null; VPIP = null; });
+  }
   setInterval(ovZeit, 1000);
   $("gm-overlay").addEventListener("click", async () => {
     if (PIP) { try { PIP.focus(); } catch (e) {} return; }
-    if (!("documentPictureInPicture" in window)) { gtToast(arT("Das Overlay geht in Chrome und Edge am PC.", "The overlay works in Chrome and Edge on PC.")); return; }
+    if (!("documentPictureInPicture" in window)) {
+      if (document.pictureInPictureEnabled) { videoPip(); return; }   // Opera GX & Co.: Video-Bild-im-Bild als Ersatz
+      gtToast(arT("Das Overlay geht in Chrome, Edge und Opera am PC.", "The overlay works in Chrome, Edge and Opera on PC.")); return;
+    }
     let w; try { w = await documentPictureInPicture.requestWindow({width: 430, height: 720}); } catch (e) { return; }
     PIP = w;
     for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
@@ -6574,7 +6609,7 @@ function karteHtml(e, neu) {
     <div class="kachel t${e.tier}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
       <img ${bild(e.bild) ? `src="${bild(e.bild)}"` : 'style="visibility:hidden"'} data-bild="${esc(e.bild || "")}">${!bild(e.bild) && NP.has(e.name) ? '<span class="np-ico">🆕</span>' : ""}
       ${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}
-      ${e.wert && e.spezial ? `<span class="wert wechsel"><b>${esc(e.wert)}</b><b>${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</b></span>` : e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
+      ${e.wert && istCandy(e) ? `<span class="wert wechsel"><b>${esc(e.wert)}</b><b>${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</b></span>` : e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
     </div>
     <div><div class="titel">${titel(e)}${NP.has(e.name) ? `<span class="np-tag" title="${arT("Noch nicht in der API – zählt erst für Ranglisten, sobald es drin ist. Wird automatisch nachgeholt.", "Not in the API yet – counts for leaderboards once it's added. Catches up automatically.")}">${arT("Daten folgen", "Data coming")}</span>` : ""}</div><div class="meta">${teile.join('<i class="sep"> · </i>')}</div></div></div>`;
 }
@@ -6879,12 +6914,12 @@ function webKontoLeiste(tab) {
     neu.querySelector("button").onclick = los; inp.onkeydown = e => { if (e.key === "Enter") los(); if (e.key === "Escape") { inp.blur(); box._sig = null; webKontoLeiste(tab); } };
   };
 }
-// 0.39.5 (Web): Summe der Event-Währung im ausgerüsteten Team (z. B. 🍬 Christmas Candies) im Kopf der Hatches-Spalte
-function teamSpezial(uid) {
-  const teams = (D.spieler[uid] || {}).teams || {}, liste = teams.default || teams[Object.keys(teams)[0]] || [], summe = {};
-  liste.forEach(e => { if (e.spezial && e.spezial.roh) summe[e.spezial.name] = (summe[e.spezial.name] || 0) + e.spezial.roh * (e.anzahl || 1); });
-  const teile = Object.entries(summe).map(([n, w]) => `<span class="ts-w" title="${esc(spezialName(n))} – ${arT("Summe deines ausgerüsteten Teams", "total of your equipped team")}">${spezialIcon(n)} ${arT("Team", "Team")}: <em>x${evZahl(w)}</em> ${esc(spezialName(n))}</span>`);
-  return teile.length ? `<span class="ts-zeile">${teile.join("")}</span>` : "";
+// Christmas Candies: nur diese Event-Währung wird angezeigt (Wunsch des Betreibers) – im Team „christmas“ auch als Summe
+const istCandy = e => !!(e && e.spezial && /cand(y|ie)/i.test(e.spezial.name) && !/corn/i.test(e.spezial.name));
+function candySumme(liste) {
+  let summe = 0, name = "";
+  liste.forEach(e => { if (istCandy(e) && e.spezial.roh) { summe += e.spezial.roh * (e.anzahl || 1); name = e.spezial.name; } });
+  return summe ? `<span class="ts-zeile"><span class="ts-w" title="${arT("Summe aller ausgerüsteten Pets", "Total of all equipped pets")}">🍬 ${arT("Gesamt", "Total")}: <em>x${evZahl(summe)}</em> ${esc(spezialName(name))}</span></span>` : "";
 }
 function zeichneHatches(animieren) {
   if (!$("seite-hatches").classList.contains("aktiv")) return;
@@ -6911,7 +6946,7 @@ function zeichneHatches(animieren) {
     const kopf = $("kopf-" + uid);
     kopf.className = "spalte-kopf" + (k.eigen ? " eigen" : "");
     kopf.innerHTML = `${k.avatar ? `<img src="${k.avatar}">` : "<img>"}<div><b>${esc(k.anzeige || k.name)}</b>
-      <span>Heute: ${liste.filter(e => heute(e.zeit)).length} · Gesamt: ${liste.length}</span>${teamSpezial(uid)}</div>`;
+      <span>Heute: ${liste.filter(e => heute(e.zeit)).length} · Gesamt: ${liste.length}</span></div>`;
     const walze = $("walze-" + uid);
     const alt = bekannt[uid];
     const neue = alt && animieren ? liste.filter(e => !alt.has(e.id)) : [];
@@ -6982,6 +7017,7 @@ function zeichneTeams() {
   box.innerHTML = konten.map(k => {
     const sp = D.spieler[String(k.id)];
     let liste = (sp.teams || {})[team] || [];
+    const candies = /christmas/i.test(team) ? candySumme(liste) : "";
     if ($("t-stapeln").checked) liste = stapeln(liste);
     const groesse = (sp.teamgroesse || {})[team] || 0;
     const kacheln = liste.map(e => {
@@ -6989,12 +7025,12 @@ function zeichneTeams() {
       return `<div class="tp t${e.tier}" title="${esc(e.name)}">
         ${e.anzahl > 1 ? `<span class="anz">x${e.anzahl}</span>` : ""}${e.shiny ? '<span class="stern">★</span>' : ""}
         ${bild(e.bild) ? `<img src="${bild(e.bild)}" loading="lazy">` : '<div style="height:64px"></div>'}
-        ${e.wert ? `<div class="w">${esc(e.wert)}</div>` : ""}${e.spezial ? `<div class="spz" title="${esc(spezialName(e.spezial.name))}">${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</div>` : ""}
+        ${e.wert ? `<div class="w">${esc(e.wert)}</div>` : ""}${istCandy(e) ? `<div class="spz" title="${esc(spezialName(e.spezial.name))}">${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</div>` : ""}
         <div class="nm">${esc(e.name)}</div>
         <div class="ar"><span class="s${e.tier}">${e.tier === 1 ? "" : STUFE[e.tier] + " "}</span><span class="r-${e.rar}">${esc(cap(e.rar))}</span></div>
       </div>`;
     }).join("");
-    return `<div class="team-spalte">${spaltenKopf(k, `${groesse} Pets ausgerüstet${$("t-stapeln").checked ? ` · ${liste.length} verschiedene` : ""}`)}
+    return `<div class="team-spalte">${spaltenKopf(k, `${groesse} Pets ausgerüstet${$("t-stapeln").checked ? ` · ${liste.length} verschiedene` : ""}${candies}`)}
       ${liste.length ? `<div class="team-raster">${kacheln}</div>` : '<div class="leer" style="padding:30px">In diesem Team ist nichts ausgerüstet.</div>'}</div>`;
   }).join("");
   if (fehlt.length) pywebview.api.bilder_anfordern([...new Set(fehlt)]);
@@ -14655,7 +14691,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (WEB && (a.hatches || a.index) && D.index) { try { ixNeueHatches(); ixPipZeichnen(); } catch (e) { console.error(e); } }
     if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
     if (a.update) { D.update = a.update; zeichneUpdate(); }
-    if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); if (WEB) zeichneHatches(false); }
+    if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
     if (a.top) { D.top = a.top; b = true; }
     if (a.clans) { D.clans = a.clans; try { zeichneClanChip(); if ($("seite-clans").classList.contains("aktiv") && !CL.id) zeichneClans(); } catch (e) { console.error(e); } }
     if (a.live) { try { lbNeu(a.live); } catch (e) { console.error(e); } }

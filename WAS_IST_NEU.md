@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.28.5
+## 🆕 Was ist neu in 10.29.0
+
+- **1337tracker.com:** Candy-Summe nur noch im Christmas-Team, 100 Pet-Duelle am Tag, Siegesserie, neue Ausrüstung, Gift-Map-Overlay für Opera GX.
+
+## Was war neu in 10.28.5
 
 - **1337tracker.com:** Hatches zeigt die Candy-Summe des ausgerüsteten Teams.
 
