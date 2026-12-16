@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.32.1
+## 🆕 Was ist neu in 10.33.0
+
+- **1337tracker.com:** Ticket-Jackpot als eigener Knopf oben rechts, Index und Multiplier unter Profile, Spender als Laufband.
+
+## Was war neu in 10.32.1
 
 - **1337tracker.com:** Ticket-Runde nur mit Teilnahme (Main-Account, 18+), Schutz gegen Zweit-Accounts.
 

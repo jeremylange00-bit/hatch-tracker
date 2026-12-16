@@ -3654,9 +3654,45 @@ HTML = r"""<!DOCTYPE html>
   .web-spieltabs button { font: inherit; font-weight: 900; font-size: 14px; padding: 9px 18px; border-radius: 11px; cursor: pointer; color: var(--grau); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
   .web-spieltabs button.an { color: #fff; background: linear-gradient(180deg, rgba(72,201,232,.25), rgba(72,201,232,.08)); border-color: rgba(72,201,232,.6); box-shadow: 0 0 14px rgba(72,201,232,.25); }
   html.web #seite-arena #spiel-schiffe { max-width: 1400px; margin: 0 auto; }
-  html.web [data-rlart="level"] { display: none; }
+  html.web [data-rlart="level"], html.web [data-rlart="tickets"], html.web #rl-umschalter { display: none !important; }
   .tku-z { font-size: 17px; color: #ffd36b; }
-  .tku-runde { max-width: 900px; margin: 0 auto 18px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, rgba(255,200,80,.12), rgba(255,120,40,.05)); border: 1px solid rgba(255,200,90,.4); }
+  .tku-runde { max-width: 900px; margin: 0 auto 18px; padding: 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,200,80,.1), rgba(255,120,40,.04)); border: 1px solid rgba(255,200,90,.35); }
+  html.web #seite-jackpot { max-width: 960px; margin: 0 auto; padding-top: 10px; }
+  .jp-titel { text-align: center; font-size: 38px; font-weight: 900; letter-spacing: .05em; margin: 4px 0 14px; filter: drop-shadow(0 0 18px rgba(255,200,80,.35)); }
+  .jp-hero { position: relative; overflow: hidden; text-align: center; padding: 26px 16px 20px; border-radius: 16px; margin-bottom: 12px;
+    background: radial-gradient(120% 90% at 50% 0%, rgba(255,214,107,.28), rgba(255,140,40,.06) 55%, transparent 80%), #1a140a; border: 1.5px solid rgba(255,211,107,.55); box-shadow: inset 0 0 40px rgba(255,190,60,.12), 0 10px 30px rgba(0,0,0,.35); }
+  .jp-strahlen { position: absolute; left: 50%; top: 42%; width: 700px; height: 700px; margin: -350px 0 0 -350px; pointer-events: none; opacity: .18;
+    background: repeating-conic-gradient(from 0deg, rgba(255,220,130,.9) 0 6deg, transparent 6deg 18deg); -webkit-mask: radial-gradient(circle, #000 15%, transparent 60%); animation: jpdreh 40s linear infinite; }
+  @keyframes jpdreh { to { transform: rotate(360deg); } }
+  .jp-hero > *:not(.jp-strahlen) { position: relative; }
+  .jp-label { font-size: 12px; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; color: #ffd36b; }
+  .jp-betrag { display: flex; align-items: baseline; justify-content: center; gap: 10px; margin: 4px 0 10px; }
+  .jp-betrag span { font-size: 64px; line-height: 1; font-weight: 900; font-variant-numeric: tabular-nums; background: linear-gradient(180deg, #fff6d0 10%, #ffd36b 45%, #e0961c 90%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 4px 0 #7a4a00) drop-shadow(0 0 22px rgba(255,200,80,.55)); animation: jppuls 2.8s ease-in-out infinite; }
+  .jp-betrag small { font-size: 22px; font-weight: 900; color: #ffd36b; }
+  @keyframes jppuls { 50% { transform: scale(1.04); } }
+  .jp-zeilen { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .jp-pill { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgba(0,0,0,.35); border: 1px solid rgba(255,211,107,.35); color: #fff3d0; }
+  .jp-ich { margin-top: 14px; } .jp-dabei { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 12px; font-weight: 900; background: rgba(46,204,113,.15); border: 1px solid rgba(46,204,113,.5); color: #b8f5cf; }
+  .jp-mitmachen { font-size: 18px; padding: 10px 26px; border-radius: 14px; animation: jpwink 2.2s ease-in-out infinite; } @keyframes jpwink { 50% { box-shadow: 0 0 28px rgba(255,200,80,.75); transform: translateY(-1px); } }
+  .jp-hero.leer .jp-betrag span { font-size: 46px; } .jp-hero.vorbei .jp-betrag span { animation: none; }
+  .jp-liste-kopf { font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--grau); margin: 12px 2px 6px; }
+  .tku-r-z.p1 { background: linear-gradient(90deg, rgba(255,211,107,.25), rgba(255,211,107,.05)); } .tku-r-z.p2 { background: linear-gradient(90deg, rgba(200,210,225,.18), transparent); } .tku-r-z.p3 { background: linear-gradient(90deg, rgba(205,127,50,.2), transparent); }
+  .tku-alle { max-width: 900px; margin: 0 auto 18px; } .tku-alle summary { cursor: pointer; font-weight: 900; padding: 10px 12px; border-radius: 12px; background: rgba(231,76,60,.06); border: 1px dashed rgba(231,76,60,.45); }
+  .tku-alle summary small { font-weight: 600; color: var(--grau); margin-left: 6px; } .tku-alle .tku-admin { margin-top: 10px; }
+  /* Ticket-Jackpot: eigener Knopf rechts oben neben den Tickets – hebt sich von den Tabs ab */
+  header nav .nav-jackpot { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; border-radius: 10px; font-weight: 900; color: #ffe7a8;
+    background: linear-gradient(135deg, #3a1f00, #6b3a00 55%, #3a1f00); border: 1.5px solid #ffcf5a; box-shadow: 0 0 12px rgba(255,190,60,.35), inset 0 0 10px rgba(255,200,80,.2); text-shadow: 0 1px 0 #000; }
+  header nav .nav-jackpot:hover { box-shadow: 0 0 18px rgba(255,200,80,.6), inset 0 0 12px rgba(255,200,80,.3); color: #fff; }
+  html.web header nav.nav-rechts button.nav-jackpot.aktiv, header nav .nav-jackpot.aktiv { background: linear-gradient(135deg, #6b3a00, #a86400 55%, #6b3a00); color: #fff; border-color: #fff0b8; box-shadow: 0 0 20px rgba(255,210,90,.75); }
+  .nav-jackpot .nj-pokal { display: inline-block; animation: lvtwippen 2.2s ease-in-out infinite; }
+  .nav-jackpot .nj-glanz { position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: translateX(-160%) skewX(-20deg); animation: ktglanz 4s linear infinite; pointer-events: none; }
+  .nav-drop { position: relative; display: inline-flex; }
+  .nav-drop .nd-pfeil { font-style: normal; margin-left: 4px; font-size: 11px; opacity: .7; padding: 2px; }
+  .nd-menue { display: none; position: absolute; top: 100%; left: 0; z-index: 9999; min-width: 150px; padding: 6px; border-radius: 12px; background: #15161c; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 10px 30px rgba(0,0,0,.5); flex-direction: column; gap: 2px; }
+  .nd-menue button { display: block; width: 100%; text-align: left; }
+  .nav-drop:hover .nd-menue, .nav-drop.auf .nd-menue { display: flex; }
+  .nav-drop:has(.nd-menue .aktiv) > .nd-haupt { color: #fff; background: rgba(255,255,255,.08); border-radius: 9px; }
   .tku-r-kopf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .tku-r-kopf > div { padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.25); text-align: center; } .tku-r-kopf small { display: block; font-size: 11px; color: var(--grau); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
   .tku-r-kopf b { font-size: 22px; font-weight: 900; } .tku-r-preis b { color: #ffd36b; text-shadow: 0 0 12px rgba(255,200,80,.5); }
@@ -3667,6 +3703,11 @@ HTML = r"""<!DOCTYPE html>
   .tku-r-z span { flex: 1; font-weight: 800; } .tku-r-z em { font-style: normal; color: #ffd36b; font-weight: 900; }
   .tku-r-spenden { margin-top: 12px; padding: 10px; border-radius: 12px; background: rgba(255,90,140,.08); border: 1px solid rgba(255,120,160,.35); }
   .tku-r-sp-kopf { font-weight: 900; font-size: 13px; margin-bottom: 6px; color: #ffb3c8; }
+  .sp-band { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); } .sp-band.ruhig { -webkit-mask: none; }
+  .sp-spur { display: flex; gap: 14px; width: max-content; animation: spLauf linear infinite; } .sp-band:hover .sp-spur { animation-play-state: paused; }
+  @keyframes spLauf { to { transform: translateX(-50%); } }
+  .sp-band .tku-r-sp { flex: none; padding: 6px 12px; border-radius: 999px; background: rgba(255,90,140,.12); border: 1px solid rgba(255,130,170,.35); }
+  .sp-admin { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: 11px; color: var(--grau); }
   .tku-r-sp { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; cursor: pointer; } .tku-r-sp:hover { background: rgba(255,255,255,.04); }
   .tku-r-sp img, .tku-r-sp > i { width: 24px; height: 24px; border-radius: 50%; background: #222; } .tku-r-sp b { color: #ffd36b; } .tku-r-sp span { color: #e8ecf2; flex: 1; }
   .tku-sp-weg { border: 0; border-radius: 6px; padding: 2px 8px; cursor: pointer; background: rgba(255,255,255,.08); color: #ff8a80; font: inherit; font-size: 12px; } .tku-sp-weg.sicher { background: #ed4245; color: #fff; }
@@ -4670,6 +4711,7 @@ HTML = r"""<!DOCTYPE html>
   </section>
 
   <section class="seite" id="seite-arena"><div id="arena"></div></section>
+  <section class="seite" id="seite-jackpot"><div id="ticket-jackpot"></div></section>
   <section class="seite" id="seite-mult"><div id="mult"></div></section>
   <section class="seite" id="seite-handel"><div id="handel"></div></section>
   <section class="seite" id="seite-event"><div id="gm" class="gm"></div></section>
@@ -4761,6 +4803,18 @@ if (WEB) {
   const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
   const mb = document.createElement("button"); mb.dataset.seite = "mult"; mb.textContent = "Multiplier"; n.appendChild(mb);
   const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
+  // 0.44: Ticket-Jackpot als eigener Tab (gleich nach Spiele)
+  const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Ticket-Jackpot</span>`; r.prepend(jpb);   // rechts oben neben den eigenen Tickets
+  // 0.44: Index und Multiplier als Dropdown unter Profile – mehr Platz in der Leiste
+  const pb = n.querySelector('[data-seite="profile"]'), ib = n.querySelector('[data-seite="index"]');
+  if (pb && ib) {
+    const dd = document.createElement("div"); dd.className = "nav-drop"; pb.before(dd);
+    pb.classList.add("nd-haupt"); pb.insertAdjacentHTML("beforeend", '<i class="nd-pfeil">▾</i>');
+    const menue = document.createElement("div"); menue.className = "nd-menue"; menue.append(ib, mb);
+    dd.append(pb, menue);
+    pb.querySelector(".nd-pfeil").addEventListener("click", ev => { ev.stopPropagation(); dd.classList.toggle("auf"); });
+    document.addEventListener("click", ev => { if (!dd.contains(ev.target)) dd.classList.remove("auf"); else if (ev.target.closest(".nd-menue button")) dd.classList.remove("auf"); });
+  }
   if (document.documentElement.classList.contains("xmas")) { const evb = document.createElement("button"); evb.dataset.seite = "event"; evb.textContent = "Event"; n.appendChild(evb); }
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
@@ -6520,6 +6574,7 @@ function zeige(name) {
   if (name === "index") zeichneIndex();
   if (name === "arena" && WEB) arenaLaden();
   if (name === "mult" && WEB) multLaden();
+  if (name === "jackpot" && WEB) { tkuZeichnen(); tkuLaden().then(tkuAlter); }
   if (name === "handel" && WEB) handelLaden();
   if (name === "event" && WEB) gmStart();
   if (name === "clans") zeichneClans();
@@ -7468,12 +7523,12 @@ async function lvrLaden(neu) {
   return LVR.laedt;
 }
 function rlArt(art) {
-  if (WEB && art === "level") art = "tickets";   // 0.42: Level-Rangliste ersetzt durch die Ticket-Übersicht
+  if (WEB && (art === "level" || art === "tickets")) { zeige("jackpot"); art = "hatches"; }   // 0.44: Tickets sind jetzt der Tab „Ticket-Jackpot“
   const sek = $("seite-rangliste"); sek.classList.toggle("lvmodus", art === "level" || art === "tickets");
   document.querySelectorAll("[data-rlart]").forEach(b => b.classList.toggle("an", b.dataset.rlart === art));
   $("lv-rangliste").style.display = art === "level" || art === "tickets" ? "" : "none";
   if (art === "level") { lvrZeichnen(); lvrLaden(true).then(lvrZeichnen); }
-  if (art === "tickets") { tkuZeichnen(); tkuLaden().then(tkuAlter); }
+
 }
 function lvrZeichnen() {
   const box = $("lv-rangliste"), d = LVR.d; if (!box) return;
@@ -7559,11 +7614,11 @@ function tkuAlter() {
   o.querySelectorAll("[data-alter]").forEach(b => b.onclick = async () => {
     o.remove();
     if (b.dataset.alter === "1") { try { await pywebview.api.alter_bestaetigen(); } catch (e) {} TKU.r.alter_ok = true; tkuLaden(); }
-    else { rlArt("hatches"); zeige("start"); }
+    else zeige("start");
   });
 }
 function tkuZeichnen() {
-  const box = $("lv-rangliste"), d = TKU.d; if (!box) return;
+  const box = $("ticket-jackpot"), d = TKU.d; if (!box) return;
   if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Tickets …", "Loading tickets …")}</div>`; return; }
   const ich = String(lvIch()), L = d.liste, admin = !!d.admin, zahl = n => n.toLocaleString("de-DE");
   const wahl = L.find(x => x.uid === TKU.wahl);
@@ -7575,23 +7630,33 @@ function tkuZeichnen() {
       <button class="knopf klein" data-tkua="1">+ ${arT("Geben", "Give")}</button><button class="knopf rot klein" data-tkua="-1">− ${arT("Nehmen", "Take")}</button></div>
     ${TKU.meldung ? `<div class="meldung ${TKU.meldung[0]}">${esc(TKU.meldung[1])}</div>` : ""}
     ${d.admin.length ? `<div class="tku-log">${d.admin.slice(0, 8).map(a => `<span class="${a.menge > 0 ? "plus" : "minus"}">${a.menge > 0 ? "+" : "−"}${zahl(Math.abs(a.menge))} → ${esc(a.name)}${a.text ? ` <i>(${esc(a.text)})</i>` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</span>`).join("")}</div>` : ""}</div>`;
-  const xmas = document.documentElement.classList.contains("xmas") && L.length >= 3;
   // Ticket-Runde: Platz 1 bekommt Tokens vom Betreiber
   const R = TKU.r || {}, ru = R.runde, bis = ru ? ru.ende * 1000 - Date.now() : 0;
   const rest = bis > 0 ? (bis > 86400e3 ? `${Math.floor(bis / 86400e3)} ${arT("T", "d")} ${Math.floor(bis % 86400e3 / 3600e3)} ${arT("Std", "h")}` : `${Math.floor(bis / 3600e3)} ${arT("Std", "h")} ${Math.floor(bis % 3600e3 / 60e3)} Min`) : "";
   const iso = t => { const d = new Date(t * 1000 - new Date().getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); };
-  const runde = !ru && !R.admin ? "" : `<div class="tku-runde">
-    ${ru ? `<div class="tku-r-kopf"><div class="tku-r-preis"><small>${arT("Preis für Platz 1", "Prize for #1")}</small><b>${zahl(ru.tokens)} Tokens</b></div>
-      <div class="tku-r-zeit"><small>${ru.vorbei ? arT("Runde vorbei", "Round over") : arT("Runde endet in", "Round ends in")}</small><b>${ru.vorbei ? "🏁" : rest}</b></div>
-      <div class="tku-r-ich"><small>${arT("Deine Tickets in dieser Runde", "Your tickets this round")}</small><b>${R.dabei && !R.gesperrt ? `<span class="tk-z">${zahl(R.ich || 0)}</span>`
-        : R.admin ? "–" : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>` : `<button class="tku-mitmachen" data-tkujoin="1">${arT("Teilnehmen", "Join")}</button>`}</b></div></div>
-      <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du in dieser Runde verdienst (Hatches, Besuche, Siege). Gewinnen kann nur, wer teilnimmt: ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn during this round count (hatches, visits, wins). Only participants can win: 18+ and with your main account only – alt accounts lead to a permanent exclusion.")}</div>
+  const runde = `<div class="tku-runde">
+    ${ru ? `<div class="jp-hero${ru.vorbei ? " vorbei" : ""}"><div class="jp-strahlen"></div>
+      <div class="jp-label">${ru.vorbei ? arT("Runde vorbei", "Round over") : arT("Aktueller Jackpot", "Current jackpot")}</div>
+      <div class="jp-betrag"><span>${zahl(ru.tokens)}</span><small>Tokens</small></div>
+      <div class="jp-zeilen"><span class="jp-pill">⏳ ${ru.vorbei ? "🏁" : `${arT("noch", "")} ${rest}`.trim()}</span><span class="jp-pill">👥 ${zahl(R.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
+        ${ru.spenden && ru.spenden.length ? `<span class="jp-pill">💝 ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
+      <div class="jp-ich">${R.dabei && !R.gesperrt ? `<span class="jp-dabei">✓ ${arT("Du bist dabei", "You're in")} · <span class="tk-z">${zahl(R.ich || 0)}</span></span>`
+        : R.admin ? `<span class="jp-dabei">${arT("Du verwaltest den Jackpot", "You manage the jackpot")}</span>` : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>`
+        : `<button class="tku-mitmachen jp-mitmachen" data-tkujoin="1">${arT("Jetzt teilnehmen", "Join now")}</button>`}</div></div>
+      <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du ab deiner Teilnahme in dieser Runde verdienst (Hatches, Besuche, Siege). Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn this round after joining count (hatches, visits, wins). Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
       ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Ticket-Runde ausgeschlossen.", "You are permanently excluded from the ticket round.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
-      <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i === 0 ? " eins" : ""}" data-profil="${x.uid}"><b>${i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
-        : `<div class="hinweis" style="margin:0">${arT("In dieser Runde hat noch niemand Tickets verdient.", "Nobody has earned tickets this round yet.")}</div>`}</div>` : ""}
-    ${ru && (ru.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${ru.spenden.map(x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span>${R.admin ? `<button class="tku-sp-weg" data-spweg="${x.id}" title="${arT("Spende löschen", "Delete donation")}">✕</button>` : ""}</div>`).join("")}
+      <div class="jp-liste-kopf">${arT("Stand der Runde", "Round standings")}</div>
+      <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${x.uid}"><b>${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
+        : `<div class="hinweis" style="margin:0">${arT("Noch niemand dabei – sei der Erste!", "Nobody's in yet – be the first!")}</div>`}</div>`
+      : `<div class="jp-hero leer"><div class="jp-label">${arT("Ticket-Jackpot", "Ticket jackpot")}</div><div class="jp-betrag"><span>${arT("Bald", "Soon")}</span></div><div class="tku-r-info">${arT("Gerade läuft keine Runde. Die nächste startet bald.", "No round is running right now. The next one starts soon.")}</div></div>`}
+    ${ru && (ru.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${(() => {
+        const karte = x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span></div>`;
+        if (ru.spenden.length < 2) return `<div class="sp-band ruhig">${ru.spenden.map(karte).join("")}</div>`;
+        const reihe = ru.spenden.map(karte).join("");
+        return `<div class="sp-band"><div class="sp-spur" style="animation-duration:${Math.max(18, ru.spenden.length * 7)}s">${reihe}${reihe}</div></div>`; })()}
+      ${R.admin ? `<div class="sp-admin">${ru.spenden.map(x => `<span>${esc(x.name)} +${zahl(x.tokens)} <button class="tku-sp-weg" data-spweg="${x.id}">${arT("Löschen", "Delete")}</button></span>`).join("")}</div>` : ""}
       <div class="tku-r-sp-basis">${arT("Grundpreis", "Base prize")} ${zahl(ru.basis)} Tokens + ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</div></div>` : ""}
-    ${R.frueher && R.frueher.length ? `<div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : "–"} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
+    ${R.frueher && R.frueher.length ? `<div class="jp-liste-kopf">${arT("Frühere Gewinner", "Past winners")}</div><div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : "–"} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
     ${R.admin ? `<div class="tku-r-admin"><b>🛠️ ${arT("Runde einstellen", "Set up round")}</b>
       <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-r-tokens" min="0" value="${ru ? ru.basis : 0}" title="${arT("Grundpreis von dir – Spenden kommen automatisch dazu", "Your base prize – donations are added automatically")}"></label>
       <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-r-ende" value="${iso(ru ? ru.ende : Date.now() / 1000 + 14 * 86400)}"></label>
@@ -7603,14 +7668,14 @@ function tkuZeichnen() {
         <button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten und sofort eine neue Runde mit den Werten links starten", "Record the winner and start a new round with the values on the left")}">🏁 ${arT("Runde beenden + neue starten", "End round + start new one")}</button>` : ""}</div>` : ""}
   ${R.admin && TKU.tn ? tkuTeilnehmerHTML(TKU.tn) : ""}
   </div>`;
-  box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TICKETS</span></div><div class="rang-unter">${arT("Wie viele Tickets jeder hat", "How many tickets everyone has")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</div></div></div>
-    ${runde}${adminBox}
-    ${xmas ? `<div class="podest pv lvpod tkpod">${[1, 0, 2].map(i => { const sp = L[i], p = i + 1;
-      return `<div class="pod p${p}" data-profil="${sp.uid}"><div class="ppk"><span class="tk-z">${zahl(sp.tickets)}</span></div>
-        ${kopfVoll(sp.uid, p, sp.avatar)}<div class="sockel"><i class="schnee"></i><div class="pnm">${esc(sp.anzeige)}</div>${sp.titel ? `<div class="pat lv-rt">${lvTitelHTML(sp.titel)}</div>` : ""}<div class="nr">${p}</div></div></div>`; }).join("")}</div>` : ""}
-    <div class="lvr-liste tku-liste">${L.map((sp, i) => `<div class="lvr-z${sp.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${sp.uid}">
+  box.innerHTML = `<div class="jp-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TICKET-JACKPOT</span></div>
+    ${runde}
+    ${admin ? `<details class="tku-alle"${TKU.offen ? " open" : ""}><summary>🛠️ ${arT("Guthaben aller Spieler und Tickets vergeben", "All balances and giving tickets")} <small>${arT("nur für dich sichtbar", "only visible to you")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</small></summary>
+      ${adminBox}
+      <div class="lvr-liste tku-liste">${L.map((sp, i) => `<div class="lvr-z${sp.uid === ich ? " ich" : ""}" data-profil="${sp.uid}">
         <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
-        <div class="lvr-xp tku-z"><span class="tk-z">${zahl(sp.tickets)}</span></div>${admin ? `<button class="tku-edit" data-tkuwahl="${sp.uid}" title="${arT("Auswählen", "Select")}">✎</button>` : ""}</div>`).join("")}</div>`;
+        <div class="lvr-xp tku-z"><span class="tk-z">${zahl(sp.tickets)}</span></div><button class="tku-edit" data-tkuwahl="${sp.uid}" title="${arT("Auswählen", "Select")}">✎</button></div>`).join("")}</div></details>` : ""}`;
+  const det = box.querySelector(".tku-alle"); if (det) det.addEventListener("toggle", () => TKU.offen = det.open);
   koerperLaden(box);
   if (R.admin && !TKU.alle) { TKU.alle = []; pywebview.api.nutzer_liste().then(l => { TKU.alle = l || []; tkuZeichnen(); }).catch(() => {}); }
   box.querySelectorAll("[data-tkusp]").forEach(b => b.onclick = async () => {
