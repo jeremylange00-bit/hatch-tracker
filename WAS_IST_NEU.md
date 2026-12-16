@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.34.1
+## 🆕 Was ist neu in 10.34.2
+
+- **1337tracker.com:** Token-Jackpot – Spenden nur über „Tokens spenden“, Discord-Name nur für Fragen.
+
+## Was war neu in 10.34.1
 
 - **1337tracker.com:** Token-Jackpot zeigt den Discord-Namen für Spenden statt einer Einladung.
 
