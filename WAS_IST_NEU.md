@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.29.0
+## 🆕 Was ist neu in 10.30.0
+
+- **1337tracker.com:** Tickets und Schiffe versenken auf der Webseite, 🔥 Besuchs-Serie oben in der Leiste, Zahlen wie 480K werden wieder richtig angezeigt.
+
+## Was war neu in 10.29.0
 
 - **1337tracker.com:** Candy-Summe nur noch im Christmas-Team, 100 Pet-Duelle am Tag, Siegesserie, neue Ausrüstung, Gift-Map-Overlay für Opera GX.
 

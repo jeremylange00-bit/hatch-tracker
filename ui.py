@@ -3076,7 +3076,7 @@ HTML = r"""<!DOCTYPE html>
   /* 10.21: Web-Modus */
   .nur-web { display: none !important; }
   .web .nur-web { display: block !important; }
-  .web .nur-desktop, .web #kopf-tickets, .web #kopf-advent, .web nav [data-seite="spiele"], .web nav [data-seite="admin"],
+  .web .nur-desktop, .web #kopf-advent, .web nav [data-seite="spiele"], .web nav [data-seite="admin"],
   .web #preis, .web #belohnung-edit, .web .rverlauf, .web #lv-kpunkt, .web #u-pruefen, .web #u-info, .web #update-box, .web #update-punkt,
   .web #seite-rangliste > .hinweis:last-of-type, .web #test-hatch, .web .hticket { display: none !important; }
   .web .web-links a.knopf { display: inline-block; color: #fff; text-decoration: none; }
@@ -3645,6 +3645,56 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 900px) { .hd-layout { grid-template-columns: 1fr; } .hd-seite { position: static; } .hd-trends { grid-template-columns: 1fr; } }
   @media (max-width: 600px) { .hd-dz { grid-template-columns: 1fr 1fr; } .hd-vz { grid-template-columns: 1fr 1fr 1fr; } }
   .web-online { position: relative; display: inline-block; margin-right: 6px; }
+  .web-spieltabs { display: flex; gap: 8px; justify-content: center; margin: 0 auto 16px; }
+  .web-spieltabs button { font: inherit; font-weight: 900; font-size: 14px; padding: 9px 18px; border-radius: 11px; cursor: pointer; color: var(--grau); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+  .web-spieltabs button.an { color: #fff; background: linear-gradient(180deg, rgba(72,201,232,.25), rgba(72,201,232,.08)); border-color: rgba(72,201,232,.6); box-shadow: 0 0 14px rgba(72,201,232,.25); }
+  html.web #seite-arena #spiel-schiffe { max-width: 1400px; margin: 0 auto; }
+  html.web .kopf-tickets { margin: 0 6px 0 0; vertical-align: middle; display: none; } html.web .kopf-tickets.an { display: inline-flex; }
+  .web-besuch { position: relative; display: inline-block; margin-right: 6px; }
+  .bs-knopf { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 7px 8px; border-radius: 11px; cursor: pointer; font: inherit; font-weight: 900; font-size: 14px; color: #ffd8a8;
+    background: linear-gradient(180deg, rgba(255,140,40,.16), rgba(255,80,20,.06)); border: 1px solid rgba(255,140,40,.4); transition: transform .15s, box-shadow .2s; }
+  .bs-knopf:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(255,120,30,.35); }
+  .bs-flamme { font-size: 17px; line-height: 1; filter: drop-shadow(0 0 5px rgba(255,140,30,.8)); animation: bsFlacker 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  @keyframes bsFlacker { 0%,100% { transform: scale(1) rotate(-2deg); } 35% { transform: scale(1.08, 1.12) rotate(2deg); } 70% { transform: scale(.96, 1.04) rotate(-1deg); } }
+  .bs-segs { position: absolute; left: 8px; right: 8px; bottom: 3px; display: flex; gap: 2px; }
+  .bs-segs i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.14); }
+  .bs-segs i.an { background: linear-gradient(90deg, #ffb347, #ff5e3a); box-shadow: 0 0 4px rgba(255,110,40,.8); }
+  .bs-aus { color: #9aa3b2; background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); } .bs-aus .bs-flamme { filter: grayscale(1) opacity(.55); animation: none; }
+  .bs-heiss { color: #ffc0a0; border-color: rgba(255,90,40,.6); } .bs-heiss .bs-flamme { filter: drop-shadow(0 0 7px rgba(255,70,20,.95)); }
+  .bs-max { color: #d8ecff; background: linear-gradient(180deg, rgba(90,170,255,.2), rgba(160,90,255,.1)); border-color: rgba(120,180,255,.6); }
+  .bs-max .bs-flamme { filter: hue-rotate(185deg) saturate(1.6) drop-shadow(0 0 8px rgba(90,170,255,.95)); }
+  .bs-max .bs-segs i.an { background: linear-gradient(90deg, #6fd3ff, #a77bff); box-shadow: 0 0 4px rgba(120,170,255,.9); }
+  .web-besuch.neu .bs-knopf { animation: bsPop .9s cubic-bezier(.3,1.6,.5,1) 2; }
+  @keyframes bsPop { 0% { transform: scale(1); } 40% { transform: scale(1.18); box-shadow: 0 0 22px rgba(255,130,30,.8); } 100% { transform: scale(1); } }
+  .bs-toast { position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; z-index: 9999; padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, #ff8a3d, #ff3d6e); box-shadow: 0 8px 24px rgba(255,80,60,.45); animation: bsRein .5s cubic-bezier(.3,1.5,.5,1); transition: opacity .7s, transform .7s; }
+  .bs-toast b { font-size: 15px; } .bs-toast.weg { opacity: 0; transform: translate(-50%, -8px); }
+  @keyframes bsRein { from { opacity: 0; transform: translate(-50%, -10px) scale(.8); } }
+  .bs-karte { display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 9999; width: 360px; padding: 14px; border-radius: 16px; color: #e8ecf2; text-align: left;
+    background: radial-gradient(120% 70% at 20% 0%, rgba(255,120,40,.18), transparent 60%), #15161c; border: 1px solid rgba(255,140,60,.3); box-shadow: 0 14px 40px rgba(0,0,0,.6); }
+  .web-besuch.auf .bs-karte { display: block; animation: bsRein2 .25s ease-out; } @keyframes bsRein2 { from { opacity: 0; transform: translateY(-6px); } }
+  .bs-kopf { display: flex; align-items: center; gap: 12px; background: none !important; border: 0 !important; }
+  .bs-gross { font-size: 44px; line-height: 1; filter: drop-shadow(0 0 12px rgba(255,120,30,.9)); animation: bsFlacker 1.6s ease-in-out infinite; transform-origin: 50% 90%; }
+  .bs-kopf.bs-aus .bs-gross { filter: grayscale(1) opacity(.5); animation: none; } .bs-kopf.bs-max .bs-gross { filter: hue-rotate(185deg) saturate(1.6) drop-shadow(0 0 12px rgba(90,170,255,.95)); }
+  .bs-titel { font-size: 15px; font-weight: 800; } .bs-titel b { font-size: 26px; font-weight: 900; background: linear-gradient(180deg, #ffe08a, #ff7a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bs-unter { font-size: 12.5px; color: #9aa3b2; margin-top: 2px; } .bs-unter b { color: #7ee2a8; } .bs-unter b.bs-t, .bs-morgen b.bs-t { color: #ffd36b; }
+  .bs-leiter { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 12px 0 10px; }
+  .bs-st.bs-7 { background: linear-gradient(180deg, rgba(167,123,255,.22), rgba(90,170,255,.1)); border-color: rgba(167,123,255,.5); }
+  .bs-st .bs-bonus { color: #c9a8ff; font-weight: 900; }
+  .bs-st { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 2px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); color: #8b93a3; }
+  .bs-st small { font-size: 10px; } .bs-st > b { font-size: 14px; color: #c9d0dc; } .bs-st em { font-style: normal; font-size: 15px; filter: grayscale(1) opacity(.4); }
+  .bs-st.ok { background: rgba(255,150,50,.1); border-color: rgba(255,150,50,.3); } .bs-st.ok em { filter: none; color: #ffb347; font-weight: 900; }
+  .bs-st.jetzt { background: linear-gradient(180deg, rgba(255,160,60,.3), rgba(255,70,50,.18)); border-color: #ff9a3d; color: #ffe2c4; box-shadow: 0 0 14px rgba(255,120,40,.45); }
+  .bs-st.jetzt em { filter: none; color: #fff; font-weight: 900; } .bs-st.jetzt > b { color: #fff; }
+  .bs-st.morgen { border-style: dashed; border-color: rgba(255,170,80,.55); animation: bsPuls 1.8s ease-in-out infinite; } .bs-st.morgen em { filter: none; opacity: .8; }
+  @keyframes bsPuls { 50% { box-shadow: 0 0 10px rgba(255,150,50,.4); } }
+  .bs-morgen { font-size: 12.5px; padding: 7px 10px; border-radius: 9px; background: rgba(255,255,255,.04); } .bs-morgen b { color: #ffb347; }
+  .bs-woche { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0 8px; text-align: center; }
+  .bs-woche i { display: flex; align-items: center; justify-content: center; height: 26px; border-radius: 50%; width: 26px; margin: 0 auto; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); font-style: normal; font-size: 13px; }
+  .bs-woche .ja i { background: rgba(255,140,40,.18); border-color: rgba(255,140,40,.45); } .bs-woche .heute i { box-shadow: 0 0 0 2px #ff9a3d; }
+  .bs-woche small { font-size: 10px; color: #8b93a3; text-transform: capitalize; }
+  .bs-fuss { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; } .bs-fuss b { color: #e8ecf2; }
+  .bs-tipp { font-size: 11px; color: #6f7787; margin-top: 6px; }
   .wo-knopf { display: inline-flex; align-items: center; gap: 6px; background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.35); color: #5be08f; border-radius: 9px; padding: 5px 10px; font: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; }
   .wo-knopf i { width: 8px; height: 8px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 6px #2ecc71; }
   .wo-liste { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 9999; width: 270px; max-height: 420px; overflow-y: auto; background: #15161c; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.5); }
@@ -4610,6 +4660,8 @@ if (WEB) {
   setTimeout(hilfeZeichnen, 0);
   setTimeout(chatStart, 0);
   setTimeout(onlineStart, 1500);
+  setTimeout(besuchStart, 900);
+  setTimeout(svwEinbauen, 0);
   // Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
   const dcZeichnen = async (code) => {
     const box = document.getElementById("web-dc-link"); if (!box) return;
@@ -5077,6 +5129,46 @@ async function arKampf(id) {
 // ---------------- Hilfe (nur Web) – zweisprachig direkt hier, nicht über das Wörterbuch
 // ---------------- Seiten-Chat und XP-Pod (nur Web) – links ein- und ausklappbar
 const CH = {nach: 0, liste: [], offen: false, timer: null, ungelesen: 0, gesehen: 0, d: null, sendet: false};
+// Täglicher Besuch: Flamme oben in der Leiste – Serie, XP heute/morgen, Leiter bis 50 XP, letzte 7 Tage
+async function besuchStart() {
+  let d = null; try { d = await pywebview.api.besuch_status(); } catch (e) {}
+  if (!d || d.serie == null) return;
+  const nav = document.querySelector("header nav.nav-rechts"); if (!nav) return;
+  const box = document.createElement("div"); box.className = "web-besuch";
+  nav.prepend(box);
+  const stufe = n => n >= 7 ? "max" : n >= 3 ? "heiss" : n ? "an" : "aus";
+  const wTag = d.serie ? (d.serie - 1) % 7 + 1 : 0;   // Tag innerhalb der aktuellen Woche (1–7)
+  const tage = n => n === 1 ? arT("Tag in Folge", "day in a row") : arT("Tage in Folge", "days in a row");
+  const sp = window.SPRACHE || "de";
+  const wt = i => { const t = new Date(d.tag + "T12:00:00"); t.setDate(t.getDate() - 6 + i); try { return t.toLocaleDateString(sp === "fil" ? "en" : sp, {weekday: "short"}).replace(".", "").slice(0, 2); } catch (e) { return ""; } };
+  const morgenT = wTag === 7 || !d.serie ? 1 : wTag + 1;
+  const leiter = d.leiter.map((xp, i) => { const t = i + 1;
+    const kl = d.serie && t < wTag ? "ok" : d.serie && t === wTag ? "jetzt" : t === morgenT ? "morgen" : "";
+    return `<div class="bs-st ${kl}${t === 7 ? " bs-7" : ""}"><small><span>${arT("Tag", "Day")}</span> <b>${t}</b></small><em>${kl === "ok" || kl === "jetzt" ? "✓" : t === 7 ? "🎁" : "🔥"}</em><b>+${xp}</b>${t === 7 ? `<small class="bs-bonus">+${d.woche_bonus}</small>` : "<small>XP</small>"}</div>`; }).join("");
+  box.innerHTML = `<button class="bs-knopf bs-${stufe(d.serie)}" title="${arT("Täglicher Besuch", "Daily visit")}">
+      <span class="bs-flamme">🔥</span><b>${d.serie}</b><span class="bs-segs">${Array.from({length: 7}, (_, i) => `<i class="${i < wTag ? "an" : ""}"></i>`).join("")}</span></button>
+    <div class="bs-karte">
+      <div class="bs-kopf bs-${stufe(d.serie)}"><span class="bs-gross">🔥</span><div><div class="bs-titel"><b>${d.serie}</b> <span>${tage(d.serie)}</span></div>
+        <div class="bs-unter"><span>${arT("Heute", "Today")}</span> <b>+${d.heute_xp} XP</b>${d.tickets_heute ? ` · <b class="bs-t">+${d.tickets_heute} 🎟️</b>` : ""} ✓</div></div></div>
+      <div class="bs-leiter">${leiter}</div>
+      <div class="bs-morgen">⏰ <span>${arT("Komm morgen wieder für", "Come back tomorrow for")}</span> <b>+${d.morgen_xp} XP</b>${d.tickets_morgen ? ` · <b class="bs-t">+${d.tickets_morgen} 🎟️</b>` : ""}${d.bis_woche > 1 ? `<br>🎁 <span>${arT("Wochenbonus in", "Weekly bonus in")}</span> <b>${d.bis_woche}</b> <span>${arT("Tagen", "days")}</span>: <b>+${d.woche_bonus} XP</b>` : ""}</div>
+      <div class="bs-woche">${d.woche.map((x, i) => `<div class="${x ? "ja" : ""}${i === 6 ? " heute" : ""}"><i>${x ? "🔥" : ""}</i><small>${wt(i)}</small></div>`).join("")}</div>
+      <div class="bs-fuss"><span>🏆 <span>${arT("Rekord", "Record")}</span>: <b>${d.rekord}</b></span><span>⭐ <b>${d.gesamt}</b> <span>${arT("XP durch Besuche", "XP from visits")}</span></span></div>
+      <div class="bs-tipp">${arT("Lässt du einen Tag aus, geht es wieder bei Tag 1 los.", "Skip a day and it starts again at day 1.")}</div>
+    </div>`;
+  box.querySelector(".bs-knopf").addEventListener("click", ev => { ev.stopPropagation(); box.classList.toggle("auf"); });
+  document.addEventListener("click", ev => { if (!box.contains(ev.target)) box.classList.remove("auf"); });
+  // Erster Besuch des Tages: kleine Feier unter der Flamme
+  let gesehen = ""; try { gesehen = localStorage.getItem("bs-tag") || ""; } catch (e) {}
+  if (gesehen !== d.tag && d.heute_xp) {
+    try { localStorage.setItem("bs-tag", d.tag); } catch (e) {}
+    box.classList.add("neu");
+    const t = document.createElement("div"); t.className = "bs-toast";
+    t.innerHTML = `<b>+${d.heute_xp} XP</b>${d.tickets_heute ? ` <b>+${d.tickets_heute} 🎟️</b>` : ""} <span>🔥 ${arT("Tag", "Day")} ${d.serie}</span>`;
+    setTimeout(() => { try { svwLaden(false); } catch (e) {} }, 600);
+    box.append(t); setTimeout(() => { t.classList.add("weg"); box.classList.remove("neu"); }, 4200); setTimeout(() => t.remove(), 5000);
+  }
+}
 // Wer ist gerade auf der Seite? – nur der Admin sieht das (Server antwortet allen anderen mit „rechte“)
 async function onlineStart() {
   let d = null; try { d = await pywebview.api.online_liste(); } catch (e) {}
@@ -5936,7 +6028,7 @@ function evZahl(n) {
   if (Math.abs(n) < 1000) return String(Math.round(n));
   const e = Math.min(EV_ENDUNG.length - 1, Math.floor(Math.log10(Math.abs(n)) / 3));
   const w = n / 10 ** (e * 3);
-  return (w >= 100 ? w.toFixed(0) : w >= 10 ? w.toFixed(1) : w.toFixed(2)).replace(/\.?0+$/, "") + EV_ENDUNG[e];
+  return (w >= 100 ? w.toFixed(0) : w >= 10 ? w.toFixed(1) : w.toFixed(2)).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + EV_ENDUNG[e];
 }
 const evProH = n => n == null ? "–" : `+${evZahl(n)}/h`;
 async function evLaden() {
@@ -7468,6 +7560,7 @@ function zeichneSpiele() {
   const s = SPIELE.find(x => x.id === aktivesSpiel); if (s) s.zeichne();
 }
 function spielMerken(schluessel, wert) {
+  if (WEB) { try { localStorage.setItem("sp:" + schluessel, wert === true ? "1" : String(wert)); } catch (e) {} return; }
   if (D.config) D.config.spiele = {...(D.config.spiele || {}), [schluessel]: wert};
   try { pywebview.api.spiel_merken(schluessel, wert); } catch (e) {}
 }
@@ -8696,6 +8789,50 @@ setInterval(crAutoWette, 500);
 let crAutoGeladen = false;
 function crAutoLaden() { if (crAutoGeladen || !D.config) return; crAutoGeladen = true; const a = (D.config.spiele || {})["crash:auto"]; if (a) $("cr-auto").value = a; }
 
+// Web: der Server rechnet die Spiele aus (fremde Flotten bleiben dort), Tickets kommen vom Server
+const SVW = {raeume: [], namen: {}, guthaben: null, ich: null, wl: [], max: 500, laedt: false, tab: "duelle", bonus: 15};
+const svG = () => WEB ? SVW.guthaben : radGuthaben();
+const svAufSeite = () => WEB ? $("seite-arena").classList.contains("aktiv") && SVW.tab === "schiffe" : $("seite-spiele").classList.contains("aktiv") && aktivesSpiel === "schiffe";
+function svGemerkt(k) { if (WEB) { try { return localStorage.getItem("sp:" + k); } catch (e) { return null; } } return ((D.config || {}).spiele || {})[k]; }
+function svwSetzen(d) {
+  Object.assign(SVW, {raeume: d.raeume || [], namen: d.namen || {}, guthaben: d.guthaben, ich: d.ich, wl: d.wl || [], max: d.einsatz_max || 500, bonus: (d.regeln || {}).bonus || 15});
+  if (d.jetzt) D.zeitOffset = d.jetzt - Date.now();
+  zeichneKopfTickets();
+}
+async function svwLaden(zeichnen) {
+  if (SVW.laedt) return; SVW.laedt = true;
+  try { const d = await pywebview.api.schiffe_liste(); if (d && d.raeume) svwSetzen(d); } catch (e) {} finally { SVW.laedt = false; }
+  if (zeichnen !== false && svAufSeite() && !svAnimiert) zeichneSchiffe();
+  try { svPruefen(); } catch (e) {}
+}
+function svwFehler(f) {
+  return {tickets: arT("Dafür hast du nicht genug Tickets.", "You don't have enough tickets."), laeuft: arT("Du bist schon in einem Spiel.", "You're already in a game."),
+    einsatz: arT(`Einsatz: 0 bis ${SVW.max} Tickets.`, `Stake: 0 to ${SVW.max} tickets.`), dran: arT("Du bist nicht dran.", "It's not your turn."),
+    leer: arT("Da ist nichts mehr zu treffen.", "There's nothing left to hit there."), flotte: arT("Die Flotte ist ungültig.", "Invalid fleet.")}[f] || arT("Das geht gerade nicht.", "That's not possible right now.");
+}
+function svwTab(t) {
+  SVW.tab = t; document.querySelectorAll(".web-spieltabs button").forEach(b => b.classList.toggle("an", b.dataset.wt === t));
+  $("arena").style.display = t === "duelle" ? "" : "none"; $("spiel-schiffe").classList.toggle("aktiv", t === "schiffe");
+  try { localStorage.setItem("spiele-tab", t); } catch (e) {}
+  if (t === "schiffe") { zeichneSchiffe(); svwLaden(); }
+}
+function svwEinbauen() {
+  const seite = $("seite-arena"), sp = $("spiel-schiffe"); if (!seite || !sp) return;
+  const nr = document.querySelector("header nav.nav-rechts"); if (nr) nr.prepend($("kopf-tickets"));
+  const tabs = document.createElement("div"); tabs.className = "web-spieltabs";
+  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button>`;
+  seite.prepend(tabs); seite.appendChild(sp);
+  $("sv-einsatz").min = "0";
+  const rg = sp.querySelector(".bj-regeln");
+  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Einsatz 0 bis 500 Tickets pro Spieler – bei 0 ist es ein Freundschaftsspiel. Für deine ersten 5 Siege am Tag gibt es +15 Tickets extra. Weitere Tickets bekommst du jeden Tag fürs Vorbeischauen (🔥 oben rechts).", "Stake 0 to 500 tickets per player – 0 makes it a friendly game. Your first 5 wins each day give +15 extra tickets. You also get tickets every day just for stopping by (🔥 at the top right).")}</span>`);
+  tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) svwTab(b.dataset.wt); });
+  let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
+  svwTab(t);
+  svwLaden(false);
+  // schnell abgleichen, solange man im Spiel ist; sonst selten (Tickets oben, „Du bist dran“)
+  setInterval(() => { if (!document.hidden && svAufSeite()) svwLaden(); }, 1500);
+  setInterval(() => { if (!document.hidden && !svAufSeite()) svwLaden(false); }, 20000);
+}
 // ---------------- Schiffe versenken
 // Ereignis-Log wie bei Egg Battles: erstellt, beitritt, abbruch, flotte, schuss, aufgabe, zeitsieg. Jeder Tracker rechnet den Spielstand gleich aus.
 const SV_N = 10, SV_FLOTTE = [5, 4, 3, 3, 2], SV_NAMEN = ["Schlachtschiff", "Kreuzer", "Zerstörer", "U-Boot", "Schnellboot"];
@@ -8752,6 +8889,7 @@ function svDekodieren(f, seed, uid) {
 let svCache = {ref: null, n: -1, raeume: []};
 function svEnde(x, gewinner, grund, t) { x.status = "fertig"; x.gewinner = gewinner; x.grund = grund; x.ende = t; }
 function svRaeume() {
+  if (WEB) return SVW.raeume.map(x => ({...x}));
   const alle = (D.spiele || {}).schiffe || {}, n = Object.keys(alle).length;
   let r;
   if (svCache.ref === alle && svCache.n === n) r = svCache.basis;
@@ -8840,8 +8978,9 @@ function svRaeume() {
     return x;
   }).sort((a, b) => b.t0 - a.t0);
 }
-const svName = uid => ebName(uid), svAva = uid => ebAva(uid);
-const svIch = () => D.config && D.config.user_id != null ? String(D.config.user_id) : null;
+const svName = uid => WEB ? ((SVW.namen[uid] || {}).name || "?") : ebName(uid);
+const svAva = uid => WEB ? ((SVW.namen[uid] || {}).avatar ? `<img src="${esc(SVW.namen[uid].avatar)}">` : "<img>") : ebAva(uid);
+const svIch = () => WEB ? SVW.ich : D.config && D.config.user_id != null ? String(D.config.user_id) : null;
 // ---- Schiffe zeichnen (SVG, je nach Länge mit anderen Aufbauten)
 function svSchiffSVG(L, k) {
   const W = L * 100, top = 18, bot = 82;
@@ -8945,7 +9084,7 @@ function svBanner(gross, klein) {
   b.classList.remove("zeigen"); void b.offsetWidth; b.classList.add("zeigen");
 }
 // ---- Lobby
-function svGuthaben() { const g = radGuthaben(); $("sv-guthaben").textContent = g == null ? "–" : g.toLocaleString("de-DE"); return g; }
+function svGuthaben() { const g = svG(); $("sv-guthaben").textContent = g == null ? "–" : g.toLocaleString("de-DE"); return g; }
 function zeichneSchiffe() {
   svGuthaben();
   try { pywebview.api.battle_ping(); } catch (e) {}
@@ -8955,7 +9094,7 @@ function zeichneSchiffe() {
   const r = svAnsicht && raeume.find(x => x.id === svAnsicht);
   if (r) { $("sv-lobby").style.display = "none"; $("sv-arena").style.display = ""; svArena(r); return; }
   svAnsicht = null; $("sv-lobby").style.display = ""; $("sv-arena").style.display = "none";
-  const g = radGuthaben(), admin = EB_ADMINS.includes(ich);
+  const g = svG(), admin = EB_ADMINS.includes(ich);
   $("sv-offen").innerHTML = raeume.filter(x => x.status === "wartet").map(x => {
     const mein = x.ersteller === ich, knoepfe = [];
     if (!mein) knoepfe.push(`<button class="knopf klein" data-svrein="${x.id}" ${g != null && g >= x.einsatz ? "" : "disabled"}>⚓ Beitreten (${x.einsatz} 🎟️)</button>`);
@@ -8971,7 +9110,7 @@ function zeichneSchiffe() {
   raeume.filter(x => x.status === "fertig" && nachReset("schiffe", x.erstellt)).forEach(x => x.spieler.forEach(u => {
     const s = st[u] = st[u] || {uid: u, w: 0, l: 0, bilanz: 0, gewonnen: 0}; const n = x.netto[u] || 0;
     if (n > 0) { s.w++; s.gewonnen += n; } else s.l++; s.bilanz += n; }));
-  const zeilen = Object.values(st).sort((a, b) => b.bilanz - a.bilanz);
+  const zeilen = WEB ? SVW.wl : Object.values(st).sort((a, b) => b.bilanz - a.bilanz);
   $("sv-wl").innerHTML = zeilen.length ? `<table class="eb-wl"><tr><th style="text-align:left">Spieler</th><th>W</th><th>L</th><th>Winrate</th><th>Gewonnen</th><th>Bilanz</th></tr>
     ${zeilen.map(s => { const rate = Math.round(s.w / (s.w + s.l) * 100);
       return `<tr class="${s.uid === ich ? "ich" : ""}"><td><div class="wer">${svAva(s.uid)}${esc(svName(s.uid))}</div></td><td class="w">${s.w}</td><td class="l">${s.l}</td>
@@ -8993,9 +9132,16 @@ function zeichneSchiffe() {
 }
 async function svAktion(raum, typ, daten) {
   const m = $("sv-meldung"); m.className = "meldung"; m.textContent = "";
-  if (typ === "beitritt") { const r = svRaeume().find(x => x.id === raum), g = radGuthaben();
+  if (typ === "beitritt") { const r = svRaeume().find(x => x.id === raum), g = svG();
     if (!r || r.status !== "wartet") { m.className = "meldung fehler"; m.textContent = "Der Raum ist nicht mehr offen."; return null; }
     if (g == null || g < r.einsatz) { m.className = "meldung fehler"; m.textContent = `Du brauchst ${r.einsatz} Tickets.`; return null; } }
+  if (WEB) {
+    let res = null; try { res = await pywebview.api.schiffe_aktion(raum, typ, daten || {}); } catch (e) {}
+    if (res && res.stand) svwSetzen(res.stand);
+    if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = svwFehler(res && res.fehler); zeichneSchiffe(); return null; }
+    if (typ === "beitritt") { svAnsicht = raum; svBrettRaum = ""; }
+    zeichneSchiffe(); return res;
+  }
   const res = await pywebview.api.schiffe_ereignis(raum, typ, daten || {});
   if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = (res && res.fehler) || "Fehler."; return null; }
   D.spiele = D.spiele || {}; D.spiele.schiffe = D.spiele.schiffe || {}; D.spiele.schiffe[res.id] = res.eintrag;   // sofort anzeigen
@@ -9004,16 +9150,17 @@ async function svAktion(raum, typ, daten) {
   return res;
 }
 $("sv-eroeffnen").onclick = async () => {
-  const m = $("sv-meldung"), g = radGuthaben(), einsatz = parseInt($("sv-einsatz").value) || 0, ich = svIch();
+  const m = $("sv-meldung"), g = svG(), einsatz = parseInt($("sv-einsatz").value) || 0, ich = svIch();
   m.className = "meldung"; m.textContent = "";
   if (!ich) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
-  if (einsatz < 1) { m.className = "meldung fehler"; m.textContent = "Setz mindestens 1 Ticket."; return; }
+  if (einsatz < (WEB ? 0 : 1)) { m.className = "meldung fehler"; m.textContent = "Setz mindestens 1 Ticket."; return; }
+  if (WEB && einsatz > SVW.max) { m.className = "meldung fehler"; m.textContent = `Höchstens ${SVW.max} Tickets pro Spiel.`; return; }
   if (g == null || einsatz > g) { m.className = "meldung fehler"; m.textContent = `Du hast nur ${(g || 0).toLocaleString("de-DE")} Tickets.`; return; }
   const raum = "s" + jetztS().toString(36) + Math.random().toString(36).slice(2, 6);
   const res = await svAktion(raum, "erstellt", {einsatz, nochmal: svOptionen.nochmal});
   if (res) { m.className = "meldung ok"; m.textContent = "✓ Raum eröffnet – warte auf einen Gegner ..."; }
 };
-document.querySelectorAll("#sv-schnell button").forEach(b => b.onclick = () => { const g = radGuthaben() || 0; $("sv-einsatz").value = Math.min(+b.dataset.e, Math.max(g, 1)); });
+document.querySelectorAll("#sv-schnell button").forEach(b => b.onclick = () => { const g = svG() || 0; $("sv-einsatz").value = Math.min(+b.dataset.e, Math.max(g, 1)); });
 document.querySelectorAll("#sv-nochmal button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#sv-nochmal button").forEach(x => x.classList.toggle("an", x === b)); svOptionen.nochmal = b.dataset.w === "1"; });
 // ---- Arena
@@ -9065,6 +9212,7 @@ function svKampfZeichnen(r, links, rechts) {
     });
     let schiffe = "";
     if (fl) fl.forEach((s, k) => {
+      if (!s) return;   // Web: fremde Schiffe kennt man erst, wenn sie versenkt sind
       if (eigen) schiffe += svSchiffEl(s, k, versenkt.has(k) ? "versenkt" : "");
       else if (versenkt.has(k)) schiffe += svSchiffEl(s, k, "wrack");
       else if (fertig) schiffe += svSchiffEl(s, k, "geist");   // am Ende die restlichen Schiffe aufdecken
@@ -9119,6 +9267,7 @@ function svKampfZeichnen(r, links, rechts) {
   // Spezialwaffen
   const waffeBox = (uid, eigen) => {
     const w = r.waffe[uid], W = SV_WAFFEN[w], benutzt = r.benutzt[uid] && r.zuege.some(z => z.von === uid && z.art === w && svGezeigt.has(z.id));
+    if (w === "?") return `<div class="sv-wf geheim"><i>❓</i><div><b>${esc(svName(uid))}</b><small>hat eine Geheimwaffe dabei</small></div></div>`;
     if (!W) return `<div class="sv-wf leer"><span>${eigen ? "Keine Spezialwaffe" : esc(svName(uid)) + ": keine Spezialwaffe"}</span></div>`;
     if (!eigen && !benutzt && r.status !== "fertig") return `<div class="sv-wf geheim"><i>❓</i><div><b>${esc(svName(uid))}</b><small>hat eine Geheimwaffe dabei</small></div></div>`;
     const kann = eigen && !r.benutzt[uid] && ichDran;
@@ -9138,13 +9287,13 @@ function svKampfZeichnen(r, links, rechts) {
 }
 function svEndeZeigen(r) {
   const ich = svIch();
-  if (svEndeGezeigt.has(r.id) || !r.spieler.includes(ich) || (D.config.spiele || {})["schiffe:" + r.id]) return;
+  if (svEndeGezeigt.has(r.id) || !r.spieler.includes(ich) || svGemerkt("schiffe:" + r.id)) return;
   svEndeGezeigt.add(r.id); spielMerken("schiffe:" + r.id, true);
   const sieg = r.gewinner === ich, grund = {versenkt: sieg ? "Du hast die ganze Flotte versenkt!" : "Deine Flotte liegt auf dem Meeresgrund.",
     aufgabe: sieg ? "Dein Gegner hat aufgegeben." : "Du hast aufgegeben.", zeit: sieg ? "Dein Gegner hat zu lange gebraucht." : "Du hast zu lange gebraucht."}[r.grund] || "";
   $("sv-ende").innerHTML = `<div class="sv-ende-box ${sieg ? "" : "verloren"}"><div class="gross">${sieg ? "🏆" : "⚓"}</div>
     <div class="t" style="color:${sieg ? "#7dffb5" : "#ff8a80"}">${sieg ? "SIEG!" : "NIEDERLAGE"}</div><p>${grund}</p>
-    <div style="font-size:40px;font-weight:900;color:${sieg ? "#2ecc71" : "#ed4245"}">${sieg ? "+" : "−"}${r.einsatz.toLocaleString("de-DE")} 🎟️</div>
+    <div style="font-size:40px;font-weight:900;color:${sieg ? "#2ecc71" : "#ed4245"}">${sieg ? "+" : "−"}${r.einsatz.toLocaleString("de-DE")} 🎟️</div>${WEB && sieg && r.bonus ? `<div style="font-size:15px;font-weight:800;color:#ffd36b;margin-top:4px">+${r.bonus} 🎟️ <span>${arT("Sieg-Bonus", "Win bonus")}</span></div>` : ""}
     <div style="margin-top:22px;display:flex;gap:10px;justify-content:center"><button class="knopf grau" id="sv-ende-ansehen">Spielfeld ansehen</button><button class="knopf" id="sv-ende-lobby">Zur Lobby</button></div></div>`;
   $("sv-ende").classList.add("zeigen");
   if (sieg) try { radKonfetti($("sv-ende").firstElementChild, 260); } catch (e) {}
@@ -9267,7 +9416,7 @@ $("sv-zurueck").onclick = () => {   // eigenes laufendes Spiel: nicht sofort wie
   if (svAnsicht) svVerlassen.add(svAnsicht);
   svAnsicht = null; svBrettRaum = ""; svPlatz = null; $("sv-ende").classList.remove("zeigen"); zeichneSchiffe(); };
 // ---- Platzieren
-function svPlatzStart(r) { const w = ((D.config || {}).spiele || {})["schiffe:waffe"];
+function svPlatzStart(r) { const w = svGemerkt("schiffe:waffe");
   svPlatz = {raum: r.id, flotte: SV_FLOTTE.map(() => null), wahl: 0, h: true, hover: null, sendet: false, waffe: SV_WAFFEN[w] ? w : null}; }
 function svPlatzZeichnen(r) {
   const P = svPlatz; if (!P) return;
@@ -9324,7 +9473,7 @@ document.addEventListener("keydown", e => {
   if ((e.key === "r" || e.key === "R") && svWaffeAktiv === "bombe") { svWaffeH = !svWaffeH; svVorschau(); return; }
   if (e.key === "Escape" && svWaffeAktiv) { svWaffeAktiv = null; const r = svRaeume().find(x => x.id === svAnsicht); if (r) svArena(r); return; }
   if ((e.key === "r" || e.key === "R") && svPlatz && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)
-  && $("seite-spiele").classList.contains("aktiv") && aktivesSpiel === "schiffe") svDrehen(); });
+  && svAufSeite()) svDrehen(); });
 $("sv-drehen").onclick = svDrehen;
 $("sv-zufall").onclick = () => { if (!svPlatz) return; const f = svZufallsFlotte(); if (!f) return; svPlatz.flotte = f; svPlatz.wahl = null;
   const r = svRaeume().find(x => x.id === svPlatz.raum); if (r) svPlatzZeichnen(r); };
@@ -9333,14 +9482,14 @@ $("sv-bereit").onclick = async () => {
   const P = svPlatz; if (!P || !P.flotte.every(Boolean) || !P.waffe || P.sendet) return;
   const r = svRaeume().find(x => x.id === P.raum); if (!r || r.status !== "platzieren") return;
   P.sendet = true; $("sv-bereit").disabled = true;
-  const res = await svAktion(r.id, "flotte", {f: svKodieren(P.flotte, r.seed, svIch()), w: P.waffe});
+  const res = await svAktion(r.id, "flotte", {f: WEB ? P.flotte : svKodieren(P.flotte, r.seed, svIch()), w: P.waffe});
   if (!res) { P.sendet = false; $("sv-bereit").disabled = false; }
 };
 // ---- Hintergrund: Benachrichtigungen, automatisch ins Spiel springen, schneller abgleichen
 function svLaeuftBeiMir() { const ich = svIch(); return !!ich && svRaeume().some(r => (r.status === "platzieren" || r.status === "kampf" || r.status === "wartet") && r.spieler.includes(ich)); }
 function svPruefen() {
   const ich = svIch(); if (!ich) return;
-  const aufSeite = $("seite-spiele").classList.contains("aktiv") && aktivesSpiel === "schiffe";
+  const aufSeite = svAufSeite();
   svRaeume().forEach(r => {
     if (r.status === "wartet" && r.ersteller !== ich && !svGemeldet.has("o" + r.id)) {   // neuer Raum von einem Freund
       svGemeldet.add("o" + r.id);
@@ -9352,14 +9501,14 @@ function svPruefen() {
       if (!aufSeite) try { pywebview.api.battle_melden("⚓ Gegner gefunden!", `${svName(gegner)} ist beigetreten – platziere deine Flotte im Tab Spiele.`); } catch (e) {} }
     if (r.status === "kampf" && r.spieler[r.am] === ich) { const k = "z" + r.id + "|" + r.zuege.length;
       if (!svGemeldet.has(k)) { svGemeldet.add(k); if (!aufSeite) try { pywebview.api.battle_melden("⚓ Du bist dran!", `${svName(gegner)} wartet auf deinen Schuss.`); } catch (e) {} } }
-    if (r.status === "fertig" && !aufSeite && !svGemeldet.has("f" + r.id) && !((D.config.spiele || {})["schiffe:" + r.id]) && jetztS() - r.ende < 10 * 60e3) {
+    if (r.status === "fertig" && !aufSeite && !svGemeldet.has("f" + r.id) && !svGemerkt("schiffe:" + r.id) && jetztS() - r.ende < 10 * 60e3) {
       svGemeldet.add("f" + r.id); try { pywebview.api.battle_melden(r.gewinner === ich ? "🏆 Seeschlacht gewonnen!" : "⚓ Seeschlacht verloren", `gegen ${svName(gegner)}`); } catch (e) {} }
   });
   if (aufSeite) { try { pywebview.api.battle_ping(); } catch (e) {} }
   svErsterBlick = false;
 }
 setInterval(() => {
-  if (!$("seite-spiele").classList.contains("aktiv") || aktivesSpiel !== "schiffe") return;
+  if (!svAufSeite()) return;
   if (svAnsicht) { const r = svRaeume().find(x => x.id === svAnsicht); if (r && !svAnimiert) { if (svPlatz) svPlatzZeichnen(r); else svKampfZeichnen(r, r.spieler.includes(svIch()) ? svIch() : r.spieler[0], r.spieler.find(u => u !== (r.spieler.includes(svIch()) ? svIch() : r.spieler[0]))); } }
 }, 1000);
 
@@ -13848,6 +13997,13 @@ const vz = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toLocaleString(
 let kopfTicketsAlt = null;
 function zeichneKopfTickets() {
   const box = $("kopf-tickets");
+  if (WEB) {
+    const g = SVW.guthaben; box.classList.toggle("an", g != null); if (g == null) return;
+    box.innerHTML = `<span class="ki">🎟️</span><span class="ks"></span><span class="kz">${g.toLocaleString("de-DE")}</span>`;
+    box.title = arT("Deine Tickets – verdienst du mit täglichen Besuchen und Siegen bei Schiffe versenken", "Your tickets – earn them by visiting daily and winning Sea Battle");
+    if (kopfTicketsAlt !== null && g > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
+    kopfTicketsAlt = g; return;
+  }
   if (radDreht || bjBeschaeftigt) return;   // während Rad/Blackjack/Battle laufen, nichts verraten
   const ich = D.config && D.config.user_id != null ? ticketStand().find(s => String(s.k.id) === String(D.config.user_id)) : null;
   box.classList.toggle("an", !!ich);
@@ -13857,7 +14013,7 @@ function zeichneKopfTickets() {
   kopfTicketsAlt = ich.gesamt;
   try { lvKopf(); } catch (e) {}
 }
-$("kopf-tickets").addEventListener("click", () => zeige("tickets"));
+$("kopf-tickets").addEventListener("click", () => { if (WEB) { zeige("arena"); svwTab("schiffe"); } else zeige("tickets"); });
 // ---------------- 10.13: Spieler-Level – XP aus allen Spielen (wird wie die Tickets aus den Spieldaten berechnet)
 const LV_RAENGE = [[0, "Bronze", "#e08a4c", "#4a2108"], [25, "Gold", "#f7c843", "#4d3404"], [50, "Smaragd", "#34d399", "#053d27"], [75, "Saphir", "#5aa9ff", "#06264d"], [100, "Amethyst", "#b98cff", "#2a1055"]];
 const LV_GLUECK_TAG = 300;   // XP aus Glücksspielen pro Tag gedeckelt
