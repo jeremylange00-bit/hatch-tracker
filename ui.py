@@ -3675,12 +3675,12 @@ HTML = r"""<!DOCTYPE html>
   .jp-pill { padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; background: rgba(0,0,0,.35); border: 1px solid rgba(255,211,107,.35); color: #fff3d0; }
   .jp-ich { margin-top: 14px; } .jp-dabei { display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 12px; font-weight: 900; background: rgba(46,204,113,.15); border: 1px solid rgba(46,204,113,.5); color: #b8f5cf; }
   .jp-mitmachen { font-size: 18px; padding: 10px 26px; border-radius: 14px; animation: jpwink 2.2s ease-in-out infinite; } @keyframes jpwink { 50% { box-shadow: 0 0 28px rgba(255,200,80,.75); transform: translateY(-1px); } }
-  .jp-hero.leer .jp-betrag span { font-size: 46px; } .jp-hero.vorbei .jp-betrag span { animation: none; }
+  .jp-hero.leer .jp-betrag span, .jp-countdown span { font-size: 46px; } .jp-hero.vorbei .jp-betrag span { animation: none; }
   .jp-liste-kopf { font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--grau); margin: 12px 2px 6px; }
   .tku-r-z.p1 { background: linear-gradient(90deg, rgba(255,211,107,.25), rgba(255,211,107,.05)); } .tku-r-z.p2 { background: linear-gradient(90deg, rgba(200,210,225,.18), transparent); } .tku-r-z.p3 { background: linear-gradient(90deg, rgba(205,127,50,.2), transparent); }
   .tku-alle { max-width: 900px; margin: 0 auto 18px; } .tku-alle summary { cursor: pointer; font-weight: 900; padding: 10px 12px; border-radius: 12px; background: rgba(231,76,60,.06); border: 1px dashed rgba(231,76,60,.45); }
   .tku-alle summary small { font-weight: 600; color: var(--grau); margin-left: 6px; } .tku-alle .tku-admin { margin-top: 10px; }
-  /* Ticket-Jackpot: eigener Knopf rechts oben neben den Tickets – hebt sich von den Tabs ab */
+  /* Token-Jackpot: eigener Knopf rechts oben neben den Tickets – hebt sich von den Tabs ab */
   header nav .nav-jackpot { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; border-radius: 10px; font-weight: 900; color: #ffe7a8;
     background: linear-gradient(135deg, #3a1f00, #6b3a00 55%, #3a1f00); border: 1.5px solid #ffcf5a; box-shadow: 0 0 12px rgba(255,190,60,.35), inset 0 0 10px rgba(255,200,80,.2); text-shadow: 0 1px 0 #000; }
   header nav .nav-jackpot:hover { box-shadow: 0 0 18px rgba(255,200,80,.6), inset 0 0 12px rgba(255,200,80,.3); color: #fff; }
@@ -3720,6 +3720,16 @@ HTML = r"""<!DOCTYPE html>
   .pex-herz i { font-style: normal; color: #9aa3b2; transition: transform .2s, color .2s; } .pex-herz.an i { color: #ff4d7d; text-shadow: 0 0 8px rgba(255,77,125,.7); }
   .pex-herz:hover:not(:disabled) { transform: scale(1.06); } .pex-herz.eigen { cursor: default; } .pex-herz.eigen i { color: #ff4d7d; }
   .pex-herz.klick i { animation: pexPop .5s cubic-bezier(.3,1.8,.5,1); } @keyframes pexPop { 40% { transform: scale(1.6); } }
+  .jp-spenden { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; } .jp-spenden small { color: #ffd6e2; font-size: 12px; }
+  .jp-spende-k { font: inherit; font-weight: 900; font-size: 14px; padding: 7px 16px; border-radius: 12px; cursor: pointer; color: #ffe4ec; background: rgba(255,80,140,.18); border: 1px solid rgba(255,120,160,.55); }
+  .jp-spende-k:hover { background: rgba(255,80,140,.3); }
+  .jp-discord { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; color: #b9c3ff; text-decoration: none; padding: 5px 12px; border-radius: 10px; background: rgba(88,101,242,.18); border: 1px solid rgba(88,101,242,.5); }
+  .jp-feld { display: flex; flex-direction: column; gap: 4px; text-align: left; margin: 8px 0; font-size: 13px; font-weight: 700; } .jp-feld small { font-weight: 500; color: var(--grau); }
+  .jp-feld input { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; }
+  .tku-anfragen { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(255,80,140,.08); border: 1px dashed rgba(255,120,160,.5); display: flex; flex-direction: column; gap: 6px; }
+  .tku-an-z { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; padding: 6px; border-radius: 8px; background: rgba(0,0,0,.2); }
+  .tku-an-z .n { font-weight: 900; cursor: pointer; } .tku-an-z small { color: var(--grau); } .tku-an-z em { font-style: normal; color: #ffd6e2; }
+  .tku-an-z input { width: 100px; padding: 5px 7px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; }
   .tku-mitmachen { font: inherit; font-weight: 900; font-size: 16px; padding: 6px 16px; border-radius: 10px; border: 0; cursor: pointer; color: #3b2600; background: linear-gradient(135deg, #ffe08a, #f2bf3a 45%, #d99a1c); box-shadow: 0 0 14px rgba(255,200,80,.4); }
   .tku-gesperrt { color: #ff8a80; font-size: 15px; }
   .tku-regeln ul { text-align: left; padding-left: 20px; margin: 10px 0; font-size: 14px; line-height: 1.6; } .tku-regeln li.warn { color: #ff8a80; font-weight: 800; }
@@ -4803,8 +4813,8 @@ if (WEB) {
   const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
   const mb = document.createElement("button"); mb.dataset.seite = "mult"; mb.textContent = "Multiplier"; n.appendChild(mb);
   const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
-  // 0.44: Ticket-Jackpot als eigener Tab (gleich nach Spiele)
-  const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Ticket-Jackpot</span>`; r.prepend(jpb);   // rechts oben neben den eigenen Tickets
+  // 0.44: Token-Jackpot als eigener Tab (gleich nach Spiele)
+  const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Token-Jackpot</span>`; r.prepend(jpb);   // rechts oben neben den eigenen Tickets
   // 0.44: Index und Multiplier als Dropdown unter Profile – mehr Platz in der Leiste
   const pb = n.querySelector('[data-seite="profile"]'), ib = n.querySelector('[data-seite="index"]');
   if (pb && ib) {
@@ -7523,7 +7533,7 @@ async function lvrLaden(neu) {
   return LVR.laedt;
 }
 function rlArt(art) {
-  if (WEB && (art === "level" || art === "tickets")) { zeige("jackpot"); art = "hatches"; }   // 0.44: Tickets sind jetzt der Tab „Ticket-Jackpot“
+  if (WEB && (art === "level" || art === "tickets")) { zeige("jackpot"); art = "hatches"; }   // 0.44: Tickets sind jetzt der Tab „Token-Jackpot“
   const sek = $("seite-rangliste"); sek.classList.toggle("lvmodus", art === "level" || art === "tickets");
   document.querySelectorAll("[data-rlart]").forEach(b => b.classList.toggle("an", b.dataset.rlart === art));
   $("lv-rangliste").style.display = art === "level" || art === "tickets" ? "" : "none";
@@ -7558,7 +7568,7 @@ async function tkuLaden() {
   try { const [d, r] = await Promise.all([pywebview.api.tickets_uebersicht(), pywebview.api.ticket_runde()]); if (d) TKU.d = d; if (r) TKU.r = r; } catch (e) {}
   tkuZeichnen();
 }
-// Ticket-Runde: Teilnehmen (Regeln bestätigen) und Admin-Liste der Teilnehmer
+// Token-Jackpot: Teilnehmen (Regeln bestätigen) und Admin-Liste der Teilnehmer
 function tkuGeraet() {
   let g = ""; try { g = localStorage.getItem("tk-geraet") || ""; if (!g) { g = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""); localStorage.setItem("tk-geraet", g); } } catch (e) {}
   return g;
@@ -7567,13 +7577,13 @@ function tkuMitmachen() {
   if ($("tku-alter")) return;
   const min = (TKU.r || {}).min_tage || 0;
   const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter";
-  o.innerHTML = `<div class="tku-alter-box tku-regeln"><div class="tku-alter-ic">🏆</div><h3>${arT("An der Ticket-Runde teilnehmen", "Join the ticket round")}</h3>
+  o.innerHTML = `<div class="tku-alter-box tku-regeln"><div class="tku-alter-ic">🏆</div><h3>${arT("An der Token-Jackpot teilnehmen", "Join the token jackpot")}</h3>
     <ul><li>${arT("Du bist mindestens 18 Jahre alt.", "You are at least 18 years old.")}</li>
       <li><b>${arT("Du nimmst nur mit deinem Main-Account teil.", "You only take part with your main account.")}</b> ${arT("Zweit-Accounts sind verboten.", "Alt accounts are not allowed.")}</li>
       <li>${arT("Pro Gerät kann nur ein Account teilnehmen.", "Only one account per device can take part.")}</li>
       <li>${arT("Es zählen nur Tickets ab jetzt. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from now on count. You have to join again for every new round.")}</li>
       ${min ? `<li>${arT(`Dein Roblox-Account muss mindestens ${min} Tage alt sein.`, `Your Roblox account must be at least ${min} days old.`)}</li>` : ""}
-      <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Ticket-Runde ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the ticket round – including any prize.")}</li></ul>
+      <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Token-Jackpot ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the token jackpot – including any prize.")}</li></ul>
     <label class="tku-ok"><input type="checkbox" id="tku-regel-ok"> <span>${arT("Ich habe die Regeln gelesen und halte mich daran.", "I've read the rules and will follow them.")}</span></label>
     <div class="meldung" id="tku-join-m"></div>
     <div class="tku-alter-k"><button class="knopf grau" data-join="0">${arT("Abbrechen", "Cancel")}</button><button class="knopf" data-join="1" disabled>${arT("Teilnehmen", "Join")}</button></div></div>`;
@@ -7585,12 +7595,47 @@ function tkuMitmachen() {
     ja.disabled = true; let r = null; try { r = await pywebview.api.ticket_teilnehmen(tkuGeraet()); } catch (e) {}
     if (r && r.ok) { o.remove(); tkuLaden(); return; }
     const m = o.querySelector("#tku-join-m"); m.className = "meldung fehler";
-    m.textContent = !r ? arT("Das ging nicht.", "That didn't work.") : {gesperrt: arT("Du bist von der Ticket-Runde ausgeschlossen.", "You are excluded from the ticket round."),
+    m.textContent = !r ? arT("Das ging nicht.", "That didn't work.") : {gesperrt: arT("Du bist von der Token-Jackpot ausgeschlossen.", "You are excluded from the token jackpot."),
       geraet: arT("Auf diesem Gerät nimmt schon ein anderer Account teil. Pro Gerät ist nur ein Account erlaubt.", "Another account already takes part on this device. Only one account per device is allowed."),
       konto_jung: arT(`Dein Roblox-Account ist erst ${r.tage} Tage alt – nötig sind ${r.min_tage}.`, `Your Roblox account is only ${r.tage} days old – ${r.min_tage} are required.`),
       keine_runde: arT("Gerade läuft keine Runde. Sobald die nächste startet, kannst du beitreten.", "No round is running right now. You can join as soon as the next one starts."),
       konto_unbekannt: arT("Das Alter deines Roblox-Accounts konnte nicht geprüft werden. Versuch es später noch mal.", "Your Roblox account's age couldn't be checked. Try again later.")}[r.fehler] || arT("Das ging nicht.", "That didn't work.");
     ja.disabled = false;
+  };
+}
+// Countdown zum Start der nächsten Runde (läuft ohne Neuzeichnen weiter)
+function jpRest(ms) {
+  if (ms <= 0) return arT("jetzt", "now");
+  const t = Math.floor(ms / 86400e3), h = Math.floor(ms % 86400e3 / 3600e3), m = Math.floor(ms % 3600e3 / 60e3), s = Math.floor(ms % 60e3 / 1000);
+  return t ? `${t}${arT("T", "d")} ${h}h ${m}m` : `${h}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+}
+setInterval(() => { document.querySelectorAll("[data-countdown]").forEach(e => { const ms = +e.dataset.countdown * 1000 - Date.now(); const sp = e.querySelector("span"); if (sp) sp.textContent = jpRest(ms);
+  if (ms <= 0 && !e.dataset.neu) { e.dataset.neu = "1"; setTimeout(() => tkuLaden(), 1500); } }); }, 1000);
+function tkuSpenden() {
+  if ($("tku-alter")) return;
+  const R = TKU.r || {};
+  const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter";
+  o.innerHTML = `<div class="tku-alter-box tku-regeln"><div class="tku-alter-ic">💝</div><h3>${arT("Tokens für den Jackpot spenden", "Donate tokens to the jackpot")}</h3>
+    <p>${arT("Deine Spende macht den Topf größer. So läuft es: Du schickst hier die Anfrage, Itz_Oxy bekommt sie per Discord und meldet sich bei dir, um die Tokens im Spiel zu übernehmen. Sobald sie angekommen sind, steht deine Spende mit deinem Namen beim Topf.",
+      "Your donation makes the pot bigger. Here's how it works: you send the request here, Itz_Oxy gets it on Discord and contacts you to collect the tokens in-game. As soon as they arrive, your donation shows up at the pot with your name.")}</p>
+    <label class="jp-feld"><span>${arT("Wie viele Tokens?", "How many tokens?")}</span><input type="number" id="sp-tokens" min="1" placeholder="1000"></label>
+    <label class="jp-feld"><span>${arT("Dein Discord-Name", "Your Discord name")}${R.discord_verknuepft ? ` <small>(${arT("optional – dein Discord ist verknüpft", "optional – your Discord is linked")})</small>` : ""}</span><input id="sp-discord" maxlength="40" placeholder="${arT("z. B. oxy_1337", "e.g. oxy_1337")}"></label>
+    <label class="jp-feld"><span>${arT("Nachricht (optional)", "Message (optional)")}</span><input id="sp-notiz" maxlength="200"></label>
+    <div class="meldung" id="sp-m"></div>
+    <div class="tku-alter-k"><button class="knopf grau" data-sp="0">${arT("Abbrechen", "Cancel")}</button><button class="knopf" data-sp="1">💝 ${arT("Anfrage senden", "Send request")}</button></div></div>`;
+  document.body.appendChild(o);
+  o.querySelector('[data-sp="0"]').onclick = () => o.remove();
+  o.querySelector('[data-sp="1"]').onclick = async ev => {
+    const b = ev.currentTarget, m = o.querySelector("#sp-m"), t = parseInt(o.querySelector("#sp-tokens").value) || 0, dc = o.querySelector("#sp-discord").value.trim();
+    if (t <= 0) { m.className = "meldung fehler"; m.textContent = arT("Trag ein, wie viele Tokens du spenden möchtest.", "Enter how many tokens you'd like to donate."); return; }
+    if (!dc && !R.discord_verknuepft) { m.className = "meldung fehler"; m.textContent = arT("Gib deinen Discord-Namen an, damit Itz_Oxy dich erreichen kann.", "Enter your Discord name so Itz_Oxy can reach you."); return; }
+    b.disabled = true; let r = null; try { r = await pywebview.api.spende_anfragen(t, dc, o.querySelector("#sp-notiz").value); } catch (e) {}
+    if (r && r.ok) { o.querySelector(".tku-alter-box").innerHTML = `<div class="tku-alter-ic">💝</div><h3>${arT("Danke!", "Thank you!")}</h3><p>${arT("Itz_Oxy meldet sich bei dir auf Discord, um die Tokens im Spiel zu übernehmen. Sobald sie angekommen sind, erscheint deine Spende im Topf.", "Itz_Oxy will contact you on Discord to collect the tokens in-game. As soon as they arrive, your donation shows up in the pot.")}</p>
+      ${R.discord_einladung ? `<p><a class="jp-discord" href="${esc(R.discord_einladung)}" target="_blank" rel="noopener">💬 ${arT("Zum Discord-Server", "Go to the Discord server")}</a></p>` : ""}<div class="tku-alter-k"><button class="knopf" data-sp="0">OK</button></div>`;
+      o.querySelector('[data-sp="0"]').onclick = () => o.remove(); tkuLaden(); return; }
+    b.disabled = false; m.className = "meldung fehler";
+    m.textContent = r && r.fehler === "zu_viele" ? arT("Du hast schon offene Spendenanfragen – warte, bis sich Itz_Oxy meldet.", "You already have open donation requests – wait until Itz_Oxy contacts you.")
+      : r && r.fehler === "keine_runde" ? arT("Gerade läuft keine Runde.", "No round is running right now.") : arT("Das ging nicht.", "That didn't work.");
   };
 }
 function tkuTeilnehmerHTML(t) {
@@ -7632,7 +7677,7 @@ function tkuZeichnen() {
       <button class="knopf klein" data-tkua="1">+ ${arT("Geben", "Give")}</button><button class="knopf rot klein" data-tkua="-1">− ${arT("Nehmen", "Take")}</button></div>
     ${TKU.meldung ? `<div class="meldung ${TKU.meldung[0]}">${esc(TKU.meldung[1])}</div>` : ""}
     ${d.admin.length ? `<div class="tku-log">${d.admin.slice(0, 8).map(a => `<span class="${a.menge > 0 ? "plus" : "minus"}">${a.menge > 0 ? "+" : "−"}${zahl(Math.abs(a.menge))} → ${esc(a.name)}${a.text ? ` <i>(${esc(a.text)})</i>` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</span>`).join("")}</div>` : ""}</div>`;
-  // Ticket-Runde: Platz 1 bekommt Tokens vom Betreiber
+  // Token-Jackpot: Platz 1 bekommt Tokens vom Betreiber
   const R = TKU.r || {}, ru = R.runde, bis = ru ? ru.ende * 1000 - Date.now() : 0;
   const rest = bis > 0 ? (bis > 86400e3 ? `${Math.floor(bis / 86400e3)} ${arT("T", "d")} ${Math.floor(bis % 86400e3 / 3600e3)} ${arT("Std", "h")}` : `${Math.floor(bis / 3600e3)} ${arT("Std", "h")} ${Math.floor(bis % 3600e3 / 60e3)} Min`) : "";
   const iso = t => { const d = new Date(t * 1000 - new Date().getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); };
@@ -7644,13 +7689,20 @@ function tkuZeichnen() {
         ${ru.spenden && ru.spenden.length ? `<span class="jp-pill">💝 ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
       <div class="jp-ich">${R.dabei && !R.gesperrt ? `<span class="jp-dabei">✓ ${arT("Du bist dabei", "You're in")} · <span class="tk-z">${zahl(R.ich || 0)}</span></span>`
         : R.admin ? `<span class="jp-dabei">${arT("Du verwaltest den Jackpot", "You manage the jackpot")}</span>` : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>`
-        : `<button class="tku-mitmachen jp-mitmachen" data-tkujoin="1">${arT("Jetzt teilnehmen", "Join now")}</button>`}</div></div>
+        : `<button class="tku-mitmachen jp-mitmachen" data-tkujoin="1">${arT("Jetzt teilnehmen", "Join now")}</button>`}</div>
+      ${!R.admin && !ru.vorbei ? `<div class="jp-spenden"><button class="jp-spende-k" data-spenden="1">💝 ${arT("Tokens spenden", "Donate tokens")}</button>${R.meine_anfragen ? `<small>${arT("Deine Spendenanfrage ist unterwegs – du wirst auf Discord kontaktiert.", "Your donation request is on its way – you'll be contacted on Discord.")}</small>` : ""}</div>` : ""}
+      ${R.discord_einladung ? `<a class="jp-discord" href="${esc(R.discord_einladung)}" target="_blank" rel="noopener">💬 ${arT("Fragen? Komm auf unseren Discord", "Questions? Join our Discord")}</a>` : ""}</div>
       <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du ab deiner Teilnahme in dieser Runde verdienst (Hatches, Besuche, Siege). Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn this round after joining count (hatches, visits, wins). Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
-      ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Ticket-Runde ausgeschlossen.", "You are permanently excluded from the ticket round.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
+      ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Token-Jackpot ausgeschlossen.", "You are permanently excluded from the token jackpot.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
       <div class="jp-liste-kopf">${arT("Stand der Runde", "Round standings")}</div>
       <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${x.uid}"><b>${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
         : `<div class="hinweis" style="margin:0">${arT("Noch niemand dabei – sei der Erste!", "Nobody's in yet – be the first!")}</div>`}</div>`
-      : `<div class="jp-hero leer"><div class="jp-label">${arT("Ticket-Jackpot", "Ticket jackpot")}</div><div class="jp-betrag"><span>${arT("Bald", "Soon")}</span></div><div class="tku-r-info">${arT("Gerade läuft keine Runde. Die nächste startet bald.", "No round is running right now. The next one starts soon.")}</div></div>`}
+      : R.naechste ? `<div class="jp-hero"><div class="jp-strahlen"></div><div class="jp-label">${arT("Nächster Token-Jackpot startet in", "Next token jackpot starts in")}</div>
+          <div class="jp-betrag jp-countdown" data-countdown="${R.naechste.start}"><span>${jpRest(R.naechste.start * 1000 - Date.now())}</span></div>
+          <div class="jp-zeilen"><span class="jp-pill">📅 ${new Date(R.naechste.start * 1000).toLocaleString(window.SPRACHE || "de", {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"})}</span>
+            ${R.naechste.tokens ? `<span class="jp-pill">🏆 ${zahl(R.naechste.tokens)} Tokens</span>` : ""}</div>
+          <div class="tku-r-info" style="text-align:center">${arT("Sobald die Runde startet, kannst du hier beitreten.", "Once the round starts, you can join here.")}</div></div>`
+      : `<div class="jp-hero leer"><div class="jp-label">Token-Jackpot</div><div class="jp-betrag"><span>${arT("Bald", "Soon")}</span></div><div class="tku-r-info">${arT("Gerade läuft keine Runde. Die nächste startet bald.", "No round is running right now. The next one starts soon.")}</div></div>`}
     ${ru && (ru.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${(() => {
         const karte = x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span></div>`;
         if (ru.spenden.length < 2) return `<div class="sp-band ruhig">${ru.spenden.map(karte).join("")}</div>`;
@@ -7658,19 +7710,29 @@ function tkuZeichnen() {
         return `<div class="sp-band"><div class="sp-spur" style="animation-duration:${Math.max(18, ru.spenden.length * 7)}s">${reihe}${reihe}</div></div>`; })()}
       ${R.admin ? `<div class="sp-admin">${ru.spenden.map(x => `<span>${esc(x.name)} +${zahl(x.tokens)} <button class="tku-sp-weg" data-spweg="${x.id}">${arT("Löschen", "Delete")}</button></span>`).join("")}</div>` : ""}
       <div class="tku-r-sp-basis">${arT("Grundpreis", "Base prize")} ${zahl(ru.basis)} Tokens + ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</div></div>` : ""}
-    ${R.frueher && R.frueher.length ? `<div class="jp-liste-kopf">${arT("Frühere Gewinner", "Past winners")}</div><div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : "–"} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
-    ${R.admin ? `<div class="tku-r-admin"><b>🛠️ ${arT("Runde einstellen", "Set up round")}</b>
-      <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-r-tokens" min="0" value="${ru ? ru.basis : 0}" title="${arT("Grundpreis von dir – Spenden kommen automatisch dazu", "Your base prize – donations are added automatically")}"></label>
-      <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-r-ende" value="${iso(ru ? ru.ende : Date.now() / 1000 + 14 * 86400)}"></label>
-      <button class="knopf klein" data-tkur="speichern">${ru ? arT("Speichern", "Save") : arT("Runde starten", "Start round")}</button>
+    ${R.frueher && R.frueher.length ? `<div class="jp-liste-kopf">${arT("Frühere Gewinner", "Past winners")}</div><div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : arT("kein Gewinner", "no winner")} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
+    ${R.admin ? `<div class="tku-r-admin">${ru ? `<b>🛠️ ${arT("Laufende Runde", "Current round")}</b>
+      <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-r-tokens" min="0" value="${ru.basis}" title="${arT("Grundpreis von dir – Spenden kommen automatisch dazu", "Your base prize – donations are added automatically")}"></label>
+      <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-r-ende" value="${iso(ru.ende)}"></label>
+      <button class="knopf klein" data-tkur="speichern">${arT("Speichern", "Save")}</button><span class="tku-r-trenn"></span>` : ""}
+      <b>📅 ${arT("Nächste Runde", "Next round")}</b>
+      <label>${arT("Start", "Start")} <input type="datetime-local" id="tku-n-start" value="${iso(R.naechste ? R.naechste.start : ru ? ru.ende : Date.now() / 1000)}"></label>
+      <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-n-ende" value="${iso(R.naechste ? R.naechste.ende : (ru ? ru.ende : Date.now() / 1000) + 14 * 86400)}"></label>
+      <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-n-tokens" min="0" value="${R.naechste ? R.naechste.tokens : ru ? ru.basis : 0}"></label>
+      <button class="knopf klein" data-tkur="planen">${R.naechste ? arT("Plan speichern", "Save plan") : arT("Planen", "Schedule")}</button><span class="tku-r-trenn"></span>
       ${ru ? `<span class="tku-r-trenn"></span><b>💝 ${arT("Spende eintragen", "Add donation")}</b>
         <input list="tku-alle" id="tku-sp-wer" placeholder="${arT("Spieler (angemeldet)", "Player (signed up)")}" autocomplete="off"><datalist id="tku-alle">${(TKU.alle || []).map(x => `<option value="${esc(x.anzeige)}">${esc(x.name)}</option>`).join("")}</datalist>
         <input type="number" id="tku-sp-tokens" min="1" placeholder="Tokens"><button class="knopf klein" data-tkusp="1">+ ${arT("Eintragen", "Add")}</button>${TKU.spMeldung ? `<span class="tku-sp-m ${TKU.spMeldung[0]}">${esc(TKU.spMeldung[1])}</span>` : ""}<span class="tku-r-trenn"></span>
         <button class="knopf grau klein" data-tkutn="1">👥 ${arT("Teilnehmer prüfen", "Check participants")}</button>
-        <button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten und sofort eine neue Runde mit den Werten links starten", "Record the winner and start a new round with the values on the left")}">🏁 ${arT("Runde beenden + neue starten", "End round + start new one")}</button>` : ""}</div>` : ""}
+        <button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten – danach startet die geplante Runde", "Record the winner – the scheduled round starts afterwards")}">🏁 ${arT("Runde beenden", "End round")}</button>` : ""}</div>` : ""}
+  ${R.admin && (TKU.anfragen || []).length ? `<div class="tku-anfragen"><b>💝 ${arT("Offene Spendenanfragen", "Open donation requests")} (${TKU.anfragen.length})</b>${TKU.anfragen.map(a => `<div class="tku-an-z">
+      <span class="n" data-profil="${a.uid}">${esc(a.name)}</span><small>${a.discord ? `Discord: ${esc(a.discord)}` : ""}${a.discord_id ? ` ${arT("(verknüpft – DM vom Bot)", "(linked – bot DM)")}` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</small>
+      ${a.notiz ? `<em>„${esc(a.notiz)}“</em>` : ""}<input type="number" min="1" value="${a.tokens}" data-anmenge="${a.id}" title="${arT("Tatsächlich erhaltene Tokens", "Tokens actually received")}">
+      <button class="knopf klein" data-anakt="annehmen" data-anid="${a.id}">✓ ${arT("Erhalten – in den Topf", "Received – add to pot")}</button><button class="knopf grau klein" data-anakt="ablehnen" data-anid="${a.id}">${arT("Ablehnen", "Decline")}</button></div>`).join("")}</div>` : ""}
+  ${R.admin ? `<div class="tku-r-admin"><b>💬 ${arT("Discord-Einladung", "Discord invite")}</b><input id="tku-dc" placeholder="https://discord.gg/…" value="${esc(R.discord_einladung || "")}" style="flex:1;min-width:220px"><button class="knopf klein" data-tkudc="1">${arT("Speichern", "Save")}</button></div>` : ""}
   ${R.admin && TKU.tn ? tkuTeilnehmerHTML(TKU.tn) : ""}
   </div>`;
-  box.innerHTML = `<div class="jp-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TICKET-JACKPOT</span></div>
+  box.innerHTML = `<div class="jp-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TOKEN-JACKPOT</span></div>
     ${runde}
     ${admin ? `<details class="tku-alle"${TKU.offen ? " open" : ""}><summary>🛠️ ${arT("Guthaben aller Spieler und Tickets vergeben", "All balances and giving tickets")} <small>${arT("nur für dich sichtbar", "only visible to you")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</small></summary>
       ${adminBox}
@@ -7691,6 +7753,13 @@ function tkuZeichnen() {
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Löschen?", "Delete?"); return; }
     try { await pywebview.api.spende_admin("loeschen", +b.dataset.spweg, 0); } catch (e) {} tkuLaden(); });
   box.querySelectorAll("[data-tkujoin]").forEach(b => b.onclick = () => tkuMitmachen());
+  box.querySelectorAll("[data-spenden]").forEach(b => b.onclick = () => tkuSpenden());
+  if (R.admin && TKU.anfragen === undefined) { TKU.anfragen = []; pywebview.api.spende_anfragen_admin().then(l => { TKU.anfragen = l || []; tkuZeichnen(); }).catch(() => {}); }
+  box.querySelectorAll("[data-anakt]").forEach(b => b.onclick = async () => { b.disabled = true;
+    const m = box.querySelector(`[data-anmenge="${b.dataset.anid}"]`);
+    TKU.anfragen = await pywebview.api.spende_anfragen_admin(b.dataset.anakt, +b.dataset.anid, m ? +m.value : 0); tkuLaden(); });
+  box.querySelectorAll("[data-tkudc]").forEach(b => b.onclick = async () => { b.disabled = true; const r = await pywebview.api.discord_einladung($("tku-dc").value.trim());
+    if (!r || !r.ok) { b.disabled = false; b.textContent = arT("Nur discord.gg-Links", "discord.gg links only"); return; } tkuLaden(); });
   box.querySelectorAll("[data-tkutn]").forEach(b => b.onclick = async () => { if (TKU.tn) { TKU.tn = null; tkuZeichnen(); return; } TKU.tn = await pywebview.api.teilnehmer_admin(); tkuZeichnen(); });
   box.querySelectorAll("[data-tnakt]").forEach(b => b.onclick = async ev => { ev.stopPropagation();
     const akt = b.dataset.tnakt;
@@ -7699,8 +7768,10 @@ function tkuZeichnen() {
     TKU.tn = await pywebview.api.teilnehmer_admin(akt, b.dataset.tnuid || 0, wert); tkuLaden(); });
   box.querySelectorAll("[data-tkur]").forEach(b => b.onclick = async () => {
     if (b.dataset.tkur === "abschliessen" && !b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Wirklich beenden?", "Really end it?"); return; }
-    const ende = Date.parse($("tku-r-ende").value) / 1000 || 0;
-    b.disabled = true; try { await pywebview.api.ticket_runde_admin(b.dataset.tkur, +$("tku-r-tokens").value || 0, ende); } catch (e) {}
+    const zeit = id => ($(id) && Date.parse($(id).value) / 1000) || 0, a = b.dataset.tkur;
+    const werte = a === "planen" ? {tokens: +$("tku-n-tokens").value || 0, start: zeit("tku-n-start"), ende: zeit("tku-n-ende")}
+      : a === "speichern" ? {tokens: +$("tku-r-tokens").value || 0, ende: zeit("tku-r-ende")} : {};
+    b.disabled = true; try { await pywebview.api.ticket_runde_admin(a, werte); } catch (e) {}
     tkuLaden(); });
   box.querySelectorAll("[data-tkuwahl]").forEach(b => b.onclick = ev => { ev.stopPropagation(); TKU.wahl = b.dataset.tkuwahl; TKU.meldung = null; tkuZeichnen(); $("tku-menge").focus(); });
   box.querySelectorAll("[data-tkua]").forEach(b => b.onclick = async () => {
@@ -14691,7 +14762,7 @@ let lvProfilReiter = "uebersicht", lvAlbumLauf = 0, lvAlbumBeob = null;   // 10.
 const PEX = {};
 function pexHTML(uid) {
   const d = PEX[String(uid)]; if (!d) return "";
-  return `${d.gespendet ? `<span class="pex-spender" title="${arT("Hat Tokens in den Topf der Ticket-Runde gespendet", "Donated tokens to the ticket round prize pool")}">💝 ${arT("Spender", "Donor")} · ${d.gespendet.toLocaleString("de-DE")} Tokens</span>` : ""}
+  return `${d.gespendet ? `<span class="pex-spender" title="${arT("Hat Tokens in den Topf der Token-Jackpot gespendet", "Donated tokens to the token jackpot prize pool")}">💝 ${arT("Spender", "Donor")} · ${d.gespendet.toLocaleString("de-DE")} Tokens</span>` : ""}
     <button class="pex-herz${d.gegeben ? " an" : ""}${d.eigen ? " eigen" : ""}" data-herz="${esc(String(uid))}" ${d.eigen ? "disabled" : ""} title="${d.eigen ? arT("Deine Herzen", "Your hearts") : d.gegeben ? arT("Herz zurücknehmen", "Take back your heart") : arT("Herz geben", "Give a heart")}"><i>❤</i>${d.herzen.toLocaleString("de-DE")}</button>`;
 }
 function pexSetzen(uid) { document.querySelectorAll(`[data-pex="${CSS.escape(String(uid))}"]`).forEach(e => { e.innerHTML = pexHTML(uid); }); }

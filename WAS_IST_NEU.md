@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.33.1
+## 🆕 Was ist neu in 10.34.0
+
+- **1337tracker.com:** Token-Jackpot mit geplantem Rundenstart, Spendenanfragen per Discord-Bot.
+
+## Was war neu in 10.33.1
 
 - **1337tracker.com:** Ticket-Jackpot – nach jedem Neustart neu beitreten.
 
