@@ -8966,8 +8966,8 @@ function shopZeichnen(meldung) {
           : `<button class="shop-kauf" data-shopkauf="${t.id}" ${kann ? "" : "disabled"}><span class="tk-z">${t.preis.toLocaleString("de-DE")}</span><b>${arT("Kaufen", "Buy")}</b></button>`}
         ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Tickets", "more tickets")}</small>` : ""}</div>`; }).join("")}</div>
     <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Tickets", "How to earn tickets")}</b><br>
-      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Tickets pro Hatch, höchstens 30 am Tag · 🔥 Täglicher Besuch: 2 bis 10 Tickets, jede volle Woche +20 · ⚓ Schiffe versenken: Topf aus den Einsätzen, +5 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
-        "🥚 Hatches: 1 to 22 tickets per hatch depending on rarity, at most 30 per day · 🔥 Daily visit: 2 to 10 tickets, +20 for every full week · ⚓ Sea Battle: the pot from the stakes, +5 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
+      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Tickets pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Tickets, jede volle Woche +20 · ⚓ Schiffe versenken: Topf aus den Einsätzen, +5 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
+        "🥚 Hatches: 1 to 22 tickets per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 tickets, +20 for every full week · ⚓ Sea Battle: the pot from the stakes, +5 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
   box.querySelectorAll("[data-shopkauf]").forEach(b => b.onclick = async () => {
     const t = d.titel.find(x => x.id === b.dataset.shopkauf);
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.querySelector("b").textContent = arT("Wirklich kaufen?", "Really buy?"); setTimeout(() => { if (b.isConnected) shopZeichnen(); }, 3500); return; }

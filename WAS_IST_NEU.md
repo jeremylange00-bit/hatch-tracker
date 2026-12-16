@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.31.3
+## 🆕 Was ist neu in 10.31.4
+
+- **1337tracker.com:** Tickets für Hatches ohne Tageslimit.
+
+## Was war neu in 10.31.3
 
 - **1337tracker.com:** Pet-Duelle – Bots zählen nicht mehr für die Siegesserie.
 
