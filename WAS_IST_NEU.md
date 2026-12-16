@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.33.0
+## 🆕 Was ist neu in 10.33.1
+
+- **1337tracker.com:** Ticket-Jackpot – nach jedem Neustart neu beitreten.
+
+## Was war neu in 10.33.0
 
 - **1337tracker.com:** Ticket-Jackpot als eigener Knopf oben rechts, Index und Multiplier unter Profile, Spender als Laufband.
 

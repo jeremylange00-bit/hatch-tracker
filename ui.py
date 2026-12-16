@@ -7571,6 +7571,7 @@ function tkuMitmachen() {
     <ul><li>${arT("Du bist mindestens 18 Jahre alt.", "You are at least 18 years old.")}</li>
       <li><b>${arT("Du nimmst nur mit deinem Main-Account teil.", "You only take part with your main account.")}</b> ${arT("Zweit-Accounts sind verboten.", "Alt accounts are not allowed.")}</li>
       <li>${arT("Pro Gerät kann nur ein Account teilnehmen.", "Only one account per device can take part.")}</li>
+      <li>${arT("Es zählen nur Tickets ab jetzt. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from now on count. You have to join again for every new round.")}</li>
       ${min ? `<li>${arT(`Dein Roblox-Account muss mindestens ${min} Tage alt sein.`, `Your Roblox account must be at least ${min} days old.`)}</li>` : ""}
       <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Ticket-Runde ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the ticket round – including any prize.")}</li></ul>
     <label class="tku-ok"><input type="checkbox" id="tku-regel-ok"> <span>${arT("Ich habe die Regeln gelesen und halte mich daran.", "I've read the rules and will follow them.")}</span></label>
@@ -7587,6 +7588,7 @@ function tkuMitmachen() {
     m.textContent = !r ? arT("Das ging nicht.", "That didn't work.") : {gesperrt: arT("Du bist von der Ticket-Runde ausgeschlossen.", "You are excluded from the ticket round."),
       geraet: arT("Auf diesem Gerät nimmt schon ein anderer Account teil. Pro Gerät ist nur ein Account erlaubt.", "Another account already takes part on this device. Only one account per device is allowed."),
       konto_jung: arT(`Dein Roblox-Account ist erst ${r.tage} Tage alt – nötig sind ${r.min_tage}.`, `Your Roblox account is only ${r.tage} days old – ${r.min_tage} are required.`),
+      keine_runde: arT("Gerade läuft keine Runde. Sobald die nächste startet, kannst du beitreten.", "No round is running right now. You can join as soon as the next one starts."),
       konto_unbekannt: arT("Das Alter deines Roblox-Accounts konnte nicht geprüft werden. Versuch es später noch mal.", "Your Roblox account's age couldn't be checked. Try again later.")}[r.fehler] || arT("Das ging nicht.", "That didn't work.");
     ja.disabled = false;
   };
