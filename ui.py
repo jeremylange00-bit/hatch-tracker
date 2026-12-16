@@ -3692,13 +3692,13 @@ HTML = r"""<!DOCTYPE html>
   .shop-kauf .tk-z::after { background: linear-gradient(135deg, #6b4800, #3b2600); } .shop-kauf.sicher { background: linear-gradient(135deg, #7dffb5, #2ecc71); }
   .shop-fehlt { font-size: 11px; color: var(--grau); }
   /* Shop-Titel */
-  .lvt-id-shop_matrose { background: linear-gradient(90deg, #1d3550, #24476a); border-color: #9cc6ee; } .lvt-id-shop_matrose b::before { content: "⚓"; margin-right: .3em; }
+  .lvt-id-shop_matrose { background: linear-gradient(90deg, #1d3550, #24476a); border-color: #9cc6ee; } .lvt-id-shop_matrose b::before { content: "🎯"; margin-right: .3em; }
   .lvt-id-shop_schneeflocke { background: linear-gradient(90deg, #1c3d5a, #2f6c94); border-color: #cfeaff; box-shadow: 0 0 8px rgba(190,230,255,.4); } .lvt-id-shop_schneeflocke b { color: #f0faff; }
   .lvt-id-shop_schneeflocke b::before { content: "❄"; display: inline-block; margin-right: .3em; animation: lvtdreh2 5s linear infinite; }
-  .lvt-id-shop_nachteule { background: radial-gradient(circle at 85% 30%, #fff6c8 0 2px, transparent 3px), linear-gradient(90deg, #120f2a, #241c4a); border-color: #8f7cff; } .lvt-id-shop_nachteule b { color: #e6defe; }
-  .lvt-id-shop_nachteule b::before { content: "🦉"; margin-right: .3em; }
+  .lvt-id-shop_nachteule { background: linear-gradient(90deg, #5a3c00, #9a6a08, #5a3c00) 0 0 / 200% 100%; border-color: #ffd36b; animation: lvtfluss 4s linear infinite; }
+  .lvt-id-shop_nachteule b { color: #ffe7a8; } .lvt-id-shop_nachteule b::before { content: "✦"; margin-right: .3em; color: #ffd36b; }
   .lvt-id-shop_admiral { background: linear-gradient(90deg, #0d2340, #173a66); border-color: #ffd36b; animation: lvtglow 2.6s ease-in-out infinite; } .lvt-id-shop_admiral b { color: #ffe7a8; }
-  .lvt-id-shop_admiral b::before { content: "🎖️"; margin-right: .3em; }
+  .lvt-id-shop_admiral b::before { content: "⚓"; margin-right: .3em; }
   .lvt-id-shop_sternenjaeger { background: radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.5px) 0 0 / 14px 9px, radial-gradient(circle, rgba(180,200,255,.6) 0 1px, transparent 1.5px) 7px 4px / 14px 9px, linear-gradient(90deg, #160a33, #2c1660);
     border-color: #b98cff; animation: lvtsterne2 6s linear infinite; } .lvt-id-shop_sternenjaeger b { color: #f1e8ff; text-shadow: 0 0 6px rgba(200,160,255,.8); } .lvt-id-shop_sternenjaeger b::before { content: "✦"; margin-right: .3em; color: #ffe08a; }
   @keyframes lvtsterne2 { to { background-position: -56px 0, -49px 4px, 0 0; } }
@@ -14274,9 +14274,7 @@ const arTitelOk = (st, f, n) => { const v = (st || {})[f] || 0; return f === "ap
 if (WEB) [["admin", "Admin", "Admin von 1337tracker", "1337tracker admin", "l", 2], ["moderator", "Moderator", "Moderator von 1337tracker", "1337tracker moderator", "l", 1]]
   .forEach(([id, n, ide, ien, s, w]) => LV_TITEL.push({id, n, info: arT(ide, ien), s, team: true, ok: a => ((a.st || {}).rolle || 0) >= w}));
 // Web: Titel aus dem Ticket-Shop (gekauft = freigeschaltet)
-const SHOP_TITEL = [["shop_matrose", "Matrose", "Deckhand", "g", 60], ["shop_schneeflocke", "Schneeflocke", "Snowflake", "s", 120], ["shop_nachteule", "Nachteule", "Night Owl", "s", 180],
-  ["shop_admiral", "Admiral", "Admiral", "e", 350], ["shop_sternenjaeger", "Sternenjäger", "Star Hunter", "e", 500], ["shop_phantom", "Phantom", "Phantom", "l", 800],
-  ["shop_ticketbaron", "Ticketbaron", "Ticket Baron", "l", 1200], ["shop_kaiser", "Kaiser", "Emperor", "m", 2000]];
+const SHOP_TITEL = [["shop_matrose", "Ticketjäger", "Ticket Hunter", "g", 25], ["shop_schneeflocke", "Ticketflocke", "Ticket Flake", "s", 50], ["shop_nachteule", "Goldticket", "Golden Ticket", "s", 80], ["shop_admiral", "Ticketkapitän", "Ticket Captain", "e", 120], ["shop_sternenjaeger", "Sternenticket", "Star Ticket", "e", 180], ["shop_phantom", "Ticketphantom", "Ticket Phantom", "l", 250], ["shop_ticketbaron", "Ticketbaron", "Ticket Baron", "l", 350], ["shop_kaiser", "Ticketkaiser", "Ticket Emperor", "m", 500]];
 if (WEB) SHOP_TITEL.forEach(([id, de, en, s, preis]) => LV_TITEL.push({id, n: arT(de, en), info: arT(`Ticket-Shop · ${preis} Tickets`, `Ticket shop · ${preis} tickets`), s, shop: true,
   ok: a => (((a || {}).st || {}).gekauft || []).includes(id)}));
 if (WEB) AR_TITEL.forEach(([id, de, en, s, f, n]) => LV_TITEL.push({id, n: arT(de, en), info: arTitelInfo(f, n), s, arena: true, f, wert: n, ok: a => arTitelOk(a.st, f, n)}));

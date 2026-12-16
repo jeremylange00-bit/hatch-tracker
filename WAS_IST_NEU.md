@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.31.0
+## 🆕 Was ist neu in 10.31.1
+
+- **1337tracker.com:** Shop-Titel mit Ticket-Namen und günstigeren Preisen (25 bis 500 Tickets).
+
+## Was war neu in 10.31.0
 
 - **1337tracker.com:** Ticket-Shop mit Titeln, Schiffe versenken gegen Bots, Tickets für Hatches, Ticket-Übersicht in der Rangliste.
 
