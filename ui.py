@@ -3655,7 +3655,38 @@ HTML = r"""<!DOCTYPE html>
   .web-spieltabs button.an { color: #fff; background: linear-gradient(180deg, rgba(72,201,232,.25), rgba(72,201,232,.08)); border-color: rgba(72,201,232,.6); box-shadow: 0 0 14px rgba(72,201,232,.25); }
   html.web #seite-arena #spiel-schiffe { max-width: 1400px; margin: 0 auto; }
   html.web [data-rlart="level"] { display: none; }
-  .tku-z { font-size: 17px; color: #ffd36b; } .tku-z small { display: none; }
+  .tku-z { font-size: 17px; color: #ffd36b; }
+  .tku-runde { max-width: 900px; margin: 0 auto 18px; padding: 16px; border-radius: 16px; background: linear-gradient(160deg, rgba(255,200,80,.12), rgba(255,120,40,.05)); border: 1px solid rgba(255,200,90,.4); }
+  .tku-r-kopf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tku-r-kopf > div { padding: 10px 12px; border-radius: 12px; background: rgba(0,0,0,.25); text-align: center; } .tku-r-kopf small { display: block; font-size: 11px; color: var(--grau); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .tku-r-kopf b { font-size: 22px; font-weight: 900; } .tku-r-preis b { color: #ffd36b; text-shadow: 0 0 12px rgba(255,200,80,.5); }
+  .tku-r-info { font-size: 12px; color: var(--grau); margin: 10px 2px; }
+  .tku-r-liste { display: flex; flex-direction: column; gap: 4px; }
+  .tku-r-z { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,.04); cursor: pointer; } .tku-r-z.ich { outline: 1px solid #ffd36b; }
+  .tku-r-z.eins { background: rgba(255,211,107,.16); } .tku-r-z > b { width: 22px; text-align: center; } .tku-r-z img, .tku-r-z > i { width: 26px; height: 26px; border-radius: 50%; background: #222; }
+  .tku-r-z span { flex: 1; font-weight: 800; } .tku-r-z em { font-style: normal; color: #ffd36b; font-weight: 900; }
+  .tku-r-spenden { margin-top: 12px; padding: 10px; border-radius: 12px; background: rgba(255,90,140,.08); border: 1px solid rgba(255,120,160,.35); }
+  .tku-r-sp-kopf { font-weight: 900; font-size: 13px; margin-bottom: 6px; color: #ffb3c8; }
+  .tku-r-sp { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; cursor: pointer; } .tku-r-sp:hover { background: rgba(255,255,255,.04); }
+  .tku-r-sp img, .tku-r-sp > i { width: 24px; height: 24px; border-radius: 50%; background: #222; } .tku-r-sp b { color: #ffd36b; } .tku-r-sp span { color: #e8ecf2; flex: 1; }
+  .tku-sp-weg { border: 0; border-radius: 6px; padding: 2px 8px; cursor: pointer; background: rgba(255,255,255,.08); color: #ff8a80; font: inherit; font-size: 12px; } .tku-sp-weg.sicher { background: #ed4245; color: #fff; }
+  .tku-r-sp-basis { font-size: 11px; color: var(--grau); margin-top: 6px; }
+  .tku-r-trenn { flex-basis: 100%; height: 0; } .tku-sp-m.ok { color: #7ee2a8; } .tku-sp-m.fehler { color: #ff8a80; } .tku-sp-m { font-size: 12px; }
+  .lv-p-extra { display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; vertical-align: middle; font-size: 13px; }
+  .pex-spender { padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #ffd6e2; background: linear-gradient(90deg, rgba(255,80,140,.25), rgba(255,160,90,.2)); border: 1px solid rgba(255,130,170,.5); }
+  .pex-herz { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 900; font-size: 13px; color: #ffd6e2;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,120,160,.4); transition: transform .15s; }
+  .pex-herz i { font-style: normal; color: #9aa3b2; transition: transform .2s, color .2s; } .pex-herz.an i { color: #ff4d7d; text-shadow: 0 0 8px rgba(255,77,125,.7); }
+  .pex-herz:hover:not(:disabled) { transform: scale(1.06); } .pex-herz.eigen { cursor: default; } .pex-herz.eigen i { color: #ff4d7d; }
+  .pex-herz.klick i { animation: pexPop .5s cubic-bezier(.3,1.8,.5,1); } @keyframes pexPop { 40% { transform: scale(1.6); } }
+  .tku-r-frueher { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--grau); }
+  .tku-r-admin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(231,76,60,.45); font-size: 13px; }
+  .tku-r-admin input { padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; } .tku-r-admin input[type=number] { width: 90px; }
+  .tku-r-admin .sicher { background: #ed4245; color: #fff; }
+  .tku-alter { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.7); backdrop-filter: blur(4px); }
+  .tku-alter-box { max-width: 420px; padding: 26px; border-radius: 18px; text-align: center; background: #15161c; border: 1px solid rgba(255,200,90,.4); box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .tku-alter-ic { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 22px; color: #3b2600; background: linear-gradient(135deg, #ffe08a, #e0a82a); }
+  .tku-alter-box h3 { margin: 6px 0; } .tku-alter-box p { color: var(--grau); font-size: 14px; } .tku-alter-k { display: flex; gap: 10px; justify-content: center; margin-top: 14px; } .tku-z small { display: none; }
   .tku-edit { margin-left: 8px; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font: inherit; color: #e8ecf2; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); }
   .tku-edit:hover { background: rgba(255,211,107,.2); border-color: #ffd36b; }
   .tku-admin { max-width: 900px; margin: 0 auto 18px; padding: 14px; border-radius: 14px; background: rgba(231,76,60,.06); border: 1px dashed rgba(231,76,60,.45); }
@@ -7431,7 +7462,7 @@ function rlArt(art) {
   document.querySelectorAll("[data-rlart]").forEach(b => b.classList.toggle("an", b.dataset.rlart === art));
   $("lv-rangliste").style.display = art === "level" || art === "tickets" ? "" : "none";
   if (art === "level") { lvrZeichnen(); lvrLaden(true).then(lvrZeichnen); }
-  if (art === "tickets") { tkuZeichnen(); tkuLaden(); }
+  if (art === "tickets") { tkuZeichnen(); tkuLaden().then(tkuAlter); }
 }
 function lvrZeichnen() {
   const box = $("lv-rangliste"), d = LVR.d; if (!box) return;
@@ -7456,8 +7487,25 @@ function lvrZeichnen() {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rlart]"); if (b) rlArt(b.dataset.rlart); });
 // 0.42 (Web): Ticket-Übersicht (statt Level-Rangliste) – mit Admin-Feld zum Geben/Nehmen
-const TKU = {d: null, wahl: "", meldung: null, wer: "", menge: "10", grund: ""};
-async function tkuLaden() { try { const d = await pywebview.api.tickets_uebersicht(); if (d) TKU.d = d; } catch (e) {} tkuZeichnen(); }
+const TKU = {d: null, r: null, wahl: "", meldung: null, wer: "", menge: "10", grund: ""};
+async function tkuLaden() {
+  try { const [d, r] = await Promise.all([pywebview.api.tickets_uebersicht(), pywebview.api.ticket_runde()]); if (d) TKU.d = d; if (r) TKU.r = r; } catch (e) {}
+  tkuZeichnen();
+}
+// 18+: beim ersten Öffnen fragen – ohne Zustimmung zurück zur Startseite (und kein Preis)
+function tkuAlter() {
+  if (!TKU.r || TKU.r.alter_ok || TKU.r.admin || $("tku-alter")) return;
+  const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter";
+  o.innerHTML = `<div class="tku-alter-box"><div class="tku-alter-ic">18+</div><h3>${arT("Bist du mindestens 18 Jahre alt?", "Are you at least 18 years old?")}</h3>
+    <p>${arT("In der Ticket-Übersicht gibt es Preise. Sie ist nur für Spieler ab 18 Jahren – und nur wer das bestätigt, kann einen Preis gewinnen.", "The ticket overview comes with prizes. It's only for players aged 18 and over – and only those who confirm can win a prize.")}</p>
+    <div class="tku-alter-k"><button class="knopf grau" data-alter="0">${arT("Nein", "No")}</button><button class="knopf" data-alter="1">${arT("Ja, ich bin 18 oder älter", "Yes, I'm 18 or older")}</button></div></div>`;
+  document.body.appendChild(o);
+  o.querySelectorAll("[data-alter]").forEach(b => b.onclick = async () => {
+    o.remove();
+    if (b.dataset.alter === "1") { try { await pywebview.api.alter_bestaetigen(); } catch (e) {} TKU.r.alter_ok = true; tkuLaden(); }
+    else { rlArt("hatches"); zeige("start"); }
+  });
+}
 function tkuZeichnen() {
   const box = $("lv-rangliste"), d = TKU.d; if (!box) return;
   if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Tickets …", "Loading tickets …")}</div>`; return; }
@@ -7472,8 +7520,31 @@ function tkuZeichnen() {
     ${TKU.meldung ? `<div class="meldung ${TKU.meldung[0]}">${esc(TKU.meldung[1])}</div>` : ""}
     ${d.admin.length ? `<div class="tku-log">${d.admin.slice(0, 8).map(a => `<span class="${a.menge > 0 ? "plus" : "minus"}">${a.menge > 0 ? "+" : "−"}${zahl(Math.abs(a.menge))} → ${esc(a.name)}${a.text ? ` <i>(${esc(a.text)})</i>` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</span>`).join("")}</div>` : ""}</div>`;
   const xmas = document.documentElement.classList.contains("xmas") && L.length >= 3;
+  // Ticket-Runde: Platz 1 bekommt Tokens vom Betreiber
+  const R = TKU.r || {}, ru = R.runde, bis = ru ? ru.ende * 1000 - Date.now() : 0;
+  const rest = bis > 0 ? (bis > 86400e3 ? `${Math.floor(bis / 86400e3)} ${arT("T", "d")} ${Math.floor(bis % 86400e3 / 3600e3)} ${arT("Std", "h")}` : `${Math.floor(bis / 3600e3)} ${arT("Std", "h")} ${Math.floor(bis % 3600e3 / 60e3)} Min`) : "";
+  const iso = t => { const d = new Date(t * 1000 - new Date().getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); };
+  const runde = !ru && !R.admin ? "" : `<div class="tku-runde">
+    ${ru ? `<div class="tku-r-kopf"><div class="tku-r-preis"><small>${arT("Preis für Platz 1", "Prize for #1")}</small><b>${zahl(ru.tokens)} Tokens</b></div>
+      <div class="tku-r-zeit"><small>${ru.vorbei ? arT("Runde vorbei", "Round over") : arT("Runde endet in", "Round ends in")}</small><b>${ru.vorbei ? "🏁" : rest}</b></div>
+      <div class="tku-r-ich"><small>${arT("Deine Tickets in dieser Runde", "Your tickets this round")}</small><b>${R.alter_ok ? `<span class="tk-z">${zahl(R.ich || 0)}</span>` : "–"}</b></div></div>
+      <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du in dieser Runde verdienst (Hatches, Besuche, Siege). Gewinnen kann nur, wer bestätigt hat, dass er mindestens 18 ist.", "Only tickets you earn during this round count (hatches, visits, wins). Only players who confirmed they're at least 18 can win.")}</div>
+      <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i === 0 ? " eins" : ""}" data-profil="${x.uid}"><b>${i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
+        : `<div class="hinweis" style="margin:0">${arT("In dieser Runde hat noch niemand Tickets verdient.", "Nobody has earned tickets this round yet.")}</div>`}</div>` : ""}
+    ${ru && (ru.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${ru.spenden.map(x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span>${R.admin ? `<button class="tku-sp-weg" data-spweg="${x.id}" title="${arT("Spende löschen", "Delete donation")}">✕</button>` : ""}</div>`).join("")}
+      <div class="tku-r-sp-basis">${arT("Grundpreis", "Base prize")} ${zahl(ru.basis)} Tokens + ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</div></div>` : ""}
+    ${R.frueher && R.frueher.length ? `<div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : "–"} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
+    ${R.admin ? `<div class="tku-r-admin"><b>🛠️ ${arT("Runde einstellen", "Set up round")}</b>
+      <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-r-tokens" min="0" value="${ru ? ru.basis : 0}" title="${arT("Grundpreis von dir – Spenden kommen automatisch dazu", "Your base prize – donations are added automatically")}"></label>
+      <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-r-ende" value="${iso(ru ? ru.ende : Date.now() / 1000 + 14 * 86400)}"></label>
+      <button class="knopf klein" data-tkur="speichern">${ru ? arT("Speichern", "Save") : arT("Runde starten", "Start round")}</button>
+      ${ru ? `<span class="tku-r-trenn"></span><b>💝 ${arT("Spende eintragen", "Add donation")}</b>
+        <input list="tku-alle" id="tku-sp-wer" placeholder="${arT("Spieler (angemeldet)", "Player (signed up)")}" autocomplete="off"><datalist id="tku-alle">${(TKU.alle || []).map(x => `<option value="${esc(x.anzeige)}">${esc(x.name)}</option>`).join("")}</datalist>
+        <input type="number" id="tku-sp-tokens" min="1" placeholder="Tokens"><button class="knopf klein" data-tkusp="1">+ ${arT("Eintragen", "Add")}</button>${TKU.spMeldung ? `<span class="tku-sp-m ${TKU.spMeldung[0]}">${esc(TKU.spMeldung[1])}</span>` : ""}<span class="tku-r-trenn"></span>
+        <button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten und sofort eine neue Runde mit den Werten links starten", "Record the winner and start a new round with the values on the left")}">🏁 ${arT("Runde beenden + neue starten", "End round + start new one")}</button>` : ""}</div>` : ""}
+  </div>`;
   box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TICKETS</span></div><div class="rang-unter">${arT("Wie viele Tickets jeder hat", "How many tickets everyone has")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</div></div></div>
-    ${adminBox}
+    ${runde}${adminBox}
     ${xmas ? `<div class="podest pv lvpod tkpod">${[1, 0, 2].map(i => { const sp = L[i], p = i + 1;
       return `<div class="pod p${p}" data-profil="${sp.uid}"><div class="ppk"><span class="tk-z">${zahl(sp.tickets)}</span></div>
         ${kopfVoll(sp.uid, p, sp.avatar)}<div class="sockel"><i class="schnee"></i><div class="pnm">${esc(sp.anzeige)}</div>${sp.titel ? `<div class="pat lv-rt">${lvTitelHTML(sp.titel)}</div>` : ""}<div class="nr">${p}</div></div></div>`; }).join("")}</div>` : ""}
@@ -7481,6 +7552,22 @@ function tkuZeichnen() {
         <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
         <div class="lvr-xp tku-z"><span class="tk-z">${zahl(sp.tickets)}</span></div>${admin ? `<button class="tku-edit" data-tkuwahl="${sp.uid}" title="${arT("Auswählen", "Select")}">✎</button>` : ""}</div>`).join("")}</div>`;
   koerperLaden(box);
+  if (R.admin && !TKU.alle) { TKU.alle = []; pywebview.api.nutzer_liste().then(l => { TKU.alle = l || []; tkuZeichnen(); }).catch(() => {}); }
+  box.querySelectorAll("[data-tkusp]").forEach(b => b.onclick = async () => {
+    const name = $("tku-sp-wer").value.trim().toLowerCase(), t = parseInt($("tku-sp-tokens").value) || 0;
+    const z = (TKU.alle || []).find(x => (x.anzeige || "").toLowerCase() === name || (x.name || "").toLowerCase() === name);
+    if (!z || t <= 0) { TKU.spMeldung = ["fehler", arT("Spieler aus der Liste wählen und Tokens eintragen.", "Pick a player from the list and enter tokens.")]; tkuZeichnen(); return; }
+    b.disabled = true; let r = null; try { r = await pywebview.api.spende_admin("neu", z.uid, t); } catch (e) {}
+    TKU.spMeldung = r && r.ok ? ["ok", `✓ +${zahl(t)} Tokens ${arT("von", "from")} ${z.anzeige}`] : ["fehler", arT("Das ging nicht.", "That didn't work.")];
+    tkuLaden(); });
+  box.querySelectorAll("[data-spweg]").forEach(b => b.onclick = async ev => { ev.stopPropagation();
+    if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Löschen?", "Delete?"); return; }
+    try { await pywebview.api.spende_admin("loeschen", +b.dataset.spweg, 0); } catch (e) {} tkuLaden(); });
+  box.querySelectorAll("[data-tkur]").forEach(b => b.onclick = async () => {
+    if (b.dataset.tkur === "abschliessen" && !b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Wirklich beenden?", "Really end it?"); return; }
+    const ende = Date.parse($("tku-r-ende").value) / 1000 || 0;
+    b.disabled = true; try { await pywebview.api.ticket_runde_admin(b.dataset.tkur, +$("tku-r-tokens").value || 0, ende); } catch (e) {}
+    tkuLaden(); });
   box.querySelectorAll("[data-tkuwahl]").forEach(b => b.onclick = ev => { ev.stopPropagation(); TKU.wahl = b.dataset.tkuwahl; TKU.meldung = null; tkuZeichnen(); $("tku-menge").focus(); });
   box.querySelectorAll("[data-tkua]").forEach(b => b.onclick = async () => {
     const name = $("tku-wer").value.trim(), kl = name.toLowerCase();
@@ -8966,8 +9053,8 @@ function shopZeichnen(meldung) {
           : `<button class="shop-kauf" data-shopkauf="${t.id}" ${kann ? "" : "disabled"}><span class="tk-z">${t.preis.toLocaleString("de-DE")}</span><b>${arT("Kaufen", "Buy")}</b></button>`}
         ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Tickets", "more tickets")}</small>` : ""}</div>`; }).join("")}</div>
     <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Tickets", "How to earn tickets")}</b><br>
-      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Tickets pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Tickets, jede volle Woche +20 · ⚓ Schiffe versenken: Topf aus den Einsätzen, +5 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
-        "🥚 Hatches: 1 to 22 tickets per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 tickets, +20 for every full week · ⚓ Sea Battle: the pot from the stakes, +5 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
+      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Tickets pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Tickets, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
+        "🥚 Hatches: 1 to 22 tickets per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 tickets, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
   box.querySelectorAll("[data-shopkauf]").forEach(b => b.onclick = async () => {
     const t = d.titel.find(x => x.id === b.dataset.shopkauf);
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.querySelector("b").textContent = arT("Wirklich kaufen?", "Really buy?"); setTimeout(() => { if (b.isConnected) shopZeichnen(); }, 3500); return; }
@@ -8994,9 +9081,13 @@ function svwEinbauen() {
       .map(([k, ic, n]) => `<button class="sv-botw sv-bot-${k}" data-svbot="${k}"><i>${ic}</i><b>${n}</b><small class="tk-z">+<span data-svbotlohn="${k}">?</span></small></button>`).join("")}</div>
     <div class="hinweis sv-bot-rest" id="sv-bot-rest" style="margin:8px 0 0"></div></div>`);
   sp.querySelectorAll("[data-svbot]").forEach(b => b.onclick = () => svAktion("", "bot", {stufe: b.dataset.svbot, nochmal: svOptionen.nochmal}));
-  $("sv-einsatz").min = "0";
+  // 0.43: kein Einsatz mehr – feste Belohnung
+  const ez = $("sv-einsatz").closest(".eb-opt"); if (ez) ez.style.display = "none";
+  const ru = sp.querySelector(".bingo-kopf .rang-unter"); if (ru) ru.textContent = arT("Versenke die Flotte deines Gegners, bevor er deine erwischt.", "Sink your opponent's fleet before they get yours.");
+  $("sv-schnell").style.display = "none";
+  const hw = sp.querySelector(".sv-neu .hinweis"); if (hw) hw.textContent = arT("Wer die Flotte des Gegners versenkt, bekommt +10 Tickets (die ersten 5 Siege am Tag).", "Sink your opponent's fleet to get +10 tickets (your first 5 wins each day).");
   const rg = sp.querySelector(".bj-regeln");
-  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Einsatz 0 bis 200 Tickets pro Spieler – bei 0 ist es ein Freundschaftsspiel. Für deine ersten 5 Siege am Tag gibt es +5 Tickets extra. Gegen Bots setzt du nichts – für deine ersten 5 Bot-Siege am Tag gibt es eine feste Belohnung je nach Stufe.", "Stake 0 to 200 tickets per player – 0 makes it a friendly game. Your first 5 wins each day give +5 extra tickets. Against bots you don't stake anything – your first 5 bot wins each day give a fixed reward depending on the level.")}</span>`);
+  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Hier wird nichts gesetzt. Wer die gegnerische Flotte versenkt, bekommt +10 Tickets – für die ersten 5 Siege am Tag (Aufgeben zählt nicht). Gegen Bots gibt es für die ersten 5 Siege am Tag 1 bis 8 Tickets je nach Stufe.", "Nothing is staked here. Sink your opponent's fleet to get +10 tickets – for your first 5 wins each day (giving up doesn't count). Against bots your first 5 wins each day give 1 to 8 tickets depending on the level.")}</span>`);
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) svwTab(b.dataset.wt); });
   let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
   svwTab(t);
@@ -9271,11 +9362,11 @@ function zeichneSchiffe() {
   const g = svG(), admin = EB_ADMINS.includes(ich);
   $("sv-offen").innerHTML = raeume.filter(x => x.status === "wartet").map(x => {
     const mein = x.ersteller === ich, knoepfe = [];
-    if (!mein) knoepfe.push(`<button class="knopf klein" data-svrein="${x.id}" ${g != null && g >= x.einsatz ? "" : "disabled"}>⚓ Beitreten (${x.einsatz} 🎟️)</button>`);
+    if (!mein) knoepfe.push(`<button class="knopf klein" data-svrein="${x.id}" ${WEB || (g != null && g >= x.einsatz) ? "" : "disabled"}>${WEB ? "⚓ Beitreten" : `⚓ Beitreten (${x.einsatz} 🎟️)`}</button>`);
     if (mein || admin) knoepfe.push(`<button class="knopf rot klein" data-svab="${x.id}">${mein ? "Abbrechen" : "Schließen"}</button>`);
     return `<div class="eb-raum ${mein ? "mein" : ""}"><div class="ava">${svAva(x.ersteller)}<i>?</i></div>
       <div class="info"><b>${esc(svName(x.ersteller))}s Hafen<span class="eb-tag">1v1</span><span class="eb-tag">${x.nochmal ? "🔁 Treffer = nochmal" : "↔ Abwechselnd"}</span></b>
-      <small>${x.einsatz} 🎟️ Einsatz · Topf ${x.einsatz * 2} 🎟️ · ${vorZeit(x.erstellt)}${mein ? " · wartet auf Gegner ..." : ""}</small></div><div class="eb-knoepfe">${knoepfe.join("")}</div></div>`;
+      <small>${WEB && !x.einsatz ? "" : `${x.einsatz} 🎟️ Einsatz · Topf ${x.einsatz * 2} 🎟️ · `}${vorZeit(x.erstellt)}${mein ? " · wartet auf Gegner ..." : ""}</small></div><div class="eb-knoepfe">${knoepfe.join("")}</div></div>`;
   }).join("") || '<div class="hinweis">Gerade ist kein Raum offen. Eröffne einen!</div>';
   document.querySelectorAll("[data-svrein]").forEach(b => b.onclick = () => svAktion(b.dataset.svrein, "beitritt", {}));
   document.querySelectorAll("[data-svab]").forEach(b => b.onclick = () => svAktion(b.dataset.svab, "abbruch", {}));
@@ -9285,21 +9376,21 @@ function zeichneSchiffe() {
     const s = st[u] = st[u] || {uid: u, w: 0, l: 0, bilanz: 0, gewonnen: 0}; const n = x.netto[u] || 0;
     if (n > 0) { s.w++; s.gewonnen += n; } else s.l++; s.bilanz += n; }));
   const zeilen = WEB ? SVW.wl : Object.values(st).sort((a, b) => b.bilanz - a.bilanz);
-  $("sv-wl").innerHTML = zeilen.length ? `<table class="eb-wl"><tr><th style="text-align:left">Spieler</th><th>W</th><th>L</th><th>Winrate</th><th>Gewonnen</th><th>Bilanz</th></tr>
+  $("sv-wl").innerHTML = zeilen.length ? `<table class="eb-wl"><tr><th style="text-align:left">Spieler</th><th>W</th><th>L</th><th>Winrate</th>${WEB ? "" : "<th>Gewonnen</th><th>Bilanz</th>"}</tr>
     ${zeilen.map(s => { const rate = Math.round(s.w / (s.w + s.l) * 100);
       return `<tr class="${s.uid === ich ? "ich" : ""}"><td><div class="wer">${svAva(s.uid)}${esc(svName(s.uid))}</div></td><td class="w">${s.w}</td><td class="l">${s.l}</td>
-        <td class="rate">${rate} %<div class="balken"><i style="width:${rate}%"></i></div></td><td style="color:#2ecc71">+${s.gewonnen.toLocaleString("de-DE")} 🎟️</td>
-        <td style="color:${s.bilanz < 0 ? "#ed4245" : s.bilanz > 0 ? "#2ecc71" : "inherit"}">${vz(s.bilanz) || "0"} 🎟️</td></tr>`; }).join("")}</table>`
+        <td class="rate">${rate} %<div class="balken"><i style="width:${rate}%"></i></div></td>${WEB ? "" : `<td style="color:#2ecc71">+${s.gewonnen.toLocaleString("de-DE")} 🎟️</td>
+        <td style="color:${s.bilanz < 0 ? "#ed4245" : s.bilanz > 0 ? "#2ecc71" : "inherit"}">${vz(s.bilanz) || "0"} 🎟️</td>`}</tr>`; }).join("")}</table>`
     : '<div class="hinweis">Noch keine Seeschlacht geschlagen.</div>';
   // Letzte + laufende Spiele
   const grundText = {versenkt: "alle Schiffe versenkt", aufgabe: "Gegner hat aufgegeben", zeit: "Gegner hat zu lange gebraucht"};
   $("sv-letzte").innerHTML = raeume.filter(x => (x.status === "platzieren" || x.status === "kampf") && nachReset("schiffe", x.erstellt)).map(x => `<div class="rad-f" style="cursor:pointer;border-color:#48c9e8" data-svsehen="${x.id}">
       <span style="color:#48c9e8;font-weight:900">● LIVE</span><div><b>${esc(svName(x.spieler[0]))} vs ${esc(svName(x.spieler[1]))}</b>
-      <small>${x.status === "platzieren" ? "Flotten werden platziert" : `${x.zuege.length} Züge`} · Topf ${x.einsatz * 2} 🎟️ · ▶ zuschauen</small></div></div>`).join("") +
+      <small>${x.status === "platzieren" ? "Flotten werden platziert" : `${x.zuege.length} Züge`}${WEB && !x.einsatz ? "" : ` · Topf ${x.einsatz * 2} 🎟️`} · ▶ zuschauen</small></div></div>`).join("") +
     raeume.filter(x => x.status === "fertig" && nachReset("schiffe", x.erstellt)).slice(0, 25).map(x => { const n = x.netto[ich], verl = x.spieler.find(u => u !== x.gewinner);
       return `<div class="rad-f" style="cursor:pointer" data-svsehen="${x.id}">${svAva(x.gewinner)}<div><b>${esc(svName(x.gewinner))} besiegt ${esc(svName(verl))}</b>
         <small>${grundText[x.grund] || ""} · ${x.zuege.length} Züge · ${vorZeit(new Date(x.ende).toISOString())} · ▶ ansehen</small></div>
-        ${n !== undefined ? `<span class="d" style="color:${n > 0 ? "#2ecc71" : "#ed4245"}">${vz(n)} 🎟️</span>` : `<span class="d">${x.einsatz * 2} 🎟️</span>`}</div>`; }).join("")
+        ${WEB && !x.einsatz ? (x.bonus && x.gewinner === ich ? `<span class="d" style="color:#2ecc71">+${x.bonus} 🎟️</span>` : "") : n !== undefined ? `<span class="d" style="color:${n > 0 ? "#2ecc71" : "#ed4245"}">${vz(n)} 🎟️</span>` : `<span class="d">${x.einsatz * 2} 🎟️</span>`}</div>`; }).join("")
     || '<div class="hinweis">Noch keine Spiele.</div>';
   document.querySelectorAll("[data-svsehen]").forEach(el => el.onclick = () => { svAnsicht = el.dataset.svsehen; svBrettRaum = "";
     const x = svRaeume().find(q => q.id === svAnsicht); if (x && x.status === "fertig") svEndeGezeigt.add(svAnsicht); zeichneSchiffe(); });
@@ -9324,7 +9415,7 @@ async function svAktion(raum, typ, daten) {
   return res;
 }
 $("sv-eroeffnen").onclick = async () => {
-  const m = $("sv-meldung"), g = svG(), einsatz = parseInt($("sv-einsatz").value) || 0, ich = svIch();
+  const m = $("sv-meldung"), g = svG(), einsatz = WEB ? 0 : parseInt($("sv-einsatz").value) || 0, ich = svIch();
   m.className = "meldung"; m.textContent = "";
   if (!ich) { m.className = "meldung fehler"; m.textContent = "Wähle zuerst deinen Account."; return; }
   if (einsatz < (WEB ? 0 : 1)) { m.className = "meldung fehler"; m.textContent = "Setz mindestens 1 Ticket."; return; }
@@ -9350,7 +9441,7 @@ function svArena(r) {
     if (modus === "platzieren") svPlatzStart(r);
     else svPlatz = null;
   }
-  $("sv-arena-info").innerHTML = `<b>⚓ ${esc(svName(r.spieler[0]))} vs ${esc(rechts ? svName(r.spieler[1]) : "?")}</b> <span class="hinweis" style="margin:0">· Topf ${r.einsatz * 2} 🎟️ · ${r.nochmal ? "Treffer = nochmal schießen" : "abwechselnd"}${spielt ? "" : " · 👀 Zuschauer"}</span>`;
+  $("sv-arena-info").innerHTML = `<b>⚓ ${esc(svName(r.spieler[0]))} vs ${esc(rechts ? svName(r.spieler[1]) : "?")}</b> <span class="hinweis" style="margin:0">${WEB && !r.einsatz ? "" : `· Topf ${r.einsatz * 2} 🎟️ `}· ${r.nochmal ? "Treffer = nochmal schießen" : "abwechselnd"}${spielt ? "" : " · 👀 Zuschauer"}</span>`;
   $("sv-aufgeben").style.display = spielt && (r.status === "platzieren" || r.status === "kampf") ? "" : "none";
   const platz = modus === "platzieren";
   $("sv-dock").style.display = platz ? "" : "none"; $("sv-mitte").style.display = platz ? "none" : ""; $("sv-seite-r").style.display = platz ? "none" : "";
@@ -9412,7 +9503,7 @@ function svKampfZeichnen(r, links, rechts) {
   if (r.status === "platzieren") zug.innerHTML = `⏳ ${esc(svName(r.spieler.find(u => !r.flotte[u]) || ""))}<br><small>platziert noch ...</small>`;
   else if (r.status === "kampf" && (svAnimiert || svQueue.length)) { zug.className = "sv-zug"; zug.innerHTML = "💥 FEUER!<br><small>Geschoss unterwegs ...</small>"; }
   else if (r.status === "kampf") zug.innerHTML = amZug === ich ? "🎯 DU BIST DRAN<br><small>Feuer frei aufs rechte Feld!</small>" : `⏳ ${esc(svName(amZug))}<br><small>zielt ...</small>`;
-  else if (r.status === "fertig") zug.innerHTML = `🏆 ${esc(svName(r.gewinner))}<br><small>gewinnt ${r.einsatz * 2} 🎟️</small>`;
+  else if (r.status === "fertig") zug.innerHTML = WEB && !r.einsatz ? `🏆 ${esc(svName(r.gewinner))}<br><small>${r.bonus ? `+${r.bonus} 🎟️` : "gewinnt"}</small>` : `🏆 ${esc(svName(r.gewinner))}<br><small>gewinnt ${r.einsatz * 2} 🎟️</small>`;
   else zug.innerHTML = "Spiel beendet";
   const frist = r.status === "kampf" ? SV_ZUG : SV_PLATZ, ab = r.status === "kampf" ? r.letzte : r.start, rest = Math.max(0, ab + frist - jetzt);
   const laeuft = r.status === "kampf" || r.status === "platzieren";
@@ -14462,6 +14553,21 @@ function lvAufstieg(a, vor) {
 
 // Profilkarte
 let lvProfilReiter = "uebersicht", lvAlbumLauf = 0, lvAlbumBeob = null;   // 10.18: Profil mit Reitern
+// Web: Herzen und Spender-Abzeichen im Profil
+const PEX = {};
+function pexHTML(uid) {
+  const d = PEX[String(uid)]; if (!d) return "";
+  return `${d.gespendet ? `<span class="pex-spender" title="${arT("Hat Tokens in den Topf der Ticket-Runde gespendet", "Donated tokens to the ticket round prize pool")}">💝 ${arT("Spender", "Donor")} · ${d.gespendet.toLocaleString("de-DE")} Tokens</span>` : ""}
+    <button class="pex-herz${d.gegeben ? " an" : ""}${d.eigen ? " eigen" : ""}" data-herz="${esc(String(uid))}" ${d.eigen ? "disabled" : ""} title="${d.eigen ? arT("Deine Herzen", "Your hearts") : d.gegeben ? arT("Herz zurücknehmen", "Take back your heart") : arT("Herz geben", "Give a heart")}"><i>❤</i>${d.herzen.toLocaleString("de-DE")}</button>`;
+}
+function pexSetzen(uid) { document.querySelectorAll(`[data-pex="${CSS.escape(String(uid))}"]`).forEach(e => { e.innerHTML = pexHTML(uid); }); }
+async function pexLaden(uid) { try { const d = await pywebview.api.profil_extra(String(uid)); if (d) { PEX[String(uid)] = d; pexSetzen(uid); } } catch (e) {} }
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-herz]"); if (!b || b.disabled) return; e.stopPropagation();
+  const uid = b.dataset.herz; b.classList.add("klick");
+  try { const d = await pywebview.api.herz(uid); if (d && d.ok) { PEX[uid] = d; pexSetzen(uid);
+    if (d.gegeben) document.querySelectorAll(`[data-herz="${CSS.escape(uid)}"]`).forEach(x => x.classList.add("klick")); } } catch (x) {}
+}, true);
 function lvProfilZeigen(uid, reiter) {
   uid = String(uid); const k = {...(LV_NAMEN[uid] || {}), ...konto(uid)}, a = lvVon(uid), R = a.rang, P = lvProfil(uid), ich = uid === lvIch(), st = a.st;
   if (reiter) lvProfilReiter = reiter; if (!ich) lvProfilReiter = "uebersicht";
@@ -14498,11 +14604,12 @@ function lvProfilZeigen(uid, reiter) {
   }
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
     <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
-      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>${WEB ? (LVR.d && LVR.d.plaetze[uid] ? `<button class="lv-p-platz" data-lvrl="1">🏅 ${arT("Platz", "Place")} #${LVR.d.plaetze[uid]} ${arT("im Level-Ranking", "in the level ranking")} →</button>` : "") : ""}
+      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}${WEB ? `<span class="lv-p-extra" data-pex="${esc(String(uid))}">${pexHTML(uid)}</span>` : ""}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>${WEB ? (LVR.d && LVR.d.plaetze[uid] ? `<button class="lv-p-platz" data-lvrl="1">🏅 ${arT("Platz", "Place")} #${LVR.d.plaetze[uid]} ${arT("im Level-Ranking", "in the level ranking")} →</button>` : "") : ""}
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl"><b class="lv-fehlt">Noch ${fehlt.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</b><span>${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP</span></div></div></div>
     ${ich ? `<div class="lv-tabs">${reiterK("uebersicht", "Übersicht")}${WEB ? "" : reiterK("tuerme", "Türme", ` <span class="lv-tz">${skinsOk}/${LV_SKINS.length}</span>`)}${reiterK("titel", "Titel", ` <span class="lv-tz">${titelOk}/${LV_TITEL.length}</span>`)}${WEB ? "" : reiterK("kisten", "Kisten", kistenZu ? `<i class="lv-tpunkt">${kistenZu}</i>` : "")}</div>` : ""}
     <div class="lv-reiter">${inhalt}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
+  if (WEB) pexLaden(uid);
   o.querySelectorAll("[data-lvtab]").forEach(b => b.onclick = () => lvProfilZeigen(uid, b.dataset.lvtab));
   o.querySelectorAll("[data-lvrl]").forEach(b => b.onclick = () => { o.classList.remove("an"); zeige("rangliste"); rlArt("level"); });
   if (WEB && !LVR.d) lvrLaden().then(d => { if (d && d.plaetze[uid] && o.classList.contains("an")) lvProfilZeigen(uid); });

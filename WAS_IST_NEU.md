@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.31.4
+## 🆕 Was ist neu in 10.32.0
+
+- **1337tracker.com:** Ticket-Runde mit Token-Preis und Spenden, Herzen im Profil, Schiffe versenken ohne Einsatz.
+
+## Was war neu in 10.31.4
 
 - **1337tracker.com:** Tickets für Hatches ohne Tageslimit.
 
