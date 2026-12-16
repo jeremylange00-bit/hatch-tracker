@@ -3723,6 +3723,7 @@ HTML = r"""<!DOCTYPE html>
   .jp-spenden { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; } .jp-spenden small { color: #ffd6e2; font-size: 12px; }
   .jp-spende-k { font: inherit; font-weight: 900; font-size: 14px; padding: 7px 16px; border-radius: 12px; cursor: pointer; color: #ffe4ec; background: rgba(255,80,140,.18); border: 1px solid rgba(255,120,160,.55); }
   .jp-spende-k:hover { background: rgba(255,80,140,.3); }
+  .jp-start { font-size: 18px; font-weight: 800; color: #fff3d0; margin: -2px 0 10px; } .jp-start b { color: #ffd36b; font-variant-numeric: tabular-nums; }
   .jp-sp-hinweis { color: #d8dee9 !important; } .jp-dc { margin-top: 10px; font-size: 13px; color: #c9d0ff; } .jp-dc b { color: #fff; font-size: 14px; user-select: all; }
   .jp-kopie { margin-left: 6px; font: inherit; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 8px; cursor: pointer; color: #dfe3ff; background: rgba(88,101,242,.25); border: 1px solid rgba(88,101,242,.6); }
   .jp-discord { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; color: #b9c3ff; text-decoration: none; padding: 5px 12px; border-radius: 10px; background: rgba(88,101,242,.18); border: 1px solid rgba(88,101,242,.5); }
@@ -7583,7 +7584,7 @@ function tkuMitmachen() {
     <ul><li>${arT("Du bist mindestens 18 Jahre alt.", "You are at least 18 years old.")}</li>
       <li><b>${arT("Du nimmst nur mit deinem Main-Account teil.", "You only take part with your main account.")}</b> ${arT("Zweit-Accounts sind verboten.", "Alt accounts are not allowed.")}</li>
       <li>${arT("Pro Gerät kann nur ein Account teilnehmen.", "Only one account per device can take part.")}</li>
-      <li>${arT("Es zählen nur Tickets ab jetzt. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from now on count. You have to join again for every new round.")}</li>
+      <li>${arT("Es zählen nur Tickets ab deinem Beitritt – frühestens ab dem Rundenstart. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from when you join count – at the earliest from the round start. You have to join again for every new round.")}</li>
       ${min ? `<li>${arT(`Dein Roblox-Account muss mindestens ${min} Tage alt sein.`, `Your Roblox account must be at least ${min} days old.`)}</li>` : ""}
       <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Token-Jackpot ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the token jackpot – including any prize.")}</li></ul>
     <label class="tku-ok"><input type="checkbox" id="tku-regel-ok"> <span>${arT("Ich habe die Regeln gelesen und halte mich daran.", "I've read the rules and will follow them.")}</span></label>
@@ -7683,36 +7684,41 @@ function tkuZeichnen() {
   const R = TKU.r || {}, ru = R.runde, bis = ru ? ru.ende * 1000 - Date.now() : 0;
   const rest = bis > 0 ? (bis > 86400e3 ? `${Math.floor(bis / 86400e3)} ${arT("T", "d")} ${Math.floor(bis % 86400e3 / 3600e3)} ${arT("Std", "h")}` : `${Math.floor(bis / 3600e3)} ${arT("Std", "h")} ${Math.floor(bis % 3600e3 / 60e3)} Min`) : "";
   const iso = t => { const d = new Date(t * 1000 - new Date().getTimezoneOffset() * 60e3); return d.toISOString().slice(0, 16); };
+  const tr = ru || R.naechste;   // Runde, für die man beitreten und spenden kann (laufend oder geplant)
+  const ichTeil = `<div class="jp-ich">${R.dabei && !R.gesperrt ? `<span class="jp-dabei">✓ ${arT("Du bist dabei", "You're in")}${ru ? ` · <span class="tk-z">${zahl(R.ich || 0)}</span>` : ""}</span>`
+        : R.admin ? `<span class="jp-dabei">${arT("Du verwaltest den Jackpot", "You manage the jackpot")}</span>` : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>`
+        : `<button class="tku-mitmachen jp-mitmachen" data-tkujoin="1">${arT("Jetzt teilnehmen", "Join now")}</button>`}</div>
+      ${!R.admin && !(ru && ru.vorbei) ? `<div class="jp-spenden"><button class="jp-spende-k" data-spenden="1">💝 ${arT("Tokens spenden", "Donate tokens")}</button>${R.meine_anfragen ? `<small>${arT("Deine Spendenanfrage ist unterwegs – du wirst auf Discord kontaktiert.", "Your donation request is on its way – you'll be contacted on Discord.")}</small>`
+        : `<small class="jp-sp-hinweis">${arT("Du möchtest spenden? Klick einfach auf „Tokens spenden“ – den Rest erledigt der Discord-Bot.", "Want to donate? Just click “Donate tokens” – the Discord bot handles the rest.")}</small>`}</div>` : ""}
+      ${R.admin_discord ? `<div class="jp-dc">💬 ${arT("Fragen? Discord:", "Questions? Discord:")} <b>${esc(R.admin_discord)}</b> <button class="jp-kopie" data-kopie="${esc(R.admin_discord)}">${arT("Kopieren", "Copy")}</button></div>` : ""}`;
   const runde = `<div class="tku-runde">
     ${ru ? `<div class="jp-hero${ru.vorbei ? " vorbei" : ""}"><div class="jp-strahlen"></div>
       <div class="jp-label">${ru.vorbei ? arT("Runde vorbei", "Round over") : arT("Aktueller Jackpot", "Current jackpot")}</div>
       <div class="jp-betrag"><span>${zahl(ru.tokens)}</span><small>Tokens</small></div>
       <div class="jp-zeilen"><span class="jp-pill">⏳ ${ru.vorbei ? "🏁" : `${arT("noch", "")} ${rest}`.trim()}</span><span class="jp-pill">👥 ${zahl(R.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
         ${ru.spenden && ru.spenden.length ? `<span class="jp-pill">💝 ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
-      <div class="jp-ich">${R.dabei && !R.gesperrt ? `<span class="jp-dabei">✓ ${arT("Du bist dabei", "You're in")} · <span class="tk-z">${zahl(R.ich || 0)}</span></span>`
-        : R.admin ? `<span class="jp-dabei">${arT("Du verwaltest den Jackpot", "You manage the jackpot")}</span>` : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>`
-        : `<button class="tku-mitmachen jp-mitmachen" data-tkujoin="1">${arT("Jetzt teilnehmen", "Join now")}</button>`}</div>
-      ${!R.admin && !ru.vorbei ? `<div class="jp-spenden"><button class="jp-spende-k" data-spenden="1">💝 ${arT("Tokens spenden", "Donate tokens")}</button>${R.meine_anfragen ? `<small>${arT("Deine Spendenanfrage ist unterwegs – du wirst auf Discord kontaktiert.", "Your donation request is on its way – you'll be contacted on Discord.")}</small>`
-        : `<small class="jp-sp-hinweis">${arT("Du möchtest spenden? Klick einfach auf „Tokens spenden“ – den Rest erledigt der Discord-Bot.", "Want to donate? Just click “Donate tokens” – the Discord bot handles the rest.")}</small>`}</div>` : ""}
-      ${R.admin_discord ? `<div class="jp-dc">💬 ${arT("Fragen? Discord:", "Questions? Discord:")} <b>${esc(R.admin_discord)}</b> <button class="jp-kopie" data-kopie="${esc(R.admin_discord)}">${arT("Kopieren", "Copy")}</button></div>` : ""}</div>
+      ${ichTeil}</div>
       <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du ab deiner Teilnahme in dieser Runde verdienst (Hatches, Besuche, Siege). Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn this round after joining count (hatches, visits, wins). Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
       ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Token-Jackpot ausgeschlossen.", "You are permanently excluded from the token jackpot.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
       <div class="jp-liste-kopf">${arT("Stand der Runde", "Round standings")}</div>
       <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${x.uid}"><b>${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
         : `<div class="hinweis" style="margin:0">${arT("Noch niemand dabei – sei der Erste!", "Nobody's in yet – be the first!")}</div>`}</div>`
-      : R.naechste ? `<div class="jp-hero"><div class="jp-strahlen"></div><div class="jp-label">${arT("Nächster Token-Jackpot startet in", "Next token jackpot starts in")}</div>
-          <div class="jp-betrag jp-countdown" data-countdown="${R.naechste.start}"><span>${jpRest(R.naechste.start * 1000 - Date.now())}</span></div>
+      : R.naechste ? `<div class="jp-hero"><div class="jp-strahlen"></div><div class="jp-label">${arT("Nächster Token-Jackpot", "Next token jackpot")}</div>
+          <div class="jp-betrag"><span>${zahl(R.naechste.tokens)}</span><small>Tokens</small></div>
+          <div class="jp-start">${arT("Start in", "Starts in")} <b data-countdown="${R.naechste.start}"><span>${jpRest(R.naechste.start * 1000 - Date.now())}</span></b></div>
           <div class="jp-zeilen"><span class="jp-pill">📅 ${new Date(R.naechste.start * 1000).toLocaleString(window.SPRACHE || "de", {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"})}</span>
-            ${R.naechste.tokens ? `<span class="jp-pill">🏆 ${zahl(R.naechste.tokens)} Tokens</span>` : ""}</div>
-          <div class="tku-r-info" style="text-align:center">${arT("Sobald die Runde startet, kannst du hier beitreten.", "Once the round starts, you can join here.")}</div></div>`
+            <span class="jp-pill">👥 ${zahl(R.naechste.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
+            ${(R.naechste.spenden || []).length ? `<span class="jp-pill">💝 ${zahl(R.naechste.tokens - R.naechste.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
+          ${ichTeil}</div>
+          <div class="tku-r-info">${arT("Tritt schon jetzt bei – gezählt wird für alle erst ab dem Start, so starten alle gleichzeitig. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Join now – tickets count for everyone only from the start, so everybody starts at the same time. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>`
       : `<div class="jp-hero leer"><div class="jp-label">Token-Jackpot</div><div class="jp-betrag"><span>${arT("Bald", "Soon")}</span></div><div class="tku-r-info">${arT("Gerade läuft keine Runde. Die nächste startet bald.", "No round is running right now. The next one starts soon.")}</div></div>`}
-    ${ru && (ru.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${(() => {
+    ${tr && (tr.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${(() => {
         const karte = x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span></div>`;
-        if (ru.spenden.length < 2) return `<div class="sp-band ruhig">${ru.spenden.map(karte).join("")}</div>`;
-        const reihe = ru.spenden.map(karte).join("");
-        return `<div class="sp-band"><div class="sp-spur" style="animation-duration:${Math.max(18, ru.spenden.length * 7)}s">${reihe}${reihe}</div></div>`; })()}
-      ${R.admin ? `<div class="sp-admin">${ru.spenden.map(x => `<span>${esc(x.name)} +${zahl(x.tokens)} <button class="tku-sp-weg" data-spweg="${x.id}">${arT("Löschen", "Delete")}</button></span>`).join("")}</div>` : ""}
-      <div class="tku-r-sp-basis">${arT("Grundpreis", "Base prize")} ${zahl(ru.basis)} Tokens + ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</div></div>` : ""}
+        if (tr.spenden.length < 2) return `<div class="sp-band ruhig">${tr.spenden.map(karte).join("")}</div>`;
+        const reihe = tr.spenden.map(karte).join("");
+        return `<div class="sp-band"><div class="sp-spur" style="animation-duration:${Math.max(18, tr.spenden.length * 7)}s">${reihe}${reihe}</div></div>`; })()}
+      ${R.admin ? `<div class="sp-admin">${tr.spenden.map(x => `<span>${esc(x.name)} +${zahl(x.tokens)} <button class="tku-sp-weg" data-spweg="${x.id}">${arT("Löschen", "Delete")}</button></span>`).join("")}</div>` : ""}
+      <div class="tku-r-sp-basis">${arT("Grundpreis", "Base prize")} ${zahl(tr.basis)} Tokens + ${zahl(tr.tokens - tr.basis)} ${arT("gespendet", "donated")}</div></div>` : ""}
     ${R.frueher && R.frueher.length ? `<div class="jp-liste-kopf">${arT("Frühere Gewinner", "Past winners")}</div><div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : arT("kein Gewinner", "no winner")} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
     ${R.admin ? `<div class="tku-r-admin">${ru ? `<b>🛠️ ${arT("Laufende Runde", "Current round")}</b>
       <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-r-tokens" min="0" value="${ru.basis}" title="${arT("Grundpreis von dir – Spenden kommen automatisch dazu", "Your base prize – donations are added automatically")}"></label>
@@ -7723,11 +7729,11 @@ function tkuZeichnen() {
       <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-n-ende" value="${iso(R.naechste ? R.naechste.ende : (ru ? ru.ende : Date.now() / 1000) + 14 * 86400)}"></label>
       <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-n-tokens" min="0" value="${R.naechste ? R.naechste.tokens : ru ? ru.basis : 0}"></label>
       <button class="knopf klein" data-tkur="planen">${R.naechste ? arT("Plan speichern", "Save plan") : arT("Planen", "Schedule")}</button><span class="tku-r-trenn"></span>
-      ${ru ? `<span class="tku-r-trenn"></span><b>💝 ${arT("Spende eintragen", "Add donation")}</b>
+      ${tr ? `<span class="tku-r-trenn"></span><b>💝 ${arT("Spende eintragen", "Add donation")}</b>
         <input list="tku-alle" id="tku-sp-wer" placeholder="${arT("Spieler (angemeldet)", "Player (signed up)")}" autocomplete="off"><datalist id="tku-alle">${(TKU.alle || []).map(x => `<option value="${esc(x.anzeige)}">${esc(x.name)}</option>`).join("")}</datalist>
         <input type="number" id="tku-sp-tokens" min="1" placeholder="Tokens"><button class="knopf klein" data-tkusp="1">+ ${arT("Eintragen", "Add")}</button>${TKU.spMeldung ? `<span class="tku-sp-m ${TKU.spMeldung[0]}">${esc(TKU.spMeldung[1])}</span>` : ""}<span class="tku-r-trenn"></span>
         <button class="knopf grau klein" data-tkutn="1">👥 ${arT("Teilnehmer prüfen", "Check participants")}</button>
-        <button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten – danach startet die geplante Runde", "Record the winner – the scheduled round starts afterwards")}">🏁 ${arT("Runde beenden", "End round")}</button>` : ""}</div>` : ""}
+        ${ru ? `<button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten – danach startet die geplante Runde", "Record the winner – the scheduled round starts afterwards")}">🏁 ${arT("Runde beenden", "End round")}</button>` : ""}` : ""}</div>` : ""}
   ${R.admin && (TKU.anfragen || []).length ? `<div class="tku-anfragen"><b>💝 ${arT("Offene Spendenanfragen", "Open donation requests")} (${TKU.anfragen.length})</b>${TKU.anfragen.map(a => `<div class="tku-an-z">
       <span class="n" data-profil="${a.uid}">${esc(a.name)}</span><small>${a.discord ? `Discord: ${esc(a.discord)}` : ""}${a.discord_id ? ` ${arT("(verknüpft – DM vom Bot)", "(linked – bot DM)")}` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</small>
       ${a.notiz ? `<em>„${esc(a.notiz)}“</em>` : ""}<input type="number" min="1" value="${a.tokens}" data-anmenge="${a.id}" title="${arT("Tatsächlich erhaltene Tokens", "Tokens actually received")}">

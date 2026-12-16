@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.34.2
+## 🆕 Was ist neu in 10.34.3
+
+- **1337tracker.com:** Token-Jackpot – schon vor dem Start beitreten und spenden.
+
+## Was war neu in 10.34.2
 
 - **1337tracker.com:** Token-Jackpot – Spenden nur über „Tokens spenden“, Discord-Name nur für Fragen.
 
