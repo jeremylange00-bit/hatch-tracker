@@ -466,6 +466,11 @@ HTML = r"""<!DOCTYPE html>
   .wert.wechsel > b + b { animation-name: wwB; }
   @keyframes wwA { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
   @keyframes wwB { 0%, 40% { opacity: 0; } 50%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  .wert.wechsel.w3 > b { animation: ww3a 9s ease-in-out infinite; } .wert.wechsel.w3 > b:nth-child(2) { animation-name: ww3b; } .wert.wechsel.w3 > b:nth-child(3) { animation-name: ww3c; }
+  @keyframes ww3a { 0%, 27% { opacity: 1; } 33%, 94% { opacity: 0; } 100% { opacity: 1; } }
+  @keyframes ww3b { 0%, 27% { opacity: 0; } 33%, 60% { opacity: 1; } 66%, 100% { opacity: 0; } }
+  @keyframes ww3c { 0%, 60% { opacity: 0; } 66%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  .wert .wtk { color: #ffd36b; justify-content: center; } .wert .wtk::after { width: 13px; height: 9px; }
   .spalte-kopf .ts-zeile { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 2px; } .spalte-kopf .ts-w { font-size: 12px; color: #ffd1dc; } .spalte-kopf .ts-w em { font-style: normal; font-weight: 800; color: #fff; }
   .ar-serie b { color: #ff9f43; text-shadow: 0 0 10px rgba(255,140,40,.6); } .ak-serie { color: #ff9f43; font-weight: 800; }
   .tp .spz { font-weight: 800; font-size: 12px; color: #ffd1dc; position: relative; text-shadow: 0 0 3px #000, 0 0 3px #000; white-space: nowrap; }
@@ -6751,7 +6756,19 @@ function hatchTickets(e) {
   if (typeof p !== "number") p = 1;
   return p * (e.shiny ? (d.shiny_faktor || 2) : 1);
 }
-function karteHtml(e, neu) {
+// Web: Tickets eines Hatches (wie der Server: Wurzel aus den Punkten ÷ 2, mindestens 1; The Admin 0) –
+// nur für angemeldete Accounts und Hatches seit dem Ticket-Start
+const TKI = {start: null, reg: new Set(), ids: ""};
+async function tkiLaden() {
+  const ids = (D.konten || []).map(k => String(k.id)); if (!ids.length) return;
+  try { const d = await pywebview.api.tickets_info(ids); if (d) { TKI.start = d.start; TKI.reg = new Set(d.registriert); TKI.ids = ids.join(","); zeichneHatches(false); } } catch (e) {}
+}
+function webHatchTickets(e, uid) {
+  if (!WEB || TKI.start == null || !TKI.reg.has(String(uid)) || (e.name || "").trim().toLowerCase() === "the admin") return 0;
+  const t = typeof e.zeit === "number" ? e.zeit : Date.parse(e.zeit) / 1000; if (!(t >= TKI.start)) return 0;
+  const p = hatchTickets(e); return p > 0 ? Math.max(1, Math.round(Math.sqrt(p) / 2)) : 0;
+}
+function karteHtml(e, neu, uid) {
   const teile = [];
   if (e.egg) teile.push(`<b>${esc(e.egg)} Egg</b>`);
   const tk = hatchTickets(e);
@@ -6761,7 +6778,11 @@ function karteHtml(e, neu) {
     <div class="kachel t${e.tier}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
       <img ${bild(e.bild) ? `src="${bild(e.bild)}"` : 'style="visibility:hidden"'} data-bild="${esc(e.bild || "")}">${!bild(e.bild) && NP.has(e.name) ? '<span class="np-ico">🆕</span>' : ""}
       ${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}
-      ${e.wert && istCandy(e) ? `<span class="wert wechsel"><b>${esc(e.wert)}</b><b>${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}</b></span>` : e.wert ? `<span class="wert">${esc(e.wert)}</span>` : ""}<span class="nochmal">↻</span>
+      ${(() => { const w = [];   // Wert, dann Candies, dann Tickets – wechseln sich ab
+        if (e.wert) w.push(esc(e.wert));
+        if (e.wert && istCandy(e)) w.push(`${spezialIcon(e.spezial.name)} ${esc(e.spezial.wert)}`);
+        const wt = webHatchTickets(e, uid); if (wt) w.push(`<span class="tk-z wtk">+${wt}</span>`);
+        return w.length > 1 ? `<span class="wert wechsel w${w.length}">${w.map(x => `<b>${x}</b>`).join("")}</span>` : w.length ? `<span class="wert">${w[0]}</span>` : ""; })()}<span class="nochmal">↻</span>
     </div>
     <div><div class="titel">${titel(e)}${NP.has(e.name) ? `<span class="np-tag" title="${arT("Noch nicht in der API – zählt erst für Ranglisten, sobald es drin ist. Wird automatisch nachgeholt.", "Not in the API yet – counts for leaderboards once it's added. Catches up automatically.")}">${arT("Daten folgen", "Data coming")}</span>` : ""}</div><div class="meta">${teile.join('<i class="sep"> · </i>')}</div></div></div>`;
 }
@@ -7108,7 +7129,7 @@ function zeichneHatches(animieren) {
       return;
     }
     const neuIds = new Set(neue.map(e => e.id));
-    walze.innerHTML = liste.slice(0, ZEIGE_MAX).map(e => karteHtml(e, neuIds.has(e.id))).join("") +
+    walze.innerHTML = liste.slice(0, ZEIGE_MAX).map(e => karteHtml(e, neuIds.has(e.id), uid)).join("") +
       (liste.length > ZEIGE_MAX ? `<div class="walze-mehr">Die letzten ${ZEIGE_MAX} von ${liste.length} Hatches</div>` : "");
     if (!neue.length) return;
     $("scroller-" + uid).scrollTo({top: 0, behavior: "smooth"});   // neue Hatches rollen oben rein – dorthin springen
@@ -8980,6 +9001,7 @@ function svwEinbauen() {
   let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
   svwTab(t);
   svwLaden(false);
+  setTimeout(tkiLaden, 1200); setInterval(() => { if ((D.konten || []).map(k => String(k.id)).join(",") !== TKI.ids) tkiLaden(); }, 5000);
   // schnell abgleichen, solange man im Spiel ist; sonst selten (Tickets oben, „Du bist dran“)
   setInterval(() => { if (!document.hidden && svAufSeite()) svwLaden(); }, 1500);
   setInterval(() => { if (!document.hidden && !svAufSeite()) svwLaden(false); }, 20000);

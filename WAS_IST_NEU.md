@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.31.1
+## 🆕 Was ist neu in 10.31.2
+
+- **1337tracker.com:** Hatch-Karten zeigen im Wechsel mit dem Wert, wie viele Tickets der Hatch gebracht hat.
+
+## Was war neu in 10.31.1
 
 - **1337tracker.com:** Shop-Titel mit Ticket-Namen und günstigeren Preisen (25 bis 500 Tickets).
 
