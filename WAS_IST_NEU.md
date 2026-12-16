@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.30.0
+## 🆕 Was ist neu in 10.31.0
+
+- **1337tracker.com:** Ticket-Shop mit Titeln, Schiffe versenken gegen Bots, Tickets für Hatches, Ticket-Übersicht in der Rangliste.
+
+## Was war neu in 10.30.0
 
 - **1337tracker.com:** Tickets und Schiffe versenken auf der Webseite, 🔥 Besuchs-Serie oben in der Leiste, Zahlen wie 480K werden wieder richtig angezeigt.
 

@@ -3649,7 +3649,67 @@ HTML = r"""<!DOCTYPE html>
   .web-spieltabs button { font: inherit; font-weight: 900; font-size: 14px; padding: 9px 18px; border-radius: 11px; cursor: pointer; color: var(--grau); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
   .web-spieltabs button.an { color: #fff; background: linear-gradient(180deg, rgba(72,201,232,.25), rgba(72,201,232,.08)); border-color: rgba(72,201,232,.6); box-shadow: 0 0 14px rgba(72,201,232,.25); }
   html.web #seite-arena #spiel-schiffe { max-width: 1400px; margin: 0 auto; }
-  html.web .kopf-tickets { margin: 0 6px 0 0; vertical-align: middle; display: none; } html.web .kopf-tickets.an { display: inline-flex; }
+  html.web [data-rlart="level"] { display: none; }
+  .tku-z { font-size: 17px; color: #ffd36b; } .tku-z small { display: none; }
+  .tku-edit { margin-left: 8px; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; font: inherit; color: #e8ecf2; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.15); }
+  .tku-edit:hover { background: rgba(255,211,107,.2); border-color: #ffd36b; }
+  .tku-admin { max-width: 900px; margin: 0 auto 18px; padding: 14px; border-radius: 14px; background: rgba(231,76,60,.06); border: 1px dashed rgba(231,76,60,.45); }
+  .tku-a-kopf { font-weight: 900; margin-bottom: 10px; } .tku-a-kopf small { font-weight: 600; color: var(--grau); margin-left: 6px; }
+  .tku-a-zeile { display: flex; gap: 8px; flex-wrap: wrap; } .tku-a-zeile input { flex: 1; min-width: 110px; padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; }
+  .tku-a-zeile #tku-menge { max-width: 110px; flex: none; }
+  .tku-log { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; font-size: 12px; color: var(--grau); } .tku-log .plus { color: #7ee2a8; } .tku-log .minus { color: #ff8a80; } .tku-log i { color: var(--grau); }
+  .tkpod .ppk { font-size: 20px; color: #ffd36b; }
+  html.web .kopf-tickets { margin: 0 6px 0 0; vertical-align: middle; display: none; padding: 0 14px 0 12px; } html.web .kopf-tickets.an { display: inline-flex; }
+  /* Ticket-Zeichen ohne Emoji: geprägter Stern im Abriss */
+  .tk-stern { width: 15px; height: 15px; display: inline-block; flex: none; background: linear-gradient(160deg, #8a5a00, #5a3a00);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 1px 0 rgba(255,240,190,.8)); }
+  /* kleines Ticket als Zahl-Anhang (statt 🎟️) */
+  .tk-z { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; }
+  .tk-z::after { content: ""; width: 15px; height: 10px; flex: none; border-radius: 2px; background: linear-gradient(135deg, #ffe08a, #e0a82a);
+    -webkit-mask: radial-gradient(circle 2.5px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 2.5px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat; }
+  .tk-gross { display: inline-flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 900; color: #ffd36b; }
+  .tk-gross::after { content: ""; width: 30px; height: 20px; border-radius: 3px; background: linear-gradient(135deg, #ffe08a, #e0a82a);
+    -webkit-mask: radial-gradient(circle 4px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 4px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat; }
+  .sv-botkarte { margin-top: 14px; }
+  .sv-bots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .sv-botw { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 4px; border-radius: 12px; cursor: pointer; font: inherit; color: #e8ecf2;
+    background: rgba(255,255,255,.04); border: 2px solid rgba(255,255,255,.1); transition: transform .15s, border-color .15s; }
+  .sv-botw:hover { transform: translateY(-2px); } .sv-botw i { font-style: normal; font-size: 24px; } .sv-botw b { font-size: 13px; } .sv-botw small { font-size: 12px; color: #ffd36b; }
+  .sv-bot-leicht:hover { border-color: #2ecc71; } .sv-bot-mittel:hover { border-color: #f1c40f; } .sv-bot-schwer:hover { border-color: #e67e22; } .sv-bot-extrem:hover { border-color: #e74c3c; box-shadow: 0 0 14px rgba(231,76,60,.4); }
+  #web-shop { max-width: 1200px; margin: 0 auto; }
+  .shop-kopf { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .shop-titel { font-size: 30px; font-weight: 900; letter-spacing: .04em; background: linear-gradient(90deg, #ffe08a, #ff9a3d); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .shop-gut { text-align: right; } .shop-gut small { display: block; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--grau); }
+  .shop-gitter { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .shop-k { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 14px 16px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1.5px solid rgba(255,255,255,.1); position: relative; }
+  .shop-k.hab { background: rgba(46,204,113,.06); } .shop-k.an { border-color: #2ecc71; box-shadow: 0 0 18px rgba(46,204,113,.25); }
+  .shop-k.st-rand-s { border-color: rgba(79,172,254,.35); } .shop-k.st-rand-e { border-color: rgba(185,140,255,.4); } .shop-k.st-rand-l { border-color: rgba(255,190,80,.45); } .shop-k.st-rand-m { border-color: rgba(255,90,140,.5); }
+  .shop-vorschau { min-height: 40px; display: flex; align-items: center; justify-content: center; } .shop-vorschau .lvt { font-size: 16px; line-height: 26px; padding: 2px 12px; border-radius: 8px; }
+  .shop-stufe { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .shop-kauf { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 10px; cursor: pointer; font: inherit; font-weight: 900; color: #3b2600; border: 0;
+    background: linear-gradient(135deg, #ffe08a, #f2bf3a 45%, #d99a1c); box-shadow: 0 4px 14px rgba(240,180,50,.3); transition: transform .15s; }
+  .shop-kauf:hover:not(:disabled) { transform: translateY(-1px); } .shop-kauf:disabled { filter: grayscale(.8) brightness(.6); cursor: default; }
+  .shop-kauf .tk-z::after { background: linear-gradient(135deg, #6b4800, #3b2600); } .shop-kauf.sicher { background: linear-gradient(135deg, #7dffb5, #2ecc71); }
+  .shop-fehlt { font-size: 11px; color: var(--grau); }
+  /* Shop-Titel */
+  .lvt-id-shop_matrose { background: linear-gradient(90deg, #1d3550, #24476a); border-color: #9cc6ee; } .lvt-id-shop_matrose b::before { content: "⚓"; margin-right: .3em; }
+  .lvt-id-shop_schneeflocke { background: linear-gradient(90deg, #1c3d5a, #2f6c94); border-color: #cfeaff; box-shadow: 0 0 8px rgba(190,230,255,.4); } .lvt-id-shop_schneeflocke b { color: #f0faff; }
+  .lvt-id-shop_schneeflocke b::before { content: "❄"; display: inline-block; margin-right: .3em; animation: lvtdreh2 5s linear infinite; }
+  .lvt-id-shop_nachteule { background: radial-gradient(circle at 85% 30%, #fff6c8 0 2px, transparent 3px), linear-gradient(90deg, #120f2a, #241c4a); border-color: #8f7cff; } .lvt-id-shop_nachteule b { color: #e6defe; }
+  .lvt-id-shop_nachteule b::before { content: "🦉"; margin-right: .3em; }
+  .lvt-id-shop_admiral { background: linear-gradient(90deg, #0d2340, #173a66); border-color: #ffd36b; animation: lvtglow 2.6s ease-in-out infinite; } .lvt-id-shop_admiral b { color: #ffe7a8; }
+  .lvt-id-shop_admiral b::before { content: "🎖️"; margin-right: .3em; }
+  .lvt-id-shop_sternenjaeger { background: radial-gradient(circle, rgba(255,255,255,.7) 0 1px, transparent 1.5px) 0 0 / 14px 9px, radial-gradient(circle, rgba(180,200,255,.6) 0 1px, transparent 1.5px) 7px 4px / 14px 9px, linear-gradient(90deg, #160a33, #2c1660);
+    border-color: #b98cff; animation: lvtsterne2 6s linear infinite; } .lvt-id-shop_sternenjaeger b { color: #f1e8ff; text-shadow: 0 0 6px rgba(200,160,255,.8); } .lvt-id-shop_sternenjaeger b::before { content: "✦"; margin-right: .3em; color: #ffe08a; }
+  @keyframes lvtsterne2 { to { background-position: -56px 0, -49px 4px, 0 0; } }
+  .lvt-id-shop_phantom { background: linear-gradient(90deg, #101214, #2a2f36, #101214) 0 0 / 200% 100%; border-color: rgba(220,230,240,.6); animation: lvtfluss 4s linear infinite; }
+  .lvt-id-shop_phantom b { color: #eef3f8; text-shadow: 0 0 8px rgba(255,255,255,.7); animation: lvtgeist 3s ease-in-out infinite; } .lvt-id-shop_phantom b::before { content: "👻"; margin-right: .3em; }
+  @keyframes lvtgeist { 50% { opacity: .45; } }
+  .lvt-id-shop_ticketbaron { background: linear-gradient(90deg, #4a2f00, #8a5a00, #4a2f00) 0 0 / 200% 100%; border-color: #ffe08a; animation: lvtfluss 3s linear infinite, lvtherz 2.4s ease-in-out infinite; }
+  .lvt-id-shop_ticketbaron b { background: linear-gradient(90deg, #fff1c0, #ffd36b, #fff8e0, #ffd36b) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; animation: lvtfluss 2.5s linear infinite; }
+  .lvt-id-shop_ticketbaron b::before { content: "★"; margin-right: .3em; color: #ffe08a; -webkit-text-fill-color: #ffe08a; }
+  .lvt-id-shop_kaiser { background: linear-gradient(90deg, #3a0612, #7a0f2a, #3a0612) 0 0 / 200% 100%; border-color: #ffcc4d; box-shadow: 0 0 14px rgba(255,80,120,.5); animation: lvtfluss 3s linear infinite, lvtpuls 2.2s ease-in-out infinite; }
+  .lvt-id-shop_kaiser b { color: #ffe7a8; text-shadow: 0 0 8px rgba(255,200,80,.9); } .lvt-id-shop_kaiser b::before { content: "👑"; display: inline-block; margin-right: .3em; animation: lvtwippen 1.8s ease-in-out infinite; }
   .web-besuch { position: relative; display: inline-block; margin-right: 6px; }
   .bs-knopf { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px 7px 8px; border-radius: 11px; cursor: pointer; font: inherit; font-weight: 900; font-size: 14px; color: #ffd8a8;
     background: linear-gradient(180deg, rgba(255,140,40,.16), rgba(255,80,20,.06)); border: 1px solid rgba(255,140,40,.4); transition: transform .15s, box-shadow .2s; }
@@ -4101,7 +4161,7 @@ HTML = r"""<!DOCTYPE html>
   </section>
 
   <section class="seite" id="seite-rangliste">
-    <div class="rl-umschalter" id="rl-umschalter" style="display:none"><button data-rlart="hatches" class="an">🏆 Hatches</button><button data-rlart="level">⭐ Level</button></div>
+    <div class="rl-umschalter" id="rl-umschalter" style="display:none"><button data-rlart="hatches" class="an">🏆 Hatches</button><button data-rlart="level">⭐ Level</button><button data-rlart="tickets"><span class="tk-z">Tickets</span></button></div>
     <div id="lv-rangliste" class="lvr" style="display:none"></div>
     <div class="rang-kopf">
       <div><div class="rang-titel">TOP HATCHER</div><div class="rang-unter" id="r-info"></div>
@@ -7345,10 +7405,12 @@ async function lvrLaden(neu) {
   return LVR.laedt;
 }
 function rlArt(art) {
-  const sek = $("seite-rangliste"); sek.classList.toggle("lvmodus", art === "level");
+  if (WEB && art === "level") art = "tickets";   // 0.42: Level-Rangliste ersetzt durch die Ticket-Übersicht
+  const sek = $("seite-rangliste"); sek.classList.toggle("lvmodus", art === "level" || art === "tickets");
   document.querySelectorAll("[data-rlart]").forEach(b => b.classList.toggle("an", b.dataset.rlart === art));
-  $("lv-rangliste").style.display = art === "level" ? "" : "none";
+  $("lv-rangliste").style.display = art === "level" || art === "tickets" ? "" : "none";
   if (art === "level") { lvrZeichnen(); lvrLaden(true).then(lvrZeichnen); }
+  if (art === "tickets") { tkuZeichnen(); tkuLaden(); }
 }
 function lvrZeichnen() {
   const box = $("lv-rangliste"), d = LVR.d; if (!box) return;
@@ -7372,6 +7434,47 @@ function lvrZeichnen() {
   koerperLaden(box);
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-rlart]"); if (b) rlArt(b.dataset.rlart); });
+// 0.42 (Web): Ticket-Übersicht (statt Level-Rangliste) – mit Admin-Feld zum Geben/Nehmen
+const TKU = {d: null, wahl: "", meldung: null, wer: "", menge: "10", grund: ""};
+async function tkuLaden() { try { const d = await pywebview.api.tickets_uebersicht(); if (d) TKU.d = d; } catch (e) {} tkuZeichnen(); }
+function tkuZeichnen() {
+  const box = $("lv-rangliste"), d = TKU.d; if (!box) return;
+  if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Tickets …", "Loading tickets …")}</div>`; return; }
+  const ich = String(lvIch()), L = d.liste, admin = !!d.admin, zahl = n => n.toLocaleString("de-DE");
+  const wahl = L.find(x => x.uid === TKU.wahl);
+  const adminBox = !admin ? "" : `<div class="tku-admin"><div class="tku-a-kopf">🛠️ ${arT("Tickets vergeben oder nehmen", "Give or take tickets")} <small>${arT("nur für dich sichtbar", "only visible to you")}</small></div>
+    <div class="tku-a-zeile"><input list="tku-namen" id="tku-wer" placeholder="${arT("Spieler (Name)", "Player (name)")}" value="${esc(wahl ? wahl.anzeige : TKU.wer)}" autocomplete="off">
+      <datalist id="tku-namen">${L.map(x => `<option value="${esc(x.anzeige)}">${esc(x.name)} · ${zahl(x.tickets)}</option>`).join("")}</datalist>
+      <input type="number" id="tku-menge" placeholder="${arT("Menge", "Amount")}" min="1" value="${esc(TKU.menge)}">
+      <input id="tku-grund" placeholder="${arT("Grund (optional)", "Reason (optional)")}" maxlength="60" value="${esc(TKU.grund)}">
+      <button class="knopf klein" data-tkua="1">+ ${arT("Geben", "Give")}</button><button class="knopf rot klein" data-tkua="-1">− ${arT("Nehmen", "Take")}</button></div>
+    ${TKU.meldung ? `<div class="meldung ${TKU.meldung[0]}">${esc(TKU.meldung[1])}</div>` : ""}
+    ${d.admin.length ? `<div class="tku-log">${d.admin.slice(0, 8).map(a => `<span class="${a.menge > 0 ? "plus" : "minus"}">${a.menge > 0 ? "+" : "−"}${zahl(Math.abs(a.menge))} → ${esc(a.name)}${a.text ? ` <i>(${esc(a.text)})</i>` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</span>`).join("")}</div>` : ""}</div>`;
+  const xmas = document.documentElement.classList.contains("xmas") && L.length >= 3;
+  box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TICKETS</span></div><div class="rang-unter">${arT("Wie viele Tickets jeder hat", "How many tickets everyone has")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</div></div></div>
+    ${adminBox}
+    ${xmas ? `<div class="podest pv lvpod tkpod">${[1, 0, 2].map(i => { const sp = L[i], p = i + 1;
+      return `<div class="pod p${p}" data-profil="${sp.uid}"><div class="ppk"><span class="tk-z">${zahl(sp.tickets)}</span></div>
+        ${kopfVoll(sp.uid, p, sp.avatar)}<div class="sockel"><i class="schnee"></i><div class="pnm">${esc(sp.anzeige)}</div>${sp.titel ? `<div class="pat lv-rt">${lvTitelHTML(sp.titel)}</div>` : ""}<div class="nr">${p}</div></div></div>`; }).join("")}</div>` : ""}
+    <div class="lvr-liste tku-liste">${L.map((sp, i) => `<div class="lvr-z${sp.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${sp.uid}">
+        <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
+        <div class="lvr-xp tku-z"><span class="tk-z">${zahl(sp.tickets)}</span></div>${admin ? `<button class="tku-edit" data-tkuwahl="${sp.uid}" title="${arT("Auswählen", "Select")}">✎</button>` : ""}</div>`).join("")}</div>`;
+  koerperLaden(box);
+  box.querySelectorAll("[data-tkuwahl]").forEach(b => b.onclick = ev => { ev.stopPropagation(); TKU.wahl = b.dataset.tkuwahl; TKU.meldung = null; tkuZeichnen(); $("tku-menge").focus(); });
+  box.querySelectorAll("[data-tkua]").forEach(b => b.onclick = async () => {
+    const name = $("tku-wer").value.trim(), kl = name.toLowerCase();
+    TKU.wer = name; TKU.menge = $("tku-menge").value; TKU.grund = $("tku-grund").value;
+    const z = L.find(x => x.uid === TKU.wahl && x.anzeige === name) || L.find(x => (x.anzeige || "").toLowerCase() === kl || (x.name || "").toLowerCase() === kl);
+    if (!z) TKU.wahl = "";
+    const menge = Math.abs(parseInt($("tku-menge").value) || 0) * +b.dataset.tkua;
+    if (!z || !menge) { TKU.meldung = ["fehler", arT("Spieler und Menge angeben.", "Enter a player and an amount.")]; tkuZeichnen(); return; }
+    b.disabled = true;
+    let r = null; try { r = await pywebview.api.tickets_admin(z.uid, menge, $("tku-grund").value); } catch (e) {}
+    TKU.wahl = z.uid; TKU.grund = "";
+    TKU.meldung = r && r.ok ? ["ok", `✓ ${r.menge > 0 ? "+" : "−"}${zahl(Math.abs(r.menge))} → ${z.anzeige} (${arT("jetzt", "now")} ${zahl(r.guthaben)})`] : ["fehler", arT("Das ging nicht.", "That didn't work.")];
+    await tkuLaden(); svwLaden(false);
+  });
+}
 function zeichneRangliste() {
   if (!$("seite-rangliste").classList.contains("aktiv")) return;
   if (WEB) $("rl-umschalter").style.display = "";
@@ -8795,7 +8898,8 @@ const svG = () => WEB ? SVW.guthaben : radGuthaben();
 const svAufSeite = () => WEB ? $("seite-arena").classList.contains("aktiv") && SVW.tab === "schiffe" : $("seite-spiele").classList.contains("aktiv") && aktivesSpiel === "schiffe";
 function svGemerkt(k) { if (WEB) { try { return localStorage.getItem("sp:" + k); } catch (e) { return null; } } return ((D.config || {}).spiele || {})[k]; }
 function svwSetzen(d) {
-  Object.assign(SVW, {raeume: d.raeume || [], namen: d.namen || {}, guthaben: d.guthaben, ich: d.ich, wl: d.wl || [], max: d.einsatz_max || 500, bonus: (d.regeln || {}).bonus || 15});
+  Object.assign(SVW, {raeume: d.raeume || [], namen: d.namen || {}, guthaben: d.guthaben, ich: d.ich, wl: d.wl || [], max: d.einsatz_max || 200, bonus: (d.regeln || {}).bonus || 5});
+  Object.entries(d.bots || {}).forEach(([k, v]) => document.querySelectorAll(`[data-svbotlohn="${k}"]`).forEach(e => e.textContent = v));
   if (d.jetzt) D.zeitOffset = d.jetzt - Date.now();
   zeichneKopfTickets();
 }
@@ -8813,18 +8917,65 @@ function svwFehler(f) {
 function svwTab(t) {
   SVW.tab = t; document.querySelectorAll(".web-spieltabs button").forEach(b => b.classList.toggle("an", b.dataset.wt === t));
   $("arena").style.display = t === "duelle" ? "" : "none"; $("spiel-schiffe").classList.toggle("aktiv", t === "schiffe");
+  if ($("web-shop")) $("web-shop").style.display = t === "shop" ? "" : "none";
   try { localStorage.setItem("spiele-tab", t); } catch (e) {}
   if (t === "schiffe") { zeichneSchiffe(); svwLaden(); }
+  if (t === "shop") shopLaden();
+}
+// ---- Ticket-Shop (Web): exklusive Titel für Tickets
+const SHOP = {d: null, laedt: false};
+async function shopLaden() {
+  if (!SHOP.d) shopZeichnen();
+  try { const d = await pywebview.api.shop_liste(); if (d) { SHOP.d = d; SVW.guthaben = d.guthaben; zeichneKopfTickets(); } } catch (e) {}
+  shopZeichnen();
+}
+function shopZeichnen(meldung) {
+  const box = $("web-shop"); if (!box) return;
+  const d = SHOP.d; if (!d) { box.innerHTML = `<div class="leer">${arT("Shop wird geladen …", "Loading shop …")}</div>`; return; }
+  const aktiv = (lvProfil(lvIch()) || {}).titelId;
+  box.innerHTML = `<div class="shop-kopf"><div><div class="shop-titel">🛍️ ${arT("TICKET-SHOP", "TICKET SHOP")}</div>
+      <div class="rang-unter">${arT("Exklusive Titel, die es nur hier gibt. Einmal gekauft, gehören sie dir für immer – im Profil kannst du jederzeit wechseln.", "Exclusive titles you can only get here. Once bought they're yours forever – switch any time in your profile.")}</div></div>
+      <div class="shop-gut"><small>${arT("Deine Tickets", "Your tickets")}</small><span class="tk-gross">${(d.guthaben || 0).toLocaleString("de-DE")}</span></div></div>
+    ${meldung ? `<div class="meldung ${meldung[0]}" style="text-align:center">${esc(meldung[1])}</div>` : ""}
+    <div class="shop-gitter">${d.titel.map(t => { const kann = d.guthaben >= t.preis, an = aktiv === t.id;
+      return `<div class="shop-k st-rand-${t.s}${t.hab ? " hab" : ""}${an ? " an" : ""}">
+        <div class="shop-vorschau">${lvTitelHTML(t.id)}</div>
+        <div class="shop-stufe st-${t.s}">${LV_TSTUFE[t.s]}</div>
+        ${t.hab ? (an ? `<button class="knopf grau klein" disabled>✓ ${arT("Ausgerüstet", "Equipped")}</button>` : `<button class="knopf klein" data-shopan="${t.id}">${arT("Ausrüsten", "Equip")}</button>`)
+          : `<button class="shop-kauf" data-shopkauf="${t.id}" ${kann ? "" : "disabled"}><span class="tk-z">${t.preis.toLocaleString("de-DE")}</span><b>${arT("Kaufen", "Buy")}</b></button>`}
+        ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Tickets", "more tickets")}</small>` : ""}</div>`; }).join("")}</div>
+    <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Tickets", "How to earn tickets")}</b><br>
+      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Tickets pro Hatch, höchstens 30 am Tag · 🔥 Täglicher Besuch: 2 bis 10 Tickets, jede volle Woche +20 · ⚓ Schiffe versenken: Topf aus den Einsätzen, +5 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
+        "🥚 Hatches: 1 to 22 tickets per hatch depending on rarity, at most 30 per day · 🔥 Daily visit: 2 to 10 tickets, +20 for every full week · ⚓ Sea Battle: the pot from the stakes, +5 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
+  box.querySelectorAll("[data-shopkauf]").forEach(b => b.onclick = async () => {
+    const t = d.titel.find(x => x.id === b.dataset.shopkauf);
+    if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.querySelector("b").textContent = arT("Wirklich kaufen?", "Really buy?"); setTimeout(() => { if (b.isConnected) shopZeichnen(); }, 3500); return; }
+    b.disabled = true;
+    let r = null; try { r = await pywebview.api.shop_kaufen(t.id); } catch (e) {}
+    if (r && r.stand) { SHOP.d = r.stand; SVW.guthaben = r.stand.guthaben; zeichneKopfTickets(); }
+    if (r && r.ok) { lvCache.t = 0; try { await hole1(); } catch (e) {} lvKopf(); shopZeichnen(["ok", arT(`✓ Gekauft und ausgerüstet: ${t.de}`, `✓ Bought and equipped: ${t.en}`)]);
+      try { radKonfetti($("web-shop").querySelector(".shop-k.an") || $("web-shop"), 120); } catch (e) {} }
+    else shopZeichnen(["fehler", r && r.fehler === "tickets" ? arT("Dafür hast du nicht genug Tickets.", "You don't have enough tickets.") : arT("Das geht gerade nicht.", "That's not possible right now.")]);
+  });
+  box.querySelectorAll("[data-shopan]").forEach(b => b.onclick = async () => { b.disabled = true; await pywebview.api.titel_setzen(b.dataset.shopan); lvCache.t = 0; try { await hole1(); } catch (e) {} lvKopf(); shopZeichnen(); });
 }
 function svwEinbauen() {
   const seite = $("seite-arena"), sp = $("spiel-schiffe"); if (!seite || !sp) return;
   const nr = document.querySelector("header nav.nav-rechts"); if (nr) nr.prepend($("kopf-tickets"));
   const tabs = document.createElement("div"); tabs.className = "web-spieltabs";
-  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button>`;
+  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button><button data-wt="shop">🛍️ ${arT("Ticket-Shop", "Ticket Shop")}</button>`;
   seite.prepend(tabs); seite.appendChild(sp);
+  const shop = document.createElement("div"); shop.id = "web-shop"; shop.style.display = "none"; seite.appendChild(shop);
+  const neu = sp.querySelector(".sv-neu");
+  if (neu) neu.insertAdjacentHTML("afterend", `<div class="karte sv-botkarte"><div class="label">🤖 ${arT("Gegen einen Bot", "Against a bot")}</div>
+    <div class="hinweis" style="margin:2px 0 10px">${arT("Keiner online? Spiel gegen den Computer. Kein Einsatz – für deine ersten 5 Bot-Siege am Tag gibt es Tickets.", "Nobody online? Play the computer. No stake – your first 5 bot wins each day give tickets.")}</div>
+    <div class="sv-bots">${[["leicht", "🙂", arT("Leicht", "Easy")], ["mittel", "😐", arT("Mittel", "Medium")], ["schwer", "😠", arT("Schwer", "Hard")], ["extrem", "💀", arT("Extrem", "Extreme")]]
+      .map(([k, ic, n]) => `<button class="sv-botw sv-bot-${k}" data-svbot="${k}"><i>${ic}</i><b>${n}</b><small class="tk-z">+<span data-svbotlohn="${k}">?</span></small></button>`).join("")}</div>
+    <div class="hinweis sv-bot-rest" id="sv-bot-rest" style="margin:8px 0 0"></div></div>`);
+  sp.querySelectorAll("[data-svbot]").forEach(b => b.onclick = () => svAktion("", "bot", {stufe: b.dataset.svbot, nochmal: svOptionen.nochmal}));
   $("sv-einsatz").min = "0";
   const rg = sp.querySelector(".bj-regeln");
-  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Einsatz 0 bis 500 Tickets pro Spieler – bei 0 ist es ein Freundschaftsspiel. Für deine ersten 5 Siege am Tag gibt es +15 Tickets extra. Weitere Tickets bekommst du jeden Tag fürs Vorbeischauen (🔥 oben rechts).", "Stake 0 to 500 tickets per player – 0 makes it a friendly game. Your first 5 wins each day give +15 extra tickets. You also get tickets every day just for stopping by (🔥 at the top right).")}</span>`);
+  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Einsatz 0 bis 200 Tickets pro Spieler – bei 0 ist es ein Freundschaftsspiel. Für deine ersten 5 Siege am Tag gibt es +5 Tickets extra. Gegen Bots setzt du nichts – für deine ersten 5 Bot-Siege am Tag gibt es eine feste Belohnung je nach Stufe.", "Stake 0 to 200 tickets per player – 0 makes it a friendly game. Your first 5 wins each day give +5 extra tickets. Against bots you don't stake anything – your first 5 bot wins each day give a fixed reward depending on the level.")}</span>`);
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) svwTab(b.dataset.wt); });
   let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
   svwTab(t);
@@ -8978,8 +9129,9 @@ function svRaeume() {
     return x;
   }).sort((a, b) => b.t0 - a.t0);
 }
-const svName = uid => WEB ? ((SVW.namen[uid] || {}).name || "?") : ebName(uid);
-const svAva = uid => WEB ? ((SVW.namen[uid] || {}).avatar ? `<img src="${esc(SVW.namen[uid].avatar)}">` : "<img>") : ebAva(uid);
+const SV_BOTNAMEN = {"-1": ["Bot · Leicht", "Bot · Easy"], "-2": ["Bot · Mittel", "Bot · Medium"], "-3": ["Bot · Schwer", "Bot · Hard"], "-4": ["Bot · Extrem", "Bot · Extreme"]};
+const svName = uid => WEB ? (SV_BOTNAMEN[uid] ? arT(...SV_BOTNAMEN[uid]) : (SVW.namen[uid] || {}).name || "?") : ebName(uid);
+const svAva = uid => WEB ? (SV_BOTNAMEN[uid] ? '<i class="bot">🤖</i>' : (SVW.namen[uid] || {}).avatar ? `<img src="${esc(SVW.namen[uid].avatar)}">` : "<img>") : ebAva(uid);
 const svIch = () => WEB ? SVW.ich : D.config && D.config.user_id != null ? String(D.config.user_id) : null;
 // ---- Schiffe zeichnen (SVG, je nach Länge mit anderen Aufbauten)
 function svSchiffSVG(L, k) {
@@ -9139,7 +9291,7 @@ async function svAktion(raum, typ, daten) {
     let res = null; try { res = await pywebview.api.schiffe_aktion(raum, typ, daten || {}); } catch (e) {}
     if (res && res.stand) svwSetzen(res.stand);
     if (!res || !res.ok) { m.className = "meldung fehler"; m.textContent = svwFehler(res && res.fehler); zeichneSchiffe(); return null; }
-    if (typ === "beitritt") { svAnsicht = raum; svBrettRaum = ""; }
+    if (typ === "beitritt" || typ === "bot") { svAnsicht = res.raum; svBrettRaum = ""; svVerlassen.delete(res.raum); }
     zeichneSchiffe(); return res;
   }
   const res = await pywebview.api.schiffe_ereignis(raum, typ, daten || {});
@@ -9293,7 +9445,7 @@ function svEndeZeigen(r) {
     aufgabe: sieg ? "Dein Gegner hat aufgegeben." : "Du hast aufgegeben.", zeit: sieg ? "Dein Gegner hat zu lange gebraucht." : "Du hast zu lange gebraucht."}[r.grund] || "";
   $("sv-ende").innerHTML = `<div class="sv-ende-box ${sieg ? "" : "verloren"}"><div class="gross">${sieg ? "🏆" : "⚓"}</div>
     <div class="t" style="color:${sieg ? "#7dffb5" : "#ff8a80"}">${sieg ? "SIEG!" : "NIEDERLAGE"}</div><p>${grund}</p>
-    <div style="font-size:40px;font-weight:900;color:${sieg ? "#2ecc71" : "#ed4245"}">${sieg ? "+" : "−"}${r.einsatz.toLocaleString("de-DE")} 🎟️</div>${WEB && sieg && r.bonus ? `<div style="font-size:15px;font-weight:800;color:#ffd36b;margin-top:4px">+${r.bonus} 🎟️ <span>${arT("Sieg-Bonus", "Win bonus")}</span></div>` : ""}
+    ${WEB && !r.einsatz ? "" : `<div style="font-size:40px;font-weight:900;color:${sieg ? "#2ecc71" : "#ed4245"}">${sieg ? "+" : "−"}${r.einsatz.toLocaleString("de-DE")} 🎟️</div>`}${WEB && sieg && r.bonus ? `<div style="font-size:${r.einsatz ? 15 : 30}px;font-weight:900;color:#ffd36b;margin-top:4px">+${r.bonus} 🎟️ <span>${arT("Sieg-Bonus", "Win bonus")}</span></div>` : ""}
     <div style="margin-top:22px;display:flex;gap:10px;justify-content:center"><button class="knopf grau" id="sv-ende-ansehen">Spielfeld ansehen</button><button class="knopf" id="sv-ende-lobby">Zur Lobby</button></div></div>`;
   $("sv-ende").classList.add("zeigen");
   if (sieg) try { radKonfetti($("sv-ende").firstElementChild, 260); } catch (e) {}
@@ -13999,7 +14151,7 @@ function zeichneKopfTickets() {
   const box = $("kopf-tickets");
   if (WEB) {
     const g = SVW.guthaben; box.classList.toggle("an", g != null); if (g == null) return;
-    box.innerHTML = `<span class="ki">🎟️</span><span class="ks"></span><span class="kz">${g.toLocaleString("de-DE")}</span>`;
+    box.innerHTML = `<span class="ki tk-stern"></span><span class="ks"></span><span class="kz">${g.toLocaleString("de-DE")}</span>`;
     box.title = arT("Deine Tickets – verdienst du mit täglichen Besuchen und Siegen bei Schiffe versenken", "Your tickets – earn them by visiting daily and winning Sea Battle");
     if (kopfTicketsAlt !== null && g > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
     kopfTicketsAlt = g; return;
@@ -14121,6 +14273,12 @@ const arTitelInfo = (f, n) => f === "aplatz" ? (n <= 3 ? arT(`Platz ${n} in den 
 const arTitelOk = (st, f, n) => { const v = (st || {})[f] || 0; return f === "aplatz" ? (n <= 3 ? v === n : v > 0 && v <= n) : v >= n; };
 if (WEB) [["admin", "Admin", "Admin von 1337tracker", "1337tracker admin", "l", 2], ["moderator", "Moderator", "Moderator von 1337tracker", "1337tracker moderator", "l", 1]]
   .forEach(([id, n, ide, ien, s, w]) => LV_TITEL.push({id, n, info: arT(ide, ien), s, team: true, ok: a => ((a.st || {}).rolle || 0) >= w}));
+// Web: Titel aus dem Ticket-Shop (gekauft = freigeschaltet)
+const SHOP_TITEL = [["shop_matrose", "Matrose", "Deckhand", "g", 60], ["shop_schneeflocke", "Schneeflocke", "Snowflake", "s", 120], ["shop_nachteule", "Nachteule", "Night Owl", "s", 180],
+  ["shop_admiral", "Admiral", "Admiral", "e", 350], ["shop_sternenjaeger", "Sternenjäger", "Star Hunter", "e", 500], ["shop_phantom", "Phantom", "Phantom", "l", 800],
+  ["shop_ticketbaron", "Ticketbaron", "Ticket Baron", "l", 1200], ["shop_kaiser", "Kaiser", "Emperor", "m", 2000]];
+if (WEB) SHOP_TITEL.forEach(([id, de, en, s, preis]) => LV_TITEL.push({id, n: arT(de, en), info: arT(`Ticket-Shop · ${preis} Tickets`, `Ticket shop · ${preis} tickets`), s, shop: true,
+  ok: a => (((a || {}).st || {}).gekauft || []).includes(id)}));
 if (WEB) AR_TITEL.forEach(([id, de, en, s, f, n]) => LV_TITEL.push({id, n: arT(de, en), info: arTitelInfo(f, n), s, arena: true, f, wert: n, ok: a => arTitelOk(a.st, f, n)}));
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
 const lvTitelHTML = id => { const T = LV_TITEL.find(t => t.id === id); if (!T) return "";
