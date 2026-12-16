@@ -3723,6 +3723,8 @@ HTML = r"""<!DOCTYPE html>
   .jp-spenden { margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 4px; } .jp-spenden small { color: #ffd6e2; font-size: 12px; }
   .jp-spende-k { font: inherit; font-weight: 900; font-size: 14px; padding: 7px 16px; border-radius: 12px; cursor: pointer; color: #ffe4ec; background: rgba(255,80,140,.18); border: 1px solid rgba(255,120,160,.55); }
   .jp-spende-k:hover { background: rgba(255,80,140,.3); }
+  .jp-dc { margin-top: 10px; font-size: 13px; color: #c9d0ff; } .jp-dc b { color: #fff; font-size: 14px; user-select: all; }
+  .jp-kopie { margin-left: 6px; font: inherit; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 8px; cursor: pointer; color: #dfe3ff; background: rgba(88,101,242,.25); border: 1px solid rgba(88,101,242,.6); }
   .jp-discord { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 800; color: #b9c3ff; text-decoration: none; padding: 5px 12px; border-radius: 10px; background: rgba(88,101,242,.18); border: 1px solid rgba(88,101,242,.5); }
   .jp-feld { display: flex; flex-direction: column; gap: 4px; text-align: left; margin: 8px 0; font-size: 13px; font-weight: 700; } .jp-feld small { font-weight: 500; color: var(--grau); }
   .jp-feld input { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; }
@@ -7618,6 +7620,7 @@ function tkuSpenden() {
   o.innerHTML = `<div class="tku-alter-box tku-regeln"><div class="tku-alter-ic">💝</div><h3>${arT("Tokens für den Jackpot spenden", "Donate tokens to the jackpot")}</h3>
     <p>${arT("Deine Spende macht den Topf größer. So läuft es: Du schickst hier die Anfrage, Itz_Oxy bekommt sie per Discord und meldet sich bei dir, um die Tokens im Spiel zu übernehmen. Sobald sie angekommen sind, steht deine Spende mit deinem Namen beim Topf.",
       "Your donation makes the pot bigger. Here's how it works: you send the request here, Itz_Oxy gets it on Discord and contacts you to collect the tokens in-game. As soon as they arrive, your donation shows up at the pot with your name.")}</p>
+    ${R.admin_discord ? `<div class="jp-dc">💬 Itz_Oxy ${arT("auf Discord:", "on Discord:")} <b>${esc(R.admin_discord)}</b></div>` : ""}
     <label class="jp-feld"><span>${arT("Wie viele Tokens?", "How many tokens?")}</span><input type="number" id="sp-tokens" min="1" placeholder="1000"></label>
     <label class="jp-feld"><span>${arT("Dein Discord-Name", "Your Discord name")}${R.discord_verknuepft ? ` <small>(${arT("optional – dein Discord ist verknüpft", "optional – your Discord is linked")})</small>` : ""}</span><input id="sp-discord" maxlength="40" placeholder="${arT("z. B. oxy_1337", "e.g. oxy_1337")}"></label>
     <label class="jp-feld"><span>${arT("Nachricht (optional)", "Message (optional)")}</span><input id="sp-notiz" maxlength="200"></label>
@@ -7631,7 +7634,7 @@ function tkuSpenden() {
     if (!dc && !R.discord_verknuepft) { m.className = "meldung fehler"; m.textContent = arT("Gib deinen Discord-Namen an, damit Itz_Oxy dich erreichen kann.", "Enter your Discord name so Itz_Oxy can reach you."); return; }
     b.disabled = true; let r = null; try { r = await pywebview.api.spende_anfragen(t, dc, o.querySelector("#sp-notiz").value); } catch (e) {}
     if (r && r.ok) { o.querySelector(".tku-alter-box").innerHTML = `<div class="tku-alter-ic">💝</div><h3>${arT("Danke!", "Thank you!")}</h3><p>${arT("Itz_Oxy meldet sich bei dir auf Discord, um die Tokens im Spiel zu übernehmen. Sobald sie angekommen sind, erscheint deine Spende im Topf.", "Itz_Oxy will contact you on Discord to collect the tokens in-game. As soon as they arrive, your donation shows up in the pot.")}</p>
-      ${R.discord_einladung ? `<p><a class="jp-discord" href="${esc(R.discord_einladung)}" target="_blank" rel="noopener">💬 ${arT("Zum Discord-Server", "Go to the Discord server")}</a></p>` : ""}<div class="tku-alter-k"><button class="knopf" data-sp="0">OK</button></div>`;
+      ${R.admin_discord ? `<div class="jp-dc">💬 Itz_Oxy ${arT("auf Discord:", "on Discord:")} <b>${esc(R.admin_discord)}</b></div>` : ""}<div class="tku-alter-k"><button class="knopf" data-sp="0">OK</button></div>`;
       o.querySelector('[data-sp="0"]').onclick = () => o.remove(); tkuLaden(); return; }
     b.disabled = false; m.className = "meldung fehler";
     m.textContent = r && r.fehler === "zu_viele" ? arT("Du hast schon offene Spendenanfragen – warte, bis sich Itz_Oxy meldet.", "You already have open donation requests – wait until Itz_Oxy contacts you.")
@@ -7691,7 +7694,7 @@ function tkuZeichnen() {
         : R.admin ? `<span class="jp-dabei">${arT("Du verwaltest den Jackpot", "You manage the jackpot")}</span>` : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>`
         : `<button class="tku-mitmachen jp-mitmachen" data-tkujoin="1">${arT("Jetzt teilnehmen", "Join now")}</button>`}</div>
       ${!R.admin && !ru.vorbei ? `<div class="jp-spenden"><button class="jp-spende-k" data-spenden="1">💝 ${arT("Tokens spenden", "Donate tokens")}</button>${R.meine_anfragen ? `<small>${arT("Deine Spendenanfrage ist unterwegs – du wirst auf Discord kontaktiert.", "Your donation request is on its way – you'll be contacted on Discord.")}</small>` : ""}</div>` : ""}
-      ${R.discord_einladung ? `<a class="jp-discord" href="${esc(R.discord_einladung)}" target="_blank" rel="noopener">💬 ${arT("Fragen? Komm auf unseren Discord", "Questions? Join our Discord")}</a>` : ""}</div>
+      ${R.admin_discord ? `<div class="jp-dc">💬 ${arT("Fragen oder Spenden? Discord:", "Questions or donations? Discord:")} <b>${esc(R.admin_discord)}</b> <button class="jp-kopie" data-kopie="${esc(R.admin_discord)}">${arT("Kopieren", "Copy")}</button></div>` : ""}</div>
       <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du ab deiner Teilnahme in dieser Runde verdienst (Hatches, Besuche, Siege). Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn this round after joining count (hatches, visits, wins). Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
       ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Token-Jackpot ausgeschlossen.", "You are permanently excluded from the token jackpot.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
       <div class="jp-liste-kopf">${arT("Stand der Runde", "Round standings")}</div>
@@ -7716,7 +7719,7 @@ function tkuZeichnen() {
       <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-r-ende" value="${iso(ru.ende)}"></label>
       <button class="knopf klein" data-tkur="speichern">${arT("Speichern", "Save")}</button><span class="tku-r-trenn"></span>` : ""}
       <b>📅 ${arT("Nächste Runde", "Next round")}</b>
-      <label>${arT("Start", "Start")} <input type="datetime-local" id="tku-n-start" value="${iso(R.naechste ? R.naechste.start : ru ? ru.ende : Date.now() / 1000)}"></label>
+      <label>${arT("Beginnt", "Starts")} <input type="datetime-local" id="tku-n-start" value="${iso(R.naechste ? R.naechste.start : ru ? ru.ende : Date.now() / 1000)}"></label>
       <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-n-ende" value="${iso(R.naechste ? R.naechste.ende : (ru ? ru.ende : Date.now() / 1000) + 14 * 86400)}"></label>
       <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-n-tokens" min="0" value="${R.naechste ? R.naechste.tokens : ru ? ru.basis : 0}"></label>
       <button class="knopf klein" data-tkur="planen">${R.naechste ? arT("Plan speichern", "Save plan") : arT("Planen", "Schedule")}</button><span class="tku-r-trenn"></span>
@@ -7729,7 +7732,6 @@ function tkuZeichnen() {
       <span class="n" data-profil="${a.uid}">${esc(a.name)}</span><small>${a.discord ? `Discord: ${esc(a.discord)}` : ""}${a.discord_id ? ` ${arT("(verknüpft – DM vom Bot)", "(linked – bot DM)")}` : ""} · ${vorZeit(new Date(a.zeit * 1000).toISOString())}</small>
       ${a.notiz ? `<em>„${esc(a.notiz)}“</em>` : ""}<input type="number" min="1" value="${a.tokens}" data-anmenge="${a.id}" title="${arT("Tatsächlich erhaltene Tokens", "Tokens actually received")}">
       <button class="knopf klein" data-anakt="annehmen" data-anid="${a.id}">✓ ${arT("Erhalten – in den Topf", "Received – add to pot")}</button><button class="knopf grau klein" data-anakt="ablehnen" data-anid="${a.id}">${arT("Ablehnen", "Decline")}</button></div>`).join("")}</div>` : ""}
-  ${R.admin ? `<div class="tku-r-admin"><b>💬 ${arT("Discord-Einladung", "Discord invite")}</b><input id="tku-dc" placeholder="https://discord.gg/…" value="${esc(R.discord_einladung || "")}" style="flex:1;min-width:220px"><button class="knopf klein" data-tkudc="1">${arT("Speichern", "Save")}</button></div>` : ""}
   ${R.admin && TKU.tn ? tkuTeilnehmerHTML(TKU.tn) : ""}
   </div>`;
   box.innerHTML = `<div class="jp-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TOKEN-JACKPOT</span></div>
@@ -7758,8 +7760,7 @@ function tkuZeichnen() {
   box.querySelectorAll("[data-anakt]").forEach(b => b.onclick = async () => { b.disabled = true;
     const m = box.querySelector(`[data-anmenge="${b.dataset.anid}"]`);
     TKU.anfragen = await pywebview.api.spende_anfragen_admin(b.dataset.anakt, +b.dataset.anid, m ? +m.value : 0); tkuLaden(); });
-  box.querySelectorAll("[data-tkudc]").forEach(b => b.onclick = async () => { b.disabled = true; const r = await pywebview.api.discord_einladung($("tku-dc").value.trim());
-    if (!r || !r.ok) { b.disabled = false; b.textContent = arT("Nur discord.gg-Links", "discord.gg links only"); return; } tkuLaden(); });
+  box.querySelectorAll("[data-kopie]").forEach(b => b.onclick = () => { try { navigator.clipboard.writeText(b.dataset.kopie); b.textContent = arT("✓ Kopiert", "✓ Copied"); } catch (e) {} });
   box.querySelectorAll("[data-tkutn]").forEach(b => b.onclick = async () => { if (TKU.tn) { TKU.tn = null; tkuZeichnen(); return; } TKU.tn = await pywebview.api.teilnehmer_admin(); tkuZeichnen(); });
   box.querySelectorAll("[data-tnakt]").forEach(b => b.onclick = async ev => { ev.stopPropagation();
     const akt = b.dataset.tnakt;
