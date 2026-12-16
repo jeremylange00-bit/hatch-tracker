@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.31.2
+## 🆕 Was ist neu in 10.31.3
+
+- **1337tracker.com:** Pet-Duelle – Bots zählen nicht mehr für die Siegesserie.
+
+## Was war neu in 10.31.2
 
 - **1337tracker.com:** Hatch-Karten zeigen im Wechsel mit dem Wert, wie viele Tickets der Hatch gebracht hat.
 
