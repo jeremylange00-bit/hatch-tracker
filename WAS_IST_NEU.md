@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.32.0
+## 🆕 Was ist neu in 10.32.1
+
+- **1337tracker.com:** Ticket-Runde nur mit Teilnahme (Main-Account, 18+), Schutz gegen Zweit-Accounts.
+
+## Was war neu in 10.32.0
 
 - **1337tracker.com:** Ticket-Runde mit Token-Preis und Spenden, Herzen im Profil, Schiffe versenken ohne Einsatz.
 

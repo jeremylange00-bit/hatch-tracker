@@ -3679,6 +3679,17 @@ HTML = r"""<!DOCTYPE html>
   .pex-herz i { font-style: normal; color: #9aa3b2; transition: transform .2s, color .2s; } .pex-herz.an i { color: #ff4d7d; text-shadow: 0 0 8px rgba(255,77,125,.7); }
   .pex-herz:hover:not(:disabled) { transform: scale(1.06); } .pex-herz.eigen { cursor: default; } .pex-herz.eigen i { color: #ff4d7d; }
   .pex-herz.klick i { animation: pexPop .5s cubic-bezier(.3,1.8,.5,1); } @keyframes pexPop { 40% { transform: scale(1.6); } }
+  .tku-mitmachen { font: inherit; font-weight: 900; font-size: 16px; padding: 6px 16px; border-radius: 10px; border: 0; cursor: pointer; color: #3b2600; background: linear-gradient(135deg, #ffe08a, #f2bf3a 45%, #d99a1c); box-shadow: 0 0 14px rgba(255,200,80,.4); }
+  .tku-gesperrt { color: #ff8a80; font-size: 15px; }
+  .tku-regeln ul { text-align: left; padding-left: 20px; margin: 10px 0; font-size: 14px; line-height: 1.6; } .tku-regeln li.warn { color: #ff8a80; font-weight: 800; }
+  .tku-ok { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 14px; margin: 8px 0; cursor: pointer; } .tku-ok input { margin-top: 3px; }
+  .tku-tn { margin-top: 12px; padding: 12px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px dashed rgba(231,76,60,.45); }
+  .tku-tn-kopf { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; } .tku-tn-kopf input { width: 80px; padding: 5px 7px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; }
+  .tku-tn-warn { font-size: 13px; color: #ffcf8a; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .tku-tn-liste { display: flex; flex-direction: column; gap: 4px; }
+  .tku-tn-z { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 8px; border-radius: 8px; background: rgba(255,255,255,.04); font-size: 13px; }
+  .tku-tn-z .n { font-weight: 800; cursor: pointer; } .tku-tn-z small { color: var(--grau); } .tku-tn-z em { font-style: normal; color: #ffcf8a; font-size: 12px; } .tku-tn-z button { margin-left: auto; }
+  .tku-tn-z.verdacht { outline: 1px solid rgba(255,190,90,.6); } .tku-tn-z.gesperrt { opacity: .6; text-decoration: line-through; } .tku-tn-z.gesperrt button { text-decoration: none; }
   .tku-r-frueher { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--grau); }
   .tku-r-admin { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(231,76,60,.45); font-size: 13px; }
   .tku-r-admin input { padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.15); background: #0e1116; color: #fff; font: inherit; } .tku-r-admin input[type=number] { width: 90px; }
@@ -7492,6 +7503,51 @@ async function tkuLaden() {
   try { const [d, r] = await Promise.all([pywebview.api.tickets_uebersicht(), pywebview.api.ticket_runde()]); if (d) TKU.d = d; if (r) TKU.r = r; } catch (e) {}
   tkuZeichnen();
 }
+// Ticket-Runde: Teilnehmen (Regeln bestätigen) und Admin-Liste der Teilnehmer
+function tkuGeraet() {
+  let g = ""; try { g = localStorage.getItem("tk-geraet") || ""; if (!g) { g = Array.from(crypto.getRandomValues(new Uint8Array(12)), x => x.toString(16).padStart(2, "0")).join(""); localStorage.setItem("tk-geraet", g); } } catch (e) {}
+  return g;
+}
+function tkuMitmachen() {
+  if ($("tku-alter")) return;
+  const min = (TKU.r || {}).min_tage || 0;
+  const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter";
+  o.innerHTML = `<div class="tku-alter-box tku-regeln"><div class="tku-alter-ic">🏆</div><h3>${arT("An der Ticket-Runde teilnehmen", "Join the ticket round")}</h3>
+    <ul><li>${arT("Du bist mindestens 18 Jahre alt.", "You are at least 18 years old.")}</li>
+      <li><b>${arT("Du nimmst nur mit deinem Main-Account teil.", "You only take part with your main account.")}</b> ${arT("Zweit-Accounts sind verboten.", "Alt accounts are not allowed.")}</li>
+      <li>${arT("Pro Gerät kann nur ein Account teilnehmen.", "Only one account per device can take part.")}</li>
+      ${min ? `<li>${arT(`Dein Roblox-Account muss mindestens ${min} Tage alt sein.`, `Your Roblox account must be at least ${min} days old.`)}</li>` : ""}
+      <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Ticket-Runde ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the ticket round – including any prize.")}</li></ul>
+    <label class="tku-ok"><input type="checkbox" id="tku-regel-ok"> <span>${arT("Ich habe die Regeln gelesen und halte mich daran.", "I've read the rules and will follow them.")}</span></label>
+    <div class="meldung" id="tku-join-m"></div>
+    <div class="tku-alter-k"><button class="knopf grau" data-join="0">${arT("Abbrechen", "Cancel")}</button><button class="knopf" data-join="1" disabled>${arT("Teilnehmen", "Join")}</button></div></div>`;
+  document.body.appendChild(o);
+  const ja = o.querySelector('[data-join="1"]');
+  o.querySelector("#tku-regel-ok").onchange = e => ja.disabled = !e.target.checked;
+  o.querySelector('[data-join="0"]').onclick = () => o.remove();
+  ja.onclick = async () => {
+    ja.disabled = true; let r = null; try { r = await pywebview.api.ticket_teilnehmen(tkuGeraet()); } catch (e) {}
+    if (r && r.ok) { o.remove(); tkuLaden(); return; }
+    const m = o.querySelector("#tku-join-m"); m.className = "meldung fehler";
+    m.textContent = !r ? arT("Das ging nicht.", "That didn't work.") : {gesperrt: arT("Du bist von der Ticket-Runde ausgeschlossen.", "You are excluded from the ticket round."),
+      geraet: arT("Auf diesem Gerät nimmt schon ein anderer Account teil. Pro Gerät ist nur ein Account erlaubt.", "Another account already takes part on this device. Only one account per device is allowed."),
+      konto_jung: arT(`Dein Roblox-Account ist erst ${r.tage} Tage alt – nötig sind ${r.min_tage}.`, `Your Roblox account is only ${r.tage} days old – ${r.min_tage} are required.`),
+      konto_unbekannt: arT("Das Alter deines Roblox-Accounts konnte nicht geprüft werden. Versuch es später noch mal.", "Your Roblox account's age couldn't be checked. Try again later.")}[r.fehler] || arT("Das ging nicht.", "That didn't work.");
+    ja.disabled = false;
+  };
+}
+function tkuTeilnehmerHTML(t) {
+  const datum = s => new Date(s * 1000).toLocaleDateString("de-DE");
+  return `<div class="tku-tn"><div class="tku-tn-kopf"><b>👥 ${arT("Teilnehmer", "Participants")} (${t.teilnehmer.length})</b>
+      <label>${arT("Mindestalter Account (Tage)", "Min. account age (days)")} <input type="number" id="tku-min-tage" min="0" value="${t.min_tage}"></label><button class="knopf klein" data-tnakt="min_tage">${arT("Speichern", "Save")}</button></div>
+    ${t.versuche.length ? `<div class="tku-tn-warn">${t.versuche.map(v => `<div>⚠️ ${esc(v.name)} ${arT("wollte vom selben Gerät wie", "tried to join from the same device as")} <b>${esc(v.anderer)}</b> ${arT("teilnehmen", "")} <button class="tku-sp-weg" data-tnakt="versuch_weg" data-tnuid="${v.uid}">✕</button></div>`).join("")}</div>` : ""}
+    <div class="tku-tn-liste">${t.teilnehmer.map(x => `<div class="tku-tn-z${x.gesperrt ? " gesperrt" : ""}${x.gleiches_geraet.length || x.gleiche_ip.length ? " verdacht" : ""}">
+      <span class="n" data-profil="${x.uid}">${esc(x.name)}</span><small>${arT("seit", "since")} ${datum(x.seit)} · ${x.konto_tage != null ? arT(`Account ${x.konto_tage} Tage alt`, `account ${x.konto_tage} days old`) : "?"}</small>
+      ${x.gleiches_geraet.length ? `<em>📱 ${arT("gleiches Gerät wie", "same device as")} ${x.gleiches_geraet.map(esc).join(", ")}</em>` : ""}
+      ${x.gleiche_ip.length ? `<em>🌐 ${arT("gleiches Netzwerk wie", "same network as")} ${x.gleiche_ip.map(esc).join(", ")}</em>` : ""}
+      ${x.gesperrt ? `<button class="knopf grau klein" data-tnakt="entsperren" data-tnuid="${x.uid}">${arT("Wieder zulassen", "Allow again")}</button>` : `<button class="knopf rot klein" data-tnakt="sperren" data-tnuid="${x.uid}">${arT("Ausschließen", "Exclude")}</button>`}</div>`).join("") || `<div class="hinweis">${arT("Noch niemand.", "Nobody yet.")}</div>`}</div>
+    ${t.gesperrt.filter(g => !t.teilnehmer.some(x => x.uid === g.uid)).map(g => `<div class="tku-tn-z gesperrt"><span class="n">${esc(g.name)}</span><small>${esc(g.grund || "")}</small><button class="knopf grau klein" data-tnakt="entsperren" data-tnuid="${g.uid}">${arT("Wieder zulassen", "Allow again")}</button></div>`).join("")}</div>`;
+}
 // 18+: beim ersten Öffnen fragen – ohne Zustimmung zurück zur Startseite (und kein Preis)
 function tkuAlter() {
   if (!TKU.r || TKU.r.alter_ok || TKU.r.admin || $("tku-alter")) return;
@@ -7527,8 +7583,10 @@ function tkuZeichnen() {
   const runde = !ru && !R.admin ? "" : `<div class="tku-runde">
     ${ru ? `<div class="tku-r-kopf"><div class="tku-r-preis"><small>${arT("Preis für Platz 1", "Prize for #1")}</small><b>${zahl(ru.tokens)} Tokens</b></div>
       <div class="tku-r-zeit"><small>${ru.vorbei ? arT("Runde vorbei", "Round over") : arT("Runde endet in", "Round ends in")}</small><b>${ru.vorbei ? "🏁" : rest}</b></div>
-      <div class="tku-r-ich"><small>${arT("Deine Tickets in dieser Runde", "Your tickets this round")}</small><b>${R.alter_ok ? `<span class="tk-z">${zahl(R.ich || 0)}</span>` : "–"}</b></div></div>
-      <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du in dieser Runde verdienst (Hatches, Besuche, Siege). Gewinnen kann nur, wer bestätigt hat, dass er mindestens 18 ist.", "Only tickets you earn during this round count (hatches, visits, wins). Only players who confirmed they're at least 18 can win.")}</div>
+      <div class="tku-r-ich"><small>${arT("Deine Tickets in dieser Runde", "Your tickets this round")}</small><b>${R.dabei && !R.gesperrt ? `<span class="tk-z">${zahl(R.ich || 0)}</span>`
+        : R.admin ? "–" : R.gesperrt ? `<span class="tku-gesperrt">${arT("Ausgeschlossen", "Excluded")}</span>` : `<button class="tku-mitmachen" data-tkujoin="1">${arT("Teilnehmen", "Join")}</button>`}</b></div></div>
+      <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du in dieser Runde verdienst (Hatches, Besuche, Siege). Gewinnen kann nur, wer teilnimmt: ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn during this round count (hatches, visits, wins). Only participants can win: 18+ and with your main account only – alt accounts lead to a permanent exclusion.")}</div>
+      ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Ticket-Runde ausgeschlossen.", "You are permanently excluded from the ticket round.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
       <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i === 0 ? " eins" : ""}" data-profil="${x.uid}"><b>${i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
         : `<div class="hinweis" style="margin:0">${arT("In dieser Runde hat noch niemand Tickets verdient.", "Nobody has earned tickets this round yet.")}</div>`}</div>` : ""}
     ${ru && (ru.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${ru.spenden.map(x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span>${R.admin ? `<button class="tku-sp-weg" data-spweg="${x.id}" title="${arT("Spende löschen", "Delete donation")}">✕</button>` : ""}</div>`).join("")}
@@ -7541,7 +7599,9 @@ function tkuZeichnen() {
       ${ru ? `<span class="tku-r-trenn"></span><b>💝 ${arT("Spende eintragen", "Add donation")}</b>
         <input list="tku-alle" id="tku-sp-wer" placeholder="${arT("Spieler (angemeldet)", "Player (signed up)")}" autocomplete="off"><datalist id="tku-alle">${(TKU.alle || []).map(x => `<option value="${esc(x.anzeige)}">${esc(x.name)}</option>`).join("")}</datalist>
         <input type="number" id="tku-sp-tokens" min="1" placeholder="Tokens"><button class="knopf klein" data-tkusp="1">+ ${arT("Eintragen", "Add")}</button>${TKU.spMeldung ? `<span class="tku-sp-m ${TKU.spMeldung[0]}">${esc(TKU.spMeldung[1])}</span>` : ""}<span class="tku-r-trenn"></span>
+        <button class="knopf grau klein" data-tkutn="1">👥 ${arT("Teilnehmer prüfen", "Check participants")}</button>
         <button class="knopf rot klein" data-tkur="abschliessen" title="${arT("Gewinner festhalten und sofort eine neue Runde mit den Werten links starten", "Record the winner and start a new round with the values on the left")}">🏁 ${arT("Runde beenden + neue starten", "End round + start new one")}</button>` : ""}</div>` : ""}
+  ${R.admin && TKU.tn ? tkuTeilnehmerHTML(TKU.tn) : ""}
   </div>`;
   box.innerHTML = `<div class="rang-kopf"><div><div class="rang-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TICKETS</span></div><div class="rang-unter">${arT("Wie viele Tickets jeder hat", "How many tickets everyone has")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</div></div></div>
     ${runde}${adminBox}
@@ -7563,6 +7623,13 @@ function tkuZeichnen() {
   box.querySelectorAll("[data-spweg]").forEach(b => b.onclick = async ev => { ev.stopPropagation();
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Löschen?", "Delete?"); return; }
     try { await pywebview.api.spende_admin("loeschen", +b.dataset.spweg, 0); } catch (e) {} tkuLaden(); });
+  box.querySelectorAll("[data-tkujoin]").forEach(b => b.onclick = () => tkuMitmachen());
+  box.querySelectorAll("[data-tkutn]").forEach(b => b.onclick = async () => { if (TKU.tn) { TKU.tn = null; tkuZeichnen(); return; } TKU.tn = await pywebview.api.teilnehmer_admin(); tkuZeichnen(); });
+  box.querySelectorAll("[data-tnakt]").forEach(b => b.onclick = async ev => { ev.stopPropagation();
+    const akt = b.dataset.tnakt;
+    if (akt === "sperren" && !b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Wirklich ausschließen?", "Really exclude?"); return; }
+    const wert = akt === "min_tage" ? $("tku-min-tage").value : akt === "sperren" ? arT("Zweit-Account", "Alt account") : "";
+    TKU.tn = await pywebview.api.teilnehmer_admin(akt, b.dataset.tnuid || 0, wert); tkuLaden(); });
   box.querySelectorAll("[data-tkur]").forEach(b => b.onclick = async () => {
     if (b.dataset.tkur === "abschliessen" && !b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Wirklich beenden?", "Really end it?"); return; }
     const ende = Date.parse($("tku-r-ende").value) / 1000 || 0;
