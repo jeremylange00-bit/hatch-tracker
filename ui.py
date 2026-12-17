@@ -3342,6 +3342,43 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
   @media (max-width: 1500px) { html.web header nav button { padding: 7px 8px; font-size: 14px; } html.web header { gap: 10px; } html.web .kopf-links { gap: 10px; } }
   @media (max-width: 1380px) { html.web header nav button { padding: 6px 6px; font-size: 13px; } html.web header { gap: 8px; padding: 12px 12px; } }
+  /* ===== Handy (Web) ===== */
+  @media (max-width: 760px) {
+    html.web header { flex-wrap: wrap; gap: 6px 8px; padding: 8px 10px 6px; }
+    html.web .kopf-links { flex: 1 1 0; min-width: 0; gap: 8px; }
+    html.web .web-logo { height: 24px !important; }
+    html.web .web-clan, html.web .kopf-advent, html.web .lv-karte { display: none !important; }
+    html.web .kopf-links .wer { min-width: 0; } html.web .kopf-links .wer b, html.web .kopf-links .wer .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; display: block; }
+    html.web header nav.nav-rechts { order: 2; flex: 0 0 auto; gap: 4px; flex-wrap: nowrap; }
+    html.web header nav.nav-rechts > button:not(.nav-jackpot), html.web .web-online, html.web .web-sprache { display: none !important; }
+    html.web header nav .nav-jackpot { padding: 5px 9px; margin-right: 0; } html.web .nav-jackpot > span:last-child { display: none; }
+    html.web .kopf-tickets { padding: 0 9px 0 8px; } html.web .bs-knopf { padding: 3px 8px 6px 6px; }
+    html.web .bs-karte { position: fixed; left: 10px; right: 10px; top: 96px; width: auto; }
+    html.web header nav:not(.nav-rechts) { order: 3; flex: 1 1 100%; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 4px; margin: 0 -10px; padding: 2px 10px 4px; }
+    html.web header nav:not(.nav-rechts)::-webkit-scrollbar { display: none; }
+    html.web header nav:not(.nav-rechts) button { flex: none; padding: 7px 11px; font-size: 14px; }
+    html.web .nav-drop { display: contents; } html.web .nd-menue { display: contents !important; } html.web .nd-pfeil { display: none; }
+    html.web .nd-menue button { width: auto; }
+    html.web .lv-ava { transform: scale(.78); transform-origin: left center; margin-right: -10px; }
+    html.web .kopf-links .kw { display: none; }
+    /* Seiten */
+    html.web .seite { padding-left: 10px !important; padding-right: 10px !important; }
+    html.web .start-raster { grid-template-columns: minmax(0, 1fr); }
+    html.web .start-kopf h1 { font-size: 24px; } html.web #start-avatar { width: 52px; height: 52px; }
+    html.web .top-hatches.ruhm { height: 465px; }
+    html.web .ruhm .top-hatch .innen { flex-direction: column; justify-content: flex-start; padding: 34px 14px 14px; gap: 4px; text-align: center; }
+    html.web .ruhm-podest { width: 100%; height: 230px; transform: scale(.78); margin: -22px 0 10px; }
+    html.web .ruhm .ruhm-text { width: 100%; min-width: 0; } html.web .ruhm-tabs { top: 8px; right: 8px; }
+    html.web .gt-chip { transform: scale(.82); transform-origin: right bottom; }
+    html.web .jp-titel { font-size: 28px; } html.web .jp-betrag span { font-size: 48px; } html.web .tku-r-kopf { grid-template-columns: 1fr; }
+    html.web .shop-titel { font-size: 24px; }
+  }
+  /* Schiffe versenken: Felder nebeneinander (links meins, rechts Gegner), Größe passt sich an */
+  html.web .sv-brett { --z: clamp(22px, min(calc((100vw - 430px) / 23), 5.6vh), 52px); }
+  @media (min-width: 1000px) { html.web .sv-reihe { flex-wrap: nowrap; gap: 18px; } }
+  @media (max-width: 999px) { html.web .sv-brett { --z: clamp(22px, calc((100vw - 60px) / 11), 46px); } html.web .sv-mitte { order: 3; width: 100%; max-width: 520px; margin-top: 0; }
+    html.web .sv-seite { max-width: 100%; min-width: 0; } html.web .sv-brett { width: max-content; margin: 0 auto; }
+    html.web .sv-name { font-size: 15px; min-width: 0; } html.web .sv-name > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html.web .sv-name img, html.web .sv-name i { flex: none; } }
   .web-clan { display: none; }
   html.web #seite-einstellungen { max-width: 680px; margin-left: auto; margin-right: auto; }
   /* ---------- Spiele: Pet-Duelle (nur Web) ---------- */

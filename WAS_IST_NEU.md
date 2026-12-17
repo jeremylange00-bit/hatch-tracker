@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.34.3
+## 🆕 Was ist neu in 10.35.0
+
+- **1337tracker.com:** Handy-Ansicht verbessert; Schiffe versenken zeigt beide Felder nebeneinander.
+
+## Was war neu in 10.34.3
 
 - **1337tracker.com:** Token-Jackpot – schon vor dem Start beitreten und spenden.
 
