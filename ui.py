@@ -3372,6 +3372,29 @@ HTML = r"""<!DOCTYPE html>
     html.web .gt-chip { transform: scale(.82); transform-origin: right bottom; }
     html.web .jp-titel { font-size: 28px; } html.web .jp-betrag span { font-size: 48px; } html.web .tku-r-kopf { grid-template-columns: 1fr; }
     html.web .shop-titel { font-size: 24px; }
+    /* Account-Leiste: eine schmale Zeile nur mit Avataren (Namen stehen ja in den Spalten), seitlich wischbar */
+    html.web .web-kleiste { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 6px; margin: 0 0 10px; padding: 4px 2px; scrollbar-width: none; }
+    html.web .web-kleiste::-webkit-scrollbar { display: none; }
+    html.web .wk-chip { flex: none; position: relative; padding: 3px; gap: 0; }
+    html.web .wk-chip img, html.web .wk-chip .wk-ava { width: 34px; height: 34px; }
+    html.web .wk-chip .wk-n, html.web .wk-chip small { display: none; }
+    html.web .wk-chip .wk-weg { position: absolute; top: -3px; right: -3px; margin: 0; width: 16px; height: 16px; font-size: 9px; opacity: .9; background: #2a2d36; border: 1px solid rgba(255,255,255,.25); }
+    html.web .wk-chip.wk-plus { width: 42px; height: 42px; justify-content: center; padding: 0; font-size: 20px; font-weight: 900; }
+    html.web .wk-meldung:empty { display: none; }
+    /* Hatches: ganze Seite scrollt, Spalten sind so hoch wie ihr Inhalt */
+    html.web #seite-hatches.aktiv { flex-flow: row wrap; align-content: flex-start; align-items: center; overflow-y: auto; padding-bottom: 90px; }
+    html.web #seite-hatches > .web-kleiste { flex: 1 1 0; min-width: 0; }
+    html.web #seite-hatches > .test-leiste { flex: none; margin: 0 0 10px 8px; }
+    html.web #seite-hatches > .spalten { flex: 1 1 100%; min-height: auto; align-items: start; gap: 8px; }
+    html.web #seite-hatches .walze { flex: none; }
+    html.web #seite-hatches .scroller { position: static; overflow: visible; }
+    /* Breite Tabellen (Profile-Vergleich, Ranglisten …): seitlich wischbar, erste Spalte bleibt stehen */
+    html.web table.vergleich, html.web table.eb-wl { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    html.web .vergleich th, html.web .vergleich td { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
+    html.web .vergleich th img { width: 30px; height: 30px; margin: 0 0 4px; display: block; margin-left: auto; }
+    html.web .vergleich td:first-child, html.web .vergleich th:first-child { position: sticky; left: 0; z-index: 2; background: var(--panel); white-space: normal; min-width: 92px; max-width: 110px; box-shadow: 6px 0 8px -6px rgba(0,0,0,.6); }
+    html.web .vergleich th:first-child { background: var(--panel2); }
+    html.web .ar-raster { grid-template-columns: minmax(0, 1fr) !important; }
   }
   /* Schiffe versenken: Felder nebeneinander (links meins, rechts Gegner), Größe passt sich an */
   html.web .sv-brett { --z: clamp(22px, min(calc((100vw - 430px) / 23), 5.6vh), 52px); }
@@ -7218,8 +7241,8 @@ function webKontoLeiste(tab) {
   if (box._sig === sig) return; box._sig = sig;
   box.innerHTML = D.konten.map(k => { const id = String(k.id), an = !aus.has(id), ohne = mitDaten && !(D.spieler || {})[id];
     return `<span class="wk-chip ${an ? "an" : "aus"}" data-wk="${id}" title="${an ? "Ausblenden" : "Einblenden"}">${k.avatar ? `<img src="${esc(k.avatar)}" alt="">` : '<i class="wk-ava"></i>'}
-      ${esc(k.anzeige || k.name)}${k.eigen ? " <small>(du)</small>" : ""}${ohne ? ' <small>· kein Token</small>' : ""}${k.eigen ? "" : `<i class="wk-weg" data-wk-weg="${id}" title="Aus deiner Liste entfernen">✕</i>`}</span>`; }).join("")
-    + `<span class="wk-chip wk-plus" data-wk-plus>＋ Account</span><span class="wk-meldung"></span>`;
+      <span class="wk-n">${esc(k.anzeige || k.name)}</span>${k.eigen ? " <small>(du)</small>" : ""}${ohne ? ' <small>· kein Token</small>' : ""}${k.eigen ? "" : `<i class="wk-weg" data-wk-weg="${id}" title="Aus deiner Liste entfernen">✕</i>`}</span>`; }).join("")
+    + `<span class="wk-chip wk-plus" data-wk-plus>＋<span class="wk-n"> Account</span></span><span class="wk-meldung"></span>`;
   box.querySelectorAll("[data-wk]").forEach(c => c.onclick = async e => {
     const weg = e.target.closest("[data-wk-weg]");
     if (weg) { e.stopPropagation(); c.style.opacity = ".3"; await pywebview.api.freund_entfernen(weg.dataset.wkWeg); box._sig = null; await hole1(); return; }

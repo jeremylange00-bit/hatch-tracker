@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.35.0
+## 🆕 Was ist neu in 10.35.1
+
+- **1337tracker.com:** Handy – Hatches-Seite scrollt komplett, Profile-Tabelle seitlich wischbar.
+
+## Was war neu in 10.35.0
 
 - **1337tracker.com:** Handy-Ansicht verbessert; Schiffe versenken zeigt beide Felder nebeneinander.
 
