@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.39.0
+## 🆕 Was ist neu in 10.39.1
+
+- **1337tracker.com:** Achievements zeigen deinen Fortschritt jetzt aus den Profil-Stats (Secrets, Eternals, Divines, Spielzeit, Aura Rolls …).
+
+## Was war neu in 10.39.0
 
 - **1337tracker.com:** Neue Achievements-Seite (unter Profile): alle 416 Achievements mit Zielen, Belohnungen und dauerhaften Boni.
 
