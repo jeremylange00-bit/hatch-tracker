@@ -673,7 +673,7 @@ HTML = r"""<!DOCTYPE html>
   /* 0.47.1 (Web): Währung heißt „Sterne“ – runde Pille statt Ticket mit Kerben */
   html.web .kopf-tickets { -webkit-mask: none; mask: none; border-radius: 999px; padding: 0 14px 0 10px; }
   html.web .kopf-tickets .ks { display: none; }
-  html.web .kopf-tickets .tk-stern { width: 17px; height: 17px; background: linear-gradient(160deg, #fff7d0, #ffcf40 50%, #c98400); filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 1px 0 rgba(120,70,0,.6)); animation: rsfunkelstern 3s ease-in-out infinite; }
+  html.web .kopf-tickets .tk-stern { width: 18px; height: 18px; background: linear-gradient(160deg, #8a5200, #3d2300); filter: drop-shadow(0 1px 0 rgba(255,245,200,.95)); animation: rsfunkelstern 3s ease-in-out infinite; }
   @keyframes rsfunkelstern { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(18deg); } }
   .kopf-tickets.aktiv { filter: drop-shadow(0 0 8px rgba(255,220,120,.9)); }
   .kopf-tickets::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-150%) skewX(-20deg); animation: ktglanz 5s linear infinite; pointer-events: none; }

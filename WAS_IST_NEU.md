@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.1
+## 🆕 Was ist neu in 10.36.2
+
+- **1337tracker.com:** Stern in der Leiste gut sichtbar.
+
+## Was war neu in 10.36.1
 
 - **1337tracker.com:** Tickets heißen jetzt Sterne; Shop: mehrere auf einmal kaufen, Shiny/Stufen farbig.
 
