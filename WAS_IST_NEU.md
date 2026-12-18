@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.39.1
+## 🆕 Was ist neu in 10.39.2
+
+- **1337tracker.com:** Achievements zeigen jetzt auch die Pet-Belohnungen (The Egg, Egg Lord, Time Lord) und das aktuelle Exclusive Egg.
+
+## Was war neu in 10.39.1
 
 - **1337tracker.com:** Achievements zeigen deinen Fortschritt jetzt aus den Profil-Stats (Secrets, Eternals, Divines, Spielzeit, Aura Rolls …).
 

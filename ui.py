@@ -3332,9 +3332,9 @@ HTML = r"""<!DOCTYPE html>
   .ach-kat-b, .ach-stand-b { width: 80%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; } .ach-kat-b span, .ach-stand-b span { display: block; height: 100%; background: linear-gradient(90deg, #2fa86a, #6be29a); }
   .ach-emo { font-size: 22px; line-height: 1; } .ach-emo.gross { font-size: 30px; }
   .ach-panel { border-radius: 18px; border: 1px solid var(--rand); background: var(--panel); padding: 18px; display: grid; gap: 14px; }
-  .ach-kopf { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; }
+  .ach-kopf { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 14px; align-items: center; }
   .ach-kopf-i { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,.05); }
-  .ach-kopf h2 { margin: 0; font-size: 22px; } .ach-kopf-boni { text-align: right; } .ach-kopf-boni small { color: var(--grau); font-size: 11.5px; } .ach-kopf-boni span { justify-content: flex-end; }
+  .ach-kopf h2 { margin: 0; font-size: 22px; } .ach-kopf-boni { grid-column: 1 / -1; padding: 10px 12px; border-radius: 12px; background: rgba(255,201,74,.06); border: 1px solid rgba(255,201,74,.18); } .ach-kopf-boni small { color: var(--grau); font-size: 11.5px; }
   .ach-stand { padding: 12px 14px; border-radius: 12px; background: rgba(47,168,106,.08); border: 1px solid rgba(47,168,106,.35); display: grid; gap: 7px; }
   .ach-stand-t { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13.5px; } .ach-stand-b { width: 100%; height: 7px; } .ach-stand .hinweis { margin: 0; }
   .ach-werkzeug { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .ach-werkzeug input { flex: 1; min-width: 200px; }
@@ -3353,11 +3353,17 @@ HTML = r"""<!DOCTYPE html>
   .ach-chip-t { display: grid; line-height: 1.15; min-width: 0; } .ach-chip-t b { font-size: 13px; } .ach-chip-t small { font-size: 11.5px; color: #c9cdd6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .ach-chip.dauer { background: linear-gradient(135deg, rgba(255,214,102,.22), rgba(255,160,40,.12)); border-color: rgba(255,201,74,.7); box-shadow: 0 0 12px rgba(255,190,60,.18); }
   .ach-chip.dauer b { color: #ffd768; }
+  .ach-chip.pet { padding: 7px 14px 7px 7px; max-width: 300px; background: linear-gradient(135deg, rgba(255,120,200,.16), rgba(120,140,255,.14)); border: 2px solid var(--supreme, #ff5fd2); box-shadow: 0 0 18px rgba(255,110,210,.25); }
+  .ach-chip.pet.r-rand-ultimate { border-color: transparent; background: linear-gradient(#1b1d2c, #1b1d2c) padding-box, var(--regenbogen) border-box; box-shadow: 0 0 20px rgba(160,120,255,.35); }
+  .ach-chip.pet .ach-chip-i { width: 52px; height: 52px; } .ach-chip.pet .ach-chip-t b { font-size: 14.5px; color: #fff; }
+  .ach-chip.pet .ach-pet-l { font-size: 10px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: #ffb3ea; }
+  .ach-pz { color: #ffd768 !important; font-size: 12px !important; }
+  .ach-kat-pet { position: absolute; top: 6px; right: 8px; font-size: 13px; filter: drop-shadow(0 0 4px rgba(255,140,220,.7)); }
   .ach-stufe.fertig .ach-karte { opacity: .55; } .ach-stufe.fertig .ach-knoten span { background: #2fa86a; border-color: #6be29a; color: #fff; font-size: 15px; }
   .ach-stufe.jetzt .ach-karte { border-color: #ffc94a; box-shadow: 0 0 0 1px #ffc94a inset, 0 0 24px rgba(255,190,60,.2); }
   .ach-stufe.jetzt .ach-knoten span { background: linear-gradient(145deg, #ffd768, #e59b12); color: #2a1c00; border-color: #fff3c4; animation: achPuls 1.8s ease-in-out infinite; }
   @keyframes achPuls { 50% { box-shadow: 0 0 0 4px var(--panel), 0 0 0 9px rgba(255,201,74,.25); } }
-  @media (max-width: 760px) { .ach-held { grid-template-columns: 1fr; } .ach-held-z { justify-content: flex-start; } .ach-kopf { grid-template-columns: auto minmax(0,1fr); } .ach-kopf-boni { grid-column: 1 / -1; text-align: left; } .ach-kopf-boni span { justify-content: flex-start; }
+  @media (max-width: 760px) { .ach-held { grid-template-columns: 1fr; } .ach-held-z { justify-content: flex-start; } 
     .ach-karte { grid-template-columns: 1fr; gap: 8px; } }
   .gm-live-info { grid-column: 1 / -1; padding: 8px 10px; border-radius: 9px; background: rgba(255,200,80,.1); border: 1px solid rgba(255,200,80,.35); color: #f3dfb0; font-size: 12.5px; line-height: 1.45; }
   .gm-live-info b { color: #ffd36b; font-weight: 700; }
@@ -5989,7 +5995,7 @@ const MU_ART = {gamepass: ["Gamepass", "Gamepass"], relic: ["Relic", "Relic"], a
 const ACH = {daten: null, wahl: null, filter: "alle", such: "", laedt: false};
 const ACH_RAR = {Common: "#aeb6c0", Uncommon: "#5fd35f", Rare: "#4aa8ff", Epic: "#b56cff", Legendary: "#ffb02e", Mythical: "#ff4f9a", Eternal: "var(--eternal)",
   Secret: "var(--secret)", Divine: "var(--divine)", Exclusive: "var(--exclusive)", Mysterious: "var(--mysterious)", Supreme: "var(--supreme)"};
-const ACH_EMO = {potion: "🧪", fruit: "🍎", box: "📦", auraDice: "🎲", smoothie: "🥤", mapItem: "🌱", exclusive: "🎟️", totem: "🗿", upgrade: "⬆️", tapOrb: "🔮",
+const ACH_EMO = {pet: "🐾", potion: "🧪", fruit: "🍎", box: "📦", auraDice: "🎲", smoothie: "🥤", mapItem: "🌱", exclusive: "🎟️", totem: "🗿", upgrade: "⬆️", tapOrb: "🔮",
   activeEvent: "⭐", misc: "🍯", exclusiveEgg: "🥚", christmasEvent2026: "🎄", booth: "🏪", minion: "🤖"};
 // Kategorie-Texte (Spielbegriffe bleiben Englisch)
 const ACH_KAT = {
@@ -6056,7 +6062,7 @@ function achZeichnen() {
   const gesamt = achBonus(kats.flatMap(x => x.l)).filter(x => ["Luck", "Gems", "Clicks"].includes(x.n));
   const st = stand[k.k], wert = st ? st.w : null, geschafft = wert == null ? 0 : k.l.filter(e => wert >= e.z).length, naechst = wert == null ? null : k.l.find(e => wert < e.z);
   const such = ACH.such.trim().toLowerCase();
-  const zeilen = k.l.map((e, i) => ({e, i})).filter(({e}) => (ACH.filter !== "dauer" || e.b.some(b => b.t === "upgrade")) && (!such || e.b.some(b => b.n.toLowerCase().includes(such)) || e.n.toLowerCase().includes(such)));
+  const zeilen = k.l.map((e, i) => ({e, i})).filter(({e}) => (ACH.filter !== "dauer" || e.b.some(b => b.t === "upgrade")) && (ACH.filter !== "pet" || e.b.some(b => b.t === "pet")) && (!such || e.b.some(b => b.n.toLowerCase().includes(such)) || e.n.toLowerCase().includes(such)));
   const bonus = achBonus(k.l);
   const kb = [k.icon, ...k.l.flatMap(e => e.b.map(b => b.i))].filter(id => id && !D.bilder[id]); if (kb.length) pywebview.api.bilder_anfordern(kb);
   box.innerHTML = `
@@ -6068,7 +6074,7 @@ function achZeichnen() {
     </div>
     <div class="ach-kats">${kats.map(x => { const s = stand[x.k], g = s ? x.l.filter(e => s.w >= e.z).length : null;
       return `<button class="ach-kat${x.k === k.k ? " an" : ""}" data-achk="${esc(x.k)}"><span class="ach-kat-i">${achIcon(x.icon, "", true).replace("🏆", (ACH_KAT[x.k] || ["🏆"])[0])}</span>
-        <b>${esc(achTitel(x))}</b><small>${g != null ? `<i>${g}</i>/` : ""}${x.l.length}</small>${g != null ? `<span class="ach-kat-b"><span style="width:${Math.round(100 * g / x.l.length)}%"></span></span>` : ""}</button>`; }).join("")}</div>
+        <b>${esc(achTitel(x))}</b>${x.l.some(e => e.b.some(b => b.t === "pet")) ? `<span class="ach-kat-pet" title="${arT("Hier gibt es ein Pet", "There's a pet here")}">🐾</span>` : ""}<small>${g != null ? `<i>${g}</i>/` : ""}${x.l.length}</small>${g != null ? `<span class="ach-kat-b"><span style="width:${Math.round(100 * g / x.l.length)}%"></span></span>` : ""}</button>`; }).join("")}</div>
     <div class="ach-panel">
       <div class="ach-kopf">
         <div class="ach-kopf-i">${achIcon(k.icon, "", true).replace("🏆", (ACH_KAT[k.k] || ["🏆"])[0])}</div>
@@ -6079,7 +6085,7 @@ function achZeichnen() {
         <div class="ach-stand-b"><span style="width:${Math.round(100 * geschafft / k.l.length)}%"></span></div>
         <div class="hinweis">${st.q === "profil" ? arT("Aus deinen Profil-Stats", "From your profile stats") : st.q === "clan" ? arT("Rebirths aus der Clan-Liste (nur wenn du in einem Clan bist)", "Rebirths from the clan list (only if you're in a clan)") : arT("Geöffnete Eggs aus deinem letzten seltenen Hatch", "Eggs opened from your latest rare hatch")} · ${arT("Stand", "as of")} ${new Date(st.zeit * 1000).toLocaleString(arEn() ? "en-US" : "de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}</div></div>` : ""}
       <div class="ach-werkzeug">
-        <div class="rl-umschalter"><button data-achf="alle" class="${ACH.filter === "alle" ? "an" : ""}">${arT("Alle Stufen", "All tiers")}</button><button data-achf="dauer" class="${ACH.filter === "dauer" ? "an" : ""}">⬆️ ${arT("Mit dauerhaftem Bonus", "With permanent boost")}</button></div>
+        <div class="rl-umschalter"><button data-achf="alle" class="${ACH.filter === "alle" ? "an" : ""}">${arT("Alle Stufen", "All tiers")}</button><button data-achf="dauer" class="${ACH.filter === "dauer" ? "an" : ""}">⬆️ ${arT("Mit dauerhaftem Bonus", "With permanent boost")}</button>${k.l.some(e => e.b.some(b => b.t === "pet")) ? `<button data-achf="pet" class="${ACH.filter === "pet" ? "an" : ""}">🐾 ${arT("Mit Pet", "With pet")}</button>` : ""}</div>
         <input id="ach-such" placeholder="${arT("Belohnung suchen, z. B. Luck …", "Search rewards, e.g. Luck …")}" value="${esc(ACH.such)}">
       </div>
       <div class="ach-leiter">${zeilen.length ? zeilen.map(({e, i}) => { const fertig = wert != null && wert >= e.z, ist = naechst === e;
@@ -6087,12 +6093,15 @@ function achZeichnen() {
           <div class="ach-knoten"><span>${fertig ? "✓" : esc(achNummer(e.n))}</span></div>
           <div class="ach-karte">
             <div class="ach-ziel"><small>${esc(e.n)}${ist ? ` <i class="ach-tag">${arT("Nächstes", "Next")}</i>` : ""}</small><b title="${esc(String(e.z))}">${achZiel(k, e.z)}</b></div>
-            <div class="ach-beloh">${e.b.map(b => b.t === "upgrade"
+            <div class="ach-beloh">${e.b.map(b => b.t === "pet"
+              ? `<div class="ach-chip pet r-rand-${esc((b.r || "").toLowerCase())}" title="${esc(b.n)} · ${esc(b.r || "")}"><span class="ach-chip-i">${achIcon(b.i, "pet")}</span><span class="ach-chip-t"><small class="ach-pet-l">🐾 Pet</small><b>${esc(b.n)}</b>
+                  <small><span class="r-${esc((b.r || "").toLowerCase())}">${esc(b.r || "")}</span>${b.p ? ` · <b class="ach-pz">${b.p}%</b>` : b.w ? ` · ${arT("wächst mit The Egg Stats", "grows with The Egg Stats")}` : ""}</small></span></div>`
+              : b.t === "upgrade"
               ? `<div class="ach-chip dauer" title="${arT("Dauerhafter Bonus", "Permanent boost")}"><span class="ach-chip-i">${achIcon(b.i, b.t)}</span><span class="ach-chip-t"><b>${achUpText(b)}</b><small>${esc(b.n)}</small></span></div>`
-              : `<div class="ach-chip" style="--rc:${ACH_RAR[b.r] || "var(--rand)"}" title="${esc(b.n)}${b.r ? " · " + esc(b.r) : ""}"><span class="ach-chip-i">${achIcon(b.i, b.t)}</span><span class="ach-chip-t"><b>×${achMenge(b.m)}</b><small>${esc(b.n)}</small></span></div>`).join("")}</div>
+              : `<div class="ach-chip" style="--rc:${ACH_RAR[b.r] || "var(--rand)"}" title="${esc(b.n)}${b.r ? " · " + esc(b.r) : ""}${b.akt ? " · " + arT("jeweils das aktuelle Exclusive Egg", "always the current exclusive egg") : ""}"><span class="ach-chip-i">${achIcon(b.i, b.t)}</span><span class="ach-chip-t"><b>×${achMenge(b.m)}</b><small>${esc(b.n)}</small></span></div>`).join("")}</div>
           </div></div>`; }).join("") : `<div class="leer">${arT("Keine Stufe passt zu deiner Suche.", "No tier matches your search.")}</div>`}</div>
     </div>`;
-  box.querySelectorAll("[data-achk]").forEach(b => b.onclick = () => { ACH.wahl = b.dataset.achk; ACH.such = ""; achZeichnen(); const p = box.querySelector(".ach-panel"); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({behavior: "smooth", block: "start"}); });
+  box.querySelectorAll("[data-achk]").forEach(b => b.onclick = () => { ACH.wahl = b.dataset.achk; ACH.such = ""; if (ACH.filter === "pet") ACH.filter = "alle"; achZeichnen(); const p = box.querySelector(".ach-panel"); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({behavior: "smooth", block: "start"}); });
   box.querySelectorAll("[data-achf]").forEach(b => b.onclick = () => { ACH.filter = b.dataset.achf; achZeichnen(); });
   const s = $("ach-such"); s.oninput = () => { ACH.such = s.value; clearTimeout(ACH.t); ACH.t = setTimeout(() => { achZeichnen(); const n = $("ach-such"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200); };
 }
