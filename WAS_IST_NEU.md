@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.5
+## 🆕 Was ist neu in 10.38.6
+
+- **1337tracker.com:** Live-Erkennung findet die Delivery List auch auf breiten Monitoren (21:9, 4K) in wenigen Sekunden; Overlay öffnet sich direkt mit.
+
+## Was war neu in 10.38.5
 
 - **1337tracker.com:** Egg-Index mit allen Pets jedes Eggs, echten Chancen und Preis; Live-Erkennung übernimmt eine neue Delivery List viel schneller.
 

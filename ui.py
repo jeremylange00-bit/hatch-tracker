@@ -3308,6 +3308,8 @@ HTML = r"""<!DOCTYPE html>
   .gm-live small { color: var(--grau); font-size: 12px; line-height: 1.35; }
   .gm-live-knopf { min-height: 44px; border-radius: 11px; border: 0; background: #2fa86a; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
   .gm-live-knopf:hover { background: #36c07a; }
+  .gm-live-knopf.gm-live-ov { grid-column: 1 / -1; width: 100%; margin-top: 8px; background: #5b5bf0; }
+  .gm-live-knopf.gm-live-ov:hover { background: #6d6dff; }
   .gm-live.an { grid-template-columns: minmax(0,1fr) auto; align-items: center; border-style: solid; } .gm-live.an small { grid-column: 1 / -1; }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
@@ -6944,12 +6946,12 @@ function planen(startK, ziele, anker) {
     if (VPIP) return;
     const c = document.createElement("canvas"); c.width = 640; c.height = 620;
     const v = document.createElement("video"); v.muted = true; v.playsInline = true;
-    VPIP = {c, v}; vpZeichnen();
+    VPIP = {c, v}; vpZeichnen(); liveAnzeigen();
     v.srcObject = c.captureStream(2);
     try { await v.play(); await v.requestPictureInPicture(); }
     catch (e) { VPIP = null; gtToast(arT("Das Overlay konnte nicht geöffnet werden.", "The overlay couldn't be opened.")); return; }
     try { navigator.mediaSession.setActionHandler("nexttrack", () => { weiter(); vpZeichnen(); }); } catch (e) {}
-    v.addEventListener("leavepictureinpicture", () => { try { navigator.mediaSession.setActionHandler("nexttrack", null); } catch (e) {} v.srcObject = null; VPIP = null; });
+    v.addEventListener("leavepictureinpicture", () => { try { navigator.mediaSession.setActionHandler("nexttrack", null); } catch (e) {} v.srcObject = null; VPIP = null; liveAnzeigen(); });
   }
   // ---------- Live-Erkennung: liest die Delivery List aus dem geteilten Roblox-Fenster (Texterkennung läuft im Browser)
   const LIVE = {an: false, stream: null, video: null, cap: null, worker: null, takt: null, letzter: null, angewandt: null, status: "", n: 0, beschaeftigt: false};
@@ -6963,11 +6965,13 @@ function planen(startK, ziele, anker) {
     b.classList.toggle("an", LIVE.an); b.classList.toggle("weg", LIVE.status === "weg");
     b.innerHTML = LIVE.an
       ? `<div class="gm-live-st"><i></i><b>${liveText()}</b></div><button class="gm-live-stop" id="gm-live-stop">${arT("Stopp", "Stop")}</button>
+         ${PIP || VPIP ? "" : `<button class="gm-live-knopf gm-live-ov" id="gm-live-ov">⧉ ${arT("Overlay dazu öffnen", "Open the overlay too")}</button>`}
          <small>${arT("Lauf einfach los – neue Häuser kommen automatisch dazu, abgegebene verschwinden von selbst. Öffne das Overlay, damit du die Karte über Roblox siehst.", "Just start running – new houses are added automatically, delivered ones disappear on their own. Open the overlay to see the map on top of Roblox.")}</small>`
       : `<button class="gm-live-knopf" id="gm-live-knopf">📺 ${arT("Live-Erkennung starten", "Start live detection")}</button>
          <small>${arT("Liest die Delivery List direkt aus deinem Roblox-Fenster – kein Eintippen mehr. Das Bild bleibt auf deinem PC.", "Reads the Delivery List straight from your Roblox window – no more typing. The image stays on your PC.")}</small>`;
     const k = $("gm-live-knopf"); if (k) k.addEventListener("click", () => liveStart());
     const st = $("gm-live-stop"); if (st) st.addEventListener("click", liveStop);
+    const ov = $("gm-live-ov"); if (ov) ov.addEventListener("click", () => $("gm-overlay").click());
     ovKopf.classList.toggle("live", LIVE.an);
     const ovl = ovKopf.querySelector(".gm-ov-live"); if (ovl) { ovl.textContent = "● " + liveText(); ovl.classList.toggle("weg", LIVE.status === "weg"); }
     if (VPIP) vpZeichnen(true);
@@ -6988,6 +6992,8 @@ function planen(startK, ziele, anker) {
       gtToast(arT("Wähle im nächsten Fenster dein Roblox-Fenster aus.", "Pick your Roblox window in the next dialog."));
       try { strom = await navigator.mediaDevices.getDisplayMedia({video: {displaySurface: "window", frameRate: {max: 5}}, audio: false, selfBrowserSurface: "exclude", surfaceSwitching: "include"}); }
       catch (e) { return; }
+      // Overlay gleich mit öffnen – klappt, solange der Klick noch „frisch“ ist; sonst bietet die Live-Box einen Knopf dafür an
+      if (!PIP && !VPIP && (!navigator.userActivation || navigator.userActivation.isActive)) setTimeout(() => $("gm-overlay").click(), 0);
     }
     LIVE.an = true; LIVE.stream = strom; LIVE.status = "laden"; LIVE.letzter = LIVE.angewandt = LIVE.bereich = LIVE.groesse = null; LIVE.erst = true; LIVE.fehl = 0; liveAnzeigen();
     const spur = strom.getVideoTracks()[0];
@@ -7036,13 +7042,18 @@ function planen(startK, ziele, anker) {
         const W = b.width || b.videoWidth, H = b.height || b.videoHeight, c = LIVE.c || (LIVE.c = document.createElement("canvas")), g = c.getContext("2d");
         if (LIVE.groesse !== W + "x" + H) { LIVE.groesse = W + "x" + H; LIVE.bereich = null; }   // Fenstergröße geändert → neu suchen
         // Liste weg (alles abgegeben)? Den alten Bereich behalten – dort taucht sie wieder auf. Nur ab und zu das ganze Fenster absuchen.
-        const suchen = !LIVE.bereich || (LIVE.fehl >= 15 && LIVE.fehl % 15 === 0);
+        const suchen = !LIVE.bereich || (!LIVE.bestaetigt && LIVE.fehl >= 2) || (LIVE.fehl >= 15 && LIVE.fehl % 15 === 0);   // Stelle nie bestätigt (falscher Treffer)? schnell weitersuchen
         if (suchen) {
-          const f = Math.min(2, 1600 / W); c.width = Math.round(W * f); c.height = Math.round(H * f); g.drawImage(b, 0, 0, c.width, c.height);
+          // In Ausschnitten in voller Auflösung suchen (verkleinert wird die Schrift auf breiten Monitoren unlesbar):
+          // zuerst oben rechts (da steht die Delivery List), dann der Rest – pro Runde ein Ausschnitt
+          const T = [[.55, 0, 1, .62], [0, 0, .58, .62], [0, .58, .5, 1], [.48, .58, 1, 1]], t = T[(LIVE.kachel = ((LIVE.kachel ?? -1) + 1) % T.length)];
+          const ox = Math.round(W * t[0]), oy = Math.round(H * t[1]), tw = Math.round(W * (t[2] - t[0])), th = Math.round(H * (t[3] - t[1]));
+          const f = Math.min(2, Math.max(1, 1000 / H, 700 / tw), 2400 / tw); c.width = Math.round(tw * f); c.height = Math.round(th * f);
+          g.imageSmoothingQuality = "high"; g.drawImage(b, ox, oy, tw, th, 0, 0, c.width, c.height);
           const {data} = await LIVE.worker.recognize(c, {}, {text: true, blocks: true});
           const words = (data.blocks || []).flatMap(bl => bl.paragraphs.flatMap(p => p.lines.flatMap(l => l.words)));
-          const r = gmBereichFinden(words, c.width, c.height);
-          if (r) { LIVE.bereich = {x0: r.x0 / f, y0: r.y0 / f, x1: r.x1 / f, y1: r.y1 / f, h: r.h / f}; }
+          const r = gmBereichFinden(words, Infinity, Infinity);
+          if (r) { LIVE.fehl = 0; LIVE.bestaetigt = false; LIVE.bereich = {x0: Math.max(0, ox + r.x0 / f), y0: Math.max(0, oy + r.y0 / f), x1: Math.min(W, ox + r.x1 / f), y1: Math.min(H, oy + r.y1 / f), h: r.h / f}; }
           else if (LIVE.an && LIVE.status !== "weg" && LIVE.status !== "suche") { LIVE.status = "suche"; liveAnzeigen(); }
         }
         if (LIVE.bereich) {
@@ -7050,7 +7061,7 @@ function planen(startK, ziele, anker) {
           c.width = Math.round(bw * s); c.height = Math.round(bh * s); g.drawImage(b, r.x0, r.y0, bw, bh, 0, 0, c.width, c.height);
           const t0 = performance.now(), {data} = await LIVE.worker.recognize(c);
           const e = gmListeLesen(data.text); LIVE.ms = Math.round(performance.now() - t0);
-          if (!e.sichtbar) LIVE.fehl++; else LIVE.fehl = 0;
+          if (!e.sichtbar) LIVE.fehl++; else { LIVE.fehl = 0; LIVE.bestaetigt = true; }
           if (LIVE.an) liveAnwenden(e);
         }
         if (b.close) b.close();
@@ -7091,7 +7102,7 @@ function planen(startK, ziele, anker) {
       gtToast(arT("Das Overlay geht in Chrome, Edge und Opera am PC.", "The overlay works in Chrome, Edge and Opera on PC.")); return;
     }
     let w; try { w = await documentPictureInPicture.requestWindow({width: 430, height: 720}); } catch (e) { return; }
-    PIP = w;
+    PIP = w; liveAnzeigen();
     for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
       catch (e) { if (ss.href) { const l = w.document.createElement("link"); l.rel = "stylesheet"; l.href = ss.href; w.document.head.appendChild(l); } } }
     w.document.documentElement.className = document.documentElement.className;
@@ -7100,7 +7111,7 @@ function planen(startK, ziele, anker) {
     const karte = box.querySelector(".gm-karte"), platz = document.createComment("karte");
     karte.before(platz); w.document.body.append(ovKopf, karte);
     ovZeichnen();
-    w.addEventListener("pagehide", () => { platz.replaceWith(karte); ovKopf.remove(); PIP = null; });
+    w.addEventListener("pagehide", () => { platz.replaceWith(karte); ovKopf.remove(); PIP = null; liveAnzeigen(); });
   });
   eingabe.value = gewaehlt.join(" ");
   neu();
