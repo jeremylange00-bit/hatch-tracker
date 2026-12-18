@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.35.2
+## 🆕 Was ist neu in 10.36.0
+
+- **1337tracker.com:** neuer 1337 Shop (echte Belohnungen für Tickets); Token-Jackpot zählt nur noch Hatches.
+
+## Was war neu in 10.35.2
 
 - **1337tracker.com:** Hatch des Tages/Monats am Handy vollständig; Profilkarte zeigt den Platz im Token-Jackpot.
 

@@ -3744,6 +3744,128 @@ HTML = r"""<!DOCTYPE html>
   .tku-r-z.p1 { background: linear-gradient(90deg, rgba(255,211,107,.25), rgba(255,211,107,.05)); } .tku-r-z.p2 { background: linear-gradient(90deg, rgba(200,210,225,.18), transparent); } .tku-r-z.p3 { background: linear-gradient(90deg, rgba(205,127,50,.2), transparent); }
   .tku-alle { max-width: 900px; margin: 0 auto 18px; } .tku-alle summary { cursor: pointer; font-weight: 900; padding: 10px 12px; border-radius: 12px; background: rgba(231,76,60,.06); border: 1px dashed rgba(231,76,60,.45); }
   .tku-alle summary small { font-weight: 600; color: var(--grau); margin-left: 6px; } .tku-alle .tku-admin { margin-top: 10px; }
+  /* 0.47 (Web): 1337 Shop – echte Belohnungen für Tickets */
+  html.web header nav button.nav-shop { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; margin-left: 6px; border-radius: 10px; font-weight: 900; color: #e8dcff;
+    background: linear-gradient(135deg, #1d0f3d, #3b1a7a 55%, #1d0f3d); border: 1.5px solid #a98bff; box-shadow: 0 0 12px rgba(150,110,255,.4), inset 0 0 10px rgba(170,140,255,.2); text-shadow: 0 1px 0 #000; }
+  html.web header nav button.nav-shop:hover { box-shadow: 0 0 18px rgba(160,120,255,.7); color: #fff; }
+  html.web header nav button.nav-shop.aktiv { background: linear-gradient(135deg, #3b1a7a, #6a3bd6 55%, #3b1a7a); color: #fff; border-color: #e3d6ff; box-shadow: 0 0 20px rgba(170,130,255,.8); }
+  .nav-shop .ns-ic { display: inline-block; animation: lvtwippen 2.6s ease-in-out infinite; }
+  .nav-shop .ns-glanz { position: absolute; top: 0; bottom: 0; left: 0; width: 35%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent); transform: translateX(-160%) skewX(-20deg); animation: ktglanz 4.6s linear infinite 1.2s; pointer-events: none; }
+  html.web #seite-shop { max-width: 1180px; margin: 0 auto; padding-top: 10px; }
+  .rs-hero { position: relative; overflow: hidden; display: flex; align-items: center; gap: 24px; padding: 30px 32px; border-radius: 22px; margin-bottom: 14px;
+    background: radial-gradient(ellipse at 15% 0%, rgba(140,90,255,.45), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(255,90,200,.3), transparent 55%), linear-gradient(135deg, #120a26, #1a1035 60%, #0e0a1c);
+    border: 1px solid rgba(170,140,255,.35); box-shadow: 0 18px 50px rgba(60,20,140,.35); }
+  .rs-hero::before { content: ""; position: absolute; inset: -50%; background: conic-gradient(from 0deg, transparent 0 20%, rgba(170,130,255,.12) 25%, transparent 30% 70%, rgba(255,120,210,.1) 75%, transparent 80%); animation: bsdreh 18s linear infinite; pointer-events: none; }
+  @keyframes bsdreh { to { transform: rotate(360deg); } }
+  .rs-hero > * { position: relative; }
+  .rs-hero-txt { flex: 1; min-width: 0; }
+  .rs-kicker { display: inline-block; font-size: 12px; font-weight: 900; letter-spacing: .3em; padding: 4px 10px; border-radius: 999px; color: #d9c8ff; background: rgba(150,110,255,.2); border: 1px solid rgba(170,140,255,.4); }
+  .rs-hero h1 { margin: 10px 0 6px; font-size: 40px; line-height: 1.05; font-weight: 900; letter-spacing: -.01em;
+    background: linear-gradient(90deg, #fff, #d9c8ff 40%, #ffb3ea 70%, #fff); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: bsschimmer 6s linear infinite; }
+  @keyframes bsschimmer { to { background-position: -200% 0; } }
+  .rs-hero p { margin: 0; color: #c9c0e0; font-size: 15px; max-width: 560px; }
+  .rs-wallet { flex: none; min-width: 220px; padding: 16px 20px; border-radius: 18px; text-align: center; background: rgba(0,0,0,.35); border: 1px solid rgba(255,215,110,.45); box-shadow: inset 0 0 24px rgba(255,200,80,.12); }
+  .rs-wallet small { display: block; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #ffe7a8; opacity: .8; }
+  .rs-wallet b { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 36px; font-weight: 900; color: #ffd36b; text-shadow: 0 0 18px rgba(255,200,80,.5); margin: 4px 0; }
+  .rs-wallet b .tk-stern { width: 26px; height: 26px; }
+  .rs-wallet span:last-child { display: block; font-size: 11.5px; color: #b9b2c9; line-height: 1.35; }
+  .rs-schritte { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
+  .rs-schritte div { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); font-size: 13px; color: #cfd0d8; }
+  .rs-schritte b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; background: linear-gradient(135deg, #6a3bd6, #c04bd6); color: #fff; }
+  .rs-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-bottom: 22px; }
+  .rs-karte { --rc: #8f8fa8; --rg: rgba(140,140,170,.25); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 14px 14px 16px; border-radius: 20px;
+    background: radial-gradient(ellipse at 50% 30%, var(--rg), transparent 70%), linear-gradient(180deg, #1a1b24, #121319); border: 1.5px solid color-mix(in srgb, var(--rc) 55%, transparent);
+    box-shadow: 0 10px 26px rgba(0,0,0,.35); transition: transform .25s cubic-bezier(.2,1,.3,1), box-shadow .25s; animation: bsrein .6s cubic-bezier(.2,1,.3,1) both; animation-delay: var(--d, 0ms); }
+  @keyframes bsrein { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+  .rs-karte:hover { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 28px color-mix(in srgb, var(--rc) 45%, transparent); }
+  .rs-karte .rs-glanz { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent); transform: translateX(-180%) skewX(-18deg); pointer-events: none; }
+  .rs-karte:hover .rs-glanz { animation: bsglanz .9s ease; } @keyframes bsglanz { to { transform: translateX(320%) skewX(-18deg); } }
+  .rs-karte.rar-legendary { --rc: #ff9f43; --rg: rgba(255,159,67,.25); } .rs-karte.rar-mythic { --rc: #ff5ea8; --rg: rgba(255,94,168,.25); }
+  .rs-karte.rar-secret { --rc: #ff4d5e; --rg: rgba(255,77,94,.28); } .rs-karte.rar-divine { --rc: #ffd84a; --rg: rgba(255,216,74,.28); }
+  .rs-karte.rar-supreme { --rc: #ff8a2a; --rg: rgba(255,138,42,.28); } .rs-karte.rar-mysterious { --rc: #b57cff; --rg: rgba(181,124,255,.3); }
+  .rs-karte.rar-ultimate { --rc: #ffe37a; --rg: rgba(255,227,122,.3); }
+  .rs-karte.art-tokens { --rc: #3fd8ff; --rg: rgba(63,216,255,.22); }
+  .rs-karte.art-geheim:not([class*="rar-"]) , .rs-karte.art-geheim.rar- { --rc: #b57cff; --rg: rgba(181,124,255,.3); }
+  .rs-oben { align-self: stretch; display: flex; justify-content: space-between; align-items: center; gap: 6px; min-height: 22px; }
+  .rs-tag { white-space: nowrap; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; background: color-mix(in srgb, var(--rc) 40%, rgba(0,0,0,.4)); border: 1px solid color-mix(in srgb, var(--rc) 70%, transparent); }
+  .rs-knapp { font-size: 11px; font-weight: 900; color: #ffd0a8; animation: bspuls 1.4s ease-in-out infinite; } @keyframes bspuls { 50% { opacity: .55; } }
+  .rs-bild { position: relative; width: 150px; height: 150px; margin: 10px 0 6px; display: grid; place-items: center; }
+  .rs-bild::before { content: ""; position: absolute; inset: 14px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--rc) 55%, transparent), transparent 70%); filter: blur(10px); animation: bsatmen 3s ease-in-out infinite; }
+  @keyframes bsatmen { 50% { transform: scale(1.12); opacity: .7; } }
+  .rs-bild img { position: relative; width: 128px; height: 128px; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0,0,0,.55)); animation: schwebt 3.4s ease-in-out infinite; }
+  .rs-wert { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; font-weight: 900; font-size: 13px; background: rgba(0,0,0,.7); border: 1px solid color-mix(in srgb, var(--rc) 70%, transparent); color: #fff; white-space: nowrap; }
+  .rs-geheim { position: relative; width: 116px; height: 116px; border-radius: 26px; display: grid; place-items: center; overflow: hidden; background: #14101f; box-shadow: 0 0 30px color-mix(in srgb, var(--rc) 50%, transparent); }
+  .rs-geheim::before { content: ""; position: absolute; inset: -40%; background: conic-gradient(#ff4d5e, #ffd84a, #3fd8ff, #b57cff, #ff4d5e); animation: bsdreh 4s linear infinite; }
+  .rs-geheim::after { content: ""; position: absolute; inset: 4px; border-radius: 22px; background: radial-gradient(circle at 50% 40%, #2a1f45, #120d1f); }
+  .rs-geheim span { position: relative; z-index: 1; font-size: 68px; font-weight: 900; color: #fff; text-shadow: 0 0 18px rgba(200,160,255,.9); animation: lvtwippen 2.4s ease-in-out infinite; }
+  .rs-muenzen { position: relative; font-size: 76px; line-height: 1; filter: drop-shadow(0 0 16px rgba(63,216,255,.55)); animation: schwebt 3s ease-in-out infinite; }
+  .rs-name { font-size: 18px; font-weight: 900; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
+  .rs-sub { font-size: 12.5px; color: var(--grau); margin-top: 3px; min-height: 16px; }
+  .rs-vorrat { align-self: stretch; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 12px 4px 4px; overflow: hidden; }
+  .rs-vorrat i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--rc), color-mix(in srgb, var(--rc) 50%, #fff)); }
+  .rs-vz { font-size: 11.5px; color: var(--grau); font-weight: 700; }
+  .rs-kauf { margin-top: 10px; align-self: stretch; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 12px; border-radius: 13px; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 17px;
+    color: #2b1800; background: linear-gradient(180deg, #ffe08a, #ffbf3a); box-shadow: 0 4px 0 #b67a0a, 0 6px 16px rgba(255,190,60,.35); transition: transform .12s, box-shadow .12s, filter .12s; }
+  .rs-kauf:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); } .rs-kauf:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #b67a0a; }
+  .rs-kauf .tk-stern { width: 18px; height: 18px; }
+  .rs-kauf:disabled { cursor: default; filter: grayscale(.6) brightness(.75); box-shadow: 0 4px 0 #555; }
+  .rs-kauf.gekauft:disabled { filter: none; color: #d6ffe6; background: linear-gradient(180deg, #2c8a55, #1f6b40); box-shadow: 0 4px 0 #14462a; }
+  .rs-fehlt { font-size: 11px; color: #ffb0a0; margin-top: 6px; font-weight: 700; }
+  .rs-karte.aus { filter: grayscale(.85); opacity: .7; } .rs-karte.aus:hover { transform: none; }
+  .rs-stempel { position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-14deg); padding: 6px 16px; border: 3px solid #ff5e5e; border-radius: 10px; color: #ff7676; font-weight: 900; font-size: 20px; letter-spacing: .12em; background: rgba(20,10,10,.6); }
+  .rs-leer { text-align: center; padding: 50px 20px; border-radius: 20px; border: 2px dashed rgba(170,140,255,.35); color: #c9c0e0; margin-bottom: 22px; }
+  .rs-leer b { display: block; font-size: 20px; margin: 8px 0 4px; color: #fff; }
+  .rs-abschnitt { font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--grau); margin: 6px 2px 10px; display: flex; align-items: center; gap: 10px; }
+  .rs-abschnitt button { margin-left: auto; }
+  .rs-best { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+  .rs-best > div { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); font-size: 14px; }
+  .rs-best b { flex: 1; min-width: 140px; } .rs-best small { color: var(--grau); }
+  .rs-st { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+  .rs-st.offen { background: rgba(255,200,80,.15); color: #ffd98a; border: 1px solid rgba(255,200,80,.45); }
+  .rs-st.erledigt { background: rgba(46,204,113,.15); color: #b8f5cf; border: 1px solid rgba(46,204,113,.5); }
+  .rs-st.abgelehnt { background: rgba(231,76,60,.15); color: #ffb3a8; border: 1px solid rgba(231,76,60,.5); }
+  .rs-notiz { flex-basis: 100%; font-size: 12.5px; color: #cfd0d8; padding-left: 2px; }
+  .rs-fuss { text-align: center; color: var(--grau); font-size: 13px; margin: 0 0 24px; }
+  .rs-fuss button { margin: 0 4px; }
+  /* Kauf-Fenster */
+  .rs-fenster .tku-alter-box { border-color: rgba(170,140,255,.55); max-width: 400px; }
+  .rs-vorschau { display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); margin: 4px 0 12px; }
+  .rs-vorschau .rs-bild { width: 76px; height: 76px; margin: 0; } .rs-vorschau .rs-bild img { width: 68px; height: 68px; } .rs-vorschau .rs-geheim { width: 64px; height: 64px; border-radius: 16px; } .rs-vorschau .rs-geheim span { font-size: 38px; } .rs-vorschau .rs-muenzen { font-size: 44px; }
+  .rs-vorschau .rs-wert { font-size: 10px; padding: 1px 6px; bottom: -4px; }
+  .rs-rechnung { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 14px; margin: 0 0 12px; text-align: left; }
+  .rs-rechnung span:nth-child(even) { text-align: right; font-weight: 800; } .rs-rechnung .neu { color: #ffd36b; }
+  .rs-hinweis { font-size: 12.5px; color: #b9b2c9; text-align: left; margin: 0 0 10px; line-height: 1.4; }
+  .rs-fertig { position: relative; } .rs-fertig .tku-alter-ic { font-size: 54px; animation: bsplopp .7s cubic-bezier(.2,1.6,.4,1) both; } @keyframes bsplopp { from { transform: scale(0) rotate(-30deg); } }
+  .rs-konfetti { position: fixed; inset: 0; pointer-events: none; z-index: 10001; overflow: hidden; }
+  .rs-konfetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: bsfall var(--t) cubic-bezier(.3,.6,.5,1) forwards; animation-delay: var(--dl); }
+  @keyframes bsfall { to { transform: translate(var(--x), 105vh) rotate(var(--r)); opacity: .2; } }
+  /* Admin */
+  .rs-admin { margin: 0 0 24px; border-radius: 16px; border: 1px dashed rgba(170,140,255,.5); background: rgba(120,80,220,.06); }
+  .rs-admin > summary { cursor: pointer; font-weight: 900; padding: 12px 14px; }
+  .rs-admin-in { padding: 4px 14px 16px; }
+  .rs-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; align-items: end; padding: 12px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); margin-bottom: 14px; }
+  .rs-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 800; color: var(--grau); }
+  .rs-form input, .rs-form select { padding: 8px 10px; border-radius: 9px; border: 1px solid var(--rand); background: #0f1015; color: var(--text); font: inherit; font-size: 14px; }
+  .rs-form label.haken { flex-direction: row; align-items: center; gap: 6px; }
+  .rs-arten { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+  .rs-arten button { padding: 7px 14px; border-radius: 10px; border: 1px solid var(--rand); background: #0f1015; color: #cfd0d8; font: inherit; font-weight: 800; cursor: pointer; }
+  .rs-arten button.an { background: linear-gradient(135deg, #3b1a7a, #6a3bd6); color: #fff; border-color: #a98bff; }
+  .rs-vorlagen { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--grau); align-items: center; }
+  .rs-vorlagen button { padding: 4px 10px; font-size: 12px; }
+  .rs-form .rs-weit { grid-column: 1 / -1; }
+  .rs-form-k { grid-column: 1 / -1; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .rs-al { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .rs-al > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rand); font-size: 13.5px; }
+  .rs-al > div.inaktiv { opacity: .55; } .rs-al b { flex: 1; min-width: 150px; }
+  .rs-al input[type=text] { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rand); background: #0f1015; color: var(--text); font: inherit; font-size: 13px; min-width: 160px; }
+  @media (max-width: 760px) {
+    .rs-hero { flex-direction: column; align-items: stretch; padding: 22px 18px; gap: 16px; } .rs-hero h1 { font-size: 30px; } .rs-wallet { min-width: 0; }
+    .rs-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .rs-bild { width: 112px; height: 112px; } .rs-bild img { width: 96px; height: 96px; } .rs-geheim { width: 92px; height: 92px; } .rs-geheim span { font-size: 52px; } .rs-muenzen { font-size: 58px; }
+    .rs-oben { flex-wrap: wrap; justify-content: center; } .rs-tag { font-size: 10px; letter-spacing: .08em; } .rs-knapp { font-size: 10px; }
+    .rs-karte { padding: 12px 10px 14px; } .rs-name { font-size: 15px; } .rs-kauf { font-size: 15px; padding: 9px 8px; }
+    html.web header nav button.nav-shop { order: -1; margin: 0 4px 0 0; padding: 5px 11px; flex: none; }
+  }
   /* Token-Jackpot: eigener Knopf rechts oben neben den Tickets – hebt sich von den Tabs ab */
   header nav .nav-jackpot { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; border-radius: 10px; font-weight: 900; color: #ffe7a8;
     background: linear-gradient(135deg, #3a1f00, #6b3a00 55%, #3a1f00); border: 1.5px solid #ffcf5a; box-shadow: 0 0 12px rgba(255,190,60,.35), inset 0 0 10px rgba(255,200,80,.2); text-shadow: 0 1px 0 #000; }
@@ -4789,6 +4911,7 @@ HTML = r"""<!DOCTYPE html>
 
   <section class="seite" id="seite-arena"><div id="arena"></div></section>
   <section class="seite" id="seite-jackpot"><div id="ticket-jackpot"></div></section>
+  <section class="seite" id="seite-shop"><div id="bshop"></div></section>
   <section class="seite" id="seite-mult"><div id="mult"></div></section>
   <section class="seite" id="seite-handel"><div id="handel"></div></section>
   <section class="seite" id="seite-event"><div id="gm" class="gm"></div></section>
@@ -4893,6 +5016,8 @@ if (WEB) {
     document.addEventListener("click", ev => { if (!dd.contains(ev.target)) dd.classList.remove("auf"); else if (ev.target.closest(".nd-menue button")) dd.classList.remove("auf"); });
   }
   if (document.documentElement.classList.contains("xmas")) { const evb = document.createElement("button"); evb.dataset.seite = "event"; evb.textContent = "Event"; n.appendChild(evb); }
+  // 0.47: 1337 Shop – echte Belohnungen für Tickets, als hervorgehobener letzter Tab (am Handy ganz vorne)
+  const shb = document.createElement("button"); shb.dataset.seite = "shop"; shb.className = "nav-shop"; shb.innerHTML = `<i class="ns-glanz"></i><span class="ns-ic">🛒</span><span>Shop</span>`; n.appendChild(shb);
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
@@ -6652,6 +6777,7 @@ function zeige(name) {
   if (name === "arena" && WEB) arenaLaden();
   if (name === "mult" && WEB) multLaden();
   if (name === "jackpot" && WEB) { tkuZeichnen(); tkuLaden().then(tkuAlter); }
+  if (name === "shop" && WEB) { bsZeichnen(); bsLaden(); }
   if (name === "handel" && WEB) handelLaden();
   if (name === "event" && WEB) gmStart();
   if (name === "clans") zeichneClans();
@@ -7650,7 +7776,7 @@ function tkuMitmachen() {
     <ul><li>${arT("Du bist mindestens 18 Jahre alt.", "You are at least 18 years old.")}</li>
       <li><b>${arT("Du nimmst nur mit deinem Main-Account teil.", "You only take part with your main account.")}</b> ${arT("Zweit-Accounts sind verboten.", "Alt accounts are not allowed.")}</li>
       <li>${arT("Pro Gerät kann nur ein Account teilnehmen.", "Only one account per device can take part.")}</li>
-      <li>${arT("Es zählen nur Tickets ab deinem Beitritt – frühestens ab dem Rundenstart. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from when you join count – at the earliest from the round start. You have to join again for every new round.")}</li>
+      <li>${arT("Es zählen nur Tickets aus Hatches ab deinem Beitritt – frühestens ab dem Rundenstart. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from hatches after you join count – at the earliest from the round start. You have to join again for every new round.")}</li>
       ${min ? `<li>${arT(`Dein Roblox-Account muss mindestens ${min} Tage alt sein.`, `Your Roblox account must be at least ${min} days old.`)}</li>` : ""}
       <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Token-Jackpot ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the token jackpot – including any prize.")}</li></ul>
     <label class="tku-ok"><input type="checkbox" id="tku-regel-ok"> <span>${arT("Ich habe die Regeln gelesen und halte mich daran.", "I've read the rules and will follow them.")}</span></label>
@@ -7706,6 +7832,172 @@ function tkuSpenden() {
     m.textContent = r && r.fehler === "zu_viele" ? arT("Du hast schon offene Spendenanfragen – warte, bis sich Itz_Oxy meldet.", "You already have open donation requests – wait until Itz_Oxy contacts you.")
       : r && r.fehler === "keine_runde" ? arT("Gerade läuft keine Runde.", "No round is running right now.") : arT("Das ging nicht.", "That didn't work.");
   };
+}
+// ---------------- 0.47 (Web): 1337 Shop – Itz_Oxy legt fest, was es gibt (Pets, geheime Pets wie „? Supreme“, Tokens); bezahlt wird mit Tickets
+const BS = {d: null, pets: null, form: {art: "geheim", tier: 1, pro_spieler: 1}, laedt: false};
+const BS_STUFE = ["", "Normal", "Golden", "Toxic", "Galaxy", "Rainbow"];
+const BS_RAR = ["", "legendary", "mythic", "secret", "divine", "supreme", "mysterious", "ultimate"];
+const bsCap = s => s ? s[0].toUpperCase() + s.slice(1) : "";
+async function bsLaden() {
+  if (BS.laedt) return; BS.laedt = true;
+  try { const d = await pywebview.api.belohnungen(); if (d) { BS.d = d; if (typeof SVW !== "undefined" && d.tickets != null) { SVW.guthaben = d.tickets; zeichneKopfTickets(); } } } catch (e) {}
+  BS.laedt = false; bsZeichnen();
+  if (BS.d && BS.d.admin && !BS.pets) { try { BS.pets = await pywebview.api.belohnung_admin("pets") || []; } catch (e) { BS.pets = []; } bsZeichnen(); }
+}
+function bsBild(a, klein) {
+  if (a.art === "tokens") return `<div class="rs-bild"><div class="rs-muenzen">🪙</div></div>`;
+  if (a.art === "geheim") return `<div class="rs-bild"><div class="rs-geheim"><span>?</span></div></div>`;
+  const u = a.bild && bild(a.bild);
+  return `<div class="rs-bild">${u ? `<img src="${esc(u)}" alt="">` : `<div class="rs-geheim"><span>🐾</span></div>`}${a.wert ? `<span class="rs-wert">${esc(a.wert)}</span>` : ""}</div>`;
+}
+function bsName(a) {
+  if (a.art === "tokens") return `${(a.tokens || 0).toLocaleString("de-DE")} Tokens`;
+  if (a.art === "geheim") return esc(a.titel || "Pet");
+  return esc(a.pet || "");
+}
+function bsSub(a) {
+  if (a.info) return esc(a.info);
+  if (a.art === "tokens") return arT("Direkt in dein Spiel", "Straight to your game");
+  if (a.art === "geheim") return arT("Überraschung – welches genau, siehst du bei der Übergabe", "Surprise – you'll see which one at hand-over");
+  const st = [a.shiny ? "Shiny" : "", a.tier > 1 ? BS_STUFE[a.tier] : ""].filter(Boolean).join(" ");
+  return st || "Normal";
+}
+function bsTag(a) { return a.art === "tokens" ? "Tokens" : a.art === "geheim" ? (a.rar ? "? " + bsCap(a.rar) : "Mystery") : bsCap(a.rar) || "Pet"; }
+function bsKarte(a, i, d) {
+  const aus = a.rest <= 0, hab = a.meine >= a.pro_spieler, fehlt = Math.max(0, a.preis - d.tickets);
+  const knopf = hab ? `<button class="rs-kauf gekauft" disabled>✓ ${arT("Gekauft", "Bought")}</button>`
+    : `<button class="rs-kauf" data-bskauf="${a.id}" ${aus ? "disabled" : ""}><span class="tk-stern"></span>${a.preis.toLocaleString("de-DE")}</button>`;
+  return `<div class="rs-karte art-${a.art} rar-${esc(a.rar || "")}${aus ? " aus" : ""}" style="--d:${Math.min(i, 12) * 70}ms"><i class="rs-glanz"></i>
+    <div class="rs-oben"><span class="rs-tag">${esc(bsTag(a))}</span>${!aus && a.rest <= 2 ? `<span class="rs-knapp">🔥 ${arT(`Nur noch ${a.rest}`, `Only ${a.rest} left`)}</span>` : ""}</div>
+    ${bsBild(a)}<div class="rs-name">${bsName(a)}</div><div class="rs-sub">${bsSub(a)}</div>
+    <div class="rs-vorrat"><i style="width:${a.vorrat ? a.rest / a.vorrat * 100 : 0}%"></i></div><div class="rs-vz">${arT(`${a.rest} von ${a.vorrat} übrig`, `${a.rest} of ${a.vorrat} left`)}${a.pro_spieler > 1 ? ` · ${arT(`max. ${a.pro_spieler} pro Spieler`, `max. ${a.pro_spieler} per player`)}` : ""}</div>
+    ${knopf}${!aus && !hab && fehlt ? `<div class="rs-fehlt">${arT(`Dir fehlen noch ${fehlt.toLocaleString("de-DE")} Tickets`, `You need ${fehlt.toLocaleString("de-DE")} more tickets`)}</div>` : ""}
+    ${aus ? `<div class="rs-stempel">${arT("AUSVERKAUFT", "SOLD OUT")}</div>` : ""}</div>`;
+}
+const bsStatus = s => s === "erledigt" ? `<span class="rs-st erledigt">✓ ${arT("Erhalten", "Delivered")}</span>` : s === "abgelehnt" ? `<span class="rs-st abgelehnt">↩ ${arT("Erstattet", "Refunded")}</span>` : `<span class="rs-st offen">⏳ ${arT("Wird übergeben", "Being delivered")}</span>`;
+const bsZeit = t => new Date(t * 1000).toLocaleString("de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
+function bsZeichnen() {
+  const box = $("bshop"); if (!box) return;
+  const d = BS.d;
+  if (!d) { box.innerHTML = `<div class="leer">${arT("Lade den Shop …", "Loading the shop …")}</div>`; return; }
+  const aktiv = d.angebote.filter(a => a.aktiv);
+  const sortiert = [...aktiv].sort((a, b) => (a.rest <= 0) - (b.rest <= 0));
+  box.innerHTML = `<div class="rs-hero"><div class="rs-hero-txt"><span class="rs-kicker">1337 SHOP</span>
+      <h1>${arT("Echte Belohnungen<br>für deine Tickets", "Real rewards<br>for your tickets")}</h1>
+      <p>${arT("Pets, Supremes und Tokens – Itz_Oxy übergibt sie dir direkt im Spiel. Es gibt nur wenige pro Angebot: wer zuerst kommt …", "Pets, Supremes and tokens – Itz_Oxy hands them to you right in the game. Each offer is limited: first come, first served …")}</p></div>
+    <div class="rs-wallet"><small>${arT("Dein Guthaben", "Your balance")}</small><b><span class="tk-stern"></span>${(d.tickets || 0).toLocaleString("de-DE")}</b><span>${arT("Tickets bekommst du für Hatches, tägliche Besuche und Schiffe versenken.", "You get tickets for hatches, daily visits and Sea Battle.")}</span></div></div>
+    <div class="rs-schritte"><div><b>1</b>${arT("Belohnung aussuchen und mit Tickets kaufen", "Pick a reward and buy it with tickets")}</div><div><b>2</b>${arT("Itz_Oxy bekommt deine Bestellung auf Discord", "Itz_Oxy gets your order on Discord")}</div><div><b>3</b>${arT("Übergabe im Spiel – fertig!", "Hand-over in the game – done!")}</div></div>
+    ${sortiert.length ? `<div class="rs-raster">${sortiert.map((a, i) => bsKarte(a, i, d)).join("")}</div>`
+      : `<div class="rs-leer">🛒<b>${arT("Gerade ist der Shop leer", "The shop is empty right now")}</b>${arT("Neue Belohnungen kommen bald – schau wieder vorbei und sammle schon mal Tickets.", "New rewards are coming soon – check back and keep collecting tickets.")}</div>`}
+    ${d.meine.length ? `<div class="rs-abschnitt">📦 ${arT("Deine Bestellungen", "Your orders")}</div><div class="rs-best">${d.meine.map(k => `<div><b>${esc(k.was)}</b><small>${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} Tickets</small>${bsStatus(k.status)}${k.notiz ? `<div class="rs-notiz">💬 ${esc(k.notiz)}</div>` : ""}</div>`).join("")}</div>` : ""}
+    <div class="rs-fuss">💬 ${arT("Fragen? Discord:", "Questions? Discord:")} <b>${esc(d.admin_discord)}</b> · <button class="knopf grau klein" data-bstitel>🎖️ ${arT("Titel-Shop", "Title shop")}</button></div>
+    ${d.admin ? bsAdminHTML(d) : ""}`;
+  box.querySelectorAll("[data-bskauf]").forEach(b => b.onclick = () => bsKaufen(+b.dataset.bskauf));
+  const ts = box.querySelector("[data-bstitel]"); if (ts) ts.onclick = () => { zeige("arena"); svwTab("shop"); };
+  if (d.admin) bsAdminBinden(box);
+}
+function bsKaufen(id) {
+  const d = BS.d, a = d && d.angebote.find(x => x.id === id); if (!a || $("tku-alter")) return;
+  const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter rs-fenster";
+  const danach = d.tickets - a.preis;
+  o.innerHTML = `<div class="tku-alter-box"><h3>🛒 ${arT("Kauf bestätigen", "Confirm purchase")}</h3>
+    <div class="rs-vorschau rs-karte art-${a.art} rar-${esc(a.rar || "")}" style="animation:none">${bsBild(a)}<div><div class="rs-name">${bsName(a)}</div><div class="rs-sub">${bsSub(a)}</div></div></div>
+    <div class="rs-rechnung"><span>${arT("Preis", "Price")}</span><span>${a.preis.toLocaleString("de-DE")} Tickets</span><span>${arT("Danach hast du", "Afterwards you have")}</span><span class="neu">${danach.toLocaleString("de-DE")} Tickets</span></div>
+    <label class="jp-feld"><span>${arT("Dein Discord-Name", "Your Discord name")}${d.discord_verknuepft ? ` <small>(${arT("optional – dein Discord ist verknüpft", "optional – your Discord is linked")})</small>` : ""}</span><input id="rs-discord" maxlength="40" placeholder="${arT("z. B. oxy_1337", "e.g. oxy_1337")}"></label>
+    <p class="rs-hinweis">${arT("Itz_Oxy meldet sich bei dir und übergibt die Belohnung im Spiel. Die Tickets werden jetzt abgezogen – wird die Bestellung abgelehnt, bekommst du sie zurück. Nur dein Main-Account, Zweit-Accounts werden gesperrt.", "Itz_Oxy will contact you and hand over the reward in the game. The tickets are taken now – if the order is declined, you get them back. Main account only, alt accounts get banned.")}</p>
+    <div class="meldung" id="rs-m"></div>
+    <div class="tku-alter-k"><button class="knopf grau" data-bsk="0">${arT("Abbrechen", "Cancel")}</button><button class="knopf" data-bsk="1">✓ ${arT("Jetzt kaufen", "Buy now")}</button></div></div>`;
+  document.body.appendChild(o);
+  o.onclick = e => { if (e.target === o) o.remove(); };
+  o.querySelector('[data-bsk="0"]').onclick = () => o.remove();
+  o.querySelector('[data-bsk="1"]').onclick = async ev => {
+    const b = ev.currentTarget, m = o.querySelector("#rs-m"), dc = o.querySelector("#rs-discord").value.trim();
+    if (!dc && !d.discord_verknuepft) { m.className = "meldung fehler"; m.textContent = arT("Gib deinen Discord-Namen an, damit Itz_Oxy dich erreichen kann.", "Enter your Discord name so Itz_Oxy can reach you."); return; }
+    b.disabled = true; let r = null; try { r = await pywebview.api.belohnung_kaufen(a.id, dc); } catch (e) {}
+    if (r && r.ok) {
+      o.querySelector(".tku-alter-box").innerHTML = `<div class="rs-fertig"><div class="tku-alter-ic">🎉</div><h3>${arT("Bestellt!", "Ordered!")}</h3>
+        <p>${arT(`<b>${bsName(a)}</b> gehört bald dir. Itz_Oxy bekommt deine Bestellung auf Discord und meldet sich für die Übergabe im Spiel.`, `<b>${bsName(a)}</b> will soon be yours. Itz_Oxy gets your order on Discord and will contact you for the hand-over in the game.`)}</p>
+        <div class="tku-alter-k"><button class="knopf" data-bsk="0">OK</button></div></div>`;
+      o.querySelector('[data-bsk="0"]').onclick = () => o.remove();
+      bsKonfetti(); bsLaden(); return;
+    }
+    b.disabled = false; m.className = "meldung fehler";
+    const f = r && r.fehler;
+    m.textContent = f === "tickets" ? arT("Dafür hast du nicht genug Tickets.", "You don't have enough tickets for this.")
+      : f === "ausverkauft" ? arT("Zu spät – gerade ausverkauft.", "Too late – just sold out.")
+      : f === "limit" ? arT("Davon hast du schon so viele gekauft, wie erlaubt sind.", "You've already bought as many of these as allowed.")
+      : f === "gesperrt" ? arT("Dein Account ist vom Shop ausgeschlossen.", "Your account is excluded from the shop.")
+      : f === "konto_jung" || f === "konto_unbekannt" ? arT(`Dein Roblox-Account muss mindestens ${r.min_tage} Tage alt sein.`, `Your Roblox account must be at least ${r.min_tage} days old.`)
+      : f === "discord" ? arT("Gib deinen Discord-Namen an, damit Itz_Oxy dich erreichen kann.", "Enter your Discord name so Itz_Oxy can reach you.")
+      : f === "zu_viele" ? arT("Zu viele Versuche – warte kurz.", "Too many tries – wait a moment.") : arT("Das ging nicht.", "That didn't work.");
+    if (f === "ausverkauft" || f === "limit") bsLaden();
+  };
+}
+function bsKonfetti() {
+  const k = document.createElement("div"); k.className = "rs-konfetti";
+  const farben = ["#ffd36b", "#b57cff", "#ff5ea8", "#3fd8ff", "#7dff9a", "#ffffff"];
+  k.innerHTML = Array.from({length: 70}, (_, i) => `<i style="left:${Math.random() * 100}%;background:${farben[i % farben.length]};--x:${(Math.random() * 240 - 120).toFixed(0)}px;--r:${(Math.random() * 900 - 450).toFixed(0)}deg;--t:${(1.6 + Math.random() * 1.6).toFixed(2)}s;--dl:${(Math.random() * .4).toFixed(2)}s"></i>`).join("");
+  document.body.appendChild(k); setTimeout(() => k.remove(), 3800);
+}
+// Admin: Angebote anlegen/bearbeiten, Bestellungen abarbeiten
+function bsAdminHTML(d) {
+  const F = BS.form, sel = (v, w) => String(v) === String(w) ? "selected" : "";
+  const petOpt = (BS.pets || []).map(p => `<option value="${esc(p.n)}">${esc(p.n)}${p.p ? ` · ${p.p}%` : ""} · ${esc(p.r)}</option>`).join("");
+  const offen = (d.bestellungen || []).filter(k => k.status === "offen"), alt = (d.bestellungen || []).filter(k => k.status !== "offen");
+  return `<details class="rs-admin" ${BS.adminAuf ? "open" : ""}><summary>🛠️ ${arT("Shop verwalten", "Manage shop")}${offen.length ? ` · <span class="rs-st offen">${offen.length} ${arT("offen", "open")}</span>` : ""}</summary><div class="rs-admin-in">
+    <div class="rs-abschnitt">📬 ${arT("Bestellungen", "Orders")}</div>
+    <div class="rs-al">${offen.length ? offen.map(k => `<div><b>${esc(k.was)}</b><span>👤 <a href="#" data-profil="${esc(k.uid)}">${esc(k.name)}</a></span><small>${k.discord_id ? "Discord ✓" : ""}${k.discord ? ` <code>${esc(k.discord)}</code>` : ""} · ${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} T</small>
+        <input type="text" data-bsnotiz="${k.id}" maxlength="120" placeholder="${arT("Notiz für den Spieler (z. B. welches Pet)", "Note for the player (e.g. which pet)")}"><button class="knopf klein" data-bsakt="erledigt" data-id="${k.id}">✓ ${arT("Übergeben", "Delivered")}</button><button class="knopf klein rot" data-bsakt="ablehnen" data-id="${k.id}">✕ ${arT("Ablehnen", "Decline")}</button></div>`).join("")
+      : `<div><small>${arT("Keine offenen Bestellungen.", "No open orders.")}</small></div>`}
+      ${alt.slice(0, 10).map(k => `<div class="inaktiv"><b>${esc(k.was)}</b><span>${esc(k.name)}</span>${bsStatus(k.status)}${k.notiz ? `<small>💬 ${esc(k.notiz)}</small>` : ""}</div>`).join("")}</div>
+    <div class="rs-abschnitt">${F.id ? `✏️ ${arT("Angebot bearbeiten", "Edit offer")} #${F.id}` : `➕ ${arT("Neues Angebot", "New offer")}`}</div>
+    <div class="rs-form">
+      <div class="rs-arten">${[["geheim", "❓ " + arT("Geheimes Pet", "Mystery pet")], ["pet", "🐾 " + arT("Bestimmtes Pet", "Specific pet")], ["tokens", "🪙 Tokens"]].map(([k, t]) => `<button data-bsart="${k}" class="${F.art === k ? "an" : ""}">${t}</button>`).join("")}</div>
+      ${F.art === "pet" ? `<label class="rs-weit">${arT("Pet (tippen zum Suchen)", "Pet (type to search)")}<input list="rs-petliste" data-bsf="pet" value="${esc(F.pet || "")}" placeholder="${BS.pets && !BS.pets.length ? arT("Pet-Liste lädt …", "Pet list loading …") : arT("z. B. Lucky Cat", "e.g. Lucky Cat")}"><datalist id="rs-petliste">${petOpt}</datalist></label>
+        <label>${arT("Stufe", "Tier")}<select data-bsf="tier">${[1, 2, 3, 4, 5].map(t => `<option value="${t}" ${sel(F.tier, t)}>${BS_STUFE[t]}</option>`).join("")}</select></label>
+        <label class="haken"><input type="checkbox" data-bsf="shiny" ${F.shiny ? "checked" : ""}> Shiny</label>`
+      : F.art === "geheim" ? `<label class="rs-weit">${arT("Titel (das sehen die Spieler)", "Title (what players see)")}<input data-bsf="titel" maxlength="60" value="${esc(F.titel || "")}" placeholder="Supreme"></label>
+        <div class="rs-vorlagen">${arT("Vorlagen:", "Presets:")} ${["Supreme", "Secret", "Golden Secret", "Secret – newest update", "Divine"].map(v => `<button class="knopf grau klein" data-bsvorlage="${esc(v)}">${esc(v)}</button>`).join("")}</div>
+        <label>${arT("Farbe / Seltenheit", "Colour / rarity")}<select data-bsf="rar">${BS_RAR.map(r => `<option value="${r}" ${sel(F.rar || "", r)}>${r ? bsCap(r) : arT("– neutral –", "– neutral –")}</option>`).join("")}</select></label>`
+      : `<label>${arT("Anzahl Tokens", "Amount of tokens")}<input type="number" min="1" data-bsf="tokens" value="${esc(F.tokens || "")}" placeholder="5000"></label>`}
+      <label>${arT("Preis (Tickets)", "Price (tickets)")}<input type="number" min="1" data-bsf="preis" value="${esc(F.preis || "")}"></label>
+      <label>${arT("Stückzahl", "Quantity")}<input type="number" min="1" data-bsf="vorrat" value="${esc(F.vorrat || "")}" placeholder="3"></label>
+      <label>${arT("Max. pro Spieler", "Max. per player")}<input type="number" min="1" data-bsf="pro_spieler" value="${esc(F.pro_spieler || 1)}"></label>
+      <label class="rs-weit">${arT("Beschreibung (optional)", "Description (optional)")}<input data-bsf="info" maxlength="160" value="${esc(F.info || "")}" placeholder="${arT("z. B. aus dem neuesten Update", "e.g. from the newest update")}"></label>
+      <div class="rs-form-k"><button class="knopf" data-bsspeichern>${F.id ? "💾 " + arT("Speichern", "Save") : "➕ " + arT("Ins Shop-Fenster stellen", "Put in the shop")}</button>${F.id ? `<button class="knopf grau" data-bsneu>${arT("Abbrechen", "Cancel")}</button>` : ""}<span class="meldung" id="rs-am"></span></div>
+    </div>
+    <div class="rs-abschnitt">🗂️ ${arT("Alle Angebote", "All offers")}</div>
+    <div class="rs-al">${d.angebote.length ? d.angebote.map(a => `<div class="${a.aktiv ? "" : "inaktiv"}"><b>${esc(a.was)}</b><small>${a.preis.toLocaleString("de-DE")} T · ${a.verkauft}/${a.vorrat} ${arT("verkauft", "sold")} · max ${a.pro_spieler}</small>
+        <button class="knopf grau klein" data-bsedit="${a.id}">✏️</button><button class="knopf grau klein" data-bsaktiv="${a.id}" data-an="${a.aktiv ? 0 : 1}">${a.aktiv ? "👁️ " + arT("Ausblenden", "Hide") : "👁️ " + arT("Zeigen", "Show")}</button><button class="knopf rot klein" data-bsweg="${a.id}">🗑️</button></div>`).join("")
+      : `<div><small>${arT("Noch keine Angebote.", "No offers yet.")}</small></div>`}</div>
+  </div></details>`;
+}
+function bsAdminBinden(box) {
+  const F = BS.form, det = box.querySelector(".rs-admin");
+  det.ontoggle = () => { BS.adminAuf = det.open; };
+  const formLesen = () => box.querySelectorAll("[data-bsf]").forEach(i => { F[i.dataset.bsf] = i.type === "checkbox" ? i.checked : i.value; });
+  const akt = async (aktion, werte) => { let r = null; try { r = await pywebview.api.belohnung_admin(aktion, werte); } catch (e) {} return r; };
+  box.querySelectorAll("[data-bsart]").forEach(b => b.onclick = () => { formLesen(); F.art = b.dataset.bsart; bsZeichnen(); });
+  box.querySelectorAll("[data-bsvorlage]").forEach(b => b.onclick = () => { formLesen(); F.titel = b.dataset.bsvorlage; bsZeichnen(); });
+  const neu = box.querySelector("[data-bsneu]"); if (neu) neu.onclick = () => { BS.form = {art: F.art, tier: 1, pro_spieler: 1}; bsZeichnen(); };
+  box.querySelector("[data-bsspeichern]").onclick = async ev => {
+    formLesen(); const m = box.querySelector("#rs-am"); ev.currentTarget.disabled = true;
+    const r = await akt("speichern", {...F, shiny: !!F.shiny});
+    if (r && r.ok) { BS.form = {art: F.art, tier: 1, pro_spieler: 1}; bsLaden(); return; }
+    ev.currentTarget.disabled = false; m.className = "meldung fehler";
+    m.textContent = {pet: arT("Dieses Pet gibt es nicht – bitte aus der Liste wählen.", "That pet doesn't exist – pick one from the list."), titel: arT("Gib einen Titel ein.", "Enter a title."),
+      vorrat: arT("Es wurden schon mehr verkauft.", "More have already been sold."), eingabe: arT("Preis, Stückzahl (und Tokens) ausfüllen.", "Fill in price, quantity (and tokens).")}[r && r.fehler] || arT("Das ging nicht.", "That didn't work.");
+  };
+  box.querySelectorAll("[data-bsedit]").forEach(b => b.onclick = () => { const a = BS.d.angebote.find(x => x.id === +b.dataset.bsedit); if (!a) return;
+    BS.form = {id: a.id, art: a.art, titel: a.titel || "", info: a.info || "", pet: a.pet || "", tier: a.tier || 1, shiny: !!a.shiny, rar: a.art === "geheim" ? a.rar || "" : "", tokens: a.tokens || "", preis: a.preis, vorrat: a.vorrat, pro_spieler: a.pro_spieler};
+    BS.adminAuf = true; bsZeichnen(); box.querySelector(".rs-form").scrollIntoView({behavior: "smooth", block: "center"}); });
+  box.querySelectorAll("[data-bsaktiv]").forEach(b => b.onclick = async () => { await akt("aktiv", {id: +b.dataset.bsaktiv, an: b.dataset.an === "1"}); bsLaden(); });
+  box.querySelectorAll("[data-bsweg]").forEach(b => b.onclick = async () => { if (!confirm(arT("Angebot löschen? (Mit Käufen wird es nur ausgeblendet.)", "Delete offer? (With purchases it is only hidden.)"))) return; await akt("loeschen", {id: +b.dataset.bsweg}); bsLaden(); });
+  box.querySelectorAll("[data-bsakt]").forEach(b => b.onclick = async () => {
+    const id = +b.dataset.id, notiz = (box.querySelector(`[data-bsnotiz="${id}"]`) || {}).value || "";
+    if (b.dataset.bsakt === "ablehnen" && !confirm(arT("Bestellung ablehnen? Der Spieler bekommt seine Tickets zurück.", "Decline order? The player gets their tickets back."))) return;
+    b.disabled = true; await akt(b.dataset.bsakt, {id, notiz}); bsLaden(); });
+  box.querySelectorAll(".rs-admin [data-profil]").forEach(a => a.onclick = e => { e.preventDefault(); lvProfilZeigen(a.dataset.profil); });
 }
 function tkuTeilnehmerHTML(t) {
   const datum = s => new Date(s * 1000).toLocaleDateString("de-DE");
@@ -7764,7 +8056,7 @@ function tkuZeichnen() {
       <div class="jp-zeilen"><span class="jp-pill">⏳ ${ru.vorbei ? "🏁" : `${arT("noch", "")} ${rest}`.trim()}</span><span class="jp-pill">👥 ${zahl(R.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
         ${ru.spenden && ru.spenden.length ? `<span class="jp-pill">💝 ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
       ${ichTeil}</div>
-      <div class="tku-r-info">${arT("Gezählt werden nur Tickets, die du ab deiner Teilnahme in dieser Runde verdienst (Hatches, Besuche, Siege). Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets you earn this round after joining count (hatches, visits, wins). Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
+      <div class="tku-r-info">${arT("Gezählt werden nur Tickets aus deinen Hatches ab deiner Teilnahme in dieser Runde – Spiele und Besuche auf der Seite zählen hier nicht. Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets from your hatches after joining this round count – games and visits on the site don't count here. Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
       ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Token-Jackpot ausgeschlossen.", "You are permanently excluded from the token jackpot.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
       <div class="jp-liste-kopf">${arT("Stand der Runde", "Round standings")}</div>
       <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${x.uid}"><b>${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
@@ -7776,7 +8068,7 @@ function tkuZeichnen() {
             <span class="jp-pill">👥 ${zahl(R.naechste.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
             ${(R.naechste.spenden || []).length ? `<span class="jp-pill">💝 ${zahl(R.naechste.tokens - R.naechste.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
           ${ichTeil}</div>
-          <div class="tku-r-info">${arT("Tritt schon jetzt bei – gezählt wird für alle erst ab dem Start, so starten alle gleichzeitig. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Join now – tickets count for everyone only from the start, so everybody starts at the same time. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>`
+          <div class="tku-r-info">${arT("Tritt schon jetzt bei – gezählt werden nur Tickets aus Hatches, für alle erst ab dem Start, so starten alle gleichzeitig. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Join now – only tickets from hatches count, and for everyone only from the start, so everybody starts at the same time. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>`
       : `<div class="jp-hero leer"><div class="jp-label">Token-Jackpot</div><div class="jp-betrag"><span>${arT("Bald", "Soon")}</span></div><div class="tku-r-info">${arT("Gerade läuft keine Runde. Die nächste startet bald.", "No round is running right now. The next one starts soon.")}</div></div>`}
     ${tr && (tr.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${(() => {
         const karte = x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span></div>`;
@@ -14543,7 +14835,7 @@ function zeichneKopfTickets() {
   if (WEB) {
     const g = SVW.guthaben; box.classList.toggle("an", g != null); if (g == null) return;
     box.innerHTML = `<span class="ki tk-stern"></span><span class="ks"></span><span class="kz">${g.toLocaleString("de-DE")}</span>`;
-    box.title = arT("Deine Tickets – verdienst du mit täglichen Besuchen und Siegen bei Schiffe versenken", "Your tickets – earn them by visiting daily and winning Sea Battle");
+    box.title = arT("Deine Tickets – klicken für den 1337 Shop", "Your tickets – click for the 1337 Shop");
     if (kopfTicketsAlt !== null && g > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
     kopfTicketsAlt = g; return;
   }
@@ -14556,7 +14848,7 @@ function zeichneKopfTickets() {
   kopfTicketsAlt = ich.gesamt;
   try { lvKopf(); } catch (e) {}
 }
-$("kopf-tickets").addEventListener("click", () => { if (WEB) { zeige("arena"); svwTab("schiffe"); } else zeige("tickets"); });
+$("kopf-tickets").addEventListener("click", () => { if (WEB) zeige("shop"); else zeige("tickets"); });
 // ---------------- 10.13: Spieler-Level – XP aus allen Spielen (wird wie die Tickets aus den Spieldaten berechnet)
 const LV_RAENGE = [[0, "Bronze", "#e08a4c", "#4a2108"], [25, "Gold", "#f7c843", "#4d3404"], [50, "Smaragd", "#34d399", "#053d27"], [75, "Saphir", "#5aa9ff", "#06264d"], [100, "Amethyst", "#b98cff", "#2a1055"]];
 const LV_GLUECK_TAG = 300;   // XP aus Glücksspielen pro Tag gedeckelt
