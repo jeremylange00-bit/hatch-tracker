@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.5
+## 🆕 Was ist neu in 10.36.6
+
+- **1337tracker.com:** Shop-Kauf: Anzahl klarer (unbegrenzt, fehlende Sterne).
+
+## Was war neu in 10.36.5
 
 - **1337tracker.com:** Shop-Karten zeigen abwechselnd Wert und Candies; Admin kann Karten umsortieren.
 

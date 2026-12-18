@@ -3828,6 +3828,7 @@ HTML = r"""<!DOCTYPE html>
   .rs-menge button.rs-max { width: auto; padding: 0 12px; font-size: 13px; background: linear-gradient(135deg, #3b1a7a, #6a3bd6); }
   .rs-menge input { width: 70px; height: 34px; text-align: center; border-radius: 10px; border: 1px solid var(--rand); background: #0f1015; color: var(--text); font: inherit; font-size: 16px; font-weight: 900; }
   .rs-rechnung .minus { color: #ff8a7a; }
+  .rs-mhinweis { margin: -6px 0 10px; font-size: 12px; color: #c9b8ff; font-weight: 700; }
   .rs-name { font-size: 18px; font-weight: 900; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
   .rs-sub { font-size: 12.5px; color: var(--grau); margin-top: 3px; min-height: 16px; }
   .rs-vorrat { align-self: stretch; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 12px 4px 4px; overflow: hidden; }
@@ -7964,10 +7965,11 @@ function bsKaufen(id) {
   const d = BS.d, a = d && d.angebote.find(x => x.id === id); if (!a || $("tku-alter")) return;
   const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter rs-fenster";
   const erlaubt = Math.min(a.rest, a.pro_spieler ? a.pro_spieler - a.meine : Infinity), leistbar = Math.floor(d.tickets / a.preis);
-  const maxM = Math.max(1, Math.min(erlaubt, leistbar)); let menge = 1;
+  // Obergrenze: Bestand und Limit pro Spieler – die eigenen Sterne begrenzen nur den „Max“-Knopf (sonst sieht „unbegrenzt“ aus wie ein Limit)
+  const maxM = Math.max(1, erlaubt), maxLeist = Math.max(1, Math.min(erlaubt, leistbar)); let menge = 1;
   o.innerHTML = `<div class="tku-alter-box"><h3>🛒 ${arT("Kauf bestätigen", "Confirm purchase")}</h3>
     <div class="rs-vorschau rs-karte art-${a.art} rar-${esc(a.rar || "")}" style="animation:none">${bsBild(a)}<div><div class="rs-name">${bsName(a)}</div><div class="rs-sub">${bsSub(a)}</div></div></div>
-    ${erlaubt > 1 ? `<div class="rs-menge"><span>${arT("Anzahl", "Quantity")}</span><button data-rsm="-1">−</button><input type="number" id="rs-menge" min="1" max="${maxM}" value="1"><button data-rsm="1">+</button><button class="rs-max" data-rsm="max">${arT("Max", "Max")} (${maxM})</button></div>` : ""}
+    ${erlaubt > 1 ? `<div class="rs-menge"><span>${arT("Anzahl", "Quantity")}</span><button data-rsm="-1">−</button><input type="number" id="rs-menge" min="1" max="${maxM}" value="1"><button data-rsm="1">+</button><button class="rs-max" data-rsm="max">${arT("Max", "Max")} (${maxLeist})</button></div>${a.pro_spieler === 0 ? `<div class="rs-mhinweis">♾️ ${arT("Unbegrenzt pro Spieler", "Unlimited per player")} · ${arT(`noch ${a.rest} da`, `${a.rest} left`)}</div>` : ""}` : ""}
     <div class="rs-rechnung"><span>${arT("Preis", "Price")}</span><span id="rs-preis"></span><span>${arT("Danach hast du", "Afterwards you have")}</span><span class="neu" id="rs-danach"></span></div>
     <label class="jp-feld"><span>${arT("Dein Discord-Name", "Your Discord name")}${d.discord_verknuepft ? ` <small>(${arT("optional – dein Discord ist verknüpft", "optional – your Discord is linked")})</small>` : ""}</span><input id="rs-discord" maxlength="40" placeholder="${arT("z. B. oxy_1337", "e.g. oxy_1337")}"></label>
     <p class="rs-hinweis">${arT("Itz_Oxy meldet sich bei dir und übergibt die Belohnung im Spiel. Die Sterne werden jetzt abgezogen – wird die Bestellung abgelehnt, bekommst du sie zurück. Nur dein Main-Account, Zweit-Accounts werden gesperrt.", "Itz_Oxy will contact you and hand over the reward in the game. The stars are taken now – if the order is declined, you get them back. Main account only, alt accounts get banned.")}</p>
@@ -7976,8 +7978,10 @@ function bsKaufen(id) {
   document.body.appendChild(o);
   const rechnen = () => { const mi = o.querySelector("#rs-menge"); if (mi) { menge = Math.max(1, Math.min(maxM, parseInt(mi.value) || 1)); if (String(menge) !== mi.value) mi.value = menge; }
     o.querySelector("#rs-preis").textContent = (a.preis * menge).toLocaleString("de-DE") + " " + arT("Sterne", "stars") + (menge > 1 ? ` (${menge} × ${a.preis.toLocaleString("de-DE")})` : "");
-    const rest = d.tickets - a.preis * menge, dn = o.querySelector("#rs-danach"); dn.textContent = rest.toLocaleString("de-DE") + " " + arT("Sterne", "stars"); dn.classList.toggle("minus", rest < 0); };
-  o.querySelectorAll("[data-rsm]").forEach(b => b.onclick = () => { const mi = o.querySelector("#rs-menge"); mi.value = b.dataset.rsm === "max" ? maxM : (parseInt(mi.value) || 1) + +b.dataset.rsm; rechnen(); });
+    const rest = d.tickets - a.preis * menge, dn = o.querySelector("#rs-danach"); dn.textContent = rest.toLocaleString("de-DE") + " " + arT("Sterne", "stars"); dn.classList.toggle("minus", rest < 0);
+    const kb = o.querySelector('[data-bsk="1"]'), m = o.querySelector("#rs-m"); if (kb && m) { kb.disabled = rest < 0;
+      if (rest < 0) { m.className = "meldung fehler"; m.textContent = arT(`Dafür fehlen dir noch ${(-rest).toLocaleString("de-DE")} Sterne.`, `You need ${(-rest).toLocaleString("de-DE")} more stars for that.`); } else if (m.dataset.menge !== "x") m.textContent = ""; } };
+  o.querySelectorAll("[data-rsm]").forEach(b => b.onclick = () => { const mi = o.querySelector("#rs-menge"); mi.value = b.dataset.rsm === "max" ? maxLeist : (parseInt(mi.value) || 1) + +b.dataset.rsm; rechnen(); });
   const mi0 = o.querySelector("#rs-menge"); if (mi0) mi0.oninput = rechnen;
   rechnen();
   o.onclick = e => { if (e.target === o) o.remove(); };
@@ -8019,7 +8023,7 @@ function bsAdminHTML(d) {
   const offen = (d.bestellungen || []).filter(k => k.status === "offen"), alt = (d.bestellungen || []).filter(k => k.status !== "offen");
   return `<details class="rs-admin" ${BS.adminAuf ? "open" : ""}><summary>🛠️ ${arT("Shop verwalten", "Manage shop")}${offen.length ? ` · <span class="rs-st offen">${offen.length} ${arT("offen", "open")}</span>` : ""}</summary><div class="rs-admin-in">
     <div class="rs-abschnitt">📬 ${arT("Bestellungen", "Orders")}</div>
-    <div class="rs-al">${offen.length ? offen.map(k => `<div><b>${esc(k.was)}</b><span>👤 <a href="#" data-profil="${esc(k.uid)}">${esc(k.name)}</a></span><small>${k.discord_id ? "Discord ✓" : ""}${k.discord ? ` <code>${esc(k.discord)}</code>` : ""} · ${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} T</small>
+    <div class="rs-al">${offen.length ? offen.map(k => `<div><b>${esc(k.was)}</b><span>👤 <a href="#" data-profil="${esc(k.uid)}">${esc(k.name)}</a></span><small>${k.discord_id ? "Discord ✓" : ""}${k.discord ? ` <code>${esc(k.discord)}</code>` : ""} · ${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} ★</small>
         <input type="text" data-bsnotiz="${k.id}" maxlength="120" placeholder="${arT("Notiz für den Spieler (z. B. welches Pet)", "Note for the player (e.g. which pet)")}"><button class="knopf klein" data-bsakt="erledigt" data-id="${k.id}">✓ ${arT("Übergeben", "Delivered")}</button><button class="knopf klein rot" data-bsakt="ablehnen" data-id="${k.id}">✕ ${arT("Ablehnen", "Decline")}</button></div>`).join("")
       : `<div><small>${arT("Keine offenen Bestellungen.", "No open orders.")}</small></div>`}
       ${alt.slice(0, 10).map(k => `<div class="inaktiv"><b>${esc(k.was)}</b><span>${esc(k.name)}</span>${bsStatus(k.status)}${k.notiz ? `<small>💬 ${esc(k.notiz)}</small>` : ""}</div>`).join("")}</div>
@@ -8041,7 +8045,7 @@ function bsAdminHTML(d) {
       <div class="rs-form-k"><button class="knopf" data-bsspeichern>${F.id ? "💾 " + arT("Speichern", "Save") : "➕ " + arT("Ins Shop-Fenster stellen", "Put in the shop")}</button>${F.id ? `<button class="knopf grau" data-bsneu>${arT("Abbrechen", "Cancel")}</button>` : ""}<span class="meldung" id="rs-am"></span></div>
     </div>
     <div class="rs-abschnitt">🗂️ ${arT("Alle Angebote", "All offers")}</div>
-    <div class="rs-al">${d.angebote.length ? d.angebote.map(a => `<div class="${a.aktiv ? "" : "inaktiv"}"><b>${esc(a.was)}</b><small>${a.preis.toLocaleString("de-DE")} T · ${a.verkauft}/${a.vorrat} ${arT("verkauft", "sold")} · ${a.pro_spieler ? "max " + a.pro_spieler : "♾️ " + arT("unbegrenzt", "unlimited")}</small>
+    <div class="rs-al">${d.angebote.length ? d.angebote.map(a => `<div class="${a.aktiv ? "" : "inaktiv"}"><b>${esc(a.was)}</b><small>${a.preis.toLocaleString("de-DE")} ★ · ${a.verkauft}/${a.vorrat} ${arT("verkauft", "sold")} · ${a.pro_spieler ? "max " + a.pro_spieler : "♾️ " + arT("unbegrenzt", "unlimited")}</small>
         <button class="knopf grau klein" data-bsedit="${a.id}">✏️</button><button class="knopf grau klein" data-bsaktiv="${a.id}" data-an="${a.aktiv ? 0 : 1}">${a.aktiv ? "👁️ " + arT("Ausblenden", "Hide") : "👁️ " + arT("Zeigen", "Show")}</button><button class="knopf rot klein" data-bsweg="${a.id}">🗑️</button></div>`).join("")
       : `<div><small>${arT("Noch keine Angebote.", "No offers yet.")}</small></div>`}</div>
   </div></details>`;
