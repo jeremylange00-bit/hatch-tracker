@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.39.4
+## 🆕 Was ist neu in 10.39.5
+
+- **1337tracker.com:** Anmelden und Verbinden mit Discord direkt auf der Seite.
+
+## Was war neu in 10.39.4
 
 - **1337tracker.com:** Kopfzeile bricht bei schmalen Fenstern sauber in zwei Reihen um statt Knöpfe zu quetschen.
 

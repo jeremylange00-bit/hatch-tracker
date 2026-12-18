@@ -5349,7 +5349,8 @@ function kopfPruefen() {
     } else {
       box.innerHTML = `<div class="dc-link-zeile"><span class="hinweis">Lass dich im Discord pingen, wenn dein Roblox-Account etwas Seltenes hatcht.</span>
         <button class="knopf" id="dc-verknuepfen">Discord verknüpfen</button></div>`;
-      document.getElementById("dc-verknuepfen").onclick = async () => { const c = await pywebview.api.discord_code(); if (c) dcZeichnen(c); };
+      // 0.50.7: direkt über „Mit Discord anmelden“ verbinden (ohne Bot-Befehl); der Code für /link bleibt als Ausweg
+      document.getElementById("dc-verknuepfen").onclick = async () => { if (st.oauth) { location.href = "/auth/discord"; return; } const c = await pywebview.api.discord_code(); if (c) dcZeichnen(c); };
     }
   };
   setTimeout(() => dcZeichnen(), 0);
