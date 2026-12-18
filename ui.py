@@ -6998,7 +6998,7 @@ function planen(startK, ziele, anker) {
     if (!LIVE.an) return;
     LIVE.status = "suche"; liveAnzeigen();
     // Takt aus einem Worker: läuft weiter, auch wenn die Seite im Hintergrund ist (normale Timer werden dort stark gebremst)
-    try { LIVE.takt = new Worker("/static/ocr/takt.js"); LIVE.takt.onmessage = liveRunde; } catch (e) { LIVE.takt = {terminate: clearInterval.bind(null, setInterval(liveRunde, 1200))}; }
+    try { LIVE.takt = new Worker("/static/ocr/takt.js?v=2"); LIVE.takt.onmessage = liveRunde; } catch (e) { LIVE.takt = {terminate: clearInterval.bind(null, setInterval(liveRunde, 1200))}; }
     liveRunde();
   }
   function liveStop() {
@@ -7035,20 +7035,22 @@ function planen(startK, ziele, anker) {
       if (b) {
         const W = b.width || b.videoWidth, H = b.height || b.videoHeight, c = LIVE.c || (LIVE.c = document.createElement("canvas")), g = c.getContext("2d");
         if (LIVE.groesse !== W + "x" + H) { LIVE.groesse = W + "x" + H; LIVE.bereich = null; }   // Fenstergröße geändert → neu suchen
-        if (!LIVE.bereich) {
+        // Liste weg (alles abgegeben)? Den alten Bereich behalten – dort taucht sie wieder auf. Nur ab und zu das ganze Fenster absuchen.
+        const suchen = !LIVE.bereich || (LIVE.fehl >= 15 && LIVE.fehl % 15 === 0);
+        if (suchen) {
           const f = Math.min(2, 1600 / W); c.width = Math.round(W * f); c.height = Math.round(H * f); g.drawImage(b, 0, 0, c.width, c.height);
           const {data} = await LIVE.worker.recognize(c, {}, {text: true, blocks: true});
           const words = (data.blocks || []).flatMap(bl => bl.paragraphs.flatMap(p => p.lines.flatMap(l => l.words)));
           const r = gmBereichFinden(words, c.width, c.height);
-          if (r) { LIVE.bereich = {x0: r.x0 / f, y0: r.y0 / f, x1: r.x1 / f, y1: r.y1 / f, h: r.h / f}; LIVE.fehl = 0; }
+          if (r) { LIVE.bereich = {x0: r.x0 / f, y0: r.y0 / f, x1: r.x1 / f, y1: r.y1 / f, h: r.h / f}; }
           else if (LIVE.an && LIVE.status !== "weg" && LIVE.status !== "suche") { LIVE.status = "suche"; liveAnzeigen(); }
         }
         if (LIVE.bereich) {
           const r = LIVE.bereich, bw = r.x1 - r.x0, bh = r.y1 - r.y0, s = Math.max(1, Math.min(4, 48 / r.h)); g.imageSmoothingQuality = "high";
           c.width = Math.round(bw * s); c.height = Math.round(bh * s); g.drawImage(b, r.x0, r.y0, bw, bh, 0, 0, c.width, c.height);
-          const {data} = await LIVE.worker.recognize(c);
-          const e = gmListeLesen(data.text);
-          if (!e.sichtbar) { if (++LIVE.fehl >= 3) LIVE.bereich = null; } else LIVE.fehl = 0;
+          const t0 = performance.now(), {data} = await LIVE.worker.recognize(c);
+          const e = gmListeLesen(data.text); LIVE.ms = Math.round(performance.now() - t0);
+          if (!e.sichtbar) LIVE.fehl++; else LIVE.fehl = 0;
           if (LIVE.an) liveAnwenden(e);
         }
         if (b.close) b.close();
@@ -7057,11 +7059,16 @@ function planen(startK, ziele, anker) {
     LIVE.beschaeftigt = false;
   }
   function liveAnwenden(r) {
-    if (!r.sichtbar) { if (LIVE.status !== "weg") { LIVE.status = "weg"; liveAnzeigen(); } return; }
+    if (!r.sichtbar) {
+      if (LIVE.fehl >= 2) { LIVE.letzter = LIVE.angewandt = null; LIVE.gleich = 0; }   // Liste wirklich weg: die nächste wird neu übernommen (auch wenn dieselben Häuser drauf sind)
+      if (LIVE.status !== "weg") { LIVE.status = "weg"; liveAnzeigen(); } return; }
     const key = [...r.n].sort((a, b) => a - b).join(",");
     // Erst übernehmen, wenn mehrmals hintereinander dasselbe gelesen wurde: neue Häuser nach 2 Lesungen,
     // Häuser streichen erst nach 3 – damit ein einzelner Lesefehler nie ein Haus abhakt
-    if (key !== LIVE.letzter) { LIVE.letzter = key; LIVE.gleich = 1; return; }
+    // Neue Liste nach dem Abholen (vorher nichts offen): sofort übernehmen, spätere Lesungen ergänzen fehlende Häuser
+    const frisch = !gewaehlt.length && r.n.length > 0 && LIVE.letzter !== key;
+    if (key !== LIVE.letzter && !frisch) { LIVE.letzter = key; LIVE.gleich = 1; return; }
+    if (frisch) { LIVE.letzter = key; LIVE.gleich = 1; }
     LIVE.gleich = (LIVE.gleich || 1) + 1;
     const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = r.n.length;
     if (key === LIVE.angewandt) { if (vorher !== "ok") liveAnzeigen(); return; }
@@ -16467,12 +16474,17 @@ function ixPunkte(s, p) {   // die echten Stufen-Bilder (Normal, Golden, Toxic, 
       b = gef ? bild(p.bild) : eigen, da = x.a || x.b;
     return `<span class="ixm t${x.t}${da ? " ja" : ""}${IX.blitz.has(x.k) || IX.blitz.has(x.k + ":s") ? " blitz" : ""}" title="${STUFE[x.t]}${da ? " ✓" : ""}">${b ? `<img src="${esc(b)}" alt="" loading="lazy"${gef ? ' class="tint"' : ""}>` : KURZ[x.t]}</span>`; }).join("")}</div>`;
 }
+// Echte Chance aus dem Spiel: ab 1 % als Prozent, darunter als „1 in …“
+function ixChance(c) {
+  if (c >= 1) return (Math.round(c * 100) / 100).toLocaleString(arEn() ? "en-US" : "de-DE") + " %";
+  const x = 100 / c; return "1 in " + (x >= 1e6 ? evZahl(x) : Math.round(x).toLocaleString(arEn() ? "en-US" : "de-DE"));
+}
 function ixKachel(x, klein) {
   const p = x.p, s = x.s, b = bild(p.bild), voll = s.n === s.max;
   s.st.forEach(y => y.k = `${p.slug}:${y.t}`);
   return `<div class="ixk${voll ? " voll" : ""}${!s.n ? " nichts" : ""}" title="${esc(p.name)}">
     ${b ? `<img src="${esc(b)}" loading="lazy" alt="">` : '<div class="ixk-l"></div>'}
-    <div class="n">${esc(p.name)}</div>${klein ? "" : `<div class="r r-${p.rar}">${cap(p.rar)}${x.x ? ` <span class="ixx">· 1 in ${x.x.toLocaleString("de-DE")}</span>` : ""}</div>`}
+    <div class="n">${esc(p.name)}</div>${klein ? "" : `<div class="r r-${p.rar}">${cap(p.rar)}${x.c != null ? ` <span class="ixx">· ${ixChance(x.c)}</span>` : x.x ? ` <span class="ixx">· 1 in ${x.x.toLocaleString("de-DE")}</span>` : ""}</div>`}
     ${ixPunkte(s, p)}</div>`;
 }
 // Egg-Icon: graues Ei, das sich von unten nach oben farbig füllt (Anteil fertiger Pets), mit „5/10“ darauf
@@ -16508,7 +16520,8 @@ function ixEggsZeichnen(liste, staende) {
   if (!eggs.length) { box.innerHTML = '<div class="leer">Keine Pets für diesen Filter.</div>'; return; }
   if (IX.wahl && !eggs.some(o => o.e.egg === IX.wahl)) IX.wahl = "";
   const w = eggs.find(o => o.e.egg === IX.wahl), wpz = w && w.st.vmax ? Math.round(100 * w.st.v / w.st.vmax) : 0;
-  const welten = [...new Set(eggs.map(o => o.e.welt || 0))].sort((a, b) => (a || 999) - (b || 999));
+  const wRang = w => w === "event" ? 900 : (w || 999);
+  const welten = [...new Set(eggs.map(o => o.e.welt || 0))].sort((a, b) => wRang(a) - wRang(b));
   const eiKnopf = o => { const {e, st} = o;
       const fehltV = st.vmax - st.v;   // „41/72“ = 41 von 72 Varianten (alle Stufen aller Pets) im Index
       const fehltPets = fehltV;
@@ -16516,13 +16529,13 @@ function ixEggsZeichnen(liste, staende) {
         ${ixEggIcon(e, st.v, st.vmax, e.egg === jetzt)}
         <b>${esc(e.egg)}</b>${e.voll ? "" : '<span class="ixei-tag">ab Secret</span>'}<small class="${!fehltPets ? "ok" : ""}">${!fehltPets ? "✓ komplett" : `<em>${fehltV}</em> ${fehltV === 1 ? "Variante fehlt" : "Varianten fehlen"}`}</small></button>`; };
   box.innerHTML = `${eggs.some(o => !o.e.voll) ? '<div class="hinweis" style="margin:0 0 10px">Bei Eiern mit „ab Secret“ kennt die Seite bisher nur die seltenen Pets aus dem Hatch-Feed.</div>' : ""}
-    ${welten.map(wn => `${wn ? ixWeltKopf(wn, staende) : welten.length > 1 ? '<div class="ixe-welt"><span>Weitere Eggs</span></div>' : ""}<div class="ixe-raster">${eggs.filter(o => (o.e.welt || 0) === wn).map(eiKnopf).join("")}</div>`).join("")}
+    ${welten.map(wn => `${wn === "event" ? '<div class="ixe-welt"><span>Event</span></div>' : wn ? ixWeltKopf(wn, staende) : welten.length > 1 ? '<div class="ixe-welt"><span>Weitere Eggs</span></div>' : ""}<div class="ixe-raster">${eggs.filter(o => (o.e.welt || 0) === wn).map(eiKnopf).join("")}</div>`).join("")}
     ${w ? `<div class="ixe auf" data-ixe="${esc(w.e.egg)}"><div class="ixe-kopf">${ixEggIcon(w.e, w.st.v, w.st.vmax, false, true)}
       <div class="ixe-t"><b>${esc(w.e.egg)}</b>${w.e.egg === jetzt ? '<span class="ixe-jetzt">Gerade am Hatchen</span>' : ""}
-        <small><b>${w.st.hat}/${w.st.pets.length}</b> Pets · <b>${w.st.v}/${w.st.vmax}</b> Varianten</small><div class="balken"><div style="width:${wpz}%"></div></div></div>
+        <small><b>${w.st.hat}/${w.st.pets.length}</b> Pets · <b>${w.st.v}/${w.st.vmax}</b> Varianten${w.e.kosten ? ` · <span>${arT("Preis", "Price")}</span> <b>${evZahl(w.e.kosten)}</b> ${w.e.waehrung === "christmasCandy" ? "Candy" : "Gems"}` : ""}</small><div class="balken"><div style="width:${wpz}%"></div></div></div>
       <div class="ixe-pz">${!w.st.fehlt ? "✓" : wpz + "%"}</div></div>
       <div class="ixe-pets">${w.sicht.map(x => ixKachel(x)).join("")}</div>
-      <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span></div></div>` : ""}`;
+      <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span>${w.e.chancen ? ` · <span>${arT("Chancen = Grundchance im Spiel, ohne Luck", "Chances = base chance in the game, without luck")}</span>` : ""}</div></div>` : ""}`;
   box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = IX.wahl === k.dataset.ixe ? "" : k.dataset.ixe; zeichneIndex(); });   // nochmal klicken = zuklappen
   box.querySelectorAll("[data-ixw]").forEach(k => k.onclick = () => { const n = +k.dataset.ixw; IX.weltAuf.has(n) ? IX.weltAuf.delete(n) : IX.weltAuf.add(n); zeichneIndex(); });
 }

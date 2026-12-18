@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.4
+## 🆕 Was ist neu in 10.38.5
+
+- **1337tracker.com:** Egg-Index mit allen Pets jedes Eggs, echten Chancen und Preis; Live-Erkennung übernimmt eine neue Delivery List viel schneller.
+
+## Was war neu in 10.38.4
 
 - **1337tracker.com:** Gift-Map: Wege um Eggs und Leaderboard, gewählte Häuser deutlich hervorgehoben.
 
