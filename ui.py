@@ -3365,6 +3365,46 @@ HTML = r"""<!DOCTYPE html>
   @keyframes achPuls { 50% { box-shadow: 0 0 0 4px var(--panel), 0 0 0 9px rgba(255,201,74,.25); } }
   @media (max-width: 760px) { .ach-held { grid-template-columns: 1fr; } .ach-held-z { justify-content: flex-start; } 
     .ach-karte { grid-template-columns: 1fr; gap: 8px; } }
+  /* 0.51 (Entwurf B): Profil-Chip */
+  html.kopf-b header .kopf-links { flex: none; gap: 0; }
+  html.kopf-b header nav:not(.nav-rechts) { justify-content: flex-start; margin-left: 14px; }
+  html.kopf-b header nav.nav-rechts { gap: 8px; }
+  html.kopf-b header nav.nav-rechts .nav-shop, html.kopf-b header nav.nav-rechts .nav-jackpot { width: 38px; height: 38px; padding: 0 !important; margin: 0 !important; justify-content: center; border-radius: 12px;
+    background: #121e1a !important; border: 1px solid #2a3832 !important; box-shadow: none !important; color: #cfd8d3; font-size: 17px; }
+  html.kopf-b header nav.nav-rechts .nav-shop > span:last-child, html.kopf-b header nav.nav-rechts .nav-jackpot > span:last-child, html.kopf-b .ns-glanz, html.kopf-b .nj-glanz { display: none; }
+  html.kopf-b header nav.nav-rechts .nav-shop:hover, html.kopf-b header nav.nav-rechts .nav-jackpot:hover { border-color: #f2c14e !important; }
+  html.kopf-b header nav.nav-rechts .nav-jackpot.aktiv, html.kopf-b header nav.nav-rechts .nav-shop.aktiv { border-color: #f2c14e !important; background: rgba(242,193,78,.12) !important; }
+  .kc { position: relative; flex: none; }
+  .kc-haupt { display: flex; align-items: center; gap: 10px; padding: 3px 6px 3px 3px; border-radius: 999px; border: 1px solid #2a3832; background: #121e1a; cursor: pointer; }
+  .kc-haupt:hover, .kc.auf .kc-haupt { border-color: #3d5048; }
+  .kc-ava { position: relative; display: flex; } .kc-ava .lv-ava { zoom: .6; margin: 0 !important; }
+  .kc.admin .kc-ava::after { content: ""; position: absolute; z-index: 5; left: 1px; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; border: 2px solid #121e1a; }
+  .kc-text { display: grid; gap: 2px; line-height: 1.15; min-width: 0; }
+  .kc-name .wer { display: flex; align-items: center; gap: 6px; } .kc-name .wer b { font-size: 14px; } .kc-name .lv-titel { font-size: 12px; }
+  .kc-werte { display: flex; align-items: center; gap: 6px; }
+  /* Sterne und Streak im Chip: gleich groß, gleich ruhig – nur Symbol und Zahl farbig */
+  .kc-werte .kopf-tickets, .kc-werte .web-besuch .bs-knopf { display: inline-flex !important; align-items: center; gap: 5px; margin: 0 !important; height: 22px !important; min-width: 0 !important;
+    padding: 0 8px !important; border-radius: 999px !important; background: rgba(255,255,255,.05) !important; border: 1px solid #2a3832 !important; box-shadow: none !important; filter: none !important;
+    font: 700 12.5px "Segoe UI", sans-serif !important; line-height: 1 !important; }
+  .kc-werte .kopf-tickets { color: #f2c14e !important; } .kc-werte .kopf-tickets::after { display: none !important; } .kc-werte .kopf-tickets .ks { display: none !important; }
+  .kc-werte .kopf-tickets .ki, .kc-werte .bs-flamme { font-size: 12.5px !important; }
+  html.web .kc-werte .kopf-tickets .tk-stern { width: 13px; height: 13px; background: linear-gradient(160deg, #fff1b8, #f2c14e 55%, #c98400); filter: none; animation: none; }
+  .kc-werte .web-besuch .bs-knopf { color: #ffb36b !important; } .kc-werte .bs-segs { display: none !important; }
+  .kc-werte .lv-karte, .kc-werte .bs-karte, .kc-ava .lv-karte { left: auto; right: 0; }
+  html.kopf-b header nav button.nav-shop.nav-shop-mobil { background: #121e1a !important; border: 1px solid #2a3832 !important; box-shadow: none !important; color: #e8efe9; }
+  .kc-pfeil { background: none; border: 0; color: #9fb0a7; font-size: 14px; cursor: pointer; padding: 4px 6px; }
+  .kc-menue { display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 500; width: 300px; padding: 10px; border-radius: 14px; background: #10201a; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  .kc.auf .kc-menue { display: grid; gap: 8px; }
+  .kc-m-oben { display: grid; gap: 8px; } .kc-m-oben > * { margin: 0 !important; }
+  .kc-m-oben .web-clan { display: flex !important; } .kc-m-oben .kw-menu { left: auto; right: 0; }
+  .kc-m-knoepfe { display: grid; gap: 2px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 8px; }
+  html.web header nav.nav-rechts .kc-m-knoepfe button[data-seite] { font-size: 14px !important; padding: 8px 10px !important; text-align: left; border-radius: 9px; width: 100%; color: #e8efe9; }
+  html.web header nav.nav-rechts .kc-m-knoepfe button[data-seite]::before { font-size: 15px !important; margin-right: 8px; }
+  html.web header nav.nav-rechts .kc-m-knoepfe button[data-seite]:hover { background: rgba(255,255,255,.06); }
+  .kc-m-knoepfe .web-sprache { padding: 4px 10px; }
+  @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
+    html.kopf-b .kc-name { display: none; } html.kopf-b .kc-menue { width: min(300px, 90vw); }
+  }
   .gm-live-info { grid-column: 1 / -1; padding: 8px 10px; border-radius: 9px; background: rgba(255,200,80,.1); border: 1px solid rgba(255,200,80,.35); color: #f3dfb0; font-size: 12.5px; line-height: 1.45; }
   .gm-live-info b { color: #ffd36b; font-weight: 700; }
   .gm-live-knopf.gm-live-ov { grid-column: 1 / -1; width: 100%; margin-top: 8px; background: #5b5bf0; }
@@ -5313,13 +5353,43 @@ if (WEB) {
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
+  setTimeout(kopfChipStart, 0);
   setTimeout(kopfPruefen, 0); addEventListener("resize", () => { clearTimeout(kopfPruefen.t); kopfPruefen.t = setTimeout(kopfPruefen, 80); });
   if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(kopfPruefen.t); kopfPruefen.t = setTimeout(kopfPruefen, 80); }).observe(r);
   setTimeout(chatStart, 0);
   setTimeout(onlineStart, 1500);
   setTimeout(besuchStart, 900);
   setTimeout(svwEinbauen, 0);
-  // 0.50.5: Passt die Kopfzeile nicht in eine Reihe (Fensterbreite, Sprache, neue Knöpfe), zwei Reihen statt gequetschter Knöpfe
+  // 0.51 (Entwurf B): Profil-Chip rechts oben – Avatar, Name, Sterne und Streak in einem Chip; Clan, Konto wechseln,
+// Online (Admin), Hilfe, Einstellungen und Sprache im Menü darunter. Die Teile werden nur verschoben, ihre Funktionen bleiben.
+function kopfChipStart() {
+  const h = document.querySelector("header"), r = document.querySelector("header nav.nav-rechts"), links = document.querySelector("header .kopf-links");
+  if (!WEB || !h || !r || !links || $("kopf-chip")) return;
+  document.documentElement.classList.add("kopf-b");
+  const chip = document.createElement("div"); chip.id = "kopf-chip"; chip.className = "kc";
+  chip.innerHTML = `<div class="kc-haupt"><div class="kc-ava"></div><div class="kc-text"><div class="kc-name"></div><div class="kc-werte"></div></div>
+    <button class="kc-pfeil" type="button" aria-label="${arT("Menü", "Menu")}">▾</button></div>
+    <div class="kc-menue"><div class="kc-m-oben"></div><div class="kc-m-knoepfe"></div></div>`;
+  r.appendChild(chip);
+  const ava = $("lv-ava"), wer = links.querySelector(".wer"), oben = chip.querySelector(".kc-m-oben"), kn = chip.querySelector(".kc-m-knoepfe"), werte = chip.querySelector(".kc-werte");
+  if (ava) chip.querySelector(".kc-ava").appendChild(ava);
+  if (wer) chip.querySelector(".kc-name").appendChild(wer);
+  ["web-clan", "kopf-advent"].forEach(id => { const e = $(id); if (e) oben.appendChild(e); });
+  const kw = links.querySelector(".kw"); if (kw) oben.appendChild(kw);
+  // Manche Teile kommen erst später dazu (Sterne, Streak, Online-Zahl, Sprache) – die werden beim Eintreffen umgezogen
+  const verteilen = () => {
+    const t = $("kopf-tickets"); if (t && t.parentNode !== werte) werte.prepend(t);
+    const b = r.querySelector(":scope > .web-besuch"); if (b) werte.appendChild(b);
+    const o = r.querySelector(":scope > .web-online"); if (o) { oben.prepend(o); chip.classList.add("admin"); }
+    r.querySelectorAll(':scope > button[data-seite="hilfe"], :scope > button[data-seite="einstellungen"], :scope > details.web-sprache').forEach(e => kn.appendChild(e));
+    if (r.lastElementChild !== chip) r.appendChild(chip);
+  };
+  verteilen(); new MutationObserver(verteilen).observe(r, {childList: true});
+  const auf = ev => { if (ev.target.closest(".lv-ava, .web-besuch, .kopf-tickets")) return; ev.stopPropagation(); chip.classList.toggle("auf"); };
+  chip.querySelector(".kc-haupt").addEventListener("click", auf);
+  document.addEventListener("click", ev => { if (!chip.contains(ev.target)) chip.classList.remove("auf"); else if (ev.target.closest(".kc-m-knoepfe button")) chip.classList.remove("auf"); });
+}
+// 0.50.5: Passt die Kopfzeile nicht in eine Reihe (Fensterbreite, Sprache, neue Knöpfe), zwei Reihen statt gequetschter Knöpfe
 function kopfPruefen() {
   const de = document.documentElement, h = document.querySelector("header"), r = document.querySelector("header nav.nav-rechts"), n = document.querySelector("header nav:not(.nav-rechts)");
   if (!h || !r || !n || innerWidth <= 760) { de.classList.remove("kopf2"); return; }
