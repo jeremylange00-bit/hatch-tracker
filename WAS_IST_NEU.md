@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.37.2
+## 🆕 Was ist neu in 10.37.3
+
+- **1337tracker.com:** Handy: rauszoomen für mehr Accounts, Querformat.
+
+## Was war neu in 10.37.2
 
 - **1337tracker.com:** Handy: viele Accounts nebeneinander seitlich wischbar.
 

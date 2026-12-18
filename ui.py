@@ -3348,7 +3348,7 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1500px) { html.web header nav button { padding: 7px 8px; font-size: 14px; } html.web header { gap: 10px; } html.web .kopf-links { gap: 10px; } }
   @media (max-width: 1380px) { html.web header nav button { padding: 6px 6px; font-size: 13px; } html.web header { gap: 8px; padding: 12px 12px; } }
   /* ===== Handy (Web) ===== */
-  @media (max-width: 760px) {
+  @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
     html.web header { flex-wrap: wrap; gap: 6px 8px; padding: 8px 10px 6px; }
     html.web .kopf-links { flex: 1 1 0; min-width: 0; gap: 8px; }
     html.web .web-logo { height: 24px !important; }
@@ -3404,6 +3404,12 @@ HTML = r"""<!DOCTYPE html>
       overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 8px !important; padding-bottom: 6px; }
     html.web #spalten > *, html.web #team-spalten > *, html.web #eb-spalten > *, html.web #bingo-karten > * { scroll-snap-align: start; min-width: 0; }
     html.web #spalten > .leer, html.web #team-spalten > .leer { grid-column: 1 / -1; }
+    /* Rauszoomen (Knöpfe − / + oder zwei Finger zusammenziehen): mehr Spalten auf einmal, dafür kleiner */
+    html.web #spalten, html.web #team-spalten, html.web #eb-spalten, html.web #bingo-karten { touch-action: pan-x pan-y; }
+    html.web[data-spz="3"] :is(#spalten, #team-spalten, #eb-spalten, #bingo-karten) { zoom: .667; }
+    html.web[data-spz="4"] :is(#spalten, #team-spalten, #eb-spalten, #bingo-karten) { zoom: .5; }
+    html.web[data-spz="6"] :is(#spalten, #team-spalten, #eb-spalten, #bingo-karten) { zoom: .34; }
+    html.web .web-zoom { display: inline-flex !important; }
     /* Breite Tabellen (Profile-Vergleich, Ranglisten …): seitlich wischbar, erste Spalte bleibt stehen */
     html.web table.vergleich, html.web table.eb-wl { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     html.web .vergleich th, html.web .vergleich td { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
@@ -3416,6 +3422,16 @@ HTML = r"""<!DOCTYPE html>
   html.web .sv-brett { --z: clamp(22px, min(calc((100vw - 430px) / 23), 5.6vh), 52px); }
   @media (min-width: 1000px) { html.web .sv-reihe { flex-wrap: nowrap; gap: 18px; } }
   @media (max-width: 999px) { html.web .sv-brett { --z: clamp(22px, calc((100vw - 60px) / 11), 46px); } html.web .sv-mitte { order: 3; width: 100%; max-width: 520px; margin-top: 0; }
+  /* Handy quer: mehr Spalten nebeneinander, Schiffe-Felder nebeneinander */
+  @media (max-height: 520px) and (orientation: landscape) {
+    html.web :is(#spalten, #team-spalten, #eb-spalten, #bingo-karten) { grid-auto-columns: minmax(calc(31% - 6px), 1fr) !important; }
+    html.web .start-raster { grid-template-columns: 1.3fr 1fr; }
+    html.web .rs-raster { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+    html.web .sv-reihe { flex-wrap: nowrap; gap: 10px; } html.web .sv-mitte { order: 0; width: 190px; max-width: none; margin-top: 40px; }
+    html.web .sv-brett, html.web .sv-seite { --z: clamp(16px, calc((100vw - 270px) / 23), 34px); }
+    html.web .sv-seite { flex: none; width: calc(var(--z) * 10.6 + 12px); min-width: 0; overflow: hidden; } html.web .sv-name { font-size: 14px; } html.web .sv-name > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    html.web #live-band { display: none !important; }   /* quer ist die Höhe knapp – Platz für die Inhalte */
+  }
     html.web .sv-seite { max-width: 100%; min-width: 0; } html.web .sv-brett { width: max-content; margin: 0 auto; }
     html.web .sv-name { font-size: 15px; min-width: 0; } html.web .sv-name > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } html.web .sv-name img, html.web .sv-name i { flex: none; } }
   .web-clan { display: none; }
@@ -3762,6 +3778,9 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1800px) { html.web header nav.nav-rechts button[data-seite="hilfe"], html.web header nav.nav-rechts button[data-seite="einstellungen"] { font-size: 0 !important; padding: 6px 7px !important; }
     html.web header nav.nav-rechts button[data-seite="hilfe"]::before { content: "❓"; font-size: 16px; } html.web header nav.nav-rechts button[data-seite="einstellungen"]::before { content: "⚙️"; font-size: 16px; } }
   html.web header nav button.nav-shop.nav-shop-mobil { display: none; }
+  .web-zoom { display: none; align-items: center; gap: 4px; margin-left: 6px; font-size: 12px; color: var(--grau); font-weight: 800; }
+  .web-zoom button { width: 30px; height: 28px; border-radius: 8px; border: 1px solid var(--rand); background: var(--panel); color: #fff; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; padding: 0; }
+  .web-zoom button:disabled { opacity: .35; }
   html.web header nav button.nav-shop:hover { box-shadow: 0 0 18px rgba(160,120,255,.7); color: #fff; }
   html.web header nav button.nav-shop.aktiv { background: linear-gradient(135deg, #3b1a7a, #6a3bd6 55%, #3b1a7a); color: #fff; border-color: #e3d6ff; box-shadow: 0 0 20px rgba(170,130,255,.8); }
   .nav-shop .ns-ic { display: inline-block; animation: lvtwippen 2.6s ease-in-out infinite; }
@@ -3895,7 +3914,7 @@ HTML = r"""<!DOCTYPE html>
   .rs-al > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 12px; border-radius: 12px; background: var(--panel); border: 1px solid var(--rand); font-size: 13.5px; }
   .rs-al > div.inaktiv { opacity: .55; } .rs-al b { flex: 1; min-width: 150px; }
   .rs-al input[type=text] { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--rand); background: #0f1015; color: var(--text); font: inherit; font-size: 13px; min-width: 160px; }
-  @media (max-width: 760px) {
+  @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
     .rs-hero { flex-direction: column; align-items: stretch; padding: 22px 18px; gap: 16px; } .rs-hero h1 { font-size: 30px; } .rs-wallet { min-width: 0; }
     .rs-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .rs-bild { width: 112px; height: 112px; } .rs-bild img { width: 96px; height: 96px; } .rs-geheim { width: 92px; height: 92px; } .rs-geheim span { font-size: 52px; } .rs-muenzen { font-size: 58px; }
@@ -5582,9 +5601,9 @@ async function besuchStart() {
       <span class="bs-flamme">🔥</span><b>${d.serie}</b><span class="bs-segs">${Array.from({length: 7}, (_, i) => `<i class="${i < wTag ? "an" : ""}"></i>`).join("")}</span></button>
     <div class="bs-karte">
       <div class="bs-kopf bs-${stufe(d.serie)}"><span class="bs-gross">🔥</span><div><div class="bs-titel"><b>${d.serie}</b> <span>${tage(d.serie)}</span></div>
-        <div class="bs-unter"><span>${arT("Heute", "Today")}</span> <b>+${d.heute_xp} XP</b>${d.tickets_heute ? ` · <b class="bs-t">+${d.tickets_heute} 🎟️</b>` : ""} ✓</div></div></div>
+        <div class="bs-unter"><span>${arT("Heute", "Today")}</span> <b>+${d.heute_xp} XP</b>${d.tickets_heute ? ` · <b class="bs-t">+${d.tickets_heute} ⭐</b>` : ""} ✓</div></div></div>
       <div class="bs-leiter">${leiter}</div>
-      <div class="bs-morgen">⏰ <span>${arT("Komm morgen wieder für", "Come back tomorrow for")}</span> <b>+${d.morgen_xp} XP</b>${d.tickets_morgen ? ` · <b class="bs-t">+${d.tickets_morgen} 🎟️</b>` : ""}${d.bis_woche > 1 ? `<br>🎁 <span>${arT("Wochenbonus in", "Weekly bonus in")}</span> <b>${d.bis_woche}</b> <span>${arT("Tagen", "days")}</span>: <b>+${d.woche_bonus} XP</b>` : ""}</div>
+      <div class="bs-morgen">⏰ <span>${arT("Komm morgen wieder für", "Come back tomorrow for")}</span> <b>+${d.morgen_xp} XP</b>${d.tickets_morgen ? ` · <b class="bs-t">+${d.tickets_morgen} ⭐</b>` : ""}${d.bis_woche > 1 ? `<br>🎁 <span>${arT("Wochenbonus in", "Weekly bonus in")}</span> <b>${d.bis_woche}</b> <span>${arT("Tagen", "days")}</span>: <b>+${d.woche_bonus} XP</b>` : ""}</div>
       <div class="bs-woche">${d.woche.map((x, i) => `<div class="${x ? "ja" : ""}${i === 6 ? " heute" : ""}"><i>${x ? "🔥" : ""}</i><small>${wt(i)}</small></div>`).join("")}</div>
       <div class="bs-fuss"><span>🏆 <span>${arT("Rekord", "Record")}</span>: <b>${d.rekord}</b></span><span>⭐ <b>${d.gesamt}</b> <span>${arT("XP durch Besuche", "XP from visits")}</span></span></div>
       <div class="bs-tipp">${arT("Lässt du einen Tag aus, geht es wieder bei Tag 1 los.", "Skip a day and it starts again at day 1.")}</div>
@@ -5597,7 +5616,7 @@ async function besuchStart() {
     try { localStorage.setItem("bs-tag", d.tag); } catch (e) {}
     box.classList.add("neu");
     const t = document.createElement("div"); t.className = "bs-toast";
-    t.innerHTML = `<b>+${d.heute_xp} XP</b>${d.tickets_heute ? ` <b>+${d.tickets_heute} 🎟️</b>` : ""} <span>🔥 ${arT("Tag", "Day")} ${d.serie}</span>`;
+    t.innerHTML = `<b>+${d.heute_xp} XP</b>${d.tickets_heute ? ` <b>+${d.tickets_heute} ⭐</b>` : ""} <span>🔥 ${arT("Tag", "Day")} ${d.serie}</span>`;
     setTimeout(() => { try { svwLaden(false); } catch (e) {} }, 600);
     box.append(t); setTimeout(() => { t.classList.add("weg"); box.classList.remove("neu"); }, 4200); setTimeout(() => t.remove(), 5000);
   }
@@ -8164,6 +8183,34 @@ function stBinden(box) {
   const z = box.querySelector("[data-stzurueck]"); if (z) z.onclick = () => zeige("shop");
   box.querySelectorAll("[data-profil]").forEach(a => a.onclick = e => { e.preventDefault(); lvProfilZeigen(a.dataset.profil); });
 }
+
+// 0.48.3 (Web, Handy): Spalten rauszoomen – Knöpfe − / + oder mit zwei Fingern zusammenziehen; bleibt gespeichert
+const SPZ_STUFEN = [2, 3, 4, 6];
+function spzSetzen(n) {
+  if (!SPZ_STUFEN.includes(n)) n = 2;
+  document.documentElement.dataset.spz = n; try { localStorage.setItem("web-spz", n); } catch (e) {}
+  document.querySelectorAll(".web-zoom").forEach(z => { z.querySelector("[data-spz='-']").disabled = n === SPZ_STUFEN[SPZ_STUFEN.length - 1]; z.querySelector("[data-spz='+']").disabled = n === 2; z.querySelector("span").textContent = n; });
+}
+const spzSchritt = r => { const i = SPZ_STUFEN.indexOf(+document.documentElement.dataset.spz || 2); spzSetzen(SPZ_STUFEN[Math.max(0, Math.min(SPZ_STUFEN.length - 1, i + r))]); };
+function spzEinrichten() {
+  if (!WEB) return;
+  const ziele = [document.querySelector("#seite-hatches .test-leiste"), document.querySelector("#seite-teams .filter")];
+  ziele.forEach(z => { if (!z || z.querySelector(".web-zoom")) return;
+    const w = document.createElement("span"); w.className = "web-zoom"; w.title = arT("Mehr Accounts auf einmal sehen (auch mit zwei Fingern zusammenziehen)", "See more accounts at once (or pinch with two fingers)");
+    w.innerHTML = `🔍 <button data-spz="-" aria-label="${arT("Rauszoomen", "Zoom out")}">−</button><span>2</span><button data-spz="+" aria-label="${arT("Reinzoomen", "Zoom in")}">+</button>`;
+    w.querySelector("[data-spz='-']").onclick = () => spzSchritt(1); w.querySelector("[data-spz='+']").onclick = () => spzSchritt(-1);
+    z.appendChild(w); });
+  let n0 = 2; try { n0 = +localStorage.getItem("web-spz") || 2; } catch (e) {}
+  spzSetzen(n0);
+  ["spalten", "team-spalten", "eb-spalten", "bingo-karten"].forEach(id => { const el = $(id); if (!el) return;
+    let basis = 0;
+    const abstand = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+    el.addEventListener("touchstart", e => { if (e.touches.length === 2) basis = abstand(e.touches); }, {passive: true});
+    el.addEventListener("touchmove", e => { if (e.touches.length !== 2 || !basis) return; const v = abstand(e.touches) / basis;
+      if (v < .75) { spzSchritt(1); basis = abstand(e.touches); } else if (v > 1.33) { spzSchritt(-1); basis = abstand(e.touches); } }, {passive: true});
+    el.addEventListener("touchend", e => { if (e.touches.length < 2) basis = 0; }, {passive: true});
+  });
+}
 function tkuTeilnehmerHTML(t) {
   const datum = s => new Date(s * 1000).toLocaleDateString("de-DE");
   return `<div class="tku-tn"><div class="tku-tn-kopf"><b>👥 ${arT("Teilnehmer", "Participants")} (${t.teilnehmer.length})</b>
@@ -9822,11 +9869,12 @@ function svwEinbauen() {
   $("sv-schnell").style.display = "none";
   const hw = sp.querySelector(".sv-neu .hinweis"); if (hw) hw.textContent = arT("Wer die Flotte des Gegners versenkt, bekommt +10 Sterne (die ersten 5 Siege am Tag).", "Sink your opponent's fleet to get +10 stars (your first 5 wins each day).");
   const rg = sp.querySelector(".bj-regeln");
-  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Hier wird nichts gesetzt. Wer die gegnerische Flotte versenkt, bekommt +10 Sterne – für die ersten 5 Siege am Tag (Aufgeben zählt nicht). Gegen Bots gibt es für die ersten 5 Siege am Tag 1 bis 8 Sterne je nach Stufe.", "Nothing is staked here. Sink your opponent's fleet to get +10 stars – for your first 5 wins each day (giving up doesn't count). Against bots your first 5 wins each day give 1 to 8 stars depending on the level.")}</span>`);
+  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>⭐ ${arT("Sterne", "Stars")}</b><br><span>${arT("Hier wird nichts gesetzt. Wer die gegnerische Flotte versenkt, bekommt +10 Sterne – für die ersten 5 Siege am Tag (Aufgeben zählt nicht). Gegen Bots gibt es für die ersten 5 Siege am Tag 1 bis 8 Sterne je nach Stufe.", "Nothing is staked here. Sink your opponent's fleet to get +10 stars – for your first 5 wins each day (giving up doesn't count). Against bots your first 5 wins each day give 1 to 8 stars depending on the level.")}</span>`);
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) svwTab(b.dataset.wt); });
   let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
   svwTab(t);
   svwLaden(false);
+  spzEinrichten();
   setTimeout(tkiLaden, 1200); setInterval(() => { if ((D.konten || []).map(k => String(k.id)).join(",") !== TKI.ids || tkiNeueste() !== TKI.neueste) tkiLaden(); }, 5000);
   // schnell abgleichen, solange man im Spiel ist; sonst selten (Tickets oben, „Du bist dran“)
   setInterval(() => { if (!document.hidden && svAufSeite()) svwLaden(); }, 1500);
