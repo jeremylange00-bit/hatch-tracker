@@ -3308,6 +3308,8 @@ HTML = r"""<!DOCTYPE html>
   .gm-live small { color: var(--grau); font-size: 12px; line-height: 1.35; }
   .gm-live-knopf { min-height: 44px; border-radius: 11px; border: 0; background: #2fa86a; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
   .gm-live-knopf:hover { background: #36c07a; }
+  .gm-live-info { grid-column: 1 / -1; padding: 8px 10px; border-radius: 9px; background: rgba(255,200,80,.1); border: 1px solid rgba(255,200,80,.35); color: #f3dfb0; font-size: 12.5px; line-height: 1.45; }
+  .gm-live-info b { color: #ffd36b; font-weight: 700; }
   .gm-live-knopf.gm-live-ov { grid-column: 1 / -1; width: 100%; margin-top: 8px; background: #5b5bf0; }
   .gm-live-knopf.gm-live-ov:hover { background: #6d6dff; }
   .gm-live.an { grid-template-columns: minmax(0,1fr) auto; align-items: center; border-style: solid; } .gm-live.an small { grid-column: 1 / -1; }
@@ -6965,6 +6967,8 @@ function planen(startK, ziele, anker) {
     b.classList.toggle("an", LIVE.an); b.classList.toggle("weg", LIVE.status === "weg");
     b.innerHTML = LIVE.an
       ? `<div class="gm-live-st"><i></i><b>${liveText()}</b></div><button class="gm-live-stop" id="gm-live-stop">${arT("Stopp", "Stop")}</button>
+         ${LIVE.gefunden ? "" : `<div class="gm-live-info">⏳ ${arT("Das erste Erkennen kann ein paar Sekunden dauern – lass die Delivery List einfach im Bild.", "The first detection can take a few seconds – just keep the Delivery List on screen.")}
+           ${Date.now() - (LIVE.seit || 0) > 20000 ? `<br><b>💡 ${arT("Klappt es nicht? Zieh dein Roblox-Fenster ein bisschen größer oder kleiner – oft geht es danach sofort.", "Not working? Make your Roblox window a little bigger or smaller – it often works right away after that.")}</b>` : ""}</div>`}
          ${PIP || VPIP ? "" : `<button class="gm-live-knopf gm-live-ov" id="gm-live-ov">⧉ ${arT("Overlay dazu öffnen", "Open the overlay too")}</button>`}
          <small>${arT("Lauf einfach los – neue Häuser kommen automatisch dazu, abgegebene verschwinden von selbst. Öffne das Overlay, damit du die Karte über Roblox siehst.", "Just start running – new houses are added automatically, delivered ones disappear on their own. Open the overlay to see the map on top of Roblox.")}</small>`
       : `<button class="gm-live-knopf" id="gm-live-knopf">📺 ${arT("Live-Erkennung starten", "Start live detection")}</button>
@@ -7002,7 +7006,8 @@ function planen(startK, ziele, anker) {
     const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.srcObject = strom; LIVE.video = v; v.play().catch(() => {});
     try { await ocrWorker(); } catch (e) { liveStop(); gtToast(arT("Die Texterkennung konnte nicht geladen werden.", "The text recognition couldn't be loaded.")); return; }
     if (!LIVE.an) return;
-    LIVE.status = "suche"; liveAnzeigen();
+    LIVE.status = "suche"; LIVE.seit = Date.now(); LIVE.gefunden = false; liveAnzeigen();
+    setTimeout(() => { if (LIVE.an && !LIVE.gefunden) liveAnzeigen(); }, 20500);   // Tipp zur Fenstergröße einblenden
     // Takt aus einem Worker: läuft weiter, auch wenn die Seite im Hintergrund ist (normale Timer werden dort stark gebremst)
     try { LIVE.takt = new Worker("/static/ocr/takt.js?v=2"); LIVE.takt.onmessage = liveRunde; } catch (e) { LIVE.takt = {terminate: clearInterval.bind(null, setInterval(liveRunde, 1200))}; }
     liveRunde();
@@ -7081,7 +7086,7 @@ function planen(startK, ziele, anker) {
     if (key !== LIVE.letzter && !frisch) { LIVE.letzter = key; LIVE.gleich = 1; return; }
     if (frisch) { LIVE.letzter = key; LIVE.gleich = 1; }
     LIVE.gleich = (LIVE.gleich || 1) + 1;
-    const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = r.n.length;
+    const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = r.n.length; if (!LIVE.gefunden) { LIVE.gefunden = true; liveAnzeigen(); }
     if (key === LIVE.angewandt) { if (vorher !== "ok") liveAnzeigen(); return; }
     const neuS = new Set(r.n), alt = LIVE.erst ? [] : gewaehlt.slice(), weg = alt.filter(n => !neuS.has(n)), dazu = r.n.filter(n => !alt.includes(n));
     if (weg.length && LIVE.gleich < 3) { if (vorher !== "ok") liveAnzeigen(); return; }

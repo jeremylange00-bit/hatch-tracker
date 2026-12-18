@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.7
+## 🆕 Was ist neu in 10.38.8
+
+- **1337tracker.com:** Live-Erkennung zeigt beim Start einen Hinweis und nach 20 s ohne Treffer einen Tipp zur Fenstergröße.
+
+## Was war neu in 10.38.7
 
 - **1337tracker.com:** Egg-Index: aufgeklapptes Egg erscheint direkt unter dem angeklickten Ei; unzuverlässige „Gerade am Hatchen“-Anzeige entfernt.
 
