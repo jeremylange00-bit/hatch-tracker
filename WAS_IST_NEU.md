@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.8
+## 🆕 Was ist neu in 10.39.0
+
+- **1337tracker.com:** Neue Achievements-Seite (unter Profile): alle 416 Achievements mit Zielen, Belohnungen und dauerhaften Boni.
+
+## Was war neu in 10.38.8
 
 - **1337tracker.com:** Live-Erkennung zeigt beim Start einen Hinweis und nach 20 s ohne Treffer einen Tipp zur Fenstergröße.
 

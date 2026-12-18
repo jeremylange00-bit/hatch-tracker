@@ -3308,6 +3308,57 @@ HTML = r"""<!DOCTYPE html>
   .gm-live small { color: var(--grau); font-size: 12px; line-height: 1.35; }
   .gm-live-knopf { min-height: 44px; border-radius: 11px; border: 0; background: #2fa86a; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
   .gm-live-knopf:hover { background: #36c07a; }
+  /* Achievements (0.50.0) */
+  .ach { display: grid; gap: 16px; }
+  .ach-held { position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 18px; align-items: center; padding: 22px 24px; border-radius: 18px;
+    background: radial-gradient(120% 140% at 0% 0%, rgba(255,196,64,.22), transparent 55%), radial-gradient(90% 120% at 100% 100%, rgba(120,90,255,.22), transparent 60%), linear-gradient(135deg, #15122a, #0f1a1c);
+    border: 1px solid rgba(255,206,92,.3); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .ach-held-t { display: flex; gap: 16px; align-items: center; }
+  .ach-pokal { width: 64px; height: 64px; flex: none; display: grid; place-items: center; font-size: 36px; border-radius: 18px; background: linear-gradient(145deg, #ffd768, #e59b12); box-shadow: 0 6px 20px rgba(255,180,40,.35), inset 0 2px 0 rgba(255,255,255,.5); }
+  .ach-held h1 { margin: 0; font-size: 28px; letter-spacing: .5px; background: linear-gradient(90deg, #fff2c4, #ffc94a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .ach-held p { margin: 4px 0 0; color: #c9c7d8; font-size: 13.5px; max-width: 520px; }
+  .ach-held-z { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; justify-content: flex-end; }
+  .ach-held-z > div { padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); display: grid; align-content: center; }
+  .ach-held-z b { font-size: 22px; } .ach-held-z small { color: var(--grau); font-size: 11.5px; }
+  .ach-held-boni span, .ach-kopf-boni span { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .ach-held-boni em, .ach-kopf-boni em { font-style: normal; font-weight: 800; font-size: 12.5px; padding: 3px 9px; border-radius: 999px; color: #2a1c00; background: linear-gradient(90deg, #ffe27a, #ffb43a); }
+  .ach-kats { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 8px; }
+  .ach-kat { position: relative; display: grid; justify-items: center; gap: 3px; padding: 12px 8px 10px; border-radius: 14px; border: 1px solid var(--rand); background: var(--panel); color: var(--text); font: inherit; cursor: pointer; transition: transform .12s, border-color .12s, background .12s; }
+  .ach-kat:hover { transform: translateY(-2px); border-color: rgba(255,206,92,.5); }
+  .ach-kat.an { border-color: #ffc94a; background: linear-gradient(180deg, rgba(255,201,74,.16), var(--panel)); box-shadow: 0 0 0 1px #ffc94a inset, 0 6px 18px rgba(255,180,40,.15); }
+  .ach-kat-i { width: 44px; height: 44px; display: grid; place-items: center; }
+  .ach-kat-i img, .ach-kopf-i img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgba(0,0,0,.4)); }
+  .ach-kat b { font-size: 12.5px; text-align: center; line-height: 1.2; } .ach-kat small { color: var(--grau); font-size: 11px; } .ach-kat small i { font-style: normal; color: #6be29a; font-weight: 800; }
+  .ach-kat-b, .ach-stand-b { width: 80%; height: 4px; border-radius: 4px; background: rgba(255,255,255,.08); overflow: hidden; } .ach-kat-b span, .ach-stand-b span { display: block; height: 100%; background: linear-gradient(90deg, #2fa86a, #6be29a); }
+  .ach-emo { font-size: 22px; line-height: 1; } .ach-emo.gross { font-size: 30px; }
+  .ach-panel { border-radius: 18px; border: 1px solid var(--rand); background: var(--panel); padding: 18px; display: grid; gap: 14px; }
+  .ach-kopf { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 14px; align-items: center; }
+  .ach-kopf-i { width: 60px; height: 60px; display: grid; place-items: center; border-radius: 16px; background: rgba(255,255,255,.05); }
+  .ach-kopf h2 { margin: 0; font-size: 22px; } .ach-kopf-boni { text-align: right; } .ach-kopf-boni small { color: var(--grau); font-size: 11.5px; } .ach-kopf-boni span { justify-content: flex-end; }
+  .ach-stand { padding: 12px 14px; border-radius: 12px; background: rgba(47,168,106,.08); border: 1px solid rgba(47,168,106,.35); display: grid; gap: 7px; }
+  .ach-stand-t { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13.5px; } .ach-stand-b { width: 100%; height: 7px; } .ach-stand .hinweis { margin: 0; }
+  .ach-werkzeug { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; } .ach-werkzeug input { flex: 1; min-width: 200px; }
+  .ach-leiter { position: relative; display: grid; gap: 10px; padding-left: 4px; }
+  .ach-leiter::before { content: ""; position: absolute; left: 25px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, rgba(255,201,74,.6), rgba(255,255,255,.06)); }
+  .ach-stufe { position: relative; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; align-items: center; }
+  .ach-knoten { width: 44px; height: 44px; display: grid; place-items: center; z-index: 1; }
+  .ach-knoten span { min-width: 36px; height: 36px; padding: 0 4px; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: 10.5px; letter-spacing: -.3px; color: #ffe7a6; background: #1d1a2a; border: 2px solid rgba(255,201,74,.55); box-shadow: 0 0 0 4px var(--panel); }
+  .ach-karte { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--rand); transition: border-color .12s; }
+  .ach-karte:hover { border-color: rgba(255,206,92,.4); }
+  .ach-ziel small { display: block; color: var(--grau); font-size: 11.5px; font-weight: 700; } .ach-ziel b { font-size: 19px; color: #fff; }
+  .ach-tag { font-style: normal; font-size: 10px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #ffc94a; color: #2a1c00; margin-left: 4px; }
+  .ach-beloh { display: flex; flex-wrap: wrap; gap: 7px; }
+  .ach-chip { display: flex; align-items: center; gap: 7px; padding: 5px 10px 5px 5px; border-radius: 11px; background: rgba(0,0,0,.22); border: 1px solid color-mix(in srgb, var(--rc) 55%, transparent); box-shadow: inset 3px 0 0 var(--rc); max-width: 230px; }
+  .ach-chip-i { width: 32px; height: 32px; flex: none; display: grid; place-items: center; } .ach-chip-i img { width: 100%; height: 100%; object-fit: contain; }
+  .ach-chip-t { display: grid; line-height: 1.15; min-width: 0; } .ach-chip-t b { font-size: 13px; } .ach-chip-t small { font-size: 11.5px; color: #c9cdd6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ach-chip.dauer { background: linear-gradient(135deg, rgba(255,214,102,.22), rgba(255,160,40,.12)); border-color: rgba(255,201,74,.7); box-shadow: 0 0 12px rgba(255,190,60,.18); }
+  .ach-chip.dauer b { color: #ffd768; }
+  .ach-stufe.fertig .ach-karte { opacity: .55; } .ach-stufe.fertig .ach-knoten span { background: #2fa86a; border-color: #6be29a; color: #fff; font-size: 15px; }
+  .ach-stufe.jetzt .ach-karte { border-color: #ffc94a; box-shadow: 0 0 0 1px #ffc94a inset, 0 0 24px rgba(255,190,60,.2); }
+  .ach-stufe.jetzt .ach-knoten span { background: linear-gradient(145deg, #ffd768, #e59b12); color: #2a1c00; border-color: #fff3c4; animation: achPuls 1.8s ease-in-out infinite; }
+  @keyframes achPuls { 50% { box-shadow: 0 0 0 4px var(--panel), 0 0 0 9px rgba(255,201,74,.25); } }
+  @media (max-width: 760px) { .ach-held { grid-template-columns: 1fr; } .ach-held-z { justify-content: flex-start; } .ach-kopf { grid-template-columns: auto minmax(0,1fr); } .ach-kopf-boni { grid-column: 1 / -1; text-align: left; } .ach-kopf-boni span { justify-content: flex-start; }
+    .ach-karte { grid-template-columns: 1fr; gap: 8px; } }
   .gm-live-info { grid-column: 1 / -1; padding: 8px 10px; border-radius: 9px; background: rgba(255,200,80,.1); border: 1px solid rgba(255,200,80,.35); color: #f3dfb0; font-size: 12.5px; line-height: 1.45; }
   .gm-live-info b { color: #ffd36b; font-weight: 700; }
   .gm-live-knopf.gm-live-ov { grid-column: 1 / -1; width: 100%; margin-top: 8px; background: #5b5bf0; }
@@ -5119,6 +5170,7 @@ HTML = r"""<!DOCTYPE html>
   <section class="seite" id="seite-shop"><div id="bshop"></div></section>
   <section class="seite" id="seite-statistik"><div id="sterne-stat"></div></section>
   <section class="seite" id="seite-mult"><div id="mult"></div></section>
+  <section class="seite" id="seite-erfolge"><div id="erfolge" class="ach"></div></section>
   <section class="seite" id="seite-handel"><div id="handel"></div></section>
   <section class="seite" id="seite-event"><div id="gm" class="gm"></div></section>
   <section class="seite" id="seite-hilfe"><div class="hilfe" id="hilfe-inhalt"></div></section>
@@ -5208,6 +5260,7 @@ if (WEB) {
   const hd = new Date(); if (hd.getMonth() === 11 || (hd.getMonth() === 0 && hd.getDate() <= 6)) document.documentElement.classList.add("xmas");
   const sb = document.createElement("button"); sb.dataset.seite = "arena"; sb.textContent = "Spiele"; n.appendChild(sb);
   const mb = document.createElement("button"); mb.dataset.seite = "mult"; mb.textContent = "Multiplier"; n.appendChild(mb);
+  const acb = document.createElement("button"); acb.dataset.seite = "erfolge"; acb.textContent = "Achievements"; n.appendChild(acb);
   const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
   // 0.44: Token-Jackpot als eigener Tab (gleich nach Spiele)
   const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Token-Jackpot</span>`; r.prepend(jpb);   // rechts oben neben den eigenen Tickets
@@ -5220,7 +5273,7 @@ if (WEB) {
   if (pb && ib) {
     const dd = document.createElement("div"); dd.className = "nav-drop"; pb.before(dd);
     pb.classList.add("nd-haupt"); pb.insertAdjacentHTML("beforeend", '<i class="nd-pfeil">▾</i>');
-    const menue = document.createElement("div"); menue.className = "nd-menue"; menue.append(ib, mb);
+    const menue = document.createElement("div"); menue.className = "nd-menue"; menue.append(ib, mb, acb);
     dd.append(pb, menue);
     pb.querySelector(".nd-pfeil").addEventListener("click", ev => { ev.stopPropagation(); dd.classList.toggle("auf"); });
     document.addEventListener("click", ev => { if (!dd.contains(ev.target)) dd.classList.remove("auf"); else if (ev.target.closest(".nd-menue button")) dd.classList.remove("auf"); });
@@ -5932,6 +5985,117 @@ const MU_IC = {hatch_speed: "⚡", luck: "🍀", click: "👆", golden_luck: "�
   divine_luck: "🌟", mysterious_luck: "❓", gems: "💎", egg_hatch: "🥚", pet_equip: "🐾"};
 const MU_ART = {gamepass: ["Gamepass", "Gamepass"], relic: ["Relic", "Relic"], aura: ["Aura", "Aura"], potion: ["Potion", "Potion"], erfolg: ["Erfolg", "Achievement"],
   index: ["Index", "Index"], clan: ["Clan", "Clan"], prestige: ["Prestige", "Prestige"], upgrade: ["Upgrade", "Upgrade"], event: ["Event", "Event"], item: ["Item", "Item"]};
+// ---------------------------------------------------------------- Achievements (0.50.0): alle Achievements aus dem Spiel
+const ACH = {daten: null, wahl: null, filter: "alle", such: "", laedt: false};
+const ACH_RAR = {Common: "#aeb6c0", Uncommon: "#5fd35f", Rare: "#4aa8ff", Epic: "#b56cff", Legendary: "#ffb02e", Mythical: "#ff4f9a", Eternal: "var(--eternal)",
+  Secret: "var(--secret)", Divine: "var(--divine)", Exclusive: "var(--exclusive)", Mysterious: "var(--mysterious)", Supreme: "var(--supreme)"};
+const ACH_EMO = {potion: "🧪", fruit: "🍎", box: "📦", auraDice: "🎲", smoothie: "🥤", mapItem: "🌱", exclusive: "🎟️", totem: "🗿", upgrade: "⬆️", tapOrb: "🔮",
+  activeEvent: "⭐", misc: "🍯", exclusiveEgg: "🥚", christmasEvent2026: "🎄", booth: "🏪", minion: "🤖"};
+// Kategorie-Texte (Spielbegriffe bleiben Englisch)
+const ACH_KAT = {
+  christmasEvent2026: ["🎄", "Christmas Event", () => arT("Christmas Candies sammeln", "Collect Christmas Candies"), "Candies"],
+  rebirths: ["🔁", "Rebirths", () => arT("Rebirths machen", "Do rebirths"), "Rebirths"],
+  eggsOpened: ["🥚", "Hatcher", () => arT("Eggs öffnen", "Open eggs"), "Eggs"],
+  auraRolls: ["🎲", "Roller", () => arT("Auras rollen", "Roll auras"), "Rolls"],
+  timePlayed: ["⏱️", "Time Played", () => arT("Spielzeit", "Time played"), ""],
+  playtimeRewards: ["🎁", "Playtime Rewards", () => arT("Playtime Rewards abholen", "Claim playtime rewards"), "Rewards"],
+  fruitsCollected: ["🍎", "Collector", () => arT("Früchte sammeln", "Collect fruits"), "Fruits"],
+  treesDestroyed: ["🌲", "Lumberjack", () => arT("Bäume fällen", "Destroy trees"), "Trees"],
+  fallingStarsCollected: ["🌠", "Stars", () => arT("Sternschnuppen sammeln", "Collect falling stars"), "Stars"],
+  eternalsHatched: ["💠", "Eternal Hatcher", () => arT("Eternal Pets hatchen", "Hatch Eternal pets"), "Eternals"],
+  secretsHatched: ["🔴", "Secrets Hatcher", () => arT("Secret Pets hatchen", "Hatch Secret pets"), "Secrets"],
+  divineHatched: ["🟡", "Divine Hatcher", () => arT("Divine Pets hatchen", "Hatch Divine pets"), "Divines"],
+  mysteriousHatched: ["🟣", "Mysterious Hatcher", () => arT("Mysterious Pets hatchen", "Hatch Mysterious pets"), "Mysterious"],
+  fruitsConsumed: ["🍽️", "Fruit Eater", () => arT("Früchte essen", "Consume fruits"), "Fruits"],
+  potionsUsed: ["🧪", "Potions", () => arT("Potions benutzen", "Use potions"), "Potions"],
+  dungeon: ["🗝️", "Dungeon", () => arT("Dungeon-Räume schaffen", "Reach dungeon rooms"), ""],
+  fishing: ["🎣", "Fishing", () => arT("Fische fangen", "Catch fish"), "Fish"],
+  honey: ["🍯", "Honey", () => arT("Honey sammeln", "Collect honey"), "Honey"],
+  tapOrbs: ["🔮", "Tap Orbs", () => arT("Tap Orbs benutzen", "Use tap orbs"), "Orbs"],
+  totalVillageCoins: ["🏘️", "Village", () => arT("Village Coins sammeln", "Collect village coins"), "Coins"],
+};
+function achTitel(k) { const s = (k.l[0] || {}).n || k.k; return (ACH_KAT[k.k] || [])[1] || s.replace(/\s+[IVXLCDM]+$/, ""); }
+function achZiel(k, z) {
+  if (k.k === "timePlayed") { const t = [[86400, arT(" Tage", " days"), arT(" Tag", " day")], [3600, arT(" Std.", " h"), arT(" Std.", " h")], [60, " Min.", " min"]];
+    for (const [s, m, e] of t) if (z >= s) { const n = Math.round(z / s * 10) / 10; return n.toLocaleString(arEn() ? "en-US" : "de-DE") + (n === 1 ? e : m); } return z + " s"; }
+  if (k.k === "dungeon") return arT("Raum ", "Room ") + z;
+  return (z >= 1e6 ? achZahl(z) : Math.round(z).toLocaleString(arEn() ? "en-US" : "de-DE")) + ((ACH_KAT[k.k] || [])[3] ? " " + ACH_KAT[k.k][3] : "");
+}
+// Zahlen wie im Spiel (Endungen aus dem Spiel: K, M, B, T, Qd, Qn … – so vergleicht man direkt mit dem eigenen Stand im Spiel)
+const ACH_ENDUNG = ["", "K", "M", "B", "T", "Qd", "Qn", "Sx", "Sp", "O", "N", "de", "Ud", "DD", "tdD", "qdD", "QnD", "sxD", "SpD", "OcD", "NvD", "Vgn", "UVg", "DVg", "TVg", "qtV", "QnV", "SeV", "SPG", "OVG", "NVG", "TGN", "UTG", "DTG", "tsTG", "qtTG", "QnTG", "ssTG", "SpTG", "OcTG", "NoAG"];
+function achZahl(n) {
+  if (!isFinite(n)) return "–"; if (Math.abs(n) < 1000) return String(Math.round(n * 100) / 100);
+  const e = Math.min(ACH_ENDUNG.length - 1, Math.floor(Math.log10(Math.abs(n)) / 3)), w = n / 10 ** (e * 3);
+  return (w >= 100 ? w.toFixed(0) : w >= 10 ? w.toFixed(1) : w.toFixed(2)).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, "") + ACH_ENDUNG[e];
+}
+function achMenge(m) { return m >= 1e6 ? achZahl(m) : (Math.round(m * 100) / 100).toLocaleString(arEn() ? "en-US" : "de-DE"); }
+function achUpText(b) { return /%$/.test(b.u || "") ? `+${(Math.round(b.m * 10000) / 100).toLocaleString(arEn() ? "en-US" : "de-DE")}%` : "+" + achMenge(b.m); }
+function achNummer(n) { const m = /\s([IVXLCDM]+)$/.exec(n); return m ? m[1] : "•"; }
+function achBonus(liste) {   // dauerhafte Boni (Upgrades) zusammenzählen: Luck, Gems, Clicks …
+  const s = new Map();
+  liste.forEach(e => e.b.forEach(b => { if (b.t !== "upgrade") return; const echt = !/%$/.test(b.u || ""); const k = b.n + (echt ? "#" : "");
+    s.set(k, {n: b.n, echt, w: ((s.get(k) || {}).w || 0) + (echt ? b.m : b.m * 100), i: b.i}); }));
+  return [...s.values()].sort((a, b) => (b.n === "Luck") - (a.n === "Luck") || b.w - a.w);
+}
+function achBonusText(x) { const w = Math.round(x.w * 100) / 100; return `+${x.echt ? achMenge(w) : w.toLocaleString(arEn() ? "en-US" : "de-DE") + "%"} ${esc(x.n)}`; }
+function achIcon(id, typ, gross) {
+  const b = bild(id); return b ? `<img src="${esc(b)}" alt="" loading="lazy">` : `<span class="ach-emo${gross ? " gross" : ""}">${ACH_EMO[typ] || "🏆"}</span>`;
+}
+async function achLaden() {
+  if (ACH.daten || ACH.laedt) { achZeichnen(); return; }
+  ACH.laedt = true; achZeichnen();
+  try { ACH.daten = await pywebview.api.erfolge(); } catch (e) { ACH.daten = null; }
+  ACH.laedt = false; achZeichnen();
+}
+function achZeichnen() {
+  const box = $("erfolge"); if (!box) return;
+  if (!ACH.daten) { box.innerHTML = `<div class="leer">${ACH.laedt ? arT("Achievements werden geladen …", "Loading achievements …") : arT("Konnte nicht geladen werden.", "Couldn't be loaded.")}</div>`; return; }
+  const kats = ACH.daten.kats, stand = ACH.daten.stand || {};
+  if (!ACH.wahl || !kats.some(k => k.k === ACH.wahl)) ACH.wahl = (kats.find(k => k.k === "rebirths") || kats[0]).k;
+  const k = kats.find(x => x.k === ACH.wahl), alle = kats.reduce((s, x) => s + x.l.length, 0);
+  const gesamt = achBonus(kats.flatMap(x => x.l)).filter(x => ["Luck", "Gems", "Clicks"].includes(x.n));
+  const st = stand[k.k], wert = st ? st.w : null, geschafft = wert == null ? 0 : k.l.filter(e => wert >= e.z).length, naechst = wert == null ? null : k.l.find(e => wert < e.z);
+  const such = ACH.such.trim().toLowerCase();
+  const zeilen = k.l.map((e, i) => ({e, i})).filter(({e}) => (ACH.filter !== "dauer" || e.b.some(b => b.t === "upgrade")) && (!such || e.b.some(b => b.n.toLowerCase().includes(such)) || e.n.toLowerCase().includes(such)));
+  const bonus = achBonus(k.l);
+  const kb = [k.icon, ...k.l.flatMap(e => e.b.map(b => b.i))].filter(id => id && !D.bilder[id]); if (kb.length) pywebview.api.bilder_anfordern(kb);
+  box.innerHTML = `
+    <div class="ach-held">
+      <div class="ach-held-t"><div class="ach-pokal">🏆</div><div><h1>Achievements</h1>
+        <p>${arT("Alle Achievements aus dem Spiel – was du dafür schaffen musst und was du dafür bekommst.", "All achievements in the game – what you need to do and what you get for it.")}</p></div></div>
+      <div class="ach-held-z"><div><b>${kats.length}</b><small>${arT("Kategorien", "Categories")}</small></div><div><b>${alle}</b><small>Achievements</small></div>
+        <div class="ach-held-boni"><small>${arT("Dauerhafte Boni aus allen Achievements", "Permanent boosts from all achievements")}</small><span>${gesamt.map(x => `<em>${achBonusText(x)}</em>`).join("")}</span></div></div>
+    </div>
+    <div class="ach-kats">${kats.map(x => { const s = stand[x.k], g = s ? x.l.filter(e => s.w >= e.z).length : null;
+      return `<button class="ach-kat${x.k === k.k ? " an" : ""}" data-achk="${esc(x.k)}"><span class="ach-kat-i">${achIcon(x.icon, "", true).replace("🏆", (ACH_KAT[x.k] || ["🏆"])[0])}</span>
+        <b>${esc(achTitel(x))}</b><small>${g != null ? `<i>${g}</i>/` : ""}${x.l.length}</small>${g != null ? `<span class="ach-kat-b"><span style="width:${Math.round(100 * g / x.l.length)}%"></span></span>` : ""}</button>`; }).join("")}</div>
+    <div class="ach-panel">
+      <div class="ach-kopf">
+        <div class="ach-kopf-i">${achIcon(k.icon, "", true).replace("🏆", (ACH_KAT[k.k] || ["🏆"])[0])}</div>
+        <div class="ach-kopf-t"><h2>${esc(achTitel(k))}</h2><div class="hinweis">${esc((ACH_KAT[k.k] ? ACH_KAT[k.k][2]() : k.text))} · ${k.l.length} ${arT("Stufen", "tiers")} · ${achZiel(k, k.l[0].z)} → ${achZiel(k, k.l[k.l.length - 1].z)}</div></div>
+        ${bonus.length ? `<div class="ach-kopf-boni"><small>${arT("Dauerhaft in dieser Kategorie", "Permanent in this category")}</small><span>${bonus.map(x => `<em>${achBonusText(x)}</em>`).join("")}</span></div>` : ""}
+      </div>
+      ${st ? `<div class="ach-stand"><div class="ach-stand-t"><span>${arT("Dein Stand", "Your progress")}: <b>${achZiel(k, wert)}</b></span><span><b>${geschafft}</b>/${k.l.length} ${arT("geschafft", "done")}${naechst ? ` · ${arT("nächstes", "next")}: <b>${esc(naechst.n)}</b> ${arT("bei", "at")} ${achZiel(k, naechst.z)}` : " · ✓"}</span></div>
+        <div class="ach-stand-b"><span style="width:${Math.round(100 * geschafft / k.l.length)}%"></span></div>
+        <div class="hinweis">${k.k === "rebirths" ? arT("Rebirths aus der Clan-Liste (nur wenn du in einem Clan bist)", "Rebirths from the clan list (only if you're in a clan)") : arT("Geöffnete Eggs aus deinem letzten seltenen Hatch", "Eggs opened from your latest rare hatch")} · ${arT("Stand", "as of")} ${new Date(st.zeit * 1000).toLocaleString(arEn() ? "en-US" : "de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}</div></div>` : ""}
+      <div class="ach-werkzeug">
+        <div class="rl-umschalter"><button data-achf="alle" class="${ACH.filter === "alle" ? "an" : ""}">${arT("Alle Stufen", "All tiers")}</button><button data-achf="dauer" class="${ACH.filter === "dauer" ? "an" : ""}">⬆️ ${arT("Mit dauerhaftem Bonus", "With permanent boost")}</button></div>
+        <input id="ach-such" placeholder="${arT("Belohnung suchen, z. B. Luck …", "Search rewards, e.g. Luck …")}" value="${esc(ACH.such)}">
+      </div>
+      <div class="ach-leiter">${zeilen.length ? zeilen.map(({e, i}) => { const fertig = wert != null && wert >= e.z, ist = naechst === e;
+        return `<div class="ach-stufe${fertig ? " fertig" : ""}${ist ? " jetzt" : ""}">
+          <div class="ach-knoten"><span>${fertig ? "✓" : esc(achNummer(e.n))}</span></div>
+          <div class="ach-karte">
+            <div class="ach-ziel"><small>${esc(e.n)}${ist ? ` <i class="ach-tag">${arT("Nächstes", "Next")}</i>` : ""}</small><b title="${esc(String(e.z))}">${achZiel(k, e.z)}</b></div>
+            <div class="ach-beloh">${e.b.map(b => b.t === "upgrade"
+              ? `<div class="ach-chip dauer" title="${arT("Dauerhafter Bonus", "Permanent boost")}"><span class="ach-chip-i">${achIcon(b.i, b.t)}</span><span class="ach-chip-t"><b>${achUpText(b)}</b><small>${esc(b.n)}</small></span></div>`
+              : `<div class="ach-chip" style="--rc:${ACH_RAR[b.r] || "var(--rand)"}" title="${esc(b.n)}${b.r ? " · " + esc(b.r) : ""}"><span class="ach-chip-i">${achIcon(b.i, b.t)}</span><span class="ach-chip-t"><b>×${achMenge(b.m)}</b><small>${esc(b.n)}</small></span></div>`).join("")}</div>
+          </div></div>`; }).join("") : `<div class="leer">${arT("Keine Stufe passt zu deiner Suche.", "No tier matches your search.")}</div>`}</div>
+    </div>`;
+  box.querySelectorAll("[data-achk]").forEach(b => b.onclick = () => { ACH.wahl = b.dataset.achk; ACH.such = ""; achZeichnen(); const p = box.querySelector(".ach-panel"); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({behavior: "smooth", block: "start"}); });
+  box.querySelectorAll("[data-achf]").forEach(b => b.onclick = () => { ACH.filter = b.dataset.achf; achZeichnen(); });
+  const s = $("ach-such"); s.oninput = () => { ACH.such = s.value; clearTimeout(ACH.t); ACH.t = setTimeout(() => { achZeichnen(); const n = $("ach-such"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200); };
+}
 async function multLaden() {
   const box = $("mult"); if (!box) return;
   MU.auf = "";   // beim Öffnen der Seite immer alles zugeklappt
@@ -7165,6 +7329,7 @@ function zeige(name) {
   if (name === "index") zeichneIndex();
   if (name === "arena" && WEB) arenaLaden();
   if (name === "mult" && WEB) multLaden();
+  if (name === "erfolge" && WEB) achLaden();
   if (name === "jackpot" && WEB) { tkuZeichnen(); tkuLaden().then(tkuAlter); }
   if (name === "shop" && WEB) { bsZeichnen(); bsLaden(); }
   if (name === "statistik" && WEB) { stZeichnen(); stLaden(); }
