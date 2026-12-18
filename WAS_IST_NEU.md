@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.0
+## 🆕 Was ist neu in 10.38.1
+
+- **1337tracker.com:** Gift-Map: Live-Erkennung der Delivery List, Karte auch im Opera-Overlay.
+
+## Was war neu in 10.38.0
 
 - **1337tracker.com:** Neues Spiel Egg Battle (1 gegen 1 gegen echte Spieler, ohne Einsatz).
 

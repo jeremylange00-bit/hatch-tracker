@@ -3304,6 +3304,17 @@ HTML = r"""<!DOCTYPE html>
   .gm-stopps button:hover { border-color: #2fa86a; color: #7fe0ad; }
   .gm-fertig { padding: 12px; border-radius: 12px; background: rgba(47,168,106,.15); color: #7fe0ad; font-weight: 800; text-align: center; }
   .gm-tipp { font-size: 12.5px; color: var(--grau); margin: 0; }
+  .gm-live { display: grid; gap: 6px; padding: 10px; border-radius: 12px; border: 1px dashed #2fa86a; background: rgba(47,168,106,.08); }
+  .gm-live small { color: var(--grau); font-size: 12px; line-height: 1.35; }
+  .gm-live-knopf { min-height: 44px; border-radius: 11px; border: 0; background: #2fa86a; color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
+  .gm-live-knopf:hover { background: #36c07a; }
+  .gm-live.an { grid-template-columns: minmax(0,1fr) auto; align-items: center; border-style: solid; } .gm-live.an small { grid-column: 1 / -1; }
+  .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
+  .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
+  @keyframes gmLivePuls { 50% { opacity: .3; } }
+  .gm-live-stop { min-height: 34px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--rand); background: rgba(0,0,0,.2); color: var(--text); font-weight: 700; cursor: pointer; }
+  .gm-ov-live { display: none; font-weight: 800; font-size: 13px; color: #c9f5dc; } .gm-ov-live.weg { color: #ffd591; }
+  .gm-ov-kopf.live .gm-ov-live { display: block; } .gm-ov-kopf.live .gm-ov-ein, .gm-ov-kopf.live .gm-ov-chips { display: none; }
   .gm-karte { position: relative; border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; }
   .gm-karte svg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 55% 35%, #17304a, #0c1a29 75%); touch-action: none; max-height: 80vh; }
   .gm-karte .strasse { fill: none; stroke: #2c4660; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
@@ -6655,6 +6666,17 @@ function evSpielerHtml(uid) {
   if (!m) return `<div class="evc-auf"><div class="ev-info">${c ? arT("Noch kein Verlauf.", "No history yet.") : arT("Lade Verlauf …", "Loading history …")}</div></div>`;
   return `<div class="evc-auf"><div class="evc-kopf"><div><b>${arT("Candy für", "Candy for")} [${esc(c.tag)}]</b>${evFensterHtml(m.fenster)}</div>${evLinie(m.kurve)}</div></div>`;
 }
+// Delivery List aus dem erkannten Text lesen (nur Zeilen „House #Zahl“, nach der Überschrift)
+function gmListeLesen(text) {
+  const zeilen = String(text || "").split(/\n+/);
+  const kopf = zeilen.findIndex(z => /deliv|ery\s*l|very/i.test(z));
+  const n = [];
+  for (const z of kopf >= 0 ? zeilen.slice(kopf + 1) : zeilen) {
+    const m = z.match(/(?:h\w{0,2}use|ouse|use)\s*#\s*(\d{1,2})\b/i);
+    if (m && +m[1] >= 1 && +m[1] <= 38 && !n.includes(+m[1])) n.push(+m[1]);
+  }
+  return {sichtbar: kopf >= 0 || n.length > 0, n};
+}
 function gmStart() {
   if (GM.fertig) { evLaden(); return; } GM.fertig = true;
   const box = $("gm"); if (!box) return;
@@ -6663,6 +6685,8 @@ function gmStart() {
     <label>${arT("Deine Nummern", "Your numbers")}<input type="text" id="gm-eingabe" inputmode="numeric" autocomplete="off" placeholder="${arT("z. B. 9 8 7", "e.g. 9 8 7")}"></label>
     <div class="gm-chips" id="gm-chips"></div>
     <div class="gm-reihe"><select id="gm-start">${[["gifts", "Gifts"], ["classes", "Classes"], ["snowman", "Snowman"], ["baum", arT("Baum (Mitte)", "Tree (middle)")], ["eggs", "Eggs"], ["leaderboard", "Leaderboard"], ["spawn", "Spawn"], ["j2027", "2027"], ["part2", "Part 2"]].map(([v, t]) => `<option value="${v}">Start: ${t}</option>`).join("")}</select><button class="gm-ov-knopf" id="gm-overlay" title="${arT("Kleines Fenster, das immer über Roblox im Vordergrund bleibt (Chrome/Edge)", "Small window that stays on top of Roblox (Chrome/Edge)")}">⧉ Overlay</button></div>
+    <div class="gm-live" id="gm-live"><button class="gm-live-knopf" id="gm-live-knopf">📺 ${arT("Live-Erkennung starten", "Start live detection")}</button>
+      <small>${arT("Liest die Delivery List direkt aus deinem Roblox-Fenster – kein Eintippen mehr. Das Bild bleibt auf deinem PC.", "Reads the Delivery List straight from your Roblox window – no more typing. The image stays on your PC.")}</small></div>
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
@@ -6838,7 +6862,7 @@ function planen(startK, ziele, anker) {
   }
   // Overlay (Document Picture-in-Picture): Karte + nächstes Haus in einem kleinen Fenster, das immer im Vordergrund bleibt
   const ovKopf = document.createElement("div"); ovKopf.className = "gm-ov-kopf";
-  ovKopf.innerHTML = `<div class="gm-ov-dyn"></div>
+  ovKopf.innerHTML = `<div class="gm-ov-dyn"></div><div class="gm-ov-live"></div>
     <div class="gm-ov-ein"><input type="text" inputmode="numeric" autocomplete="off" placeholder="${arT("Nummern, z. B. 9 8 7", "Numbers, e.g. 9 8 7")}"><select>${startSel.innerHTML}</select></div>
     <div class="gm-ov-chips">${Array.from({length: 38}, (_, i) => `<button data-n="${i + 1}">${i + 1}</button>`).join("")}</div>`;
   const ovDyn = ovKopf.querySelector(".gm-ov-dyn"), ovEin = ovKopf.querySelector("input"), ovStart = ovKopf.querySelector("select"), ovChips = ovKopf.querySelector(".gm-ov-chips");
@@ -6862,22 +6886,45 @@ function planen(startK, ziele, anker) {
   function ovZeit() { const z = PIP && ovKopf.querySelector("#gm-ov-zeit"), q = $("gt-rest"); if (z) z.textContent = q ? q.textContent : ""; if (VPIP) vpZeichnen(); }
   // Ersatz-Overlay für Browser ohne Document-PiP (z. B. Opera GX): ein gezeichnetes Video im normalen Bild-im-Bild.
   // Klicken geht dort nicht – „Weiter“ ist die ⏭-Taste im Fenster (bzw. die Medientaste der Tastatur).
-  function vpZeichnen() {
-    const c = VPIP.c, g = c.getContext("2d"), [n, ...rest] = letzteOrd, q = $("gt-rest");
+  // Karte als Bild fürs Video-Overlay (dieselbe Ansicht wie auf der Seite: Zoom, Drehung, Route)
+  let vpKarte = null, vpSig = "", vpCss = null;
+  function vpKarteBauen() {
+    const sig = svg.getAttribute("viewBox") + "|" + routeEl.getAttribute("d").length + "|" + letzteOrd.join(",") + "|" + (welt.getAttribute("transform") || "");
+    if (sig === vpSig) return; vpSig = sig;
+    if (vpCss === null) { vpCss = ""; for (const ss of document.styleSheets) { let rs; try { rs = ss.cssRules; } catch (e) { continue; } for (const r of rs) if (r.selectorText && r.selectorText.includes(".gm-karte")) vpCss += r.cssText + "\n"; } }
+    const k = svg.cloneNode(true); k.removeAttribute("id"); k.setAttribute("xmlns", NS); k.setAttribute("class", "gm-karte");
+    const [, , vw, vh] = svg.getAttribute("viewBox").split(/[ ,]+/).map(Number); k.setAttribute("width", 640); k.setAttribute("height", Math.round(640 * vh / vw));
+    const st = document.createElementNS(NS, "style"); st.textContent = vpCss + ".gm-karte .haus .glow{opacity:0!important}.gm-karte .haus.an .wand{stroke-width:3px}"; k.insertBefore(st, k.firstChild);
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(k)], {type: "image/svg+xml"}));
+    const img = new Image(); img.onload = () => { vpKarte = img; URL.revokeObjectURL(url); if (VPIP) vpZeichnen(true); }; img.src = url;
+  }
+  function vpZeichnen(ohneBau) {
+    if (!VPIP) return;
+    if (!ohneBau) vpKarteBauen();
+    const c = VPIP.c, g = c.getContext("2d"), [n, ...rest] = letzteOrd, q = $("gt-rest"), M = 196;
     g.fillStyle = "#0d1512"; g.fillRect(0, 0, c.width, c.height);
-    g.textAlign = "center"; g.fillStyle = "#9aa3b2"; g.font = "600 22px system-ui, sans-serif";
-    g.fillText(n == null ? (gewaehlt.length ? "" : arT("Fertig! Neue Nummern auf der Seite eingeben", "Done! Enter new numbers on the page")) : arT("Als Nächstes", "Next"), c.width / 2, 52);
-    if (n != null) {
-      g.fillStyle = "#f1c40f"; g.font = "900 86px system-ui, sans-serif"; g.fillText(`${arT("Haus", "House")} ${n}`, c.width / 2, 150);
-      g.fillStyle = "#dfe3ea"; g.font = "600 24px system-ui, sans-serif";
-      if (rest.length) g.fillText(`${arT("danach", "after that")}: ${rest.slice(0, 7).join(" · ")}${rest.length > 7 ? " …" : ""}`, c.width / 2, 200);
-      g.fillStyle = "#7ee2a8"; g.font = "700 20px system-ui, sans-serif"; g.fillText(arT("⏭ = Haus erledigt, weiter", "⏭ = house done, next"), c.width / 2, 246);
+    g.textAlign = "center";
+    if (n == null) {
+      g.fillStyle = "#9aa3b2"; g.font = "700 26px system-ui, sans-serif";
+      g.fillText(gewaehlt.length ? "" : LIVE.an ? arT("Warte auf neue Geschenke …", "Waiting for new gifts …") : arT("Fertig! Neue Nummern auf der Seite eingeben", "Done! Enter new numbers on the page"), c.width / 2, 80);
+    } else {
+      g.fillStyle = "#9aa3b2"; g.font = "600 20px system-ui, sans-serif"; g.fillText(arT("Als Nächstes", "Next"), c.width / 2, 30);
+      g.fillStyle = "#f1c40f"; g.font = "900 64px system-ui, sans-serif"; g.fillText(`${arT("Haus", "House")} ${n}`, c.width / 2, 92);
+      g.fillStyle = "#dfe3ea"; g.font = "600 21px system-ui, sans-serif";
+      if (rest.length) g.fillText(`${arT("danach", "after that")}: ${rest.slice(0, 8).join(" · ")}${rest.length > 8 ? " …" : ""}`, c.width / 2, 128);
     }
-    g.fillStyle = "#ff8fa3"; g.font = "700 22px system-ui, sans-serif"; g.fillText(`🎁 ${q ? q.textContent : ""}`, c.width / 2, 286);
+    g.font = "700 18px system-ui, sans-serif";
+    g.fillStyle = LIVE.an ? "#7ee2a8" : "#9aa3b2";
+    g.fillText(LIVE.an ? `● ${liveText()}` : n != null ? arT("⏭ = Haus erledigt, weiter", "⏭ = house done, next") : "", c.width / 2, 160);
+    g.fillStyle = "#ff8fa3"; g.fillText(`🎁 ${q ? q.textContent : ""}`, c.width / 2, 184);
+    // Karte
+    g.fillStyle = "#0f2133"; g.fillRect(0, M, c.width, c.height - M);
+    if (vpKarte) { const h = Math.min(c.height - M, c.width * vpKarte.height / vpKarte.width), w = h * vpKarte.width / vpKarte.height;
+      g.drawImage(vpKarte, (c.width - w) / 2, M + (c.height - M - h) / 2, w, h); }
   }
   async function videoPip() {
     if (VPIP) return;
-    const c = document.createElement("canvas"); c.width = 640; c.height = 310;
+    const c = document.createElement("canvas"); c.width = 640; c.height = 620;
     const v = document.createElement("video"); v.muted = true; v.playsInline = true;
     VPIP = {c, v}; vpZeichnen();
     v.srcObject = c.captureStream(2);
@@ -6886,6 +6933,101 @@ function planen(startK, ziele, anker) {
     try { navigator.mediaSession.setActionHandler("nexttrack", () => { weiter(); vpZeichnen(); }); } catch (e) {}
     v.addEventListener("leavepictureinpicture", () => { try { navigator.mediaSession.setActionHandler("nexttrack", null); } catch (e) {} v.srcObject = null; VPIP = null; });
   }
+  // ---------- Live-Erkennung: liest die Delivery List aus dem geteilten Roblox-Fenster (Texterkennung läuft im Browser)
+  const LIVE = {an: false, stream: null, video: null, cap: null, worker: null, takt: null, letzter: null, angewandt: null, status: "", n: 0, beschaeftigt: false};
+  function liveText() {
+    return LIVE.status === "laden" ? arT("Live-Erkennung startet …", "Live detection starting …")
+      : LIVE.status === "ok" ? arT(`Live: ${LIVE.n} Häuser in der Liste`, `Live: ${LIVE.n} houses on the list`)
+      : LIVE.status === "weg" ? arT("Live: Delivery List nicht im Bild", "Live: Delivery List not visible") : arT("Live: suche Delivery List …", "Live: looking for the Delivery List …");
+  }
+  function liveAnzeigen() {
+    const b = $("gm-live"); if (!b) return;
+    b.classList.toggle("an", LIVE.an); b.classList.toggle("weg", LIVE.status === "weg");
+    b.innerHTML = LIVE.an
+      ? `<div class="gm-live-st"><i></i><b>${liveText()}</b></div><button class="gm-live-stop" id="gm-live-stop">${arT("Stopp", "Stop")}</button>
+         <small>${arT("Lauf einfach los – neue Häuser kommen automatisch dazu, abgegebene verschwinden von selbst. Öffne das Overlay, damit du die Karte über Roblox siehst.", "Just start running – new houses are added automatically, delivered ones disappear on their own. Open the overlay to see the map on top of Roblox.")}</small>`
+      : `<button class="gm-live-knopf" id="gm-live-knopf">📺 ${arT("Live-Erkennung starten", "Start live detection")}</button>
+         <small>${arT("Liest die Delivery List direkt aus deinem Roblox-Fenster – kein Eintippen mehr. Das Bild bleibt auf deinem PC.", "Reads the Delivery List straight from your Roblox window – no more typing. The image stays on your PC.")}</small>`;
+    const k = $("gm-live-knopf"); if (k) k.addEventListener("click", () => liveStart());
+    const st = $("gm-live-stop"); if (st) st.addEventListener("click", liveStop);
+    ovKopf.classList.toggle("live", LIVE.an);
+    const ovl = ovKopf.querySelector(".gm-ov-live"); if (ovl) { ovl.textContent = "● " + liveText(); ovl.classList.toggle("weg", LIVE.status === "weg"); }
+    if (VPIP) vpZeichnen(true);
+  }
+  const skriptLaden = src => new Promise((ok, f) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = f; document.head.appendChild(s); });
+  async function ocrWorker() {
+    if (LIVE.worker) return LIVE.worker;
+    if (!window.Tesseract) await skriptLaden("/static/ocr/tesseract.min.js");
+    const w = await Tesseract.createWorker("eng", 1, {workerPath: "/static/ocr/worker.min.js", corePath: "/static/ocr/tesseract-core-simd-lstm.wasm.js", langPath: "/static/ocr", workerBlobURL: false});
+    await w.setParameters({tessedit_char_whitelist: "DeliveryListHouse#0123456789- "});
+    return LIVE.worker = w;
+  }
+  async function liveStart(testStrom) {
+    if (LIVE.an) return;
+    let strom = testStrom;
+    if (!strom) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) { gtToast(arT("Live-Erkennung geht in Chrome, Edge und Opera am PC.", "Live detection works in Chrome, Edge and Opera on PC.")); return; }
+      gtToast(arT("Wähle im nächsten Fenster dein Roblox-Fenster aus.", "Pick your Roblox window in the next dialog."));
+      try { strom = await navigator.mediaDevices.getDisplayMedia({video: {displaySurface: "window", frameRate: {max: 5}}, audio: false, selfBrowserSurface: "exclude", surfaceSwitching: "include"}); }
+      catch (e) { return; }
+    }
+    LIVE.an = true; LIVE.stream = strom; LIVE.status = "laden"; LIVE.letzter = LIVE.angewandt = null; liveAnzeigen();
+    const spur = strom.getVideoTracks()[0];
+    spur.addEventListener("ended", liveStop);
+    try { LIVE.cap = "ImageCapture" in window ? new ImageCapture(spur) : null; } catch (e) { LIVE.cap = null; }
+    const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.srcObject = strom; LIVE.video = v; v.play().catch(() => {});
+    try { await ocrWorker(); } catch (e) { liveStop(); gtToast(arT("Die Texterkennung konnte nicht geladen werden.", "The text recognition couldn't be loaded.")); return; }
+    if (!LIVE.an) return;
+    LIVE.status = "suche"; liveAnzeigen();
+    // Takt aus einem Worker: läuft weiter, auch wenn die Seite im Hintergrund ist (normale Timer werden dort stark gebremst)
+    try { LIVE.takt = new Worker("/static/ocr/takt.js"); LIVE.takt.onmessage = liveRunde; } catch (e) { LIVE.takt = {terminate: clearInterval.bind(null, setInterval(liveRunde, 1200))}; }
+    liveRunde();
+  }
+  function liveStop() {
+    if (!LIVE.an) return;
+    LIVE.an = false; LIVE.status = "";
+    try { LIVE.takt && LIVE.takt.terminate(); } catch (e) {} LIVE.takt = null;
+    try { LIVE.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    LIVE.stream = LIVE.video = LIVE.cap = null;
+    liveAnzeigen();
+  }
+  async function liveBild() {
+    if (LIVE.cap) { try { return await LIVE.cap.grabFrame(); } catch (e) {} }
+    const v = LIVE.video; return v && v.videoWidth ? v : null;
+  }
+  async function liveRunde() {
+    if (!LIVE.an || LIVE.beschaeftigt || !LIVE.worker) return;
+    LIVE.beschaeftigt = true;
+    try {
+      const b = await liveBild();
+      if (b) {
+        // Die Liste ist rechts am Rand – nur das rechte Bilddrittel lesen (schneller und weniger Fehler)
+        const W = b.width || b.videoWidth, H = b.height || b.videoHeight, x0 = Math.floor(W * .6), bw = W - x0, f = Math.min(1, 900 / bw);
+        const c = LIVE.c || (LIVE.c = document.createElement("canvas")); c.width = Math.round(bw * f); c.height = Math.round(H * f);
+        c.getContext("2d").drawImage(b, x0, 0, bw, H, 0, 0, c.width, c.height);
+        if (b.close) b.close();
+        const {data} = await LIVE.worker.recognize(c);
+        if (LIVE.an) liveAnwenden(gmListeLesen(data.text));
+      }
+    } catch (e) {}
+    LIVE.beschaeftigt = false;
+  }
+  function liveAnwenden(r) {
+    if (!r.sichtbar) { if (LIVE.status !== "weg") { LIVE.status = "weg"; liveAnzeigen(); } return; }
+    const key = [...r.n].sort((a, b) => a - b).join(",");
+    if (key !== LIVE.letzter) { LIVE.letzter = key; return; }   // erst übernehmen, wenn zweimal hintereinander dasselbe gelesen wurde
+    const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = r.n.length;
+    if (key === LIVE.angewandt) { if (vorher !== "ok") liveAnzeigen(); return; }
+    LIVE.angewandt = key;
+    const neuS = new Set(r.n), alt = gewaehlt.slice(), weg = alt.filter(n => !neuS.has(n)), dazu = r.n.filter(n => !alt.includes(n));
+    if (!alt.length || (dazu.length && weg.length)) vonHaus = null;   // neue Liste: Route beginnt beim Start (Gifts)
+    else if (weg.length) { const abg = letzteOrd.filter(n => weg.includes(n)); vonHaus = ANKER[abg.length ? abg[abg.length - 1] : weg[weg.length - 1]]; }   // abgegeben: weiter ab diesem Haus
+    gewaehlt = alt.filter(n => neuS.has(n)).concat(dazu);
+    eingabe.value = gewaehlt.join(" "); neu(); liveAnzeigen();
+    if (dazu.length) { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.08, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .25); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .25); } catch (e) {} }
+  }
+  window.__gmLive = {start: liveStart, stop: liveStop, LIVE, gew: () => [gewaehlt.slice(), letzteOrd.slice()], vpTest: () => { const c = document.createElement("canvas"); c.width = 640; c.height = 620; VPIP = {c}; vpZeichnen(); return c; }};   // für Tests
+  liveAnzeigen();
   setInterval(ovZeit, 1000);
   $("gm-overlay").addEventListener("click", async () => {
     if (PIP) { try { PIP.focus(); } catch (e) {} return; }
