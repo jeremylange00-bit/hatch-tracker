@@ -16521,7 +16521,7 @@ function ixEggsZeichnen(liste, staende) {
   const box = $("index-eggs");
   if (!IX.eggs) { box.innerHTML = '<div class="leer">Eggs werden geladen ...</div>'; ixEggsLaden(); return; }
   if (!IX.eggs.length) { box.innerHTML = '<div class="leer">Noch keine Egg-Daten.</div>'; return; }
-  const erlaubt = new Set(liste.map(p => p.name)), such = $("f-suche").value.trim().toLowerCase(), jetzt = ixAktuellesEgg();
+  const erlaubt = new Set(liste.map(p => p.name)), such = $("f-suche").value.trim().toLowerCase(), jetzt = null;   // „Gerade am Hatchen“ entfernt: der Hatch-Feed kennt nur Secrets & Co., das Egg war oft falsch
   const eggs = IX.eggs.map(e => ({e, st: ixEggStand(e, staende)})).map(o => ({...o, sicht: o.st.pets.filter(x => erlaubt.has(x.name) || (such && o.e.egg.toLowerCase().includes(such)))}))
     .filter(o => o.st.pets.length && o.sicht.length);
   if (IX.wahl === null && jetzt) IX.wahl = jetzt;   // null = noch nichts gewählt, "" = bewusst zugeklappt
@@ -16547,7 +16547,12 @@ function ixEggsZeichnen(liste, staende) {
       <div class="ixe-pz">${!w.st.fehlt ? "✓" : wpz + "%"}</div></div>
       <div class="ixe-pets">${w.sicht.map(x => ixKachel(x)).join("")}</div>
       <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span>${w.e.chancen ? ` · <span>${arT("Chancen = Grundchance im Spiel, ohne Luck", "Chances = base chance in the game, without luck")}</span>` : ""}</div></div>` : ""}`;
-  box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = IX.wahl === k.dataset.ixe ? "" : k.dataset.ixe; zeichneIndex(); });   // nochmal klicken = zuklappen
+  // aufgeklapptes Egg direkt unter die Reihe des angeklickten Eis setzen (nicht ganz unten auf der Seite)
+  const panel = box.querySelector(".ixe.auf"), knopf = w && [...box.querySelectorAll(".ixei")].find(k => k.dataset.ixe === w.e.egg);
+  if (panel && knopf) { let letzt = knopf; for (let n = knopf.nextElementSibling; n && n.classList.contains("ixei") && n.offsetTop === knopf.offsetTop; n = n.nextElementSibling) letzt = n;
+    panel.style.gridColumn = "1 / -1"; letzt.after(panel);
+    if (IX.scrollen) { IX.scrollen = false; const r = panel.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) panel.scrollIntoView({block: r.height > innerHeight ? "start" : "nearest", behavior: "smooth"}); } }
+  box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = IX.wahl === k.dataset.ixe ? "" : k.dataset.ixe; IX.scrollen = !!IX.wahl; zeichneIndex(); });   // nochmal klicken = zuklappen
   box.querySelectorAll("[data-ixw]").forEach(k => k.onclick = () => { const n = +k.dataset.ixw; IX.weltAuf.has(n) ? IX.weltAuf.delete(n) : IX.weltAuf.add(n); zeichneIndex(); });
 }
 // neue eigene Hatches sofort als Index-Eintrag werten (der echte Index kommt nur alle 5 Minuten)

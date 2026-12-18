@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.6
+## 🆕 Was ist neu in 10.38.7
+
+- **1337tracker.com:** Egg-Index: aufgeklapptes Egg erscheint direkt unter dem angeklickten Ei; unzuverlässige „Gerade am Hatchen“-Anzeige entfernt.
+
+## Was war neu in 10.38.6
 
 - **1337tracker.com:** Live-Erkennung findet die Delivery List auch auf breiten Monitoren (21:9, 4K) in wenigen Sekunden; Overlay öffnet sich direkt mit.
 
