@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.35.1
+## 🆕 Was ist neu in 10.35.2
+
+- **1337tracker.com:** Hatch des Tages/Monats am Handy vollständig; Profilkarte zeigt den Platz im Token-Jackpot.
+
+## Was war neu in 10.35.1
 
 - **1337tracker.com:** Handy – Hatches-Seite scrollt komplett, Profile-Tabelle seitlich wischbar.
 

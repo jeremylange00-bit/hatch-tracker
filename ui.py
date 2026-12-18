@@ -3365,7 +3365,11 @@ HTML = r"""<!DOCTYPE html>
     html.web .seite { padding-left: 10px !important; padding-right: 10px !important; }
     html.web .start-raster { grid-template-columns: minmax(0, 1fr); }
     html.web .start-kopf h1 { font-size: 24px; } html.web #start-avatar { width: 52px; height: 52px; }
-    html.web .top-hatches.ruhm { height: 465px; }
+    html.web .top-hatches.ruhm { height: auto !important; display: grid; grid-template-columns: minmax(0, 1fr); }
+    html.web .ruhm .top-hatch { position: relative; inset: auto; grid-area: 1 / 1; height: auto !important; }
+    html.web .ruhm .top-hatch .innen { height: 100%; }
+    html.web .ruhm .top-hatch.leer .innen { justify-content: center; }
+    html.web .ruhm .top-hatch .tname { font-size: 24px; margin: 4px 0 8px; overflow-wrap: anywhere; }
     html.web .ruhm .top-hatch .innen { flex-direction: column; justify-content: flex-start; padding: 34px 14px 14px; gap: 4px; text-align: center; }
     html.web .ruhm-podest { width: 100%; height: 230px; transform: scale(.78); margin: -22px 0 10px; }
     html.web .ruhm .ruhm-text { width: 100%; min-width: 0; } html.web .ruhm-tabs { top: 8px; right: 8px; }
@@ -7627,6 +7631,8 @@ function lvrZeichnen() {
 document.addEventListener("click", e => { const b = e.target.closest("[data-rlart]"); if (b) rlArt(b.dataset.rlart); });
 // 0.42 (Web): Ticket-Übersicht (statt Level-Rangliste) – mit Admin-Feld zum Geben/Nehmen
 const TKU = {d: null, r: null, wahl: "", meldung: null, wer: "", menge: "10", grund: ""};
+// Platz im laufenden Token-Jackpot (0 = nicht unter den Top 15 / keine Runde) – steht in der Profilkarte
+function jpPlatz(uid) { const r = TKU.r; if (!r || !r.runde) return 0; return (r.liste || []).findIndex(x => x.uid === String(uid)) + 1; }
 async function tkuLaden() {
   try { const [d, r] = await Promise.all([pywebview.api.tickets_uebersicht(), pywebview.api.ticket_runde()]); if (d) TKU.d = d; if (r) TKU.r = r; } catch (e) {}
   tkuZeichnen();
@@ -14876,15 +14882,15 @@ function lvProfilZeigen(uid, reiter) {
   }
   o.innerHTML = `<div class="lv-p-box" style="--lc:${R.farbe};--ld:${R.dunkel}"><button class="lv-p-zu" aria-label="Schließen">✕</button>
     <div class="lv-p-kopf"><div class="lv-p-ava"><i class="${lvRahmenKl(R)}"></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="bg"/><circle cx="50" cy="50" r="46" class="xp" style="stroke-dasharray:${U};stroke-dashoffset:${U * (1 - a.rest / a.braucht)}"/></svg>${k.avatar ? `<img src="${k.avatar}">` : ""}<span class="lv-p-abz ${lvAbzKl(R)}">${a.l}</span></div>
-      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}${WEB ? `<span class="lv-p-extra" data-pex="${esc(String(uid))}">${pexHTML(uid)}</span>` : ""}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>${WEB ? (LVR.d && LVR.d.plaetze[uid] ? `<button class="lv-p-platz" data-lvrl="1">🏅 ${arT("Platz", "Place")} #${LVR.d.plaetze[uid]} ${arT("im Level-Ranking", "in the level ranking")} →</button>` : "") : ""}
+      <div style="flex:1;min-width:0"><div class="lv-p-name">${esc(k.anzeige || k.name || uid)}${WEB ? `<span class="lv-p-extra" data-pex="${esc(String(uid))}">${pexHTML(uid)}</span>` : ""}</div>${P.titelId ? `<div class="lv-p-titel">${lvTitelHTML(P.titelId)}</div>` : ""}<div class="lv-p-rang">${R.name}-Rang${R.sterne ? " " + "★".repeat(Math.min(5, R.sterne)) : ""} · ${a.xp.toLocaleString("de-DE")} XP gesamt</div>${WEB && jpPlatz(uid) ? `<button class="lv-p-platz" data-lvrl="1">🏆 ${arT("Platz", "Place")} #${jpPlatz(uid)} ${arT("im Token-Jackpot", "in the token jackpot")} →</button>` : ""}
       <div class="lv-k-bar"><i style="width:${a.rest / a.braucht * 100}%"></i></div><div class="lv-k-zahl"><b class="lv-fehlt">Noch ${fehlt.toLocaleString("de-DE")} XP bis Level ${a.l + 1}</b><span>${a.rest.toLocaleString("de-DE")} / ${a.braucht.toLocaleString("de-DE")} XP</span></div></div></div>
     ${ich ? `<div class="lv-tabs">${reiterK("uebersicht", "Übersicht")}${WEB ? "" : reiterK("tuerme", "Türme", ` <span class="lv-tz">${skinsOk}/${LV_SKINS.length}</span>`)}${reiterK("titel", "Titel", ` <span class="lv-tz">${titelOk}/${LV_TITEL.length}</span>`)}${WEB ? "" : reiterK("kisten", "Kisten", kistenZu ? `<i class="lv-tpunkt">${kistenZu}</i>` : "")}</div>` : ""}
     <div class="lv-reiter">${inhalt}</div></div>`;
   o.classList.add("an"); o.querySelector(".lv-p-zu").onclick = () => o.classList.remove("an");
   if (WEB) pexLaden(uid);
   o.querySelectorAll("[data-lvtab]").forEach(b => b.onclick = () => lvProfilZeigen(uid, b.dataset.lvtab));
-  o.querySelectorAll("[data-lvrl]").forEach(b => b.onclick = () => { o.classList.remove("an"); zeige("rangliste"); rlArt("level"); });
-  if (WEB && !LVR.d) lvrLaden().then(d => { if (d && d.plaetze[uid] && o.classList.contains("an")) lvProfilZeigen(uid); });
+  o.querySelectorAll("[data-lvrl]").forEach(b => b.onclick = () => { o.classList.remove("an"); zeige("jackpot"); });
+  if (WEB && !TKU.r && !jpPlatz.laedt) { jpPlatz.laedt = true; pywebview.api.ticket_runde().then(r => { jpPlatz.laedt = false; if (r) { TKU.r = r; if (jpPlatz(uid) && o.classList.contains("an")) lvProfilZeigen(uid); } }).catch(() => { jpPlatz.laedt = false; }); }
   // 10.18.1: Türme im Album stückweise einsetzen (Reiter geht sofort auf) und nur sichtbare animieren
   const plaetze = [...o.querySelectorAll(".lv-tplatz")], lauf = ++lvAlbumLauf;
   const fuellen = () => { if (lauf !== lvAlbumLauf) return; plaetze.splice(0, 3).forEach(p => p.outerHTML = turm(p.dataset.sk)); if (plaetze.length) requestAnimationFrame(fuellen); };
