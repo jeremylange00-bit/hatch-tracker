@@ -3986,6 +3986,8 @@ HTML = r"""<!DOCTYPE html>
     -webkit-mask: radial-gradient(circle 2.5px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 2.5px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat; }
   html.web .tk-z::after { width: 14px; height: 14px; border-radius: 0; -webkit-mask: none; mask: none; background: linear-gradient(160deg, #fff1b0, #ffc93a 55%, #e09a10);
     clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 0 3px rgba(255,200,60,.6)); }
+  html.web .tk-gross::after { width: .8em; height: .8em; border-radius: 0; -webkit-mask: none; mask: none; background: linear-gradient(160deg, #fff1b0, #ffc93a 55%, #e09a10);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 0 8px rgba(255,200,60,.6)); }
   html.web .shop-kauf .tk-z::after { background: linear-gradient(160deg, #6b4800, #3b2600); filter: none; }
   .tk-gross { display: inline-flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 900; color: #ffd36b; }
   .tk-gross::after { content: ""; width: 30px; height: 20px; border-radius: 3px; background: linear-gradient(135deg, #ffe08a, #e0a82a);

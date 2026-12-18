@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.6
+## 🆕 Was ist neu in 10.36.7
+
+- **1337tracker.com:** Stern statt Ticket-Symbol beim Token-Jackpot.
+
+## Was war neu in 10.36.6
 
 - **1337tracker.com:** Shop-Kauf: Anzahl klarer (unbegrenzt, fehlende Sterne).
 
