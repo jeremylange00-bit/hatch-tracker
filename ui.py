@@ -7097,15 +7097,16 @@ function hatchTickets(e) {
 }
 // Web: Tickets eines Hatches (wie der Server: Wurzel aus den Punkten ÷ 2, mindestens 1; The Admin 0) –
 // nur für angemeldete Accounts und Hatches seit dem Ticket-Start
-const TKI = {start: null, reg: new Set(), ids: ""};
+const TKI = {start: null, reg: new Set(), ids: "", sterne: {}, neueste: ""};
+const tkiNeueste = () => Object.values(D.hatches || {}).map(l => (l && l[0] && l[0].id) || "").join(",");
 async function tkiLaden() {
   const ids = (D.konten || []).map(k => String(k.id)); if (!ids.length) return;
-  try { const d = await pywebview.api.tickets_info(ids); if (d) { TKI.start = d.start; TKI.reg = new Set(d.registriert); TKI.ids = ids.join(","); zeichneHatches(false); } } catch (e) {}
+  try { const d = await pywebview.api.tickets_info(ids); if (d) { TKI.start = d.start; TKI.reg = new Set(d.registriert); TKI.sterne = d.sterne || {}; TKI.ids = ids.join(","); TKI.neueste = tkiNeueste(); zeichneHatches(false); } } catch (e) {}
 }
 function webHatchTickets(e, uid) {
   if (!WEB || TKI.start == null || !TKI.reg.has(String(uid)) || (e.name || "").trim().toLowerCase() === "the admin") return 0;
   const t = typeof e.zeit === "number" ? e.zeit : Date.parse(e.zeit) / 1000; if (!(t >= TKI.start)) return 0;
-  const p = hatchTickets(e); return p > 0 ? Math.max(1, Math.round(Math.sqrt(p) / 2)) : 0;
+  return TKI.sterne[String(e.id)] || 0;   // 0.48: der Server rechnet (Tabelle von Itz_Oxy, Supremes nach %)
 }
 function karteHtml(e, neu, uid) {
   const teile = [];
@@ -9705,8 +9706,8 @@ function shopZeichnen(meldung) {
           : `<button class="shop-kauf" data-shopkauf="${t.id}" ${kann ? "" : "disabled"}><span class="tk-z">${t.preis.toLocaleString("de-DE")}</span><b>${arT("Kaufen", "Buy")}</b></button>`}
         ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Sterne", "more stars")}</small>` : ""}</div>`; }).join("")}</div>
     <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Sterne", "How to earn stars")}</b><br>
-      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Sterne pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Sterne, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
-        "🥚 Hatches: 1 to 22 stars per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 stars, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
+      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 1.000 Sterne pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Sterne, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
+        "🥚 Hatches: 1 to 1,000 stars per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 stars, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
   box.querySelectorAll("[data-shopkauf]").forEach(b => b.onclick = async () => {
     const t = d.titel.find(x => x.id === b.dataset.shopkauf);
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.querySelector("b").textContent = arT("Wirklich kaufen?", "Really buy?"); setTimeout(() => { if (b.isConnected) shopZeichnen(); }, 3500); return; }
@@ -9744,7 +9745,7 @@ function svwEinbauen() {
   let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
   svwTab(t);
   svwLaden(false);
-  setTimeout(tkiLaden, 1200); setInterval(() => { if ((D.konten || []).map(k => String(k.id)).join(",") !== TKI.ids) tkiLaden(); }, 5000);
+  setTimeout(tkiLaden, 1200); setInterval(() => { if ((D.konten || []).map(k => String(k.id)).join(",") !== TKI.ids || tkiNeueste() !== TKI.neueste) tkiLaden(); }, 5000);
   // schnell abgleichen, solange man im Spiel ist; sonst selten (Tickets oben, „Du bist dran“)
   setInterval(() => { if (!document.hidden && svAufSeite()) svwLaden(); }, 1500);
   setInterval(() => { if (!document.hidden && !svAufSeite()) svwLaden(false); }, 20000);

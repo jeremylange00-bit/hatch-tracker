@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.7
+## 🆕 Was ist neu in 10.37.0
+
+- **1337tracker.com:** Neue Sterne-Tabelle für Hatches (viel mehr Sterne).
+
+## Was war neu in 10.36.7
 
 - **1337tracker.com:** Stern statt Ticket-Symbol beim Token-Jackpot.
 
