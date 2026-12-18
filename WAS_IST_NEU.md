@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.2
+## 🆕 Was ist neu in 10.36.3
+
+- **1337tracker.com:** Sterne-Anzeige ist nur noch Anzeige (Shop über den Shop-Knopf).
+
+## Was war neu in 10.36.2
 
 - **1337tracker.com:** Stern in der Leiste gut sichtbar.
 

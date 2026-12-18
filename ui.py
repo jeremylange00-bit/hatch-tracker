@@ -671,7 +671,7 @@ HTML = r"""<!DOCTYPE html>
     -webkit-mask: radial-gradient(circle 6px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; transition: transform .15s; }
   .kopf-tickets.an { display: flex; } .kopf-tickets:hover { transform: translateY(-1px); }
   /* 0.47.1 (Web): Währung heißt „Sterne“ – runde Pille statt Ticket mit Kerben */
-  html.web .kopf-tickets { -webkit-mask: none; mask: none; border-radius: 999px; padding: 0 14px 0 10px; }
+  html.web .kopf-tickets { -webkit-mask: none; mask: none; border-radius: 999px; padding: 0 14px 0 10px; cursor: default; } html.web .kopf-tickets:hover { transform: none; }
   html.web .kopf-tickets .ks { display: none; }
   html.web .kopf-tickets .tk-stern { width: 18px; height: 18px; background: linear-gradient(160deg, #8a5200, #3d2300); filter: drop-shadow(0 1px 0 rgba(255,245,200,.95)); animation: rsfunkelstern 3s ease-in-out infinite; }
   @keyframes rsfunkelstern { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(18deg); } }
@@ -14879,7 +14879,7 @@ function zeichneKopfTickets() {
   if (WEB) {
     const g = SVW.guthaben; box.classList.toggle("an", g != null); if (g == null) return;
     box.innerHTML = `<span class="ki tk-stern"></span><span class="ks"></span><span class="kz">${g.toLocaleString("de-DE")}</span>`;
-    box.title = arT("Deine Sterne – klicken für den 1337 Shop", "Your stars – click for the 1337 Shop");
+    box.title = arT("Deine Sterne", "Your stars");
     if (kopfTicketsAlt !== null && g > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
     kopfTicketsAlt = g; return;
   }
@@ -14892,7 +14892,7 @@ function zeichneKopfTickets() {
   kopfTicketsAlt = ich.gesamt;
   try { lvKopf(); } catch (e) {}
 }
-$("kopf-tickets").addEventListener("click", () => { if (WEB) zeige("shop"); else zeige("tickets"); });
+$("kopf-tickets").addEventListener("click", () => { if (!WEB) zeige("tickets"); });   // im Web nur Anzeige – in den Shop geht es über den Shop-Knopf
 // ---------------- 10.13: Spieler-Level – XP aus allen Spielen (wird wie die Tickets aus den Spieldaten berechnet)
 const LV_RAENGE = [[0, "Bronze", "#e08a4c", "#4a2108"], [25, "Gold", "#f7c843", "#4d3404"], [50, "Smaragd", "#34d399", "#053d27"], [75, "Saphir", "#5aa9ff", "#06264d"], [100, "Amethyst", "#b98cff", "#2a1055"]];
 const LV_GLUECK_TAG = 300;   // XP aus Glücksspielen pro Tag gedeckelt
