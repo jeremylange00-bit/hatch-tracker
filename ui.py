@@ -3746,6 +3746,90 @@ HTML = r"""<!DOCTYPE html>
   .web-spieltabs button { font: inherit; font-weight: 900; font-size: 14px; padding: 9px 18px; border-radius: 11px; cursor: pointer; color: var(--grau); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
   .web-spieltabs button.an { color: #fff; background: linear-gradient(180deg, rgba(72,201,232,.25), rgba(72,201,232,.08)); border-color: rgba(72,201,232,.6); box-shadow: 0 0 14px rgba(72,201,232,.25); }
   html.web #seite-arena #spiel-schiffe { max-width: 1400px; margin: 0 auto; }
+  /* 0.49 Egg Battle (Web) – die 3D-Leinwand liegt fest über der Seite und malt nur in die Bühnen (die sind durchsichtig) */
+  .egw-leinwand { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+  #web-eggbattle { max-width: 1200px; margin: 0 auto; }
+  .egw-kopf { align-items: center; }
+  .egw-heute { text-align: center; background: var(--panel); border: 1px solid var(--rand); border-radius: 14px; padding: 8px 16px; }
+  .egw-heute .l { color: var(--grau); font-size: 12px; font-weight: 800; } .egw-heute .z { font-size: 24px; font-weight: 900; color: #f5b041; white-space: nowrap; }
+  .egw-lobby { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .egw-klein { text-transform: none; letter-spacing: 0; font-weight: 700; }
+  .egw-wahl { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .egw-eikarte { position: relative; text-align: center; padding: 8px 4px 8px; border-radius: 14px; border: 2px solid var(--rand); background: linear-gradient(180deg, #23252e, #191a20); }
+  .egw-eikarte.an { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 18px color-mix(in srgb, var(--c) 40%, transparent); }
+  .egw-eikarte img, .egw-eikarte .egw-ei-ph { display: block; width: 52px; height: 65px; margin: 0 auto 2px; object-fit: contain; }
+  .egw-eikarte b { display: block; font-size: 12.5px; line-height: 1.2; } .egw-eikarte small { display: block; color: var(--grau); font-size: 11px; font-weight: 700; }
+  .egw-anz { position: absolute; top: 4px; right: 7px; font-weight: 900; color: var(--c); font-size: 15px; }
+  .egw-pm { display: flex; gap: 4px; justify-content: center; margin-top: 6px; }
+  .egw-pm button { width: 34px; height: 32px; border-radius: 9px; border: 1px solid var(--rand); background: #14151a; color: var(--text); font: inherit; font-size: 18px; font-weight: 900; line-height: 1; cursor: pointer; }
+  .egw-pm button:disabled { opacity: .3; cursor: default; }
+  .egw-ei-ph { display: inline-block; width: 22px; height: 28px; border-radius: 50% 50% 50% 50% / 58% 58% 42% 42%; background: radial-gradient(circle at 35% 30%, #fff 0, var(--f) 45%, #000 120%); }
+  .egw-korb { display: flex; flex-wrap: wrap; gap: 2px; align-items: center; min-height: 48px; margin: 12px 0 4px; padding: 6px 8px; border-radius: 12px; background: #14151a; border: 1px dashed var(--rand); }
+  .egw-eier { display: inline-flex; flex-wrap: wrap; gap: 1px; align-items: center; vertical-align: middle; }
+  .egw-eier img { width: 24px; height: 30px; object-fit: contain; } .egw-korb .egw-eier img { width: 30px; height: 38px; }
+  .egw-los { margin-top: 12px; width: 100%; }
+  .egw-los:disabled { filter: grayscale(1); opacity: .5; cursor: default; }
+  .egw-wartet { border-color: #f5b041; }
+  .egw-warte { display: flex; align-items: center; gap: 10px; font-size: 17px; margin: 6px 0 10px; }
+  .egw-puls { width: 14px; height: 14px; border-radius: 50%; background: #f5b041; animation: egwpuls 1.2s ease-in-out infinite; }
+  @keyframes egwpuls { 50% { transform: scale(1.6); opacity: .4; } }
+  .egw-raum { position: relative; display: flex; align-items: center; gap: 10px; background: var(--panel); border: 1px solid var(--rand); border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+  .egw-raum .info { flex: 1; min-width: 0; } .egw-raum .info b { display: block; } .egw-raum .info small { display: block; color: var(--grau); font-weight: 700; font-size: 12px; }
+  .egw-raum.klein { padding: 7px 10px; font-size: 13px; } .egw-raum.klein .info span { display: block; font-weight: 800; }
+  .egw-raum.neu { border-color: #f5b041; box-shadow: 0 0 14px rgba(245,176,65,.25); }
+  .egw-neu-tag { position: absolute; top: -8px; left: 10px; font-size: 10px; font-weight: 900; padding: 1px 7px; border-radius: 99px; background: #f5b041; color: #2b1800; }
+  .egw-raum .knopf { white-space: nowrap; } .egw-raum .knopf.sicher { background: #f5b041; color: #2b1800; }
+  .egw-ava { width: 36px; height: 36px; border-radius: 50%; background: #333; flex: none; object-fit: cover; display: inline-grid; place-items: center; font-style: normal; }
+  .egw-w { color: #2ecc71; white-space: nowrap; } .egw-l { color: #ed4245; white-space: nowrap; } .egw-u { color: var(--grau); white-space: nowrap; }
+  .egw-leer { padding: 14px; }
+  .egw-regeln { max-width: 1100px; margin: 16px auto 0; }
+  .egw-arena { max-width: 900px; margin: 0 auto; }
+  .egw-ar-kopf { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .egw-knoepfe { display: flex; gap: 6px; flex-wrap: wrap; }
+  .egw-leiste { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 0 auto 12px; padding: 6px 8px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); width: fit-content; max-width: 100%; }
+  .egw-leiste span { display: grid; place-items: center; width: 34px; height: 42px; border-radius: 9px; transition: transform .2s, opacity .2s; }
+  .egw-leiste img { width: 28px; height: 36px; object-fit: contain; }
+  .egw-leiste span.fertig { opacity: .35; } .egw-leiste span.jetzt { background: rgba(245,176,65,.18); box-shadow: 0 0 0 2px #f5b041; transform: scale(1.1); }
+  .egw-countdown { position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%); z-index: 12; pointer-events: none; font-size: clamp(70px, 14vw, 130px); font-weight: 900; color: #fff; text-shadow: 0 6px 0 rgba(0,0,0,.6), 0 0 40px #f5b041; }
+  .egw-countdown span { display: block; animation: egwcd .9s ease-out; } @keyframes egwcd { from { transform: scale(1.6); opacity: 0; } }
+  .egw-banner { display: none; position: relative; z-index: 11; text-align: center; margin: 0 auto 14px; max-width: 760px; padding: 14px 18px; border-radius: 18px; border: 3px solid #ffd700; background: linear-gradient(100deg, #5a420a, #a07a12 45%, #5a420a); }
+  .egw-banner.an { display: block; animation: ergebnisrein2 .5s cubic-bezier(.2,1.6,.4,1); }
+  .egw-banner.grau { border-color: #5b5f73; background: linear-gradient(100deg, #23252e, #353848 45%, #23252e); }
+  .egw-banner .g { font-size: 28px; font-weight: 900; } .egw-banner .k { color: #ffe9a0; font-weight: 700; } .egw-banner.grau .k { color: var(--grau); }
+  .egw-spalten { display: flex; gap: 10px; align-items: stretch; justify-content: center; }
+  .egw-vs { align-self: center; font-size: 28px; font-weight: 900; color: #ffd700; text-shadow: 0 0 18px rgba(255,215,0,.5); }
+  .egw-sp { flex: 1 1 0; max-width: 400px; background: var(--panel); border: 2px solid color-mix(in srgb, var(--sf) 45%, var(--rand)); border-radius: 18px; padding: 10px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .egw-sp.sieger { border-color: #ffd700; box-shadow: 0 0 26px rgba(255,215,0,.35); }
+  .egw-sp-kopf { display: flex; align-items: center; gap: 8px; } .egw-sp-kopf b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .egw-pk { font-size: 24px; font-weight: 900; color: #f5b041; font-variant-numeric: tabular-nums; }
+  .egw-buehne { position: relative; height: 270px; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.07); }
+  .egw-buehne::before, .egw-buehne::after { content: ""; position: absolute; left: 0; right: 0; height: 34px; z-index: 11; pointer-events: none; }
+  .egw-buehne::before { top: 0; background: linear-gradient(#0b0a16, transparent); } .egw-buehne::after { bottom: 0; background: linear-gradient(transparent, #0b0a16); }
+  .egw-zeiger { position: absolute; top: 50%; width: 0; height: 0; border: 9px solid transparent; z-index: 11; transform: translateY(-50%); pointer-events: none; }
+  .egw-zeiger.l { left: 0; border-left-color: var(--sf); } .egw-zeiger.r { right: 0; border-right-color: var(--sf); }
+  .egw-pet { position: absolute; inset: 0; z-index: 11; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; padding: 0 6px; }
+  .egw-glow { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--pg), transparent 65%); animation: petglow 1.6s ease-in-out infinite; }
+  .egw-pet img, .egw-pfote { position: relative; width: 130px; height: 130px; object-fit: contain; font-size: 80px; line-height: 130px; animation: petpop .8s cubic-bezier(.2,1.8,.4,1) both, petschweb 2.4s ease-in-out .8s infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
+  .egw-pn { position: relative; font-weight: 900; font-size: 14px; line-height: 1.2; text-shadow: 0 2px 4px #000; animation: petpop .6s .15s both; }
+  .egw-pp { position: relative; margin-top: 4px; padding: 2px 12px; border-radius: 999px; background: rgba(0,0,0,.65); border: 1px solid var(--pr); font-weight: 900; font-size: 13px; animation: petpop .6s .25s both; }
+  .egw-selten { position: absolute; top: 10px; left: 0; right: 0; font-size: 21px; font-weight: 900; color: var(--pr); text-shadow: 0 0 14px var(--pr), 0 2px 0 #000; animation: petpop .5s both; }
+  .egw-strahlen { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; z-index: 11; pointer-events: none; opacity: .55;
+    background: repeating-conic-gradient(from 0deg, var(--sf) 0 9deg, transparent 9deg 22deg); -webkit-mask: radial-gradient(circle, #000 10%, transparent 62%); mask: radial-gradient(circle, #000 10%, transparent 62%); animation: drehen 9s linear infinite; }
+  .shiny-t { background: linear-gradient(100deg, #e0a400, #fffbe0 45%, #ffd84a 60%, #e0a400); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: egwgl 2s linear infinite; }
+  @keyframes egwgl { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  .egw-liste { display: flex; flex-direction: column; gap: 5px; max-height: 240px; overflow-y: auto; }
+  .egw-zeile { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 10px; background: #14151a; border-left: 4px solid var(--zf); font-size: 13px; font-weight: 800; }
+  .egw-zeile img, .egw-zeile > span:first-child { width: 26px; height: 26px; object-fit: contain; flex: none; } .egw-zeile .n { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .egw-zeile .p { color: #f5b041; white-space: nowrap; }
+  @media (max-width: 760px) {
+    .egw-lobby { grid-template-columns: 1fr; } .egw-wahl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .egw-spalten { gap: 6px; } .egw-vs { display: none; } .egw-sp { padding: 6px; gap: 6px; border-radius: 14px; }
+    .egw-buehne { height: 200px; } .egw-pk { font-size: 18px; } .egw-sp-kopf b { font-size: 13px; } .egw-ava { width: 28px; height: 28px; }
+    .egw-pet img, .egw-pfote { width: 84px; height: 84px; font-size: 54px; line-height: 84px; } .egw-glow { width: 140px; height: 140px; } .egw-pn { font-size: 12px; } .egw-pp { font-size: 11.5px; padding: 1px 8px; } .egw-selten { font-size: 16px; }
+    .egw-zeile { font-size: 11.5px; padding: 4px 6px; gap: 5px; } .egw-zeile img { width: 20px; height: 20px; } .egw-liste { max-height: 180px; }
+    .egw-leiste span { width: 26px; height: 32px; } .egw-leiste img { width: 22px; height: 28px; }
+    .egw-banner .g { font-size: 22px; }
+    html.web .web-spieltabs { flex-wrap: wrap; }
+  }
   html.web [data-rlart="level"], html.web [data-rlart="tickets"], html.web #rl-umschalter { display: none !important; }
   .tku-z { font-size: 17px; color: #ffd36b; }
   .tku-runde { max-width: 900px; margin: 0 auto 18px; padding: 16px; border-radius: 18px; background: linear-gradient(160deg, rgba(255,200,80,.1), rgba(255,120,40,.04)); border: 1px solid rgba(255,200,90,.35); }
@@ -8139,7 +8223,7 @@ function bsAdminBinden(box) {
 // ---------------- 0.48.1 (Web): Sterne-Statistik – nur für den Admin: wie viele Sterne werden verteilt und wofür
 const ST = {tage: 7, d: null, laedt: false};
 const ST_Q = {hatch: ["🥚", "Hatches", "Hatches", "#ffd36b"], besuch: ["🔥", "Tägl. Besuch", "Daily visit", "#ff9f43"], schiffe: ["⚓", "Schiffe (Spieler)", "Sea Battle (players)", "#3fd8ff"],
-  bots: ["🤖", "Schiffe (Bots)", "Sea Battle (bots)", "#b57cff"], admin: ["🛡️", "Von dir vergeben", "Given by you", "#9aa3b5"], erstattet: ["↩", "Erstattet", "Refunded", "#7dff9a"], sonstiges: ["•", "Sonstiges", "Other", "#666"]};
+  bots: ["🤖", "Schiffe (Bots)", "Sea Battle (bots)", "#b57cff"], eggbattle: ["🥚", "Egg Battle", "Egg Battle", "#ff8a2a"], admin: ["🛡️", "Von dir vergeben", "Given by you", "#9aa3b5"], erstattet: ["↩", "Erstattet", "Refunded", "#7dff9a"], sonstiges: ["•", "Sonstiges", "Other", "#666"]};
 async function stLaden() {
   if (ST.laedt) return; ST.laedt = true;
   try { ST.d = await pywebview.api.sterne_statistik(ST.tage); } catch (e) { ST.d = null; }
@@ -9808,6 +9892,8 @@ function svwTab(t) {
   SVW.tab = t; document.querySelectorAll(".web-spieltabs button").forEach(b => b.classList.toggle("an", b.dataset.wt === t));
   $("arena").style.display = t === "duelle" ? "" : "none"; $("spiel-schiffe").classList.toggle("aktiv", t === "schiffe");
   if ($("web-shop")) $("web-shop").style.display = t === "shop" ? "" : "none";
+  if ($("web-eggbattle")) $("web-eggbattle").style.display = t === "eggbattle" ? "" : "none";
+  if (t === "eggbattle") egwOeffnen();
   try { localStorage.setItem("spiele-tab", t); } catch (e) {}
   if (t === "schiffe") { zeichneSchiffe(); svwLaden(); }
   if (t === "shop") shopLaden();
@@ -9835,8 +9921,8 @@ function shopZeichnen(meldung) {
           : `<button class="shop-kauf" data-shopkauf="${t.id}" ${kann ? "" : "disabled"}><span class="tk-z">${t.preis.toLocaleString("de-DE")}</span><b>${arT("Kaufen", "Buy")}</b></button>`}
         ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Sterne", "more stars")}</small>` : ""}</div>`; }).join("")}</div>
     <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Sterne", "How to earn stars")}</b><br>
-      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 1.000 Sterne pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Sterne, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
-        "🥚 Hatches: 1 to 1,000 stars per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 stars, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
+      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 1.000 Sterne pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Sterne, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8 · 🥚 Egg Battle: +2 pro Sieg (5 Battles am Tag)",
+        "🥚 Hatches: 1 to 1,000 stars per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 stars, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots · 🥚 Egg Battle: +2 per win (5 battles a day)")}</div>`;
   box.querySelectorAll("[data-shopkauf]").forEach(b => b.onclick = async () => {
     const t = d.titel.find(x => x.id === b.dataset.shopkauf);
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.querySelector("b").textContent = arT("Wirklich kaufen?", "Really buy?"); setTimeout(() => { if (b.isConnected) shopZeichnen(); }, 3500); return; }
@@ -9849,13 +9935,547 @@ function shopZeichnen(meldung) {
   });
   box.querySelectorAll("[data-shopan]").forEach(b => b.onclick = async () => { b.disabled = true; await pywebview.api.titel_setzen(b.dataset.shopan); lvCache.t = 0; try { await hole1(); } catch (e) {} lvKopf(); shopZeichnen(); });
 }
+// ---- 0.49 Egg Battle (Web): 3D-Engine (Three.js wird erst geladen, wenn man den Tab öffnet). Alles in einer Funktion, damit sich nichts mit dem Rest beißt.
+function egwEngine() {
+  const S = {ton: true};
+  try { S.ton = localStorage.getItem("egw-ton") !== "0"; } catch (e) {}
+  // ---------- Ton (synthetisch, trockenes Knacken wie eine echte Schale)
+  let AC = null, LAUT = 1, KLICK = null;
+  const ac = () => { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } return AC; };
+  function ton(frq, dauer, typ = "sine", lautst = .15) {
+    const a = ac(); if (!a || !S.ton) return;
+    const o = a.createOscillator(), g = a.createGain(); o.type = typ; o.frequency.value = frq;
+    g.gain.setValueAtTime(lautst * LAUT, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + dauer);
+    o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dauer);
+  }
+  function klickPuffer() {
+    const a = ac(); if (!a) return null; if (KLICK) return KLICK;
+    KLICK = [2, 3, 5, 8].map(ms => { const n = Math.round(a.sampleRate * ms / 1000), b = a.createBuffer(1, n, a.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4); return b; });
+    return KLICK;
+  }
+  function klick(wann, laut, hell) {
+    const a = ac(), P = klickPuffer(); if (!a || !P || !S.ton) return;
+    const src = a.createBufferSource(); src.buffer = P[Math.floor(Math.random() * P.length)];
+    const f = a.createBiquadFilter(); f.type = "highpass"; f.frequency.value = hell; f.Q.value = .7;
+    const pk = a.createBiquadFilter(); pk.type = "peaking"; pk.frequency.value = 3200 + Math.random() * 2500; pk.gain.value = 9; pk.Q.value = 1.5;
+    const g = a.createGain(); g.gain.value = laut * LAUT;
+    src.playbackRate.value = .8 + Math.random() * .5;
+    src.connect(f).connect(pk).connect(g).connect(a.destination); src.start(a.currentTime + wann);
+  }
+  function tock(laut) {
+    const a = ac(); if (!a || !S.ton) return;
+    const o = a.createOscillator(), g = a.createGain(); o.type = "sine"; o.frequency.setValueAtTime(1150, a.currentTime); o.frequency.exponentialRampToValueAtTime(420, a.currentTime + .035);
+    g.gain.setValueAtTime(Math.max(.002, laut * LAUT), a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .05);
+    o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .06);
+    klick(0, laut * 1.6, 1500);
+  }
+  function knistern(dauer, anzahl, laut, hell = 2200) {
+    for (let i = 0; i < anzahl; i++) { const t = Math.pow(Math.random(), 1.6) * dauer; klick(t, laut * (1 - t / dauer * .7) * (.5 + Math.random() * .7), hell + Math.random() * 1800); }
+  }
+  const knack = () => { tock(.55); knistern(.5, 26, .5); };
+  const platzen = () => { knistern(.22, 46, .85, 1600); tock(.35); const l = LAUT; setTimeout(() => { const a = LAUT; LAUT = l; knistern(.9, 22, .22, 3500); LAUT = a; }, 380); };
+  const chime = s => { const l = LAUT; [523, 659, 784, 1046, 1318].slice(0, 2 + s).forEach((f, i) => setTimeout(() => { const a = LAUT; LAUT = l; ton(f, .5, "sine", .12); LAUT = a; }, i * 70)); };
+
+  // ---------- 3D-Grundlagen: eine Leinwand über der Seite, die nur in die Bühnen der Spalten malt
+  const cv = document.createElement("canvas"); cv.className = "egw-leinwand"; cv.setAttribute("aria-hidden", "true"); document.body.appendChild(cv);
+  const R = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.outputEncoding = THREE.sRGBEncoding; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  R.autoClear = false; R.setClearColor(0x000000, 0);
+  const SZ = new THREE.Scene();
+  SZ.add(new THREE.HemisphereLight("#9fa8ff", "#1a0f22", .6));
+  const sonne = new THREE.DirectionalLight("#fff2dd", 1.3); sonne.position.set(3, 7, 6); SZ.add(sonne);
+  const r1 = new THREE.DirectionalLight("#7a5cff", .9); r1.position.set(-6, 3, -4); SZ.add(r1);
+  const r2 = new THREE.DirectionalLight("#ff5c8a", .6); r2.position.set(6, 2, -5); SZ.add(r2);
+
+  // ---------- Eier (eines pro Seltenheit), Texturen prozedural
+  const EI = {secret: {farbe: "#ff4d5e", rc: "#ff6b6b"}, divine: {farbe: "#ffd84a", rc: "#ffe37a"}, supreme: {farbe: "#e0283c", rc: "#ff8a2a"},
+    mysterious: {farbe: "#9b4dff", rc: "#c58bff"}, ultimate: {farbe: "#1a1030", rc: "#ffe37a"}};
+  const TEX = {};
+  function eiTextur(id) {
+    if (TEX[id]) return TEX[id];
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const g = c.getContext("2d");
+    const rnd = (a, b) => a + Math.random() * (b - a), lg = g.createLinearGradient(0, 0, 0, 512);
+    if (id === "secret") { lg.addColorStop(0, "#ff7a7a"); lg.addColorStop(.55, "#d8263a"); lg.addColorStop(1, "#6a0614"); g.fillStyle = lg; g.fillRect(0, 0, 1024, 512);
+      g.font = "900 64px Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+      for (let i = 0; i < 34; i++) { g.save(); g.translate(rnd(0, 1024), rnd(40, 480)); g.rotate(rnd(-.5, .5)); g.globalAlpha = rnd(.25, .55); g.fillStyle = i % 3 ? "#2a0006" : "#ffd6da"; g.font = `900 ${rnd(34, 70) | 0}px Arial, sans-serif`; g.fillText("?", 0, 0); g.restore(); } }
+    if (id === "divine") { lg.addColorStop(0, "#fffbe8"); lg.addColorStop(.5, "#ffe07a"); lg.addColorStop(1, "#c98a00"); g.fillStyle = lg; g.fillRect(0, 0, 1024, 512);
+      g.fillStyle = "rgba(255,255,255,.95)";
+      for (let i = 0; i < 60; i++) { const x = rnd(0, 1024), y = rnd(20, 490), r = rnd(6, 18); g.beginPath();
+        for (let k = 0; k < 8; k++) { const a = k / 8 * Math.PI * 2, rr = k % 2 ? r * .22 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill(); }
+      g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 10; g.beginPath(); for (let x = 0; x <= 1024; x += 8) g.lineTo(x, 256 + Math.sin(x / 1024 * Math.PI * 6) * 26); g.stroke(); }
+    if (id === "supreme") { lg.addColorStop(0, "#ff5a5a"); lg.addColorStop(1, "#7a0814"); g.fillStyle = lg; g.fillRect(0, 0, 1024, 512);
+      g.fillStyle = "#ffcf40"; g.beginPath(); g.moveTo(0, 270); for (let x = 0; x <= 1024; x += 64) { g.lineTo(x + 32, 230); g.lineTo(x + 64, 270); } g.lineTo(1024, 310); for (let x = 1024; x >= 0; x -= 64) { g.lineTo(x - 32, 350); g.lineTo(x - 64, 310); } g.fill();
+      g.fillStyle = "rgba(255,230,150,.9)"; for (let i = 0; i < 30; i++) { const x = rnd(0, 1024), y = rnd(20, 180), r = rnd(6, 14); g.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 - Math.PI / 2, rr = k % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } g.fill(); } }
+    if (id === "mysterious") { lg.addColorStop(0, "#c08bff"); lg.addColorStop(1, "#3a0c80"); g.fillStyle = lg; g.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 70; i++) { const x = rnd(0, 1024), y = rnd(40, 470), r = rnd(10, 30); const rg = g.createRadialGradient(x - r / 3, y - r / 3, 1, x, y, r);
+        rg.addColorStop(0, "#fff6c2"); rg.addColorStop(.5, "#ffcf40"); rg.addColorStop(1, "#a86a00"); g.fillStyle = rg; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }
+    if (id === "ultimate") { g.fillStyle = "#120b26"; g.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 9; i++) { const y = 40 + i * 52; const h = g.createLinearGradient(0, 0, 1024, 0);
+        ["#ff4d5e", "#ffd84a", "#7dff9a", "#3fd8ff", "#b57cff", "#ff4d5e"].forEach((f, k) => h.addColorStop(k / 5, f));
+        g.globalAlpha = .55; g.fillStyle = h; g.beginPath(); for (let x = 0; x <= 1024; x += 8) g.lineTo(x, y + Math.sin((x / 1024 + i * .13) * Math.PI * 6) * 14); for (let x = 1024; x >= 0; x -= 8) g.lineTo(x, y + 12 + Math.sin((x / 1024 + i * .13) * Math.PI * 6) * 14); g.fill(); }
+      g.globalAlpha = 1; g.fillStyle = "#fff"; for (let i = 0; i < 160; i++) { g.globalAlpha = rnd(.3, 1); g.fillRect(rnd(0, 1024), rnd(0, 512), 2, 2); } g.globalAlpha = 1; }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
+    return TEX[id] = {c, g, t};
+  }
+  function eiTexturKopie(id) {   // eigene Kopie, weil Risse direkt in die Textur gemalt werden
+    const q = eiTextur(id).c, c = document.createElement("canvas"); c.width = q.width; c.height = q.height; const g = c.getContext("2d"); g.drawImage(q, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; return {c, g, t};
+  }
+  const glanz = id => ({roughness: id === "ultimate" ? .25 : .38, metalness: id === "ultimate" ? .35 : id === "divine" ? .25 : .05, clearcoat: .7, clearcoatRoughness: .25});
+
+  // Ei mit Bruchstücken (Voronoi auf der Schale → unregelmäßige Splitter)
+  const PROFIL = Array.from({length: 44}, (_, i) => { const t = i / 43, y = -1 + 2 * t;
+    const r = Math.sqrt(Math.max(0, 1 - y * y)) * (1 - .16 * y) * .74; return new THREE.Vector2(Math.max(r, .0001), y * .94); });
+  const BASIS = new THREE.LatheGeometry(PROFIL, 72, Math.PI, Math.PI * 2);
+  const EINSCHLAG = new THREE.Vector3(0, .12, .72);
+  function ei(id) {
+    const gruppe = new THREE.Group(), e = EI[id];
+    const farbe = eiTexturKopie(id);
+    const riss = document.createElement("canvas"); riss.width = 1024; riss.height = 512; const rg = riss.getContext("2d");
+    rg.fillStyle = "#000"; rg.fillRect(0, 0, 1024, 512);
+    const rissT = new THREE.CanvasTexture(riss); rissT.wrapS = THREE.RepeatWrapping;
+    const mat = new THREE.MeshPhysicalMaterial(Object.assign({map: farbe.t, emissiveMap: rissT, emissive: new THREE.Color(e.rc), emissiveIntensity: 0}, glanz(id)));
+    const innen = new THREE.MeshStandardMaterial({color: id === "ultimate" ? "#2a1f45" : "#fff3df", emissive: new THREE.Color(e.rc), emissiveIntensity: .25, roughness: .85, side: THREE.BackSide});
+    const pos = BASIS.attributes.position, uv = BASIS.attributes.uv, idx = BASIS.index.array, keime = [];
+    for (let k = 0; k < 30; k++) { let v; do { v = new THREE.Vector3().fromBufferAttribute(pos, Math.floor(Math.random() * pos.count)); } while (k < 12 ? v.distanceTo(EINSCHLAG) > .55 : false); keime.push(v); }
+    const zu = new Int16Array(idx.length / 3), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), m = new THREE.Vector3();
+    for (let t = 0; t < zu.length; t++) {
+      a.fromBufferAttribute(pos, idx[t * 3]); b.fromBufferAttribute(pos, idx[t * 3 + 1]); c.fromBufferAttribute(pos, idx[t * 3 + 2]);
+      m.copy(a).add(b).add(c).multiplyScalar(1 / 3); m.x += Math.sin(m.y * 23) * .025; m.y += Math.sin(m.x * 19 + m.z * 7) * .03;
+      let best = 0, bd = 1e9; keime.forEach((k, i) => { const d = k.distanceToSquared(m); if (d < bd) { bd = d; best = i; } }); zu[t] = best;
+    }
+    const stuecke = [];
+    for (let k = 0; k < keime.length; k++) {
+      const P = [], U = [], PI = [];
+      for (let t = 0; t < zu.length; t++) if (zu[t] === k) for (let q = 0; q < 3; q++) { const vi = idx[t * 3 + q];
+        const vx = pos.getX(vi), vy = pos.getY(vi), vz = pos.getZ(vi); P.push(vx, vy, vz); U.push(uv.getX(vi), uv.getY(vi)); PI.push(vx * .955, vy * .975, vz * .955); }
+      if (!P.length) continue;
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2));
+      g.computeVertexNormals(); g.computeBoundingBox();
+      const mitte = new THREE.Vector3(); g.boundingBox.getCenter(mitte); g.translate(-mitte.x, -mitte.y, -mitte.z);
+      const gi = new THREE.BufferGeometry(); gi.setAttribute("position", new THREE.Float32BufferAttribute(PI, 3)); gi.computeVertexNormals(); gi.translate(-mitte.x, -mitte.y, -mitte.z);
+      const st = new THREE.Group(); st.position.copy(mitte); st.add(new THREE.Mesh(g, mat), new THREE.Mesh(gi, innen)); gruppe.add(st);
+      stuecke.push({o: st, v: new THREE.Vector3(), w: new THREE.Vector3(), mitte: mitte.clone()});
+    }
+    const kante = new Map(), linien = [];
+    for (let t = 0; t < zu.length; t++) for (let q = 0; q < 3; q++) {
+      const i0 = idx[t * 3 + q], i1 = idx[t * 3 + (q + 1) % 3], key = i0 < i1 ? i0 + "_" + i1 : i1 + "_" + i0;
+      const alt = kante.get(key); if (alt === undefined) kante.set(key, zu[t]);
+      else if (alt !== zu[t]) { a.fromBufferAttribute(pos, i0); b.fromBufferAttribute(pos, i1); m.copy(a).add(b).multiplyScalar(.5);
+        const l = [uv.getX(i0), uv.getY(i0), uv.getX(i1), uv.getY(i1)]; l.d = m.distanceTo(EINSCHLAG) + Math.random() * .05; linien.push(l); }
+    }
+    for (let r = 0; r < 12; r++) { let u = .5, v = .58, w = r / 12 * Math.PI * 2;
+      for (let i = 0; i < 10; i++) { w += (Math.random() - .5) * 1.1; const nu = u + Math.cos(w) * .008, nv = v + Math.sin(w) * .016; const l = [u, v, nu, nv]; l.d = i * .03; l.fein = true; linien.push(l); u = nu; v = nv; } }
+    linien.sort((p, q) => p.d - q.d);
+    gruppe.userData = {id, e, mat, innen, farbe, rg, rissT, stuecke, linien, gezeichnet: 0, zustand: "ganz", t: 0, stoss: 0};
+    return gruppe;
+  }
+  function risseZeichnen(o, fortschritt) {
+    const u = o.userData, bis = Math.floor(u.linien.length * Math.min(1, fortschritt));
+    if (bis <= u.gezeichnet) return;
+    const fg = u.farbe.g;
+    for (let i = u.gezeichnet; i < bis; i++) {
+      const l = u.linien[i]; if (Math.abs(l[0] - l[2]) > .5) continue;
+      const x0 = l[0] * 1024, y0 = (1 - l[1]) * 512, x1 = l[2] * 1024, y1 = (1 - l[3]) * 512;
+      u.rg.strokeStyle = "rgba(255,245,215,.95)"; u.rg.lineWidth = l.fein ? 2.5 : 4.5; u.rg.shadowColor = "#fff"; u.rg.shadowBlur = 8; u.rg.lineCap = "round";
+      u.rg.beginPath(); u.rg.moveTo(x0, y0); u.rg.lineTo(x1, y1); u.rg.stroke();
+      fg.strokeStyle = "rgba(25,12,5,.9)"; fg.lineWidth = l.fein ? 1.5 : 3; fg.lineCap = "round"; fg.beginPath(); fg.moveTo(x0, y0); fg.lineTo(x1, y1); fg.stroke();
+    }
+    u.gezeichnet = bis; u.rissT.needsUpdate = true; u.farbe.t.needsUpdate = true;
+  }
+  const WALZ_MAT = {};
+  function walzEi(id) {
+    if (!WALZ_MAT[id]) WALZ_MAT[id] = new THREE.MeshPhysicalMaterial(Object.assign({map: eiTextur(id).t}, glanz(id)));
+    return new THREE.Mesh(BASIS, WALZ_MAT[id]);
+  }
+  function hammer(farbe) {
+    const g = new THREE.Group();
+    const stiel = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, 1.08, 12), new THREE.MeshStandardMaterial({color: "#5a3416", roughness: .6})); stiel.position.y = .54; g.add(stiel);
+    const kopf = new THREE.Mesh(new THREE.CylinderGeometry(.15, .15, .46, 8), new THREE.MeshPhysicalMaterial({color: farbe, metalness: .85, roughness: .22, clearcoat: 1}));
+    kopf.rotation.z = Math.PI / 2; kopf.position.y = 1.08; g.add(kopf);
+    for (const sx of [-1, 1]) { const kap = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, .05, 8), new THREE.MeshStandardMaterial({color: "#2a2a35", metalness: .9, roughness: .3}));
+      kap.rotation.z = Math.PI / 2; kap.position.set(sx * .23, 1.08, 0); g.add(kap); }
+    const dreh = new THREE.Group(); dreh.add(g); dreh.position.set(1.02, -.12, .95); dreh.visible = false; dreh.userData = {t: -1}; return dreh;
+  }
+  const scheibeTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+    const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, "rgba(255,255,255,.55)"); r.addColorStop(.45, "rgba(255,255,255,.16)"); r.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  // Splitter, Funken, Blitz, Lichtsäule
+  const FX = [];
+  const splitGeo = new THREE.TetrahedronGeometry(.05);
+  function splitter(pos, farbe, n, kraft) {
+    for (let i = 0; i < n; i++) {
+      const m = new THREE.Mesh(splitGeo, new THREE.MeshStandardMaterial({color: farbe, roughness: .4, transparent: true})); m.position.copy(pos);
+      const d = new THREE.Vector3(Math.random() - .5, Math.random() * .9 + .1, Math.random() - .5).normalize().multiplyScalar(kraft * (.5 + Math.random()));
+      SZ.add(m); FX.push({art: "spl", m, v: d, w: new THREE.Vector3(Math.random() * 12, Math.random() * 12, 0), t: 0, max: 1.3 + Math.random() * .6});
+    }
+  }
+  function funken(pos, farbe, n) {
+    const p = new Float32Array(n * 3), v = [];
+    for (let i = 0; i < n; i++) { p.set([pos.x, pos.y, pos.z], i * 3); v.push(new THREE.Vector3((Math.random() - .5) * 6, Math.random() * 5 + 1, (Math.random() - .3) * 5)); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3));
+    const m = new THREE.Points(g, new THREE.PointsMaterial({color: farbe, size: .07, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
+    SZ.add(m); FX.push({art: "fun", m, v, t: 0});
+  }
+  const blitzTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d");
+    const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.25, "rgba(255,240,200,.8)"); r.addColorStop(1, "rgba(255,200,100,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  function blitz(pos, farbe, gr) { const s = new THREE.Sprite(new THREE.SpriteMaterial({map: blitzTex, color: farbe, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false}));
+    s.position.copy(pos); s.scale.setScalar(.1); SZ.add(s); FX.push({art: "bli", m: s, t: 0, g: gr}); }
+  function saeule(x, farbe) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.55, .9, 7, 32, 1, true), new THREE.MeshBasicMaterial({color: farbe, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false}));
+    m.position.set(x, 2.5, 0); SZ.add(m); FX.push({art: "sae", m, t: 0}); }
+  function fxTick(dt) {
+    for (let i = FX.length - 1; i >= 0; i--) { const f = FX[i]; f.t += dt; let weg = false;
+      if (f.art === "spl") { f.v.y -= 12 * dt; f.m.position.addScaledVector(f.v, dt); f.m.rotation.x += f.w.x * dt; f.m.rotation.y += f.w.y * dt;
+        f.m.material.opacity = Math.max(0, 1 - Math.max(0, f.t - f.max + .5) / .5); weg = f.t > f.max; }
+      else if (f.art === "fun") { const p = f.m.geometry.attributes.position;
+        for (let k = 0; k < f.v.length; k++) { f.v[k].y -= 7 * dt; p.setXYZ(k, p.getX(k) + f.v[k].x * dt, p.getY(k) + f.v[k].y * dt, p.getZ(k) + f.v[k].z * dt); }
+        p.needsUpdate = true; f.m.material.opacity = Math.max(0, 1 - f.t / 1.2); weg = f.t > 1.2; }
+      else if (f.art === "bli") { const p = Math.min(1, f.t / .35); f.m.scale.setScalar(.2 + p * f.g); f.m.material.opacity = 1 - p; weg = p >= 1; }
+      else if (f.art === "sae") { f.m.material.opacity = Math.min(.35, f.t * 1.5) * Math.max(0, 1 - Math.max(0, f.t - 1.2)); f.m.rotation.y += dt; weg = f.t > 2.2; }
+      if (weg) { SZ.remove(f.m); if (f.art === "fun") f.m.geometry.dispose(); f.m.material.dispose(); FX.splice(i, 1); } }
+  }
+  function fxLeeren() { FX.forEach(f => SZ.remove(f.m)); FX.length = 0; }
+
+  // ---------- Fotos der Eier (für Lobby und Eier-Leiste), einmal gerendert
+  const FOTO = {};
+  (function fotos() {
+    const W = 128, H = 160, pr = R.getPixelRatio();
+    R.setSize(Math.max(innerWidth, W), Math.max(innerHeight, H), false);
+    const kam = new THREE.PerspectiveCamera(30, W / H, .1, 50); kam.position.set(-40, .35, 4.4); kam.lookAt(-40, 0, 0);
+    const c2 = document.createElement("canvas"); c2.width = W * pr; c2.height = H * pr; const g2 = c2.getContext("2d");
+    for (const id of Object.keys(EI)) {
+      const m = walzEi(id); m.position.set(-40, 0, 0); m.rotation.y = -.5; SZ.add(m);
+      R.setScissorTest(true); R.setViewport(0, 0, W, H); R.setScissor(0, 0, W, H); R.setClearColor(0, 0); R.clear(); R.render(SZ, kam);
+      g2.clearRect(0, 0, c2.width, c2.height); g2.drawImage(R.domElement, 0, R.domElement.height - H * pr, W * pr, H * pr, 0, 0, c2.width, c2.height);
+      FOTO[id] = c2.toDataURL("image/png"); SZ.remove(m);
+    }
+    R.setScissorTest(false); R.clear();
+  })();
+
+  // ---------- Battle-Ablauf (Zeit kommt vom Server: beide sehen dasselbe zur selben Zeit)
+  const ABST = 2.3, WALZ_N = 12, WALZ_T = 1.9, SCHLAG = [2.35, 2.9, 3.45], VERSATZ = .14, RUNDE_MS = 6400;
+  let B = null;
+  function spalteBauen(s, i) {
+    const X = i * 14, g = new THREE.Group(); g.position.x = X; SZ.add(g);
+    const scheibe = new THREE.Mesh(new THREE.CircleGeometry(2.1, 48), new THREE.MeshBasicMaterial({map: scheibeTex, color: s.farbe, transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending}));
+    scheibe.position.set(0, 0, -1.6); g.add(scheibe);
+    const hm = hammer(s.farbe); g.add(hm);
+    const licht = new THREE.PointLight("#ffffff", 0, 5, 2); licht.position.set(0, .2, 1.2); g.add(licht);
+    return Object.assign({}, s, {i, X, g, kam: new THREE.PerspectiveCamera(32, 1, .1, 40), hm, licht, walze: null, ziel: null, schlaege: 0, schuettel: 0, gezeigt: {}, nr: -1});
+  }
+  // b = {reihe: [ids], spalten: [{el, farbe, du}], zuege: [[z], [z]], T0 (Serverzeit ms), jetzt(), beiPet(i, k, effekt), beiEnde(), beiCountdown(n)}
+  function starten(b) {
+    stoppen();
+    B = Object.assign({}, b, {k: -1, ende: false, cd: null});
+    B.spalten = b.spalten.map((s, i) => spalteBauen(s, i));
+  }
+  function stoppen() {
+    if (!B) return;
+    B.spalten.forEach(c => { SZ.remove(c.g); c.g.traverse(o => { if (o.geometry && o.geometry !== BASIS) o.geometry.dispose(); }); });
+    fxLeeren(); B = null;
+  }
+  function zeigen(c, k, effekt) { if (c.gezeigt[k]) return; c.gezeigt[k] = true; B.beiPet(c.i, k, effekt); }
+  function rundeStarten(k) {
+    const id = B.reihe[k];
+    B.spalten.forEach(c => {
+      for (let j = 0; j < k; j++) zeigen(c, j, false);   // verpasste Eier ohne Animation nachtragen
+      if (c.walze) c.g.remove(c.walze);
+      const z = B.zuege[c.i][k];
+      c.schlaege = 0; c.getickt = 0; c.nr = k; c.weg = c.wegAlt = 0; c.licht.intensity = 0;
+      const w = new THREE.Group();
+      for (let j = 0; j < WALZ_N; j++) { const m = walzEi(B.reihe[Math.floor(Math.random() * B.reihe.length)]); m.position.y = j * ABST; m.rotation.y = Math.random() * 6; w.add(m); }
+      const o = ei(id); o.position.y = WALZ_N * ABST; o.userData.y0 = o.position.y; o.userData.z = z; w.add(o);
+      c.walze = w; c.ziel = o; c.g.add(w);
+    });
+  }
+  const easeOut = x => 1 - Math.pow(1 - x, 3), easeInOut = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+  const walzWeg = t => { const D = WALZ_N * ABST, u = Math.min(1, t / WALZ_T); return u < .86 ? (D + .32) * easeOut(u / .86) : D + .32 - .32 * easeInOut((u - .86) / .14); };
+  const STUFE_F = ["", null, "#ffd84a", "#4cff7a", "#c58bff"];
+  function hammerSchlag(c, n) { const d = c.hm.userData; c.hm.visible = true; d.t = 0; d.treffer = false; d.beiTreffer = () => treffer(c, n); }
+  function treffer(c, n) {
+    if (!B || !c.ziel) return;
+    const o = c.ziel, u = o.userData, z = u.z, k = c.nr; LAUT = c.du ? 1 : .35;
+    const vorn = new THREE.Vector3(c.X, .12, .74), selten = z.t >= 3 || z.s || ["mysterious", "ultimate"].includes(z.e);
+    if (n < 3) {
+      tock(.45 + n * .08); knistern(.3, 8 + n * 8, .4);
+      funken(vorn, "#fff2c0", 12 + n * 10); u.stoss = .2; c.schuettel = .12;
+      risseZeichnen(o, n * .3); u.mat.emissiveIntensity = n * .9; c.licht.intensity = n * 1.2;
+      if (n === 2 && selten) { const f = STUFE_F[z.t] || u.e.rc; u.mat.emissive.set(f); c.licht.color.set(f); u.gluehen = true; }
+      return;
+    }
+    const farbe = STUFE_F[z.t] || u.e.rc;
+    u.zustand = "risse"; u.t = 0; u.mat.emissive.set(farbe); c.licht.color.set(farbe); u.innen.emissive.set(farbe);
+    knack(); c.schuettel = .3; blitz(vorn, "#ffffff", 1.2); funken(vorn, farbe, 40);
+    u.fertig = () => {
+      LAUT = c.du ? 1 : .35; platzen(); c.schuettel = .45;
+      const mitte = new THREE.Vector3(c.X, 0, 0);
+      blitz(mitte, farbe, 4.5); funken(mitte, farbe, 110); splitter(mitte, u.e.farbe, 16, 3.5);
+      for (const s of u.stuecke) { const r = s.mitte.clone().normalize(); r.z = Math.min(r.z, .2) - .5;
+        s.v.copy(r.multiplyScalar(2.6 + Math.random() * 2.6)).add(new THREE.Vector3(0, 1.6 + Math.random() * 2, 0));
+        s.w.set((Math.random() - .5) * 14, (Math.random() - .5) * 14, (Math.random() - .5) * 14); }
+      u.zustand = "fliegt"; u.t = 0; saeule(c.X, farbe); chime(z.t);
+      zeigen(c, k, true);
+    };
+  }
+  function spalteTick(c, rt, dt, zeit) {
+    if (!c.walze) return;
+    const t = rt - c.i * VERSATZ, o = c.ziel, u = o.userData;
+    if (t >= 0 && t <= WALZ_T + .05) {
+      c.weg = walzWeg(t); const v = (c.weg - c.wegAlt) / Math.max(dt, 1e-3); c.wegAlt = c.weg;
+      c.walze.position.y = -c.weg;
+      const st = 1 + Math.min(.35, Math.abs(v) * .018), q = 1 / Math.sqrt(st);
+      c.walze.children.forEach(m => { m.scale.set(q, st, q); if (m !== o) m.rotation.y += dt * 2; });
+      const tick = Math.floor((c.weg + ABST / 2) / ABST);
+      if (tick !== c.getickt) { c.getickt = tick; if (c.du && tick <= WALZ_N) { LAUT = .7; klick(0, .5, 2600); } }
+    } else if (t < 0) c.walze.position.y = 0;
+    if (t > WALZ_T && c.walze.children.length > 1) { c.walze.children.filter(m => m !== o).forEach(m => c.walze.remove(m)); c.walze.position.y = -WALZ_N * ABST; o.scale.set(1, 1, 1); }
+    SCHLAG.forEach((ts, k) => { if (c.schlaege === k && t >= ts - .32) { c.schlaege++; hammerSchlag(c, k + 1); } });
+    u.t += dt;
+    if (u.zustand === "ganz") {
+      if (t > WALZ_T) { o.rotation.y = Math.sin(zeit * .8 + c.i) * .3; o.position.y = u.y0 + Math.sin(zeit * 2.2 + c.i) * .03; }
+      if (u.stoss > 0) { u.stoss = Math.max(0, u.stoss - dt); o.rotation.z = Math.sin(u.stoss * 80) * u.stoss * .4; const q = 1 - u.stoss * .25; o.scale.set(2 - q, q, 2 - q); }
+      else if (t > WALZ_T) { o.rotation.z = 0; o.scale.set(1, 1, 1); }
+      if (u.gluehen) { const p = .9 + Math.sin(zeit * 9) * .5; u.mat.emissiveIntensity = 1.4 + p; c.licht.intensity = 2 + p * 1.5; }
+      if (u.id === "ultimate") u.farbe.t.offset.x += dt * .03;
+    } else if (u.zustand === "risse") {
+      const p = Math.min(1, u.t / .55);
+      risseZeichnen(o, .15 + p * .85); u.mat.emissiveIntensity = 1 + p * 2; c.licht.intensity = 2 + p * 4;
+      for (const s of u.stuecke) { const n = s.mitte.clone().normalize(); s.o.position.copy(s.mitte).addScaledVector(n, p * p * .035 * (1 + Math.sin(s.mitte.y * 9))); }
+      o.rotation.z = Math.sin(u.t * 70) * .05 * (1 - p * .3); o.position.x = Math.sin(u.t * 90) * .025;
+      const sq = 1 - Math.sin(Math.min(1, u.t / .12) * Math.PI) * .07; o.scale.set(1 + (1 - sq) * .6, sq, 1 + (1 - sq) * .6);
+      if (u.t > .62) { o.rotation.z = 0; o.position.x = 0; o.scale.set(1, 1, 1); u.fertig(); }
+    } else if (u.zustand === "fliegt") {
+      c.licht.intensity = Math.max(0, 6 - u.t * 5);
+      for (const s of u.stuecke) { s.v.y -= 12 * dt; s.o.position.addScaledVector(s.v, dt); s.o.rotation.x += s.w.x * dt; s.o.rotation.y += s.w.y * dt; s.o.rotation.z += s.w.z * dt; }
+      if (u.t > .7) { const a = Math.max(0, 1 - (u.t - .7) / .5); u.mat.transparent = u.innen.transparent = true; u.mat.opacity = u.innen.opacity = a; }
+    }
+    const h = c.hm, hd = h.userData;
+    if (hd.t >= 0) { hd.t += dt; let w;
+      if (hd.t < .22) w = .2 - Math.sin(hd.t / .22 * Math.PI / 2) * .7;
+      else if (hd.t < .32) { const k = (hd.t - .22) / .1; w = -.5 + k * k * 1.76; }
+      else { w = 1.26 - Math.sin(Math.min(1, (hd.t - .32) / .35) * Math.PI / 2) * .5; if (!hd.treffer) { hd.treffer = true; hd.beiTreffer(); } }
+      h.rotation.z = w; if (hd.t > .75) { h.visible = false; hd.t = -1; } }
+  }
+  function zeichnen() {
+    R.setScissorTest(false); R.setClearColor(0, 0); R.clear();
+    if (!B) return;
+    const seite = document.getElementById("seite-arena"), sr = seite && seite.getBoundingClientRect();
+    if (!sr || !seite.classList.contains("aktiv")) return;
+    const H = innerHeight;
+    R.setScissorTest(true);
+    for (const c of B.spalten) {
+      const r = c.el && c.el.isConnected && c.el.getBoundingClientRect();
+      if (!r || r.width < 2 || !r.height) continue;
+      // nur sichtbaren Teil (innerhalb der Seite, nicht über der Kopfzeile)
+      const top = Math.max(r.top, sr.top), unten = Math.min(r.bottom, sr.bottom, H), links = Math.max(r.left, sr.left), rechts = Math.min(r.right, sr.right);
+      if (unten <= top || rechts <= links) continue;
+      R.setViewport(r.left, H - r.bottom, r.width, r.height); R.setScissor(links, H - unten, rechts - links, unten - top);
+      R.setClearColor("#0b0a16", 1); R.clear();
+      const k = c.kam; k.aspect = r.width / r.height;
+      const tv = Math.tan(k.fov * Math.PI / 360), dist = Math.max(3.25 / 2 / tv, 3.7 / 2 / (tv * k.aspect)), s = c.schuettel * .22;
+      k.position.set(c.X + (Math.random() - .5) * s, .2 + (Math.random() - .5) * s * .5, dist); k.lookAt(c.X, 0, 0); k.updateProjectionMatrix();
+      R.render(SZ, k);
+    }
+    R.setScissorTest(false);
+  }
+  let alt = performance.now(), zeit = 0;
+  function schleife(jetzt) {
+    const dt = Math.min(.05, (jetzt - alt) / 1000); alt = jetzt; zeit += dt;
+    if (B) {
+      const now = B.jetzt(), n = B.reihe.length;
+      if (now < B.T0) { const cd = Math.ceil((B.T0 - now) / 1000); if (cd !== B.cd) { B.cd = cd; B.beiCountdown(cd); LAUT = 1; ton(660, .12, "sine", .1); } }
+      else {
+        if (B.cd !== 0) { B.cd = 0; B.beiCountdown(0); }
+        const k = Math.floor((now - B.T0) / RUNDE_MS), rt = (now - B.T0 - k * RUNDE_MS) / 1000;
+        if (k >= n) { if (!B.ende) { B.ende = true;
+          B.spalten.forEach(c => { if (c.ziel && c.ziel.userData.zustand !== "fliegt") { c.g.remove(c.walze); c.walze = c.ziel = null; c.hm.visible = false; c.hm.userData.t = -1; c.licht.intensity = 0; }
+            for (let j = 0; j < n; j++) zeigen(c, j, false); });
+          B.beiEnde(); } }
+        else if (k !== B.k) { B.k = k; rundeStarten(k); }
+        if (!B.ende || B.spalten.some(c => c.ziel && c.ziel.userData.zustand === "fliegt")) B.spalten.forEach(c => { c.schuettel = Math.max(0, c.schuettel - dt * 1.2); if (B.k >= 0) spalteTick(c, B.ende ? 99 : rt, dt, zeit); });
+      }
+      fxTick(dt);
+    }
+    zeichnen();
+    requestAnimationFrame(schleife);
+  }
+  function groesse() { R.setSize(innerWidth, innerHeight, false); }
+  addEventListener("resize", groesse); groesse();
+  requestAnimationFrame(schleife);
+  return {FOTO, starten, stoppen, aktiv: () => !!B, ueberspringen: () => { if (B && !B.ende) { B.T0 = B.jetzt() - B.reihe.length * RUNDE_MS - 10; } },
+    ton: an => { if (an !== undefined) { S.ton = an; try { localStorage.setItem("egw-ton", an ? "1" : "0"); } catch (e) {} ac(); } return S.ton; }, weck: () => ac(), RUNDE_MS};
+}
+// ---- 0.49 Egg Battle (Web): 1v1 gegen echte Spieler. Der Server zieht alle Pets, die Seite spielt nur ab.
+const EGW = {d: null, E: null, dreiLaedt: null, korb: {secret: 2, divine: 2, supreme: 1}, ansicht: "lobby", x: null, laedt: false, meldung: null, wartet: null, ende: false, pets: [[], []]};
+const EGW_EIER = ["secret", "divine", "supreme", "mysterious", "ultimate"];
+const EGW_FARBE = {secret: "#ff6b6b", divine: "#ffe37a", supreme: "#ff8a2a", mysterious: "#c58bff", ultimate: "#ffe37a"};
+const egwGesehen = () => { try { return new Set(JSON.parse(localStorage.getItem("egw-gesehen") || "[]")); } catch (e) { return new Set(); } };
+function egwGesehenMerken(id) { const s = egwGesehen(); s.add(id); try { localStorage.setItem("egw-gesehen", JSON.stringify([...s].slice(-60))); } catch (e) {} }
+const egwAufSeite = () => WEB && $("seite-arena") && $("seite-arena").classList.contains("aktiv") && SVW.tab === "eggbattle";
+const egwName = uid => ((EGW.d && EGW.d.namen[uid]) || {}).name || uid;
+const egwAva = uid => { const a = ((EGW.d && EGW.d.namen[uid]) || {}).avatar; return a ? `<img class="egw-ava" src="${esc(a)}" alt="">` : `<i class="egw-ava">👤</i>`; };
+const egwEiBild = id => EGW.E && EGW.E.FOTO[id] ? `<img src="${EGW.E.FOTO[id]}" alt="${cap(id)} Egg" title="${cap(id)} Egg">` : `<i class="egw-ei-ph" style="--f:${EGW_FARBE[id]}"></i>`;
+function egwDreiLaden() {
+  if (window.THREE) return Promise.resolve();
+  if (!EGW.dreiLaedt) EGW.dreiLaedt = new Promise((ok, fehler) => { const s = document.createElement("script"); s.src = "/static/three.min.js?v=r128"; s.onload = ok; s.onerror = fehler; document.head.appendChild(s); });
+  return EGW.dreiLaedt;
+}
+async function egwOeffnen() {
+  egwZeichnen();
+  try { await egwDreiLaden(); if (!EGW.E) EGW.E = egwEngine(); } catch (e) { EGW.meldung = ["fehler", arT("3D konnte nicht geladen werden – lade die Seite neu.", "3D could not be loaded – please reload the page.")]; }
+  await egwLaden(); egwZeichnen();
+}
+async function egwLaden() {
+  if (EGW.laedt) return; EGW.laedt = true;
+  let d = null; try { d = await pywebview.api.eggbattle_liste(); } catch (e) {} finally { EGW.laedt = false; }
+  if (d && d.eier) egwSetzen(d);
+}
+function egwSetzen(d) {
+  const vorher = EGW.d && EGW.d.mein_offen && EGW.d.mein_offen.id;
+  EGW.d = d; SVW.guthaben = d.guthaben; if (d.jetzt) D.zeitOffset = d.jetzt - Date.now(); zeichneKopfTickets();
+  // Mein offener Raum wurde gerade gespielt -> direkt zuschauen (beide sehen es gleichzeitig)
+  const fertig = vorher && !d.mein_offen && d.meine.find(x => x.id === vorher);
+  if (fertig && egwAufSeite() && EGW.ansicht !== "arena") { egwAbspielen(fertig); return; }
+  if (EGW.ansicht !== "arena" && egwAufSeite()) egwZeichnen();
+}
+async function egwAktion(typ, daten) {
+  let r = null; try { r = await pywebview.api.eggbattle_aktion(typ, daten || {}); } catch (e) {}
+  if (r && r.stand) { EGW.d = r.stand; SVW.guthaben = r.stand.guthaben; if (r.stand.jetzt) D.zeitOffset = r.stand.jetzt - Date.now(); zeichneKopfTickets(); }
+  if (!r || !r.ok) EGW.meldung = ["fehler", {offen: arT("Du hast schon einen offenen Raum.", "You already have an open room."), limit: arT("Du hast heute schon alle 5 Battles gespielt.", "You've already played all 5 battles today."),
+    eier: arT("Wähle 1 bis 15 Eier.", "Pick 1 to 15 eggs."), raum: arT("Dieser Raum ist schon voll.", "This room is already full."), eigener: arT("Das ist dein eigener Raum.", "That's your own room."),
+    zu_viele: arT("Zu schnell – warte kurz.", "Too fast – wait a moment.")}[r && r.fehler] || arT("Das geht gerade nicht.", "That's not possible right now.")];
+  return r;
+}
+function egwKorbListe() { return EGW_EIER.flatMap(e => Array(EGW.korb[e] || 0).fill(e)); }
+function egwZeichnen() {
+  const box = $("web-eggbattle"); if (!box) return;
+  if (EGW.ansicht === "arena") return;
+  const d = EGW.d;
+  if (!d) { box.innerHTML = `<div class="leer">${arT("Egg Battle wird geladen …", "Loading Egg Battle …")}</div>`; return; }
+  const max = d.max_eier, ges = egwKorbListe().length, ich = d.ich, gesehen = egwGesehen();
+  const mo = d.mein_offen;
+  const eierReihe = l => `<span class="egw-eier">${l.map(egwEiBild).join("")}</span>`;
+  const eierText = l => EGW_EIER.filter(e => l.includes(e)).map(e => `${l.filter(x => x === e).length}× ${cap(e)}`).join(" · ");
+  const neu = mo ? `<div class="karte egw-neu egw-wartet"><div class="label">${arT("Dein Raum", "Your room")}</div>
+      <div class="egw-warte"><span class="egw-puls"></span><b>${arT("Wartet auf einen Gegner …", "Waiting for an opponent …")}</b></div>
+      ${eierReihe(mo.eier)}<div class="hinweis">${eierText(mo.eier)} · ${mo.eier.length} <span>${arT("Eier", "eggs")}</span></div>
+      <div class="hinweis">${arT("Der Raum bleibt offen, bis jemand beitritt. Sobald es losgeht, siehst du das Battle hier live.", "The room stays open until someone joins. As soon as it starts, you'll watch the battle here live.")}</div></div>`
+    : `<div class="karte egw-neu"><div class="label">${arT("Raum eröffnen", "Open a room")} <span class="egw-klein">(<span>${arT("bis zu", "up to")}</span> ${max} <span>${arT("Eier", "eggs")}</span>)</span></div>
+      <div class="egw-wahl">${d.eier.map(e => { const n = EGW.korb[e] || 0;
+        return `<div class="egw-eikarte${n ? " an" : ""}" style="--c:${EGW_FARBE[e]}">${n ? `<span class="egw-anz">${n}×</span>` : ""}${egwEiBild(e)}<b class="r-${e}">${cap(e)} Egg</b>
+          <small>${(d.groesse[e] || 0).toLocaleString("de-DE")} Pets</small>
+          <div class="egw-pm"><button data-egwab="${e}" ${n ? "" : "disabled"} aria-label="−">−</button><button data-egwauf="${e}" ${ges >= max ? "disabled" : ""} aria-label="+">+</button></div></div>`; }).join("")}</div>
+      <div class="egw-korb">${ges ? eierReihe(egwKorbListe()) : `<span class="hinweis">${arT("Noch keine Eier – tippe auf +.", "No eggs yet – tap +.")}</span>`}</div>
+      <div class="hinweis">${ges ? `${eierText(egwKorbListe())} = ${ges} <span>${arT("Eier", "eggs")}</span>` : ""}</div>
+      <button class="rad-dreh eb-start egw-los" id="egw-los" ${!ges || d.frei <= 0 ? "disabled" : ""}>${arT("RAUM ERÖFFNEN", "OPEN ROOM")}</button>
+      ${d.frei <= 0 ? `<div class="hinweis" style="text-align:center">${arT("Für heute hast du alle Battles gespielt – morgen geht's weiter.", "You've played all your battles for today – see you tomorrow.")}</div>` : ""}</div>`;
+  const fremde = d.offen.filter(x => x.ersteller !== ich);
+  const raum = x => `<div class="egw-raum">${egwAva(x.ersteller)}<div class="info"><b>${esc(egwName(x.ersteller))}</b>${eierReihe(x.eier)}<small>${eierText(x.eier)}</small></div>
+      <button class="knopf" data-egwbei="${x.id}" ${d.frei <= 0 ? "disabled" : ""}>${arT("Beitreten", "Join")}</button></div>`;
+  const ergebnis = x => { const mit = x.ersteller === ich || x.gegner === ich, gegner = x.ersteller === ich ? x.gegner : x.ersteller;
+    const w = x.sieger === null ? "u" : mit ? (x.sieger === ich ? "w" : "l") : "", n = mit && !gesehen.has(x.id);
+    const text = mit ? `${arT("gegen", "vs")} ${esc(egwName(gegner))}` : `${esc(egwName(x.ersteller))} vs ${esc(egwName(x.gegner))}`;
+    const st = w === "w" ? `<b class="egw-w"><span>${arT("Sieg", "Win")}</span> +${x.lohn} ⭐</b>` : w === "l" ? `<b class="egw-l">${arT("Niederlage", "Loss")}</b>` : w === "u" ? `<b class="egw-u">${arT("Unentschieden", "Draw")}</b>` : `<b>🏆 ${esc(egwName(x.sieger))}</b>`;
+    return `<div class="egw-raum klein${n ? " neu" : ""}">${n ? `<span class="egw-neu-tag">${arT("NEU", "NEW")}</span>` : ""}<div class="info"><span>${text}</span>${eierReihe(x.eier)}</div>${st}
+      <button class="knopf grau klein" data-egwsieh="${x.id}">▶ <span>${arT("Ansehen", "Watch")}</span></button></div>`; };
+  box.innerHTML = `<div class="bingo-kopf egw-kopf"><div><div class="eb-titel">🥚 EGG BATTLE</div>
+      <div class="rang-unter">${arT("1 gegen 1: Ihr öffnet dieselben Eier, wer mehr Punkte zieht, gewinnt. Kein Einsatz – der Sieger bekommt Sterne.", "1 vs 1: you both open the same eggs, whoever pulls more points wins. No stake – the winner gets stars.")}</div></div>
+      <div class="egw-heute"><div class="l">${arT("Battles heute", "Battles today")}</div><div class="z">${d.heute} / ${d.pro_tag}</div></div></div>
+    ${EGW.meldung ? `<div class="meldung ${EGW.meldung[0]}" style="text-align:center">${esc(EGW.meldung[1])}</div>` : ""}
+    <div class="egw-lobby">${neu}
+      <div class="egw-listen"><div class="label">${arT("Offene Räume", "Open rooms")}</div>
+        ${fremde.length ? fremde.map(raum).join("") : `<div class="leer egw-leer">${arT("Gerade ist kein Raum offen. Eröffne selbst einen – er bleibt offen, bis jemand beitritt.", "No open rooms right now. Open one yourself – it stays open until someone joins.")}</div>`}
+        ${d.meine.length ? `<div class="label" style="margin-top:18px">${arT("Deine Battles", "Your battles")}</div>${d.meine.map(ergebnis).join("")}` : ""}
+        ${d.letzte.filter(x => !d.meine.some(m => m.id === x.id)).length ? `<div class="label" style="margin-top:18px">${arT("Letzte Battles", "Recent battles")}</div>${d.letzte.filter(x => !d.meine.some(m => m.id === x.id)).slice(0, 6).map(ergebnis).join("")}` : ""}
+      </div></div>
+    <div class="bj-regeln egw-regeln"><b>${arT("Regeln", "Rules")}</b><br>
+      ${arT("Nur 1 gegen 1 gegen echte Spieler. Wer einen Raum eröffnet, wartet, bis jemand beitritt – der Raum lässt sich nicht schließen. Solange er offen ist, kannst du keinen zweiten eröffnen.",
+        "1 vs 1 against real players only. Whoever opens a room waits until someone joins – the room can't be closed. While it's open, you can't open a second one.")}<br>
+      ${arT("5 Battles pro Tag – jedes gespielte Battle zählt, auch verlorene. Ein offener Raum hält einen Platz frei. Pro Sieg gibt es +2 Sterne, also höchstens 10 am Tag. Niemand setzt Sterne, niemand verliert welche.",
+        "5 battles per day – every battle played counts, even lost ones. An open room keeps one slot reserved. Each win gives +2 stars, so at most 10 a day. Nobody stakes stars, nobody loses any.")}<br>
+      ${arT("In jedem Egg stecken alle echten Pets dieser Seltenheit, wertvolle sind seltener. Stufen: Normal 70 %, Golden 18 %, Toxic 8 %, Galaxy 4 %, Shiny 5 %. Punkte wie in der Rangliste. Bei Gleichstand gewinnt das wertvollste einzelne Pet.",
+        "Each egg holds all real pets of that rarity, valuable ones are rarer. Tiers: Normal 70%, Golden 18%, Toxic 8%, Galaxy 4%, Shiny 5%. Points as in the leaderboard. On a tie, the most valuable single pet wins.")}</div>`;
+  box.querySelectorAll("[data-egwauf]").forEach(b => b.onclick = () => { EGW.korb[b.dataset.egwauf] = (EGW.korb[b.dataset.egwauf] || 0) + 1; EGW.meldung = null; egwZeichnen(); });
+  box.querySelectorAll("[data-egwab]").forEach(b => b.onclick = () => { EGW.korb[b.dataset.egwab] = Math.max(0, (EGW.korb[b.dataset.egwab] || 0) - 1); EGW.meldung = null; egwZeichnen(); });
+  const los = $("egw-los"); if (los) los.onclick = async () => { los.disabled = true; if (EGW.E) EGW.E.weck(); EGW.meldung = null;
+    const r = await egwAktion("erstellen", {eier: egwKorbListe()}); if (r && r.ok) EGW.meldung = ["ok", arT("✓ Raum eröffnet – jetzt wartet er auf einen Gegner.", "✓ Room opened – now it's waiting for an opponent.")]; egwZeichnen(); };
+  box.querySelectorAll("[data-egwbei]").forEach(b => b.onclick = async () => {
+    if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.textContent = arT("Sicher? (1 von 5)", "Sure? (1 of 5)"); setTimeout(() => { if (b.isConnected && b.classList.contains("sicher")) egwZeichnen(); }, 3500); return; }
+    b.disabled = true; if (EGW.E) EGW.E.weck(); EGW.meldung = null;
+    const r = await egwAktion("beitreten", {raum: b.dataset.egwbei});
+    const x = r && r.ok && EGW.d.meine.find(m => m.id === r.raum);
+    if (x) egwAbspielen(x); else egwZeichnen();
+  });
+  box.querySelectorAll("[data-egwsieh]").forEach(b => b.onclick = () => { const x = [...d.meine, ...d.letzte].find(m => m.id === b.dataset.egwsieh); if (x) egwAbspielen(x, true); });
+}
+function egwAbspielen(x, nochmal) {
+  if (!EGW.E) { egwOeffnen(); return; }
+  const ich = EGW.d.ich, links = x.gegner === ich ? x.gegner : x.ersteller, rechts = links === x.ersteller ? x.gegner : x.ersteller, uids = [links, rechts];
+  const R = EGW.E.RUNDE_MS, live = !nochmal && jetztS() < x.start * 1000 + x.eier.length * R;
+  EGW.ansicht = "arena"; EGW.x = x; EGW.ende = false; EGW.meldung = null; EGW.pets = [[], []];
+  if (uids.includes(ich)) egwGesehenMerken(x.id);
+  const box = $("web-eggbattle");
+  const farbe = [uids[0] === ich ? "#ffcf40" : "#4fb3ff", "#ff4d6d"];
+  const spalte = i => `<div class="egw-sp" id="egw-sp${i}" style="--sf:${farbe[i]}"><div class="egw-sp-kopf">${egwAva(uids[i])}<b>${esc(uids[i] === ich ? arT("Du", "You") : egwName(uids[i]))}</b><span class="egw-pk" id="egw-pk${i}">0</span></div>
+      <div class="egw-buehne" id="egw-bu${i}"><i class="egw-zeiger l"></i><i class="egw-zeiger r"></i></div><div class="egw-liste" id="egw-li${i}"></div></div>`;
+  box.innerHTML = `<div class="egw-arena"><div class="egw-ar-kopf"><div><b class="eb-titel" style="font-size:22px">🥚 Egg Battle</b> <span class="hinweis" style="margin:0">· ${x.eier.length} <span>${arT("Eier", "eggs")}</span> · <span>${arT("Sieg", "Win")}</span> +2 ⭐</span></div>
+      <div class="egw-knoepfe"><button class="knopf grau klein" id="egw-ton">${EGW.E.ton() ? "🔊" : "🔇"}</button><button class="knopf grau klein" id="egw-skip">⏩ ${arT("Überspringen", "Skip")}</button><button class="knopf klein" id="egw-zurueck">${arT("Zurück", "Back")}</button></div></div>
+    <div class="egw-leiste" id="egw-leiste">${x.eier.map((e, k) => `<span data-k="${k}">${egwEiBild(e)}</span>`).join("")}</div>
+    <div class="egw-countdown" id="egw-cd"></div>
+    <div class="egw-banner" id="egw-banner"></div>
+    <div class="egw-spalten">${spalte(0)}<div class="egw-vs">VS</div>${spalte(1)}</div></div>`;
+  $("egw-ton").onclick = () => { $("egw-ton").textContent = EGW.E.ton(!EGW.E.ton()) ? "🔊" : "🔇"; };
+  $("egw-skip").onclick = () => EGW.E.ueberspringen();
+  $("egw-zurueck").onclick = () => { EGW.E.stoppen(); EGW.ansicht = "lobby"; EGW.x = null; egwZeichnen(); egwLaden(); };
+  EGW.E.starten({reihe: x.eier, spalten: [0, 1].map(i => ({el: $("egw-bu" + i), farbe: farbe[i], du: uids[i] === ich})),
+    zuege: uids.map(u => x.zuege[u]), T0: live ? x.start * 1000 : jetztS() + 3000, jetzt: jetztS,
+    beiCountdown: n => { const c = $("egw-cd"); if (c) c.innerHTML = n > 0 ? `<span>${n}</span>` : ""; },
+    beiPet: (i, k, effekt) => egwPetZeigen(uids, i, k, effekt),
+    beiEnde: () => egwEnde(uids)});
+}
+function egwPetZeigen(uids, i, k, effekt) {
+  const x = EGW.x, z = x && x.zuege[uids[i]][k], bu = $("egw-bu" + i); if (!z || !bu) return;
+  EGW.pets[i][k] = z;
+  const farbe = ["", EGW_FARBE[z.e], "#ffd84a", "#4cff7a", "#c58bff"][z.t] || EGW_FARBE[z.e], url = bild(z.b);
+  bu.querySelectorAll(".egw-pet,.egw-strahlen").forEach(e => e.remove());
+  const stufe = `${z.s ? '<span class="shiny-t">Shiny</span> ' : ""}${z.t > 1 ? `<span class="s${z.t}">${STUFE[z.t]}</span> ` : ""}`;
+  const selten = z.t >= 3 || z.s || ["mysterious", "ultimate"].includes(z.e);
+  if (effekt) bu.insertAdjacentHTML("beforeend", `<div class="egw-strahlen" style="--sf:${farbe}66"></div>`);
+  bu.insertAdjacentHTML("beforeend", `<div class="egw-pet" style="--pg:${farbe}88;--pr:${farbe}">${effekt && selten ? `<div class="egw-selten">${z.s ? "SHINY!" : z.t >= 3 ? STUFE[z.t].toUpperCase() + "!" : cap(z.e).toUpperCase() + "!"}</div>` : ""}<div class="egw-glow"></div>
+    ${url ? `<img src="${url}" alt="">` : '<div class="egw-pfote">🐾</div>'}<div class="egw-pn">${stufe}<span class="r-${z.e}">${esc(z.n)}</span></div><div class="egw-pp">+${z.p.toLocaleString("de-DE")} <span>${arT("Pkt", "pts")}</span>${z.w ? ` · ${esc(z.w)}` : ""}</div></div>`);
+  const summe = EGW.pets[i].reduce((a, p) => a + (p ? p.p : 0), 0);
+  $("egw-pk" + i).textContent = summe.toLocaleString("de-DE");
+  $("egw-li" + i).insertAdjacentHTML("afterbegin", `<div class="egw-zeile" style="--zf:${farbe}">${url ? `<img src="${url}" alt="">` : "<span>🐾</span>"}<span class="n">${k + 1}. ${stufe}${esc(z.n)}</span><span class="p">+${z.p.toLocaleString("de-DE")}</span></div>`);
+  const l = $("egw-leiste"); if (l) l.querySelectorAll("span").forEach(s => { const j = +s.dataset.k; s.classList.toggle("fertig", j <= k); s.classList.toggle("jetzt", j === k + 1 && j < x.eier.length); });
+}
+function egwEnde(uids) {
+  const x = EGW.x; if (!x || EGW.ende) return; EGW.ende = true;
+  const ich = EGW.d.ich, mit = uids.includes(ich), b = $("egw-banner"); if (!b) return;
+  [0, 1].forEach(i => { const s = $("egw-sp" + i); if (s) s.classList.toggle("sieger", x.sieger === uids[i]); });
+  let titel, text, gut = false;
+  if (!x.sieger) { titel = "🤝 " + arT("Unentschieden!", "Draw!"); text = arT("Gleich viele Punkte und gleich gute Pets – keiner bekommt Sterne.", "Same points and equally good pets – nobody gets stars."); }
+  else if (mit && x.sieger === ich) { gut = true; titel = "🏆 " + arT("Du gewinnst!", "You win!"); text = x.lohn ? arT(`+${x.lohn} Sterne für dich`, `+${x.lohn} stars for you`) : ""; }
+  else if (mit) { titel = arT("Knapp daneben!", "So close!"); text = arT(`${egwName(x.sieger)} hatte diesmal mehr Glück.`, `${egwName(x.sieger)} was luckier this time.`); }
+  else { titel = "🏆 " + arT(`${egwName(x.sieger)} gewinnt!`, `${egwName(x.sieger)} wins!`); text = ""; }
+  const heute = mit && EGW.d ? ` · <span>${arT("Battles heute", "Battles today")}</span>: ${EGW.d.heute} / ${EGW.d.pro_tag}` : "";
+  b.className = "egw-banner an" + (gut ? "" : " grau");
+  b.innerHTML = `<div class="g">${esc(titel)}</div><div class="k"><span>${esc(text)}</span>${heute}</div><div class="egw-knoepfe" style="justify-content:center;margin-top:10px"><button class="knopf klein" id="egw-lobby">🥚 ${arT("Zur Lobby", "Back to lobby")}</button></div>`;
+  $("egw-lobby").onclick = () => $("egw-zurueck").click();
+  $("egw-skip").style.display = "none";
+  if (gut) try { radKonfetti(b, 200); } catch (e) {}
+  egwLaden();
+}
 function svwEinbauen() {
   const seite = $("seite-arena"), sp = $("spiel-schiffe"); if (!seite || !sp) return;
   const nr = document.querySelector("header nav.nav-rechts"); if (nr) nr.prepend($("kopf-tickets"));
   const tabs = document.createElement("div"); tabs.className = "web-spieltabs";
-  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button><button data-wt="shop">🛍️ ${arT("Sterne-Shop", "Star Shop")}</button>`;
+  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button><button data-wt="eggbattle">🥚 Egg Battle</button><button data-wt="shop">🛍️ ${arT("Sterne-Shop", "Star Shop")}</button>`;
   seite.prepend(tabs); seite.appendChild(sp);
   const shop = document.createElement("div"); shop.id = "web-shop"; shop.style.display = "none"; seite.appendChild(shop);
+  const egw = document.createElement("div"); egw.id = "web-eggbattle"; egw.style.display = "none"; seite.appendChild(egw);
   const neu = sp.querySelector(".sv-neu");
   if (neu) neu.insertAdjacentHTML("afterend", `<div class="karte sv-botkarte"><div class="label">🤖 ${arT("Gegen einen Bot", "Against a bot")}</div>
     <div class="hinweis" style="margin:2px 0 10px">${arT("Keiner online? Spiel gegen den Computer. Kein Einsatz – für deine ersten 5 Bot-Siege am Tag gibt es Sterne.", "Nobody online? Play the computer. No stake – your first 5 bot wins each day give stars.")}</div>
@@ -9879,6 +10499,7 @@ function svwEinbauen() {
   // schnell abgleichen, solange man im Spiel ist; sonst selten (Tickets oben, „Du bist dran“)
   setInterval(() => { if (!document.hidden && svAufSeite()) svwLaden(); }, 1500);
   setInterval(() => { if (!document.hidden && !svAufSeite()) svwLaden(false); }, 20000);
+  setInterval(() => { if (!document.hidden && egwAufSeite()) egwLaden(); }, 3000);   // Egg Battle: offener Raum -> sofort zuschauen, wenn jemand beitritt
 }
 // ---------------- Schiffe versenken
 // Ereignis-Log wie bei Egg Battles: erstellt, beitritt, abbruch, flotte, schuss, aufgabe, zeitsieg. Jeder Tracker rechnet den Spielstand gleich aus.

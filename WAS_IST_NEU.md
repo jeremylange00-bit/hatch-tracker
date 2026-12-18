@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.37.3
+## 🆕 Was ist neu in 10.38.0
+
+- **1337tracker.com:** Neues Spiel Egg Battle (1 gegen 1 gegen echte Spieler, ohne Einsatz).
+
+## Was war neu in 10.37.3
 
 - **1337tracker.com:** Handy: rauszoomen für mehr Accounts, Querformat.
 
