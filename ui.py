@@ -3317,22 +3317,36 @@ HTML = r"""<!DOCTYPE html>
   .gm-ov-kopf.live .gm-ov-live { display: block; } .gm-ov-kopf.live .gm-ov-ein, .gm-ov-kopf.live .gm-ov-chips { display: none; }
   .gm-karte { position: relative; border: 1px solid var(--rand); border-radius: 16px; overflow: hidden; }
   .gm-karte svg { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 55% 35%, #17304a, #0c1a29 75%); touch-action: none; max-height: 80vh; }
-  .gm-karte .strasse { fill: none; stroke: #2c4660; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
-  .gm-karte .strasse-k { fill: none; stroke: #3a5a78; stroke-width: 2; stroke-dasharray: 2 10; stroke-linecap: round; }
-  .gm-karte .route { fill: none; stroke: #ffc83d; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: gmLauf 1s linear infinite; filter: drop-shadow(0 0 6px rgba(255,200,61,.8)); }
+  /* Gift-Map: verschneite Draufsicht mit leichtem 3D-Effekt (Schatten) */
+  .gm-karte .gm-eis { fill: #7fa6d6; stroke: #5d86ba; stroke-width: 3; }
+  .gm-karte .gm-boden { fill: url(#gm-schnee); }
+  .gm-karte .gm-fels { fill: #a9c8ec; stroke: #6f95c4; stroke-width: 1.5; stroke-linejoin: round; }
+  .gm-karte .strasse-s { fill: none; stroke: rgba(20,30,80,.35); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+  .gm-karte .strasse-r { fill: none; stroke: #2e3b8f; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+  .gm-karte .strasse { fill: none; stroke: #4b5fc8; stroke-width: 12.5; stroke-linecap: round; stroke-linejoin: round; }
+  .gm-karte .strasse-k { fill: none; stroke: #8ea2f0; stroke-width: 1.6; stroke-dasharray: 3 9; stroke-linecap: round; }
+  .gm-karte .gm-platz { fill: #4b5fc8; stroke: #2e3b8f; stroke-width: 2.5; }
+  .gm-karte .gm-sch { fill: rgba(25,40,90,.22); }
+  .gm-karte .gm-tanne { fill: #2f7d5b; stroke: #1d5a40; stroke-width: 1; stroke-linejoin: round; }
+  .gm-karte .gm-tanne-s { fill: #fff; opacity: .9; }
+  .gm-karte .gm-licht { fill: #ffe9a0; opacity: .45; } .gm-karte .gm-laterne { fill: #6b4a12; }
+  .gm-karte .route-u { fill: none; stroke: #7a0f22; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+  .gm-karte .route { fill: none; stroke: #ff3b5c; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: gmLauf 1s linear infinite; }
   @keyframes gmLauf { to { stroke-dashoffset: -24; } }
   .gm-karte .haus { cursor: pointer; }
-  .gm-karte .haus .dach { fill: #6f8fac; } .gm-karte .haus .wand { fill: #eef4f9; stroke: #6f8fac; stroke-width: 1.5; }
-  .gm-karte .haus text { font: 800 12.5px "Segoe UI", sans-serif; fill: #0b1622; text-anchor: middle; dominant-baseline: central; }
-  .gm-karte .haus .stiel { stroke: #41607c; stroke-width: 1.5; stroke-dasharray: 2 3; }
-  .gm-karte .haus.an .dach { fill: #d6283f; } .gm-karte .haus.an .wand { fill: #ffc83d; stroke: #b07d00; } .gm-karte .haus.an text { fill: #2a1d00; }
-  .gm-karte .haus.ok .wand { fill: #1d4a35; stroke: #2fa86a; } .gm-karte .haus.ok .dach { fill: #2fa86a; } .gm-karte .haus.ok text { fill: #bff0d4; }
-  .gm-karte .haus .glow { fill: none; stroke: #ffc83d; stroke-width: 3; opacity: 0; }
+  .gm-karte .haus .wand { fill: #c07a3e; stroke: #7a4520; stroke-width: 1.3; } .gm-karte .haus .dach { fill: url(#gm-dach); stroke: #5e3315; stroke-width: 1.2; stroke-linejoin: round; }
+  .gm-karte .haus .guss { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 2; }
+  .gm-karte .haus .schild { fill: #fff8ec; stroke: #7a4520; stroke-width: .8; }
+  .gm-karte .haus text { font: 800 10.5px "Segoe UI", sans-serif; fill: #3a1f0a; text-anchor: middle; dominant-baseline: central; }
+  .gm-karte .haus .stiel { stroke: #5d6f94; stroke-width: 1.4; stroke-dasharray: 2 3; opacity: .7; }
+  .gm-karte .haus.an .wand { fill: #ffc83d; stroke: #b07d00; } .gm-karte .haus.an .dach { fill: #d6283f; stroke: #7a0f22; } .gm-karte .haus.an .schild { fill: #fff; stroke: #d6283f; }
+  .gm-karte .haus.an text { fill: #7a0f22; } .gm-karte .haus.an .stiel { stroke: #d6283f; opacity: 1; stroke-width: 2; }
+  .gm-karte .haus.ok .wand { fill: #2fa86a; stroke: #1d6b44; } .gm-karte .haus.ok .dach { fill: #1d6b44; }
+  .gm-karte .haus .glow { fill: none; stroke: #ff3b5c; stroke-width: 3; opacity: 0; }
   .gm-karte .haus.an .glow { animation: gmPuls 1.6s ease-out infinite; }
   @keyframes gmPuls { 0% { opacity: .9; r: 14; } 100% { opacity: 0; r: 34; } }
   .gm-karte .haus .marke { fill: #d6283f; stroke: #fff; stroke-width: 2; } .gm-karte .haus .marke-t { fill: #fff; font-size: 11px; }
-  .gm-karte .ort text { font: 700 15px "Segoe UI", sans-serif; fill: #e8f1f8; paint-order: stroke; stroke: #10233a; stroke-width: 4px; }
-  .gm-karte .platz { fill: #1a3450; stroke: #2c4660; stroke-width: 10; }
+  .gm-karte .ort text { font: 800 14px "Segoe UI", sans-serif; fill: #fff; paint-order: stroke; stroke: #1b2a5c; stroke-width: 4px; }
   .gm-karte .flocke { fill: #fff; opacity: .5; }
   .gm-lupe { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px; }
   .gm-lupe button { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--rand); background: #122233; color: #e8f1f8; font: 800 19px "Segoe UI", sans-serif; cursor: pointer; }
@@ -6692,56 +6706,34 @@ function gmStart() {
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
   </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div>`;
   evStart();
-// ---------- Karte: symmetrischer Fächer wie im Spiel ----------
-const HUB = [530, 170];
-const RAND = {cx: 530, cy: 170, rx: 380, ry: 345};
-const randPkt = g => { const r = g * Math.PI / 180; return [RAND.cx + RAND.rx * Math.sin(r), RAND.cy + RAND.ry * Math.cos(r)]; };
-const spiegel = p => [2 * HUB[0] - p[0], p[1]];
+// ---------- Karte: echte Positionen aus der Christmas-Map (Häuser, Wege, Bäume, Laternen) ----------
+const GMD = {"wege":{"links":[[514.2,226.4],[506.2,226.1],[498.1,225.8],[490.1,225.5],[482.0,225.2],[474.0,224.8],[465.9,224.5],[457.9,224.2],[449.8,223.9],[441.8,223.6],[433.7,223.3],[425.6,223.0],[417.5,222.7],[409.4,222.4],[401.2,222.0],[393.1,221.7],[385.0,221.4],[376.9,221.1],[368.8,220.8],[360.6,220.6],[352.4,220.4],[344.2,220.3],[336.0,220.1],[327.9,219.9],[319.7,219.7],[311.5,219.6],[303.3,219.4],[295.1,219.2],[285.8,218.7],[276.6,218.3],[267.3,217.8],[258.0,217.3],[248.8,216.9],[239.5,216.4],[231.7,214.1],[223.8,211.7],[216.0,209.4],[220.7,222.6]],"rechts":[[586.0,226.7],[594.9,226.4],[603.8,226.2],[612.8,225.9],[621.7,225.6],[630.6,225.4],[639.6,225.1],[648.5,224.9],[657.4,224.6],[665.9,224.4],[674.5,224.2],[683.0,223.9],[691.5,223.7],[700.1,223.5],[708.6,223.3],[717.1,223.0],[725.7,222.8],[734.2,222.6],[742.6,222.4],[751.1,222.1],[759.5,221.9],[768.0,221.7],[776.4,221.4],[784.9,221.2],[793.3,221.0],[801.8,220.7],[810.2,220.5],[818.9,220.0],[827.7,219.4],[836.4,218.8],[845.1,218.3],[853.9,217.8],[862.6,217.2],[874.7,211.2],[866.8,223.2]],"unten":[[547.4,282.7],[547.0,291.2],[546.5,299.6],[546.1,308.1],[545.7,316.5],[545.3,325.0],[544.8,333.4],[544.4,341.9],[544.0,350.4],[543.5,359.0],[543.1,367.5],[542.6,376.1],[542.2,384.6],[541.7,393.2],[541.3,401.7],[540.9,410.1],[540.4,418.6],[540.0,427.0],[539.6,435.5],[539.2,443.9],[538.7,452.4],[538.3,460.8],[537.9,469.3],[537.4,477.9],[537.0,486.4],[536.6,495.0],[536.2,503.5],[535.7,512.1],[535.3,520.6],[535.3,520.6]],"diag_l":[[515.5,274.1],[507.9,278.6],[500.4,283.1],[492.8,287.6],[485.2,292.2],[477.6,296.7],[470.1,301.2],[462.5,305.7],[455.4,309.9],[448.4,314.0],[441.3,318.2],[434.3,322.4],[427.2,326.6],[420.2,330.7],[413.1,334.9],[406.0,339.4],[399.0,343.9],[391.9,348.4],[384.9,353.0],[377.8,357.5],[370.8,362.0],[363.7,366.5],[356.4,371.7],[349.2,376.9],[341.9,382.1],[334.7,387.3],[327.4,392.5],[320.2,397.7],[312.9,402.9],[303.8,418.6]],"diag_r":[[579.9,274.2],[586.9,278.7],[594.0,283.2],[601.0,287.7],[608.0,292.2],[615.0,296.7],[622.1,301.2],[629.1,305.7],[636.6,310.5],[644.2,315.3],[651.7,320.0],[659.2,324.8],[666.8,329.6],[674.3,334.4],[681.7,339.5],[689.2,344.7],[696.6,349.8],[704.0,354.9],[711.5,360.1],[718.9,365.2],[725.3,370.2],[731.8,375.3],[738.2,380.3],[744.6,385.3],[751.0,390.3],[757.5,395.4],[763.9,400.4],[776.4,410.0]],"ring":[[220.7,222.6],[220.7,222.6],[220.8,226.2],[220.9,231.2],[221.0,237.1],[221.1,243.5],[221.4,250.0],[221.8,256.2],[222.3,262.2],[222.9,268.3],[223.7,274.6],[224.5,280.9],[225.4,287.2],[226.5,293.4],[227.7,299.7],[229.0,306.1],[230.5,312.5],[232.1,318.7],[233.7,324.7],[235.5,330.3],[237.3,335.5],[239.3,340.4],[241.3,345.0],[243.5,349.4],[245.8,353.6],[248.3,357.8],[251.0,361.8],[253.8,365.5],[256.9,369.1],[260.0,372.7],[263.3,376.3],[266.7,380.2],[270.2,384.3],[273.9,388.6],[277.6,393.1],[281.5,397.5],[285.5,401.9],[289.7,406.1],[294.1,410.3],[298.9,414.5],[303.8,418.6],[308.6,422.6],[313.2,426.5],[317.4,430.0],[321.1,433.2],[324.4,436.2],[327.5,438.9],[330.6,441.5],[333.6,444.1],[336.8,446.6],[340.2,449.1],[343.5,451.6],[347.0,453.9],[350.4,456.2],[353.9,458.5],[357.4,460.7],[361.0,462.9],[364.6,465.0],[368.2,467.1],[371.8,469.2],[375.5,471.1],[379.1,473.0],[382.7,474.8],[386.3,476.5],[389.9,478.1],[393.5,479.7],[397.1,481.3],[400.8,482.8],[404.6,484.3],[408.4,485.8],[412.2,487.2],[416.1,488.6],[419.9,490.0],[423.6,491.4],[427.2,492.8],[430.7,494.2],[434.1,495.5],[437.5,496.8],[441.0,498.1],[444.6,499.4],[448.3,500.6],[452.1,501.8],[455.9,502.9],[459.8,504.0],[463.6,505.1],[467.3,506.2],[470.9,507.3],[474.5,508.5],[478.0,509.7],[481.6,510.8],[485.1,511.9],[488.8,513.0],[492.6,514.0],[496.4,515.1],[500.3,516.1],[504.2,517.0],[508.1,517.9],[512.0,518.6],[515.9,519.2],[519.8,519.7],[523.6,520.1],[527.5,520.4],[531.4,520.6],[535.3,520.6],[539.2,520.5],[543.1,520.2],[547.0,519.7],[551.0,519.2],[554.9,518.6],[558.8,518.0],[562.7,517.3],[566.6,516.6],[570.5,515.7],[574.5,514.8],[578.4,513.9],[582.3,513.0],[586.2,512.1],[590.2,511.1],[594.1,510.1],[598.0,509.1],[602.0,508.0],[605.9,506.9],[609.8,505.8],[613.8,504.5],[617.7,503.3],[621.6,502.1],[625.6,500.8],[629.5,499.7],[633.4,498.6],[637.3,497.6],[641.3,496.6],[645.2,495.7],[649.1,494.7],[653.0,493.6],[656.9,492.5],[660.8,491.4],[664.7,490.2],[668.7,489.0],[672.6,487.8],[676.5,486.4],[680.5,485.0],[684.4,483.5],[688.4,481.9],[692.4,480.3],[696.3,478.6],[700.1,476.8],[703.8,475.0],[707.6,473.1],[711.2,471.2],[714.8,469.2],[718.3,467.2],[721.6,465.0],[724.8,462.8],[727.8,460.4],[730.8,458.0],[733.6,455.5],[736.4,453.0],[739.2,450.3],[741.9,447.6],[744.4,444.7],[746.9,441.8],[749.5,438.8],[752.1,435.8],[754.8,432.7],[757.7,429.6],[760.7,426.4],[763.9,423.2],[767.0,419.9],[770.2,416.6],[773.3,413.3],[776.4,410.0],[779.6,406.7],[782.8,403.4],[786.0,400.0],[789.1,396.6],[792.0,393.2],[794.7,389.7],[797.3,386.3],[799.8,382.7],[802.3,379.2],[804.7,375.6],[807.3,372.0],[810.0,368.4],[812.7,364.7],[815.4,361.0],[818.1,357.2],[820.8,353.4],[823.3,349.6],[825.7,345.7],[828.0,341.9],[830.2,337.9],[832.4,334.0],[834.5,330.0],[836.5,325.9],[838.5,321.8],[840.5,317.6],[842.4,313.3],[844.2,309.1],[846.0,304.8],[847.6,300.4],[849.1,296.0],[850.5,291.6],[851.8,287.1],[853.0,282.6],[854.2,278.0],[855.4,273.5],[856.5,268.9],[857.6,264.2],[858.7,259.5],[859.7,254.8],[860.6,250.3],[861.6,246.0],[862.6,241.7],[863.6,237.2],[864.6,232.9],[865.5,228.9],[866.2,225.6],[866.8,223.2],[866.8,223.2]],"stamm":[[551.2,206.9],[551.7,197.1],[552.2,187.2],[552.7,177.4],[553.2,167.1],[553.8,156.7],[554.3,146.4],[554.7,138.1],[555.1,129.8],[555.5,121.5],[556.0,111.1],[556.6,100.6],[557.1,90.2],[574.1,114.4]],"gifts":[[555.5,121.5],[551.7,124.6],[549.3,122.8],[546.0,120.2],[542.0,117.2],[537.7,113.9],[533.3,110.6],[529.0,107.4],[524.8,104.3],[520.5,101.0],[516.0,97.7],[511.5,94.5],[507.0,91.3],[502.5,88.3],[498.0,85.4],[493.4,82.5],[488.8,79.8],[484.2,77.2],[479.8,74.8],[475.7,72.8],[471.6,71.1],[467.4,69.7],[463.4,68.5],[459.8,67.6],[456.7,66.8],[454.5,66.2]],"snowman":[[555.5,121.5],[559.0,124.6],[561.6,122.8],[565.2,120.4],[569.4,117.5],[574.1,114.4],[578.8,111.2],[583.4,108.1],[587.9,105.1],[592.6,101.9],[597.4,98.7],[602.2,95.5],[607.0,92.5],[611.5,89.7],[615.9,87.1],[620.4,84.6],[624.7,82.2],[628.9,80.0],[632.7,78.0],[636.3,76.2],[639.6,74.7],[642.7,73.4],[645.6,72.4],[648.1,71.5],[650.1,70.8],[651.7,70.2]],"ohr_l":[[554.3,146.4],[549.4,146.3],[546.2,144.6],[541.9,142.3],[536.7,139.5],[530.9,136.7],[524.8,134.2],[518.7,132.3],[512.3,131.0],[505.5,129.9],[498.3,129.1],[490.9,128.7],[483.6,128.8],[476.3,129.4],[469.0,130.6],[461.5,132.4],[454.0,134.6],[446.6,137.2],[439.5,139.9],[433.0,142.8],[426.9,145.8],[421.2,149.1],[415.8,152.6],[410.7,156.2],[405.9,160.0],[401.5,163.8],[397.5,167.6],[393.8,171.5],[390.5,175.5],[387.5,179.6],[384.8,184.0],[382.2,188.6],[379.8,193.9],[377.7,200.0],[375.8,206.2],[374.2,212.2],[372.9,217.2],[371.9,220.8],[368.8,220.8]],"ohr_r":[[554.3,146.4],[559.1,146.4],[562.5,144.8],[567.0,142.5],[572.5,139.9],[578.5,137.2],[584.8,134.8],[591.1,133.1],[597.5,131.9],[604.4,131.0],[611.6,130.3],[618.9,130.1],[626.1,130.3],[633.2,131.0],[640.2,132.3],[647.4,134.2],[654.5,136.5],[661.4,139.2],[668.0,142.1],[674.1,145.0],[679.7,148.1],[684.9,151.4],[689.8,154.9],[694.4,158.6],[698.6,162.4],[702.5,166.2],[706.0,170.0],[709.1,173.9],[711.8,177.8],[714.3,181.9],[716.5,186.2],[718.6,190.8],[720.6,196.0],[722.3,202.0],[723.9,208.2],[725.2,214.0],[726.3,219.0],[727.1,222.5],[725.7,222.8]]},"plaetze":{"hub":[[549.3,244.9],66.9],"p2027":[[203.7,203.1],51.8],"part2":[[885.6,204.0],51.8],"gifts":[[436.1,64.7],45.3],"classes":[[558.4,63.8],36.7],"snowman":[[662.1,65.3],45.3],"spawn":[[534.7,527.5],[103.6,28.9]]},"haus":{"27":[686.5,375.8],"35":[317.7,451.2],"37":[208.5,318.6],"31":[400.9,375.8],"4":[721.6,249.7],"8":[512.7,381.0],"25":[774.9,352.4],"2":[895.8,264.6],"29":[698.0,109.7],"23":[654.0,258.8],"32":[708.6,409.6],"28":[605.9,316.0],"17":[350.2,153.5],"36":[574.7,381.0],"3":[843.8,378.4],"16":[769.7,451.2],"13":[364.5,317.3],"14":[182.0,257.0],"26":[273.5,290.0],"21":[312.5,352.4],"24":[811.3,171.7],"20":[295.6,243.2],"9":[276.1,171.7],"22":[445.1,438.2],"11":[481.5,316.0],"6":[642.3,438.2],"10":[243.6,378.4],"34":[737.2,153.5],"12":[410.0,500.6],"38":[427.5,256.8],"1":[722.9,317.3],"7":[852.9,154.8],"5":[813.9,290.0],"30":[878.9,318.6],"18":[365.8,249.7],"19":[791.8,243.2],"33":[677.4,500.6],"15":[378.8,409.6]},"schild":{"27":[719.6,361.5],"35":[323.3,415.6],"37":[228.7,292.4],"31":[367.8,361.5],"4":[699.5,221.2],"8":[542.4,366.4],"25":[782.0,384.7],"2":[866.7,293.3],"29":[693.7,142.5],"23":[628.1,233.7],"32":[737.0,426.6],"28":[613.3,283.8],"17":[386.2,153.5],"36":[545.0,395.6],"3":[811.4,371.8],"16":[737.4,435.2],"13":[394.0,332.3],"14":[218.1,258.1],"26":[251.6,318.7],"21":[305.4,384.7],"24":[827.8,203.8],"20":[278.4,214.9],"9":[292.6,203.8],"22":[421.7,465.7],"11":[451.5,302.1],"6":[665.7,465.7],"10":[258.3,348.8],"34":[716.2,182.9],"12":[401.4,465.6],"38":[453.4,231.7],"1":[716.7,349.8],"7":[885.3,161.6],"5":[849.9,288.8],"30":[845.8,318.5],"18":[355.4,215.2],"19":[779.9,212.3],"33":[653.8,473.3],"15":[374.8,442.5]},"deko":{"baum":[[613.2,442.7],[512.8,412.5],[512.8,348.6],[474.5,144.5],[271.8,102.8],[426.9,367.8],[412.6,280.0],[849.0,413.5],[259.2,232.1],[374.4,384.9],[486.6,406.0],[244.6,251.4],[293.9,469.4],[340.0,299.2],[665.9,284.3],[388.9,310.1],[407.3,180.7],[631.4,519.6],[404.3,247.5],[884.1,379.7],[430.2,197.5],[786.4,105.4],[276.1,266.3],[157.4,236.7],[771.0,485.0],[382.4,271.2],[930.9,163.9],[694.3,249.7],[373.2,28.7],[184.7,335.5],[516.7,-8.8],[501.3,173.4],[443.4,392.7],[836.0,179.5],[443.4,-5.1],[908.7,130.3],[616.3,369.3],[162.6,160.0],[717.7,27.4],[390.1,6.6],[417.4,403.1],[240.6,422.6],[821.7,251.0],[786.6,274.4],[470.7,-3.8],[252.3,167.8],[732.0,115.8],[308.2,491.5],[776.2,170.4],[182.1,140.5],[437.5,525.8],[759.3,265.3],[309.6,151.0],[354.2,81.3],[865.4,349.8],[792.9,430.2],[833.4,127.5],[862.0,118.4],[412.2,-5.1],[927.0,275.7],[906.2,297.8],[598.1,41.7],[750.2,238.0],[716.4,513.6],[210.7,361.5],[369.3,130.1],[724.2,282.2],[373.2,509.7],[924.4,243.2],[713.8,134.0],[191.1,286.4],[300.7,322.5],[271.7,418.1],[760.2,317.8],[678.6,188.9],[448.3,272.6],[942.6,184.7],[335.5,468.1],[583.1,411.1],[475.2,377.8],[829.5,95.0],[502.4,115.0],[691.6,10.2],[418.3,430.2],[496.7,43.4],[427.1,161.8],[565.8,-28.4],[672.4,417.4],[657.7,-10.2],[742.4,488.9],[627.2,337.1],[557.8,4.0],[574.3,28.5],[496.8,18.5],[338.1,492.8],[607.6,-1.7],[232.1,133.0],[732.5,69.1],[273.1,447.3],[659.2,102.6],[299.1,88.5],[404.0,105.7],[580.9,356.8],[633.7,265.2],[628.9,98.4],[699.4,309.0],[881.2,149.5],[937.5,211.2],[143.7,198.0],[487.1,433.1],[578.3,332.2],[897.1,345.9],[512.3,323.8],[639.6,28.7],[629.3,390.1],[815.2,144.4],[652.7,360.2],[455.8,340.5],[329.5,254.9],[334.8,334.9]],"laterne":[[851.8,184.4],[250.9,184.3],[823.5,228.9],[765.7,228.1],[527.6,423.7],[560.0,362.2],[527.8,321.7],[421.1,291.2],[350.2,399.5],[685.7,78.6],[619.6,30.8],[632.4,317.3],[682.3,299.2],[858.4,333.2],[675.9,351.6],[796.0,336.5],[479.1,296.0],[889.9,244.7],[834.0,272.9],[525.6,74.0],[563.7,75.6],[349.3,341.6],[395.6,432.1],[431.2,491.9],[740.3,400.9],[352.4,464.7],[735.4,460.9],[421.0,349.3],[228.7,343.2],[204.6,281.9],[278.5,326.0],[464.8,456.7],[643.8,496.1],[805.3,402.3],[467.5,30.3],[751.4,348.4],[332.6,233.7],[243.9,235.6],[631.5,248.1],[515.5,131.0],[569.2,132.8],[413.9,238.9],[503.2,187.1],[599.4,459.8],[586.5,187.2],[395.1,198.0],[604.0,294.0],[671.5,441.6],[560.4,322.8],[614.0,97.6],[652.1,145.6],[265.0,399.7],[429.0,147.8],[303.6,432.4],[467.5,100.6],[690.2,199.0],[744.5,185.6]],"zuckerstange":[[176.2,239.1],[472.0,208.5],[492.0,348.8],[618.9,262.8],[507.5,34.5],[622.8,245.9],[899.7,245.8],[200.3,149.6],[374.6,60.2]],"schneemann":[[730.3,393.7],[807.5,310.9],[295.3,446.0],[394.1,87.3],[527.8,17.2],[578.5,449.7],[748.8,171.7],[338.0,186.1],[639.6,-7.6],[419.9,-23.2]],"lebkuchen":[[392.7,490.4],[593.0,105.5],[625.3,453.7],[237.9,344.7],[700.9,78.2],[434.3,282.2],[636.9,38.1],[642.2,329.1],[408.3,353.8],[394.0,421.3],[526.5,408.3],[488.8,105.5],[509.3,449.4],[813.9,228.9],[330.3,360.2],[703.4,11.8],[825.6,395.3],[477.3,43.6],[273.1,235.4],[678.7,248.4],[728.1,473.3]],"berg":[],"truhe":[[490.7,54.3],[762.2,183.4],[605.1,103.0],[204.5,269.7],[398.6,115.6],[692.7,282.3],[272.2,315.0],[388.8,249.3],[666.4,198.7]]},"orte":{"Tree":[547.8,267.9],"Gifts":[452.9,61.2],"Classes":[543.9,59.9],"Spawn":[537.4,522.7],"2027":[198.1,196.4],"Part 2":[891.0,197.7],"Snowman Egg":[455.5,187.3],"Christmas Egg":[472.4,162.6],"Leaderboard":[644.0,169.1],"Winter Rewards":[618.0,253.6],"Prestige":[472.4,253.6],"Upgrades":[527.0,309.5],"Snowball":[585.5,300.4],"Elf Tutel":[507.5,291.3],"Snowman":[662.4,60.3]}};
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-const WINKEL = [-70, -35, 0, 35, 70];
-const SPEICHEN = WINKEL.map(g => [HUB, randPkt(g)]);
-const KNICK = 0.6;   // dort treffen die Außenschleifen auf die äußeren Speichen (Haus 18 / Haus 24)
-const schleifeL = [[474, 160], [392, 126], [306, 134], [258, 180], lerp(HUB, randPkt(-70), KNICK)];
-const schleifeR = schleifeL.map(spiegel);
-const randLinie = []; for (let g = -70; g <= 70; g += 5) randLinie.push(randPkt(g));
-const P2 = randPkt(70), JAHR = randPkt(-70), SPAWN = randPkt(0);
-const STRASSEN = {rand: randLinie, s0: SPEICHEN[0], s1: SPEICHEN[1], s2: SPEICHEN[2], s3: SPEICHEN[3], s4: SPEICHEN[4],
-  sl: schleifeL, sr: schleifeR};
-const GERADE = new Set(["s0", "s1", "s2", "s3", "s4"]);
-const SCHNEEMANN = [[530, 140], [530, 108], [566, 92], [606, 90]];   // vom Baum nach oben, dann rechts zum Snowman
-const ORTE = [["Gifts", [386, 76]], ["Classes", [530, 34]], ["Snowman", [688, 68]], ["Eggs", [400, 204]], ["Leaderboard", [660, 204]],
-  ["Spawn", [SPAWN[0], SPAWN[1] + 42]], ["2027", [JAHR[0] - 34, JAHR[1] - 24]], ["Part 2 →", [P2[0] + 64, P2[1]]]];
-
-// ---------- Geometrie ----------
-const kurve = (p, n = 12) => { const out = []; for (let i = 0; i < p.length - 1; i++) { const a = p[i - 1] || p[i], b = p[i], c = p[i + 1], d = p[i + 2] || c;
-  for (let s = 0; s < n; s++) { const t = s / n, t2 = t * t, t3 = t2 * t;
-    out.push([0, 1].map(k => .5 * (2 * b[k] + (-a[k] + c[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (-a[k] + 3 * b[k] - 3 * c[k] + d[k]) * t3))); } }
-  out.push(p[p.length - 1]); return out; };
-const gerade = (p, n = 24) => { const out = []; for (let i = 0; i <= n; i++) out.push(lerp(p[0], p[1], i / n)); return out; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 const pfad = pts => "M" + pts.map(p => p.map(v => v.toFixed(1)).join(",")).join("L");
-const DICHT = {}; for (const [k, s] of Object.entries(STRASSEN)) DICHT[k] = GERADE.has(k) ? gerade(s) : kurve(s);
-
-const POS = {"1":[727,359],"2":[893,332],"3":[795,449],"4":[706,263],"5":[813,364],"6":[564,490],"7":[898,250],"8":[497,404],"9":[216,238],"10":[273,464],"11":[506,237],"12":[483,536],"13":[357,337],"14":[182,357],"15":[420,467],"16":[747,500],"17":[239,209],"18":[323,264],"19":[810,296],"20":[245,290],"21":[306,415],"22":[496,490],"23":[646,234],"24":[863,248],"25":[752,421],"26":[263,363],"27":[666,399],"28":[558,240],"29":[788,112],"30":[862,380],"31":[403,376],"32":[694,455],"33":[577,536],"34":[831,187],"35":[342,512],"36":[560,396],"37":[209,413],"38":[467,212]};
+const POS = GMD.haus, HUB = GMD.plaetze.hub[0];
+const ORTE = [["Gifts", [GMD.plaetze.gifts[0][0], GMD.plaetze.gifts[0][1] - 52]], ["Classes", [GMD.plaetze.classes[0][0], GMD.plaetze.classes[0][1] - 44]],
+  ["Snowman", [GMD.plaetze.snowman[0][0], GMD.plaetze.snowman[0][1] - 52]], ["Eggs", [GMD.orte["Christmas Egg"][0] - 4, GMD.orte["Christmas Egg"][1] - 30]],
+  ["Leaderboard", [GMD.orte.Leaderboard[0] + 6, GMD.orte.Leaderboard[1] - 30]], ["Spawn", [GMD.plaetze.spawn[0][0], GMD.plaetze.spawn[0][1] + 26]],
+  ["2027", [GMD.plaetze.p2027[0][0], GMD.plaetze.p2027[0][1] - 62]], ["Part 2", [GMD.plaetze.part2[0][0], GMD.plaetze.part2[0][1] - 62]]];
 // ---------- Straßennetz für die Route ----------
 const knoten = [], nach = [];
-const knoten_von = p => { for (let i = 0; i < knoten.length; i++) if (dist(knoten[i], p) < 7) return i; knoten.push(p); nach.push([]); return knoten.length - 1; };
+const knoten_von = p => { for (let i = 0; i < knoten.length; i++) if (dist(knoten[i], p) < 2.5) return i; knoten.push(p); nach.push([]); return knoten.length - 1; };
 const verbinde = (a, b) => { if (a === b) return; const d = dist(knoten[a], knoten[b]); nach[a].push([b, d]); nach[b].push([a, d]); };
-for (const s of Object.values(DICHT)) { let vor = null; for (const p of s) { const k = knoten_von(p); if (vor !== null) verbinde(vor, k); vor = k; } }
-const hub = knoten_von(HUB); for (const s of Object.values(DICHT)) for (const p of [s[0], s[s.length - 1]]) if (dist(p, HUB) < 75) verbinde(hub, knoten_von(p));
+for (const s of Object.values(GMD.wege)) { let vor = null; for (const p of s) { const k = knoten_von(p); if (vor !== null) verbinde(vor, k); vor = k; } }
+// Plätze (Baum in der Mitte, Portale, Gifts, Classes, Snowman, Spawn): Mitte mit allen Straßenenden am Platz verbinden
+const platzKnoten = {};
+for (const [k, [c, r]] of Object.entries(GMD.plaetze)) {
+  const m = knoten_von(c), rad = (Array.isArray(r) ? Math.max(...r) / 2 : r) + 14; platzKnoten[k] = m;
+  for (const s of Object.values(GMD.wege)) for (const p of [s[0], s[s.length - 1]]) if (dist(p, c) < rad) verbinde(m, knoten_von(p));
+}
+const hub = platzKnoten.hub;
 const naechster = p => { let best = 0, bd = 1e9; knoten.forEach((k, i) => { const d = dist(k, p); if (d < bd) { bd = d; best = i; } }); return best; };
-const spawnK = naechster(SPAWN);
-// Nebenwege (Snowman, Gifts, Classes) gehören auch zum Netz – Häuser hängen aber nur an den Hauptstraßen
-const HAUPT = knoten.length;
-const naechsterHaupt = p => { let best = 0, bd = 1e9; for (let i = 0; i < HAUPT; i++) { const d = dist(knoten[i], p); if (d < bd) { bd = d; best = i; } } return best; };
-const WEG_GIFTS = [[530, 108], [494, 92], [456, 86]], WEG_CLASSES = [[530, 108], [530, 96], [530, 84]];   // Abzweig links Gifts, Mitte Classes
-const kette = pts => { let vor = null, erste = null; for (const p of kurve(pts)) { const k = knoten_von(p); if (vor !== null) verbinde(vor, k); else erste = k; vor = k; } return [erste, vor]; };
-const [schneeA, schneeE] = kette(SCHNEEMANN); verbinde(hub, schneeA);
-const astAn = pts => { const nah = (() => { let best = HAUPT, bd = 1e9; for (let i = HAUPT; i < knoten.length; i++) { const d = dist(knoten[i], pts[0]); if (d < bd) { bd = d; best = i; } } return best; })();
-  const [a, e] = kette(pts); verbinde(nah, a); return e; };
-const giftsE = astAn(WEG_GIFTS), classesE = astAn(WEG_CLASSES);
-const STARTS = {gifts: giftsE, classes: classesE, snowman: schneeE, baum: hub, spawn: spawnK, j2027: naechsterHaupt(JAHR),
-  part2: naechsterHaupt(P2), eggs: naechsterHaupt([400, 204]), leaderboard: naechsterHaupt([660, 204])};
+// Häuser hängen am nächsten Straßenpunkt vor ihrem Schild (nicht an den Plätzen)
+const STRASSENPUNKTE = new Set(); for (const s of Object.values(GMD.wege)) for (const p of s) STRASSENPUNKTE.add(knoten_von(p));
+const naechsterHaupt = p => { let best = 0, bd = 1e9; for (const i of STRASSENPUNKTE) { const d = dist(knoten[i], p); if (d < bd) { bd = d; best = i; } } return best; };
+const STARTS = {gifts: platzKnoten.gifts, classes: platzKnoten.classes, snowman: platzKnoten.snowman, baum: hub, spawn: platzKnoten.spawn,
+  j2027: platzKnoten.p2027, part2: platzKnoten.part2, eggs: naechsterHaupt(GMD.orte["Christmas Egg"]), leaderboard: naechsterHaupt(GMD.orte.Leaderboard)};
 const dijkstra = von => { const d = knoten.map(() => Infinity), vor = knoten.map(() => -1), fertig = new Uint8Array(knoten.length); d[von] = 0;
   while (true) { let u = -1, m = Infinity; for (let i = 0; i < d.length; i++) if (!fertig[i] && d[i] < m) { m = d[i]; u = i; }
     if (u < 0) break; fertig[u] = 1; for (const [v, w] of nach[u]) if (d[u] + w < d[v]) { d[v] = d[u] + w; vor[v] = u; } }
@@ -6764,69 +6756,83 @@ function planen(startK, ziele, anker) {
   try { const s = JSON.parse(localStorage.getItem("gm-route") || "null"); if (s) gewaehlt = (s.g || []).filter(n => !(s.e || []).includes(n)); } catch (e) {}
   const merken = () => { try { localStorage.setItem("gm-route", JSON.stringify({g: gewaehlt})); } catch (e) {} };
   const lage = n => POS[n];
-  const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechsterHaupt(POS[n]);
+  const ANKER = {}; for (const n of Object.keys(POS)) ANKER[n] = naechsterHaupt(GMD.schild[n]);   // am Schild = da, wo man abgibt
   const svg = $("gm-svg"), NS = "http://www.w3.org/2000/svg";
   let ziel = svg;
   const el = (tag, at, eltern = ziel) => { const e = document.createElementNS(NS, tag); for (const [a, v] of Object.entries(at)) e.setAttribute(a, v); eltern.appendChild(e); return e; };
-  let flocken = ""; for (let i = 0; i < 80; i++) { const x = 100 + ((i * 137) % 880), y = 20 + ((i * 89 + i * i * 7) % 540); flocken += `<circle class="flocke" cx="${x}" cy="${y}" r="${1 + (i % 3) * .7}"/>`; }
+  // ---------- Zeichnen: Schnee, Eisrand, Straßen, Bäume, Laternen, Deko, Häuser (leichte 3D-Wirkung durch Schatten) ----------
+  svg.insertAdjacentHTML("beforeend", `<defs>
+    <radialGradient id="gm-schnee" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#eef5fc"/><stop offset=".75" stop-color="#d4e3f2"/><stop offset="1" stop-color="#b9cfe6"/></radialGradient>
+    <linearGradient id="gm-dach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5642f"/><stop offset="1" stop-color="#7a4520"/></linearGradient>
+    <filter id="gm-weich" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter></defs>`);
+  let flocken = ""; for (let i = 0; i < 70; i++) { const x = 100 + ((i * 137) % 880), y = 20 + ((i * 89 + i * i * 7) % 540); flocken += `<circle class="flocke" cx="${x}" cy="${y}" r="${1 + (i % 3) * .7}"/>`; }
   svg.insertAdjacentHTML("beforeend", flocken);
   const welt = el("g", {}); ziel = welt;   // alles, was sich beim Drehen mitdreht
-  el("path", {d: pfad(kurve(SCHNEEMANN)), class: "strasse", style: "stroke-width:7"});
-  for (const w of [WEG_GIFTS, WEG_CLASSES]) el("path", {d: pfad(kurve(w)), class: "strasse", style: "stroke-width:6"});   // Wege zu Gifts und Classes
-  for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse"});
-  for (const s of Object.values(DICHT)) el("path", {d: pfad(s), class: "strasse-k"});
-  el("ellipse", {cx: HUB[0], cy: HUB[1], rx: 58, ry: 44, class: "platz"});
-  el("circle", {cx: JAHR[0], cy: JAHR[1], r: 20, class: "platz", style: "stroke-width:7"});
-  el("circle", {cx: P2[0], cy: P2[1], r: 20, class: "platz", style: "stroke-width:7"});   // rechts genauso ein Kreis wie bei 2027 (wie im Spiel)
-  el("path", {d: `M${SPAWN[0] - 26},${SPAWN[1] + 12} Q${SPAWN[0]},${SPAWN[1] - 30} ${SPAWN[0] + 26},${SPAWN[1] + 12}`, class: "platz", style: "stroke-width:6;fill:none"});
-  // Symbole: Tannenbaum in der Mitte, Schneemann, Geschenk, Classes (Schild)
-  welt.insertAdjacentHTML("beforeend", `
-    <g class="gm-auf" data-x="${HUB[0]}" data-y="${HUB[1] + 4}" transform="translate(${HUB[0]},${HUB[1] + 4})">
-      <rect x="-5" y="22" width="10" height="10" rx="2" fill="#7a4a24"/>
+  // Boden: verschneite Fläche um alle Bäume/Häuser, außen Eisfelsen
+  const alle = [...Object.values(POS), ...GMD.deko.baum, ...Object.values(GMD.plaetze).map(p => p[0])];
+  const mx = alle.reduce((s, p) => s + p[0], 0) / alle.length, my = alle.reduce((s, p) => s + p[1], 0) / alle.length;
+  const rand = []; for (let w = 0; w < 360; w += 10) { const a = w * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    let r = 0; for (const p of alle) { const dx = p[0] - mx, dy = p[1] - my, proj = dx * c + dy * s, quer = Math.abs(-dx * s + dy * c); if (quer < 60 && proj > r) r = proj; }
+    rand.push([mx + c * (r + 34), my + s * (r + 34)]); }
+  const rundPfad = pts => { let d = ""; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], m = lerp(a, b, .5); d += (i ? "Q" : `M${lerp(pts[pts.length - 1], a, .5).join(",")}Q`) + `${a[0].toFixed(1)},${a[1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`; } return d + "Z"; };
+  el("path", {d: rundPfad(rand), class: "gm-eis"});
+  el("path", {d: rundPfad(rand.map(p => lerp([mx, my], p, .955))), class: "gm-boden"});
+  for (const [x, y] of GMD.deko.berg) el("path", {d: `M${x - 22},${y + 12} L${x - 9},${y - 16} L${x + 2},${y - 6} L${x + 12},${y - 20} L${x + 24},${y + 12} Z`, class: "gm-fels"});
+  // Straßen: Schatten, Rand, Belag, Mittellinie
+  const plaetze = () => { for (const [k, [c, r]] of Object.entries(GMD.plaetze)) {
+      if (k === "spawn") el("rect", {x: c[0] - r[0] / 2, y: c[1] - r[1] / 2, width: r[0], height: r[1], rx: 8, class: "gm-platz"});
+      else el("circle", {cx: c[0], cy: c[1], r: k === "hub" ? r * .62 : r * .62, class: "gm-platz"}); } };
+  const strassen = cls => { for (const s of Object.values(GMD.wege)) el("path", {d: pfad(s), class: cls}); };
+  const sch = el("g", {class: "gm-schatten", transform: "translate(3,5)", filter: "url(#gm-weich)"}); ziel = sch; strassen("strasse-s"); ziel = welt;
+  strassen("strasse-r"); const pl = el("g", {class: "gm-plaetze"}); ziel = pl; plaetze(); ziel = welt;
+  strassen("strasse"); strassen("strasse-k");
+  // Laternen (am Wegrand)
+  for (const [x, y] of GMD.deko.laterne) { el("circle", {cx: x, cy: y, r: 4.2, class: "gm-licht"}); el("circle", {cx: x, cy: y, r: 1.8, class: "gm-laterne"}); }
+  // Bäume, Lebkuchen, Zuckerstangen, Schneemänner – bleiben beim Drehen aufrecht
+  const auf = (x, y, html, cls = "gm-auf") => welt.insertAdjacentHTML("beforeend", `<g class="${cls}" data-x="${x}" data-y="${y}" transform="translate(${x},${y})">${html}</g>`);
+  for (const [x, y] of GMD.deko.baum) auf(x, y, `<ellipse cx="3" cy="9" rx="9" ry="3.5" class="gm-sch"/><path d="M0,-15 L-8,-3 L-4.5,-3 L-10,6 L10,6 L4.5,-3 L8,-3 Z" class="gm-tanne"/><path d="M0,-15 L-4,-9 L4,-9 Z M-4.5,-3 L-6,-1 L6,-1 L4.5,-3 Z" class="gm-tanne-s"/>`);
+  for (const [x, y] of GMD.deko.zuckerstange) auf(x, y, `<path d="M0,8 V-5 a3.2,3.2 0 0 1 6.4,0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M0,8 V-5 a3.2,3.2 0 0 1 6.4,0" fill="none" stroke="#e0283c" stroke-width="3" stroke-dasharray="2 2.4" stroke-linecap="round"/>`);
+  for (const [x, y] of GMD.deko.schneemann) auf(x, y, `<ellipse cx="2" cy="8" rx="6" ry="2.4" class="gm-sch"/><circle cy="3" r="5" fill="#fff" stroke="#a9bfd4"/><circle cy="-4.5" r="3.6" fill="#fff" stroke="#a9bfd4"/><rect x="-3" y="-10.5" width="6" height="3" fill="#2a3340"/>`);
+  for (const [x, y] of GMD.deko.lebkuchen) auf(x, y, `<circle cy="-4" r="3" fill="#b5703a"/><path d="M-3,-1 h6 l3,3 -2,1.5 -2,-1.5 v5 l2,3 -2,1 -2,-3 -2,3 -2,-1 2,-3 v-5 l-2,1.5 -2,-1.5 Z" fill="#b5703a"/><path d="M-1.6,1.5 h3.2" stroke="#fff" stroke-width=".9"/>`);
+  for (const [x, y] of GMD.deko.truhe) auf(x, y, `<rect x="-6" y="-4" width="12" height="9" rx="1.5" fill="#c58b3d" stroke="#6e4515"/><rect x="-6" y="-4" width="12" height="3" fill="#a06a24"/><rect x="-1.3" y="-2" width="2.6" height="3" fill="#ffd84a"/>`);
+  // Orte: großer Weihnachtsbaum, Geschenkberg, Classes-Schild, Schneemann, Eier, Pokal, Portale, Spawn
+  const O = GMD.orte, P = GMD.plaetze;
+  auf(HUB[0], HUB[1] + 4, `<ellipse cx="5" cy="30" rx="30" ry="9" class="gm-sch"/><rect x="-5" y="22" width="10" height="10" rx="2" fill="#7a4a24"/>
       <path d="M0,-34 L-20,-6 L-11,-6 L-26,12 L-14,12 L-30,26 L30,26 L14,12 L26,12 L11,-6 L20,-6 Z" fill="#1f8a4c" stroke="#145c33" stroke-width="2" stroke-linejoin="round"/>
       <circle cx="-9" cy="2" r="2.6" fill="#ff4d5e"/><circle cx="10" cy="-8" r="2.4" fill="#4dc3ff"/><circle cx="6" cy="16" r="2.6" fill="#ffc83d"/><circle cx="-14" cy="20" r="2.4" fill="#4dc3ff"/><circle cx="17" cy="21" r="2.4" fill="#ff4d5e"/>
-      <path d="M0,-44 l3,7 7,0 -5.5,4.5 2,7 -6.5,-4 -6.5,4 2,-7 -5.5,-4.5 7,0 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
-    </g>
-    <g class="gm-auf" data-x="620" data-y="68" transform="translate(620,68)">
-      <circle cy="10" r="12" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/><circle cy="-8" r="8.5" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/>
+      <path d="M0,-44 l3,7 7,0 -5.5,4.5 2,7 -6.5,-4 -6.5,4 2,-7 -5.5,-4.5 7,0 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>`);
+  auf(P.gifts[0][0], P.gifts[0][1], `<ellipse cx="3" cy="14" rx="18" ry="5" class="gm-sch"/><rect x="-13" y="-6" width="26" height="19" rx="2.5" fill="#d6283f" stroke="#8e1426" stroke-width="1.5"/>
+      <rect x="-15" y="-12" width="30" height="7" rx="2" fill="#e8394f" stroke="#8e1426" stroke-width="1.5"/><rect x="-3" y="-12" width="6" height="25" fill="#ffc83d"/>
+      <path d="M0,-12 c-4,-9 -13,-8 -10,-2 2,3 7,2 10,2 Z M0,-12 c4,-9 13,-8 10,-2 -2,3 -7,2 -10,2 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>`);
+  auf(P.classes[0][0], P.classes[0][1], `<ellipse cx="3" cy="17" rx="13" ry="4" class="gm-sch"/><path d="M0,-15 L13,-10 L12,3 C11,10 6,14 0,17 C-6,14 -11,10 -12,3 L-13,-10 Z" fill="#7c8cff" stroke="#3d47a8" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M0,-9 L0,11 M-7,-2 L7,-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`);
+  auf(P.snowman[0][0], P.snowman[0][1], `<ellipse cx="3" cy="22" rx="14" ry="4" class="gm-sch"/><circle cy="10" r="12" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/><circle cy="-8" r="8.5" fill="#f4f8fc" stroke="#9fb4c4" stroke-width="1.5"/>
       <rect x="-7" y="-23" width="14" height="4" rx="1" fill="#222b36"/><rect x="-5" y="-31" width="10" height="9" rx="1.5" fill="#222b36"/>
-      <circle cx="-3" cy="-10" r="1.3" fill="#222b36"/><circle cx="3" cy="-10" r="1.3" fill="#222b36"/><path d="M0,-7 l7,1.5 -7,1.5 Z" fill="#ff8a3d"/>
-      <path d="M-8,-1 h16 v4 h-16 Z" fill="#d6283f"/><circle cy="7" r="1.4" fill="#222b36"/><circle cy="13" r="1.4" fill="#222b36"/>
-    </g>
-    <g class="gm-auf" data-x="440" data-y="78" transform="translate(440,78)">
-      <rect x="-13" y="-6" width="26" height="19" rx="2.5" fill="#d6283f" stroke="#8e1426" stroke-width="1.5"/>
-      <rect x="-15" y="-12" width="30" height="7" rx="2" fill="#e8394f" stroke="#8e1426" stroke-width="1.5"/>
-      <rect x="-3" y="-12" width="6" height="25" fill="#ffc83d"/>
-      <path d="M0,-12 c-4,-9 -13,-8 -10,-2 2,3 7,2 10,2 Z M0,-12 c4,-9 13,-8 10,-2 -2,3 -7,2 -10,2 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1"/>
-    </g>
-    <g class="gm-auf" data-x="400" data-y="176" transform="translate(400,176)">
-      <ellipse cy="1" rx="11" ry="14" fill="#fff3d6" stroke="#c9a25a" stroke-width="1.5"/>
-      <path d="M-10,-2 l5,-4 5,4 5,-4 5,4" fill="none" stroke="#4dc3ff" stroke-width="2.2" stroke-linejoin="round"/>
-      <circle cx="-4" cy="7" r="2" fill="#ff4d5e"/><circle cx="4" cy="8" r="1.6" fill="#7c8cff"/>
-    </g>
-    <g class="gm-auf" data-x="660" data-y="176" transform="translate(660,176)">
-      <path d="M-11,-13 h22 v6 c0,9 -5,14 -11,14 c-6,0 -11,-5 -11,-14 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1.5"/>
-      <path d="M-11,-10 c-8,0 -8,10 1,10 M11,-10 c8,0 8,10 -1,10" fill="none" stroke="#b07d00" stroke-width="2"/>
-      <rect x="-3" y="7" width="6" height="5" fill="#d99a00"/><rect x="-9" y="12" width="18" height="4" rx="1.5" fill="#b07d00"/>
-      <path d="M0,-10 l1.8,3.6 4,.5 -2.9,2.8 .7,4 -3.6,-1.9 -3.6,1.9 .7,-4 -2.9,-2.8 4,-.5 Z" fill="#fff6cf"/>
-    </g>
-    <g class="gm-auf" data-x="530" data-y="64" transform="translate(530,64)">
-      <path d="M0,-15 L13,-10 L12,3 C11,10 6,14 0,17 C-6,14 -11,10 -12,3 L-13,-10 Z" fill="#7c8cff" stroke="#3d47a8" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M0,-9 L0,11 M-7,-2 L7,-2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
-    </g>`);
+      <circle cx="-3" cy="-10" r="1.3" fill="#222b36"/><circle cx="3" cy="-10" r="1.3" fill="#222b36"/><path d="M0,-7 l7,1.5 -7,1.5 Z" fill="#ff8a3d"/><path d="M-8,-1 h16 v4 h-16 Z" fill="#d6283f"/>`);
+  for (const [k, f] of [["Christmas Egg", "#ff4d5e"], ["Snowman Egg", "#4dc3ff"]]) auf(O[k][0], O[k][1], `<ellipse cx="2" cy="11" rx="9" ry="3" class="gm-sch"/><ellipse cy="1" rx="8.5" ry="11" fill="#fff3d6" stroke="#c9a25a" stroke-width="1.4"/>
+      <path d="M-8,-1 l4,-3 4,3 4,-3 4,3" fill="none" stroke="${f}" stroke-width="2" stroke-linejoin="round"/>`);
+  auf(O.Leaderboard[0], O.Leaderboard[1], `<ellipse cx="2" cy="15" rx="11" ry="3" class="gm-sch"/><path d="M-10,-12 h20 v5 c0,8 -4.5,12.5 -10,12.5 c-5.5,0 -10,-4.5 -10,-12.5 Z" fill="#ffc83d" stroke="#b07d00" stroke-width="1.4"/>
+      <rect x="-2.8" y="6" width="5.6" height="4.5" fill="#d99a00"/><rect x="-8" y="10.5" width="16" height="3.6" rx="1.4" fill="#b07d00"/>`);
+  for (const k of ["p2027", "part2"]) auf(P[k][0][0], P[k][0][1], `<circle r="17" fill="#1c2b5e" stroke="#8fd3ff" stroke-width="3"/><circle r="11" fill="none" stroke="#c9b6ff" stroke-width="3" stroke-dasharray="14 6"/><circle r="4" fill="#fff"/>`);
+  auf(P.spawn[0][0], P.spawn[0][1] - 2, `<circle r="9" fill="#2fa86a" stroke="#fff" stroke-width="2"/><path d="M-3.5,0 l2.5,2.5 4.5,-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`);
+  const routeU = el("path", {d: "", class: "route-u"});
   const routeEl = el("path", {d: "", class: "route"});
   const startEl = el("circle", {r: 8, fill: "#2fa86a", stroke: "#fff", "stroke-width": 3, style: "display:none"});
   for (const [name, [x, y]] of ORTE) { const t = el("text", {x, y, "text-anchor": "middle", "dominant-baseline": "central", class: "gm-auf-t", "data-x": x, "data-y": y}, el("g", {class: "ort"})); t.textContent = name; }
+  // Häuser: Lebkuchenhaus mit Schatten, Dach, Zuckerguss und Nummernschild
   const HAUS = {};
   for (const n of Object.keys(POS)) {
     const [x, y] = POS[n], a = knoten[ANKER[n]];
     const g = el("g", {class: "haus", tabindex: 0, role: "button", "aria-label": "House " + n});
     el("line", {x1: x, y1: y, x2: a[0], y2: a[1], class: "stiel"}, g);
     const k = el("g", {class: "gm-auf", "data-x": x, "data-y": y, transform: `translate(${x},${y})`}, g);
+    el("ellipse", {cx: 4, cy: 12, rx: 16, ry: 5, class: "gm-sch"}, k);
     el("circle", {cx: 0, cy: 0, r: 14, class: "glow"}, k);
-    el("path", {d: "M-15,-4 L0,-16 L15,-4 Z", class: "dach"}, k);
-    el("rect", {x: -12, y: -5, width: 24, height: 17, rx: 3, class: "wand"}, k);
-    el("text", {x: 0, y: 4}, k).textContent = n;
+    el("rect", {x: -12, y: -5, width: 24, height: 16, rx: 2.5, class: "wand"}, k);
+    el("path", {d: "M-15,-3 L0,-17 L15,-3 Z", class: "dach"}, k);
+    el("path", {d: "M-15,-3 L0,-17 L15,-3", class: "guss"}, k);
+    el("rect", {x: -8.5, y: -2, width: 17, height: 11, rx: 2, class: "schild"}, k);
+    el("text", {x: 0, y: 3.6}, k).textContent = n;
     const m = el("g", {style: "display:none"}, k); el("circle", {cx: 15, cy: -16, r: 9, class: "marke"}, m);
     HAUS[n] = {g, m, mt: el("text", {x: 15, y: -16, class: "marke-t"}, m)};
     g.addEventListener("click", () => umschalten(+n));
@@ -6845,11 +6851,11 @@ function planen(startK, ziele, anker) {
   $("gm-alle").addEventListener("click", () => { gewaehlt = []; vonHaus = null; eingabe.value = ""; neu(); eingabe.focus(); });
   function neu() {
     const offen = gewaehlt;
-    const letzter = vonHaus ?? STARTS[startSel.value] ?? giftsE;
+    const letzter = vonHaus ?? STARTS[startSel.value] ?? STARTS.gifts;
     const ord = planen(letzter, offen, ANKER); letzteOrd = ord;
     let pts = [], cur = letzter;
     for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
-    routeEl.setAttribute("d", pts.length ? pfad(pts) : "");
+    routeEl.setAttribute("d", pts.length ? pfad(pts) : ""); routeU.setAttribute("d", pts.length ? pfad(pts) : "");
     const sp = knoten[letzter]; startEl.setAttribute("cx", sp[0]); startEl.setAttribute("cy", sp[1]); startEl.style.display = ord.length ? "" : "none";
     for (const [n, h] of Object.entries(HAUS)) { const i = ord.indexOf(+n);
       h.g.classList.toggle("an", i >= 0); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
@@ -7080,9 +7086,12 @@ function planen(startK, ziele, anker) {
   eingabe.value = gewaehlt.join(" ");
   neu();
   // Zoom & Verschieben
-  const BASIS = [100, 10, 880, 560], MITTE = [540, 290];
+  // Ausschnitt: alles Gezeichnete (Schnee + Eisrand + Beschriftungen) passt hinein
+  let BASIS = [100, 10, 880, 560]; try { const bb = welt.getBBox(); if (bb.width > 100) BASIS = [bb.x - 6, bb.y - 6, bb.width + 12, bb.height + 12]; } catch (e) {}
+  const MITTE = [BASIS[0] + BASIS[2] / 2, BASIS[1] + BASIS[3] / 2];
   let voll = [...BASIS], vb = [...voll], winkel = 0;
   const setzen = () => svg.setAttribute("viewBox", vb.join(" "));
+  setzen();
   const svgPunkt = e => { const r = svg.getBoundingClientRect(); return [vb[0] + (e.clientX - r.left) / r.width * vb[2], vb[1] + (e.clientY - r.top) / r.height * vb[3]]; };
   const klemmen = () => { vb[0] = Math.max(voll[0], Math.min(vb[0], voll[0] + voll[2] - vb[2])); vb[1] = Math.max(voll[1], Math.min(vb[1], voll[1] + voll[3] - vb[3])); };
   const zoom = (f, cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2) => { const w = Math.min(voll[2], Math.max(220, vb[2] * f)), h = w * voll[3] / voll[2];
