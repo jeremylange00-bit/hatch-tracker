@@ -3372,8 +3372,11 @@ HTML = r"""<!DOCTYPE html>
   html.kopf-b header nav.nav-rechts .nav-shop, html.kopf-b header nav.nav-rechts .nav-jackpot { width: 38px; height: 38px; padding: 0 !important; margin: 0 !important; justify-content: center; border-radius: 12px;
     background: #121e1a !important; border: 1px solid #2a3832 !important; box-shadow: none !important; color: #cfd8d3; font-size: 17px; }
   html.kopf-b header nav.nav-rechts .nav-shop > span:last-child, html.kopf-b header nav.nav-rechts .nav-jackpot > span:last-child, html.kopf-b .ns-glanz, html.kopf-b .nj-glanz { display: none; }
-  html.kopf-b header nav.nav-rechts .nav-shop:hover, html.kopf-b header nav.nav-rechts .nav-jackpot:hover { border-color: #f2c14e !important; }
-  html.kopf-b header nav.nav-rechts .nav-jackpot.aktiv, html.kopf-b header nav.nav-rechts .nav-shop.aktiv { border-color: #f2c14e !important; background: rgba(242,193,78,.12) !important; }
+  /* Shop lila, Jackpot gelb umrandet – nur die Umrandung, dezent */
+  html.kopf-b header nav.nav-rechts .nav-shop { border-color: rgba(139,123,255,.55) !important; }
+  html.kopf-b header nav.nav-rechts .nav-jackpot { border-color: rgba(242,193,78,.55) !important; }
+  html.kopf-b header nav.nav-rechts .nav-shop:hover, html.kopf-b header nav.nav-rechts .nav-shop.aktiv { border-color: #8b7bff !important; background: rgba(139,123,255,.1) !important; }
+  html.kopf-b header nav.nav-rechts .nav-jackpot:hover, html.kopf-b header nav.nav-rechts .nav-jackpot.aktiv { border-color: #f2c14e !important; background: rgba(242,193,78,.1) !important; }
   .kc { position: relative; flex: none; }
   .kc-haupt { display: flex; align-items: center; gap: 10px; padding: 3px 6px 3px 3px; border-radius: 999px; border: 1px solid #2a3832; background: #121e1a; cursor: pointer; }
   .kc-haupt:hover, .kc.auf .kc-haupt { border-color: #3d5048; }
@@ -3392,7 +3395,10 @@ HTML = r"""<!DOCTYPE html>
   .kc-werte .kopf-tickets .ki, .kc-werte .bs-flamme { font-size: 12.5px !important; }
   html.web .kc-werte .kopf-tickets .tk-stern { width: 13px; height: 13px; background: linear-gradient(160deg, #fff1b8, #f2c14e 55%, #c98400); filter: none; animation: none; }
   .kc-werte .web-besuch .bs-knopf { color: #ffb36b !important; } .kc-werte .bs-segs { display: none !important; }
-  .kc-werte .lv-karte, .kc-werte .bs-karte, .kc-ava .lv-karte { left: auto; right: 0; }
+  .kc-werte .bs-karte { left: auto; right: 0; }
+  .kc > .lv-karte { left: auto; right: 0; top: calc(100% + 8px); }
+  .kc:has(.kc-ava:hover):not(.auf) > .lv-karte { opacity: 1; transform: none; }
+  .ch-av[data-profil] { cursor: pointer; } .ch-av[data-profil]:hover { filter: brightness(1.15); }
   html.kopf-b header nav button.nav-shop.nav-shop-mobil { background: #121e1a !important; border: 1px solid #2a3832 !important; box-shadow: none !important; color: #e8efe9; }
   .kc-pfeil { background: none; border: 0; color: #9fb0a7; font-size: 14px; cursor: pointer; padding: 4px 6px; }
   .kc-menue { display: none; position: absolute; right: 0; top: calc(100% + 8px); z-index: 500; width: 300px; padding: 10px; border-radius: 14px; background: #10201a; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 12px 30px rgba(0,0,0,.5); }
@@ -5375,6 +5381,9 @@ function kopfChipStart() {
   r.appendChild(chip);
   const ava = $("lv-ava"), wer = links.querySelector(".wer"), oben = chip.querySelector(".kc-m-oben"), kn = chip.querySelector(".kc-m-knoepfe"), werte = chip.querySelector(".kc-werte");
   if (ava) chip.querySelector(".kc-ava").appendChild(ava);
+  // Level-Karte nicht im verkleinerten Avatar lassen (sonst wird sie mitverkleinert) – sie hängt unter dem Chip
+  const lk = $("lv-karte"); if (lk) chip.appendChild(lk);
+  chip.querySelector(".kc-ava").addEventListener("mouseenter", () => { if (ava && lk) lk.style.setProperty("--lc", getComputedStyle(ava).getPropertyValue("--lc")); });
   if (wer) chip.querySelector(".kc-name").appendChild(wer);
   ["web-clan", "kopf-advent"].forEach(id => { const e = $(id); if (e) oben.appendChild(e); });
   const kw = links.querySelector(".kw"); if (kw) oben.appendChild(kw);
@@ -5997,7 +6006,7 @@ function xmasMuetze(p, stil) {
 }
 function chatAva(n) {   // Avatar mit Level-Abzeichen unten rechts (wie oben im Kopf)
   const R = lvRang(n.level);
-  return `<span class="ch-av" style="--lc:${R.farbe};--ld:${R.dunkel}">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : `<i class="ch-av-leer">👤</i>`}<span class="lv-abz ${lvAbzKl(R)}">${R.sterne ? `<i>${"★".repeat(Math.min(5, R.sterne))}</i>` : ""}${n.level}</span></span>`;
+  return `<span class="ch-av" ${n.uid ? `data-profil="${esc(String(n.uid))}" title="${arT("Profil ansehen", "View profile")}"` : ""} style="--lc:${R.farbe};--ld:${R.dunkel}">${n.avatar ? `<img src="${esc(n.avatar)}" alt="">` : `<i class="ch-av-leer">👤</i>`}<span class="lv-abz ${lvAbzKl(R)}">${R.sterne ? `<i>${"★".repeat(Math.min(5, R.sterne))}</i>` : ""}${n.level}</span></span>`;
 }
 const chatDarf = n => CH.d && !n.eigen && CH.d.rolle >= 1 && (n.rolle || 0) < CH.d.rolle;
 const chatDauer = m => m < 60 ? `${m} Min` : m < 1440 ? arT(`${m / 60} Std`, `${m / 60} h`) : arT(`${m / 1440} Tag`, `${m / 1440} day`);

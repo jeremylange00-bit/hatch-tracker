@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.1
+## 🆕 Was ist neu in 10.40.2
+
+- **1337tracker.com:** Level-Karte am Profil-Chip in voller Größe, Shop und Jackpot farbig umrandet, Chat-Avatare öffnen das Profil.
+
+## Was war neu in 10.40.1
 
 - **1337tracker.com:** Avatar-Rahmen im Profil-Chip sitzt wieder gerade.
 
