@@ -3901,6 +3901,9 @@ HTML = r"""<!DOCTYPE html>
   .egw-buehne::before { top: 0; background: linear-gradient(#0b0a16, transparent); } .egw-buehne::after { bottom: 0; background: linear-gradient(transparent, #0b0a16); }
   .egw-zeiger { position: absolute; top: 50%; width: 0; height: 0; border: 9px solid transparent; z-index: 11; transform: translateY(-50%); pointer-events: none; }
   .egw-zeiger.l { left: 0; border-left-color: var(--sf); } .egw-zeiger.r { right: 0; border-right-color: var(--sf); }
+  .egw-pet.weg, .egw-strahlen.weg { animation: egwweg .25s ease-in both !important; }
+  @keyframes egwweg { to { opacity: 0; transform: scale(.85); } }
+  .egw-welten { margin: 4px 0 10px; flex-wrap: wrap; }
   .egw-pet { position: absolute; inset: 0; z-index: 11; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; padding: 0 6px; }
   .egw-glow { position: absolute; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, var(--pg), transparent 65%); animation: petglow 1.6s ease-in-out infinite; }
   .egw-pet img, .egw-pfote { position: relative; width: 130px; height: 130px; object-fit: contain; font-size: 80px; line-height: 130px; animation: petpop .8s cubic-bezier(.2,1.8,.4,1) both, petschweb 2.4s ease-in-out .8s infinite; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
@@ -10383,7 +10386,32 @@ function egwEngine() {
   const EI = {secret: {farbe: "#ff4d5e", rc: "#ff6b6b"}, divine: {farbe: "#ffd84a", rc: "#ffe37a"}, supreme: {farbe: "#e0283c", rc: "#ff8a2a"},
     mysterious: {farbe: "#9b4dff", rc: "#c58bff"}, ultimate: {farbe: "#1a1030", rc: "#ffe37a"}};
   const TEX = {};
+  // 0.50.4: echte Eggs – Farben und Schale aus dem Egg-Bild (oder, ohne Bild, aus dem Namen)
+  function echtesEi(id, img) {
+    if (EI[id]) return;
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const g = c.getContext("2d");
+    let r = 0, gr = 0, b = 0, n = 0;
+    if (img && img.naturalWidth) {
+      const k = document.createElement("canvas"); k.width = k.height = 48; const kg = k.getContext("2d"); kg.drawImage(img, 0, 0, 48, 48);
+      const px = kg.getImageData(0, 0, 48, 48).data;
+      for (let i = 0; i < px.length; i += 4) if (px[i + 3] > 200) { const hell = px[i] + px[i + 1] + px[i + 2]; if (hell < 60) continue; r += px[i]; gr += px[i + 1]; b += px[i + 2]; n++; }
+    }
+    const h = [...id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 360, 7);
+    const basis = n ? new THREE.Color(`rgb(${Math.round(r / n)},${Math.round(gr / n)},${Math.round(b / n)})`) : new THREE.Color(`hsl(${h},70%,55%)`);
+    const hell = basis.clone().lerp(new THREE.Color("#ffffff"), .35), dunkel = basis.clone().multiplyScalar(.45);
+    const lg = g.createLinearGradient(0, 0, 0, 512); lg.addColorStop(0, "#" + hell.getHexString()); lg.addColorStop(.55, "#" + basis.getHexString()); lg.addColorStop(1, "#" + dunkel.getHexString());
+    g.fillStyle = lg; g.fillRect(0, 0, 1024, 512);
+    if (img && img.naturalWidth) {   // Bild vorne und hinten auf die Schale legen (leicht vergrößert, damit der Rand verschwindet)
+      for (const x of [256, 768]) { g.save(); g.translate(x, 256); g.scale(1.55, 1.3); g.drawImage(img, -170, -200, 340, 400); g.restore(); }
+    } else {
+      g.fillStyle = "rgba(255,255,255,.35)"; for (let i = 0; i < 50; i++) { g.beginPath(); g.arc(Math.random() * 1024, 30 + Math.random() * 450, 6 + Math.random() * 16, 0, 7); g.fill(); }
+    }
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
+    TEX[id] = {c, g, t};
+    EI[id] = {farbe: "#" + basis.getHexString(), rc: "#" + basis.clone().lerp(new THREE.Color("#ffffff"), .5).getHexString()};
+  }
   function eiTextur(id) {
+    if (!TEX[id] && !EI[id]) echtesEi(id, null);
     if (TEX[id]) return TEX[id];
     const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const g = c.getContext("2d");
     const rnd = (a, b) => a + Math.random() * (b - a), lg = g.createLinearGradient(0, 0, 0, 512);
@@ -10570,6 +10598,7 @@ function egwEngine() {
   function zeigen(c, k, effekt) { if (c.gezeigt[k]) return; c.gezeigt[k] = true; B.beiPet(c.i, k, effekt); }
   function rundeStarten(k) {
     const id = B.reihe[k];
+    if (B.beiRunde) B.beiRunde(k);   // altes Pet ausblenden, bevor das nächste Ei kommt (sonst liegt es über der Walze)
     B.spalten.forEach(c => {
       for (let j = 0; j < k; j++) zeigen(c, j, false);   // verpasste Eier ohne Animation nachtragen
       if (c.walze) c.g.remove(c.walze);
@@ -10588,7 +10617,7 @@ function egwEngine() {
   function treffer(c, n) {
     if (!B || !c.ziel) return;
     const o = c.ziel, u = o.userData, z = u.z, k = c.nr; LAUT = c.du ? 1 : .35;
-    const vorn = new THREE.Vector3(c.X, .12, .74), selten = z.t >= 3 || z.s || ["mysterious", "ultimate"].includes(z.e);
+    const vorn = new THREE.Vector3(c.X, .12, .74), selten = z.t >= 3 || z.s || (z.c != null ? z.c < .05 : ["mysterious", "ultimate"].includes(z.e));
     if (n < 3) {
       tock(.45 + n * .08); knistern(.3, 8 + n * 8, .4);
       funken(vorn, "#fff2c0", 12 + n * 10); u.stoss = .2; c.schuettel = .12;
@@ -10673,7 +10702,8 @@ function egwEngine() {
   }
   let alt = performance.now(), zeit = 0;
   function schleife(jetzt) {
-    const dt = Math.min(.05, (jetzt - alt) / 1000); alt = jetzt; zeit += dt;
+    // echte Zeit (bis 0,25 s pro Bild): auch bei wenigen FPS platzt das Ei rechtzeitig, bevor die nächste Runde beginnt
+    const dt = Math.min(.25, (jetzt - alt) / 1000); alt = jetzt; zeit += dt;
     if (B) {
       const now = B.jetzt(), n = B.reihe.length;
       if (now < B.T0) { const cd = Math.ceil((B.T0 - now) / 1000); if (cd !== B.cd) { B.cd = cd; B.beiCountdown(cd); LAUT = 1; ton(660, .12, "sine", .1); } }
@@ -10696,10 +10726,10 @@ function egwEngine() {
   addEventListener("resize", groesse); groesse();
   requestAnimationFrame(schleife);
   return {FOTO, starten, stoppen, aktiv: () => !!B, ueberspringen: () => { if (B && !B.ende) { B.T0 = B.jetzt() - B.reihe.length * RUNDE_MS - 10; } },
-    ton: an => { if (an !== undefined) { S.ton = an; try { localStorage.setItem("egw-ton", an ? "1" : "0"); } catch (e) {} ac(); } return S.ton; }, weck: () => ac(), RUNDE_MS};
+    ton: an => { if (an !== undefined) { S.ton = an; try { localStorage.setItem("egw-ton", an ? "1" : "0"); } catch (e) {} ac(); } return S.ton; }, weck: () => ac(), RUNDE_MS, echtesEi};
 }
 // ---- 0.49 Egg Battle (Web): 1v1 gegen echte Spieler. Der Server zieht alle Pets, die Seite spielt nur ab.
-const EGW = {d: null, E: null, dreiLaedt: null, korb: {secret: 2, divine: 2, supreme: 1}, ansicht: "lobby", x: null, laedt: false, meldung: null, wartet: null, ende: false, pets: [[], []]};
+const EGW = {d: null, E: null, dreiLaedt: null, korb: {}, welt: null, ansicht: "lobby", x: null, laedt: false, meldung: null, wartet: null, ende: false, pets: [[], []]};
 const EGW_EIER = ["secret", "divine", "supreme", "mysterious", "ultimate"];
 const EGW_FARBE = {secret: "#ff6b6b", divine: "#ffe37a", supreme: "#ff8a2a", mysterious: "#c58bff", ultimate: "#ffe37a"};
 const egwGesehen = () => { try { return new Set(JSON.parse(localStorage.getItem("egw-gesehen") || "[]")); } catch (e) { return new Set(); } };
@@ -10707,7 +10737,21 @@ function egwGesehenMerken(id) { const s = egwGesehen(); s.add(id); try { localSt
 const egwAufSeite = () => WEB && $("seite-arena") && $("seite-arena").classList.contains("aktiv") && SVW.tab === "eggbattle";
 const egwName = uid => ((EGW.d && EGW.d.namen[uid]) || {}).name || uid;
 const egwAva = uid => { const a = ((EGW.d && EGW.d.namen[uid]) || {}).avatar; return a ? `<img class="egw-ava" src="${esc(a)}" alt="">` : `<i class="egw-ava">👤</i>`; };
-const egwEiBild = id => EGW.E && EGW.E.FOTO[id] ? `<img src="${EGW.E.FOTO[id]}" alt="${cap(id)} Egg" title="${cap(id)} Egg">` : `<i class="egw-ei-ph" style="--f:${EGW_FARBE[id]}"></i>`;
+// 0.50.4: echte Eggs aus dem Spiel; alte Battles mit Seltenheits-Eiern (secret, divine …) zeigen weiter deren 3D-Foto
+const egwKat = id => ((EGW.d && EGW.d.katalog) || []).find(k => k.n === id);
+const egwEiName = id => EGW_EIER.includes(id) ? cap(id) + " Egg" : /egg$/i.test(id) ? id : id + " Egg";
+const egwEiBild = id => { const k = egwKat(id);
+  if (k && k.bild) return `<img src="${esc(k.bild)}" alt="${esc(egwEiName(id))}" title="${esc(egwEiName(id))}">`;
+  if (EGW.E && EGW.E.FOTO[id]) return `<img src="${EGW.E.FOTO[id]}" alt="${esc(egwEiName(id))}" title="${esc(egwEiName(id))}">`;
+  return `<i class="egw-ei-ph" style="--f:${EGW_FARBE[id] || "#8fa3c0"}" title="${esc(egwEiName(id))}"></i>`; };
+const EGW_RAR = {common: "#c9d1d9", uncommon: "#6fdc6f", rare: "#4aa8ff", epic: "#b56cff", legendary: "#ffb02e", mythical: "#ff4f9a", eternal: "#36e0d0",
+  secret: "#ff6b6b", divine: "#ffe37a", exclusive: "#ff7ad9", supreme: "#ff8a2a", mysterious: "#c58bff", ultimate: "#ffe37a"};
+// Egg-Bilder für die 3D-Eier vorladen (gleiche Herkunft, daher lesbar)
+function egwBilderLaden(ids) {
+  return Promise.all([...new Set(ids)].filter(id => !EGW_EIER.includes(id)).map(id => new Promise(ok => {
+    const k = egwKat(id); if (!k || !k.bild) { EGW.E.echtesEi(id, null); ok(); return; }
+    const img = new Image(); img.onload = () => { EGW.E.echtesEi(id, img); ok(); }; img.onerror = () => { EGW.E.echtesEi(id, null); ok(); }; img.src = k.bild; })));
+}
 function egwDreiLaden() {
   if (window.THREE) return Promise.resolve();
   if (!EGW.dreiLaedt) EGW.dreiLaedt = new Promise((ok, fehler) => { const s = document.createElement("script"); s.src = "/static/three.min.js?v=r128"; s.onload = ok; s.onerror = fehler; document.head.appendChild(s); });
@@ -10739,7 +10783,7 @@ async function egwAktion(typ, daten) {
     zu_viele: arT("Zu schnell – warte kurz.", "Too fast – wait a moment.")}[r && r.fehler] || arT("Das geht gerade nicht.", "That's not possible right now.")];
   return r;
 }
-function egwKorbListe() { return EGW_EIER.flatMap(e => Array(EGW.korb[e] || 0).fill(e)); }
+function egwKorbListe() { return Object.entries(EGW.korb).flatMap(([e, n]) => Array(n || 0).fill(e)); }
 function egwZeichnen() {
   const box = $("web-eggbattle"); if (!box) return;
   if (EGW.ansicht === "arena") return;
@@ -10748,16 +10792,20 @@ function egwZeichnen() {
   const max = d.max_eier, ges = egwKorbListe().length, ich = d.ich, gesehen = egwGesehen();
   const mo = d.mein_offen;
   const eierReihe = l => `<span class="egw-eier">${l.map(egwEiBild).join("")}</span>`;
-  const eierText = l => EGW_EIER.filter(e => l.includes(e)).map(e => `${l.filter(x => x === e).length}× ${cap(e)}`).join(" · ");
+  const eierText = l => [...new Set(l)].map(e => `${l.filter(x => x === e).length}× ${esc(egwEiName(e).replace(/ Egg$/, ""))}`).join(" · ");
+  const kat = d.katalog || [], welten = [...new Set(kat.map(k => k.welt || 0))].sort((a, b) => (a === "event" ? -1 : b === "event" ? 1 : (a || 99) - (b || 99)));
+  if (EGW.welt === null || !welten.includes(EGW.welt)) EGW.welt = welten[0];
+  const weltName = w => w === "event" ? "🎄 Event" : w ? arT("Welt ", "World ") + w : arT("Weitere", "More");
   const neu = mo ? `<div class="karte egw-neu egw-wartet"><div class="label">${arT("Dein Raum", "Your room")}</div>
       <div class="egw-warte"><span class="egw-puls"></span><b>${arT("Wartet auf einen Gegner …", "Waiting for an opponent …")}</b></div>
       ${eierReihe(mo.eier)}<div class="hinweis">${eierText(mo.eier)} · ${mo.eier.length} <span>${arT("Eier", "eggs")}</span></div>
       <div class="hinweis">${arT("Der Raum bleibt offen, bis jemand beitritt. Sobald es losgeht, siehst du das Battle hier live.", "The room stays open until someone joins. As soon as it starts, you'll watch the battle here live.")}</div></div>`
     : `<div class="karte egw-neu"><div class="label">${arT("Raum eröffnen", "Open a room")} <span class="egw-klein">(<span>${arT("bis zu", "up to")}</span> ${max} <span>${arT("Eier", "eggs")}</span>)</span></div>
-      <div class="egw-wahl">${d.eier.map(e => { const n = EGW.korb[e] || 0;
-        return `<div class="egw-eikarte${n ? " an" : ""}" style="--c:${EGW_FARBE[e]}">${n ? `<span class="egw-anz">${n}×</span>` : ""}${egwEiBild(e)}<b class="r-${e}">${cap(e)} Egg</b>
-          <small>${(d.groesse[e] || 0).toLocaleString("de-DE")} Pets</small>
-          <div class="egw-pm"><button data-egwab="${e}" ${n ? "" : "disabled"} aria-label="−">−</button><button data-egwauf="${e}" ${ges >= max ? "disabled" : ""} aria-label="+">+</button></div></div>`; }).join("")}</div>
+      <div class="rl-umschalter egw-welten">${welten.map(w => `<button data-egwwelt="${w}" class="${w === EGW.welt ? "an" : ""}">${weltName(w)}</button>`).join("")}</div>
+      <div class="egw-wahl">${kat.filter(k => (k.welt || 0) === EGW.welt).map(k => { const e = k.n, n = EGW.korb[e] || 0;
+        return `<div class="egw-eikarte${n ? " an" : ""}" style="--c:#ffc94a">${n ? `<span class="egw-anz">${n}×</span>` : ""}${egwEiBild(e)}<b>${esc(egwEiName(e).replace(/ Egg$/, ""))}</b>
+          <small>${k.pets} Pets</small>
+          <div class="egw-pm"><button data-egwab="${esc(e)}" ${n ? "" : "disabled"} aria-label="−">−</button><button data-egwauf="${esc(e)}" ${ges >= max ? "disabled" : ""} aria-label="+">+</button></div></div>`; }).join("")}</div>
       <div class="egw-korb">${ges ? eierReihe(egwKorbListe()) : `<span class="hinweis">${arT("Noch keine Eier – tippe auf +.", "No eggs yet – tap +.")}</span>`}</div>
       <div class="hinweis">${ges ? `${eierText(egwKorbListe())} = ${ges} <span>${arT("Eier", "eggs")}</span>` : ""}</div>
       <button class="rad-dreh eb-start egw-los" id="egw-los" ${!ges || d.frei <= 0 ? "disabled" : ""}>${arT("RAUM ERÖFFNEN", "OPEN ROOM")}</button>
@@ -10772,7 +10820,7 @@ function egwZeichnen() {
     return `<div class="egw-raum klein${n ? " neu" : ""}">${n ? `<span class="egw-neu-tag">${arT("NEU", "NEW")}</span>` : ""}<div class="info"><span>${text}</span>${eierReihe(x.eier)}</div>${st}
       <button class="knopf grau klein" data-egwsieh="${x.id}">▶ <span>${arT("Ansehen", "Watch")}</span></button></div>`; };
   box.innerHTML = `<div class="bingo-kopf egw-kopf"><div><div class="eb-titel">🥚 EGG BATTLE</div>
-      <div class="rang-unter">${arT("1 gegen 1: Ihr öffnet dieselben Eier, wer mehr Punkte zieht, gewinnt. Kein Einsatz – der Sieger bekommt Sterne.", "1 vs 1: you both open the same eggs, whoever pulls more points wins. No stake – the winner gets stars.")}</div></div>
+      <div class="rang-unter">${arT("1 gegen 1 mit den echten Eggs aus dem Spiel: Ihr öffnet dieselben Eier, wer seltenere Pets zieht, gewinnt. Kein Einsatz – der Sieger bekommt Sterne.", "1 vs 1 with the real eggs from the game: you both open the same eggs, whoever pulls rarer pets wins. No stake – the winner gets stars.")}</div></div>
       <div class="egw-heute"><div class="l">${arT("Battles heute", "Battles today")}</div><div class="z">${d.heute} / ${d.pro_tag}</div></div></div>
     ${EGW.meldung ? `<div class="meldung ${EGW.meldung[0]}" style="text-align:center">${esc(EGW.meldung[1])}</div>` : ""}
     <div class="egw-lobby">${neu}
@@ -10786,10 +10834,11 @@ function egwZeichnen() {
         "1 vs 1 against real players only. Whoever opens a room waits until someone joins – the room can't be closed. While it's open, you can't open a second one.")}<br>
       ${arT("5 Battles pro Tag – jedes gespielte Battle zählt, auch verlorene. Ein offener Raum hält einen Platz frei. Pro Sieg gibt es +2 Sterne, also höchstens 10 am Tag. Niemand setzt Sterne, niemand verliert welche.",
         "5 battles per day – every battle played counts, even lost ones. An open room keeps one slot reserved. Each win gives +2 stars, so at most 10 a day. Nobody stakes stars, nobody loses any.")}<br>
-      ${arT("In jedem Egg stecken alle echten Pets dieser Seltenheit, wertvolle sind seltener. Stufen: Normal 70 %, Golden 18 %, Toxic 8 %, Galaxy 4 %, Shiny 5 %. Punkte wie in der Rangliste. Bei Gleichstand gewinnt das wertvollste einzelne Pet.",
-        "Each egg holds all real pets of that rarity, valuable ones are rarer. Tiers: Normal 70%, Golden 18%, Toxic 8%, Galaxy 4%, Shiny 5%. Points as in the leaderboard. On a tie, the most valuable single pet wins.")}</div>`;
+      ${arT("Es sind die echten Eggs aus dem Spiel mit ihren echten Pets und Chancen. Punkte nach Seltenheit: je seltener das Pet im Egg, desto mehr (ein 62-%-Pet gibt 1 Punkt, eines mit 1 zu 2.000 gibt 11). Stufen: Normal 70 %, Golden 18 % (×2), Toxic 8 % (×3), Galaxy 4 % (×4), Shiny 5 % (×2). Bei Gleichstand gewinnt das wertvollste einzelne Pet.",
+        "These are the real eggs from the game with their real pets and chances. Points by rarity: the rarer the pet in its egg, the more points (a 62% pet gives 1 point, a 1 in 2,000 pet gives 11). Tiers: Normal 70%, Golden 18% (×2), Toxic 8% (×3), Galaxy 4% (×4), Shiny 5% (×2). On a tie, the most valuable single pet wins.")}</div>`;
+  box.querySelectorAll("[data-egwwelt]").forEach(b => b.onclick = () => { const w = b.dataset.egwwelt; EGW.welt = w === "event" ? w : +w; egwZeichnen(); });
   box.querySelectorAll("[data-egwauf]").forEach(b => b.onclick = () => { EGW.korb[b.dataset.egwauf] = (EGW.korb[b.dataset.egwauf] || 0) + 1; EGW.meldung = null; egwZeichnen(); });
-  box.querySelectorAll("[data-egwab]").forEach(b => b.onclick = () => { EGW.korb[b.dataset.egwab] = Math.max(0, (EGW.korb[b.dataset.egwab] || 0) - 1); EGW.meldung = null; egwZeichnen(); });
+  box.querySelectorAll("[data-egwab]").forEach(b => b.onclick = () => { const e = b.dataset.egwab; EGW.korb[e] = Math.max(0, (EGW.korb[e] || 0) - 1); if (!EGW.korb[e]) delete EGW.korb[e]; EGW.meldung = null; egwZeichnen(); });
   const los = $("egw-los"); if (los) los.onclick = async () => { los.disabled = true; if (EGW.E) EGW.E.weck(); EGW.meldung = null;
     const r = await egwAktion("erstellen", {eier: egwKorbListe()}); if (r && r.ok) EGW.meldung = ["ok", arT("✓ Raum eröffnet – jetzt wartet er auf einen Gegner.", "✓ Room opened – now it's waiting for an opponent.")]; egwZeichnen(); };
   box.querySelectorAll("[data-egwbei]").forEach(b => b.onclick = async () => {
@@ -10801,8 +10850,9 @@ function egwZeichnen() {
   });
   box.querySelectorAll("[data-egwsieh]").forEach(b => b.onclick = () => { const x = [...d.meine, ...d.letzte].find(m => m.id === b.dataset.egwsieh); if (x) egwAbspielen(x, true); });
 }
-function egwAbspielen(x, nochmal) {
+async function egwAbspielen(x, nochmal) {
   if (!EGW.E) { egwOeffnen(); return; }
+  await egwBilderLaden(x.eier);
   const ich = EGW.d.ich, links = x.gegner === ich ? x.gegner : x.ersteller, rechts = links === x.ersteller ? x.gegner : x.ersteller, uids = [links, rechts];
   const R = EGW.E.RUNDE_MS, live = !nochmal && jetztS() < x.start * 1000 + x.eier.length * R;
   EGW.ansicht = "arena"; EGW.x = x; EGW.ende = false; EGW.meldung = null; EGW.pets = [[], []];
@@ -10824,18 +10874,21 @@ function egwAbspielen(x, nochmal) {
     zuege: uids.map(u => x.zuege[u]), T0: live ? x.start * 1000 : jetztS() + 3000, jetzt: jetztS,
     beiCountdown: n => { const c = $("egw-cd"); if (c) c.innerHTML = n > 0 ? `<span>${n}</span>` : ""; },
     beiPet: (i, k, effekt) => egwPetZeigen(uids, i, k, effekt),
+    beiRunde: () => [0, 1].forEach(i => { const bu = $("egw-bu" + i); if (bu) bu.querySelectorAll(".egw-pet,.egw-strahlen").forEach(e => { e.classList.add("weg"); setTimeout(() => e.remove(), 260); }); }),
     beiEnde: () => egwEnde(uids)});
 }
 function egwPetZeigen(uids, i, k, effekt) {
   const x = EGW.x, z = x && x.zuege[uids[i]][k], bu = $("egw-bu" + i); if (!z || !bu) return;
   EGW.pets[i][k] = z;
-  const farbe = ["", EGW_FARBE[z.e], "#ffd84a", "#4cff7a", "#c58bff"][z.t] || EGW_FARBE[z.e], url = bild(z.b);
-  bu.querySelectorAll(".egw-pet,.egw-strahlen").forEach(e => e.remove());
+  const rf = EGW_RAR[z.r] || EGW_FARBE[z.e] || "#ffffff", farbe = ["", rf, "#ffd84a", "#4cff7a", "#c58bff"][z.t] || rf, url = bild(z.b), rk = z.r || z.e;
   const stufe = `${z.s ? '<span class="shiny-t">Shiny</span> ' : ""}${z.t > 1 ? `<span class="s${z.t}">${STUFE[z.t]}</span> ` : ""}`;
-  const selten = z.t >= 3 || z.s || ["mysterious", "ultimate"].includes(z.e);
-  if (effekt) bu.insertAdjacentHTML("beforeend", `<div class="egw-strahlen" style="--sf:${farbe}66"></div>`);
-  bu.insertAdjacentHTML("beforeend", `<div class="egw-pet" style="--pg:${farbe}88;--pr:${farbe}">${effekt && selten ? `<div class="egw-selten">${z.s ? "SHINY!" : z.t >= 3 ? STUFE[z.t].toUpperCase() + "!" : cap(z.e).toUpperCase() + "!"}</div>` : ""}<div class="egw-glow"></div>
-    ${url ? `<img src="${url}" alt="">` : '<div class="egw-pfote">🐾</div>'}<div class="egw-pn">${stufe}<span class="r-${z.e}">${esc(z.n)}</span></div><div class="egw-pp">+${z.p.toLocaleString("de-DE")} <span>${arT("Pkt", "pts")}</span>${z.w ? ` · ${esc(z.w)}` : ""}</div></div>`);
+  const selten = z.t >= 3 || z.s || (z.c != null ? z.c < .05 : ["mysterious", "ultimate"].includes(z.e));
+  const chance = z.c != null ? ` · ${z.c >= 1 ? (Math.round(z.c * 10) / 10).toLocaleString("de-DE") + " %" : "1 in " + Math.round(100 / z.c).toLocaleString("de-DE")}` : "";
+  // Nur ein frisch geschlüpftes Pet kommt groß auf die Bühne. Nachgetragene (Ruckler, Überspringen) landen nur in Liste und Punkten,
+  // damit nie ein altes Pet über dem nächsten Ei liegt.
+  if (effekt) { bu.querySelectorAll(".egw-pet,.egw-strahlen").forEach(e => e.remove()); bu.insertAdjacentHTML("beforeend", `<div class="egw-strahlen" style="--sf:${farbe}66"></div>`); }
+  if (effekt) bu.insertAdjacentHTML("beforeend", `<div class="egw-pet" style="--pg:${farbe}88;--pr:${farbe}">${effekt && selten ? `<div class="egw-selten">${z.s ? "SHINY!" : z.t >= 3 ? STUFE[z.t].toUpperCase() + "!" : cap(rk).toUpperCase() + "!"}</div>` : ""}<div class="egw-glow"></div>
+    ${url ? `<img src="${url}" alt="">` : '<div class="egw-pfote">🐾</div>'}<div class="egw-pn">${stufe}<span style="color:${rf}">${esc(z.n)}</span></div><div class="egw-pp">+${z.p.toLocaleString("de-DE")} <span>${arT("Pkt", "pts")}</span>${chance}</div></div>`);
   const summe = EGW.pets[i].reduce((a, p) => a + (p ? p.p : 0), 0);
   $("egw-pk" + i).textContent = summe.toLocaleString("de-DE");
   $("egw-li" + i).insertAdjacentHTML("afterbegin", `<div class="egw-zeile" style="--zf:${farbe}">${url ? `<img src="${url}" alt="">` : "<span>🐾</span>"}<span class="n">${k + 1}. ${stufe}${esc(z.n)}</span><span class="p">+${z.p.toLocaleString("de-DE")}</span></div>`);

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.39.2
+## 🆕 Was ist neu in 10.39.3
+
+- **1337tracker.com:** Egg Battle mit den echten Eggs, Pets und Chancen aus dem Spiel; das gehatchte Pet überlappt nicht mehr mit dem nächsten Ei.
+
+## Was war neu in 10.39.2
 
 - **1337tracker.com:** Achievements zeigen jetzt auch die Pet-Belohnungen (The Egg, Egg Lord, Time Lord) und das aktuelle Exclusive Egg.
 
