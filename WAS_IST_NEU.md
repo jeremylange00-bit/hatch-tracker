@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.37.1
+## 🆕 Was ist neu in 10.37.2
+
+- **1337tracker.com:** Handy: viele Accounts nebeneinander seitlich wischbar.
+
+## Was war neu in 10.37.1
 
 - **1337tracker.com:** Sterne-Statistik für den Admin.
 

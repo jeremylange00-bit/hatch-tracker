@@ -3397,6 +3397,13 @@ HTML = r"""<!DOCTYPE html>
     html.web #seite-hatches > .spalten { flex: 1 1 100%; min-height: auto; align-items: start; gap: 8px; }
     html.web #seite-hatches .walze { flex: none; }
     html.web #seite-hatches .scroller { position: static; overflow: visible; }
+    /* Mehrere Accounts nebeneinander (Hatches, Teams, Event): jede Spalte mind. halbe Bildschirmbreite, Rest seitlich wischen –
+       so sieht es auf jedem Handy gleich aus, egal ob 2 oder 6 Accounts; die nächste Spalte schaut rechts ein Stück rein */
+    html.web #spalten, html.web #team-spalten, html.web #eb-spalten, html.web #bingo-karten {
+      grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: minmax(calc(45% - 4px), 1fr);
+      overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; gap: 8px !important; padding-bottom: 6px; }
+    html.web #spalten > *, html.web #team-spalten > *, html.web #eb-spalten > *, html.web #bingo-karten > * { scroll-snap-align: start; min-width: 0; }
+    html.web #spalten > .leer, html.web #team-spalten > .leer { grid-column: 1 / -1; }
     /* Breite Tabellen (Profile-Vergleich, Ranglisten …): seitlich wischbar, erste Spalte bleibt stehen */
     html.web table.vergleich, html.web table.eb-wl { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
     html.web .vergleich th, html.web .vergleich td { padding: 8px 10px; font-size: 14px; white-space: nowrap; }
