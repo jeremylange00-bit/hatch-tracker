@@ -3441,6 +3441,26 @@ HTML = r"""<!DOCTYPE html>
   @media (max-width: 1600px) { html.web header nav button { padding: 8px 11px; } html.web header nav { gap: 2px; } }
   @media (max-width: 1500px) { html.web header nav button { padding: 7px 8px; font-size: 14px; } html.web header { gap: 10px; } html.web .kopf-links { gap: 10px; } }
   @media (max-width: 1380px) { html.web header nav button { padding: 6px 6px; font-size: 13px; } html.web header { gap: 8px; padding: 12px 12px; } }
+  /* ===== Mittlere Breite (0.50.5): zwei Reihen statt gequetschter Spalte rechts oben =====
+     Reihe 1: Profil links, Online/Streak/Sterne/Shop/Jackpot/Hilfe/Einstellungen/Sprache rechts (nie umbrechen)
+     Reihe 2: Navigation über die volle Breite */
+  @media (min-width: 761px) {
+    html.web header nav.nav-rechts { flex-wrap: nowrap; } html.web header nav.nav-rechts > * { flex: none; }
+    html.web.kopf2 header { flex-wrap: wrap; row-gap: 8px; }
+    html.web.kopf2 .kopf-links { order: 1; flex: 1 1 auto; min-width: 0; }
+    html.web.kopf2 header nav.nav-rechts { order: 2; flex: 0 0 auto; gap: 6px; margin-left: auto; }
+    html.web.kopf2 .kopf-tickets { margin-left: 0; }
+    html.web.kopf2 header nav:not(.nav-rechts) { order: 3; flex: 1 1 100%; justify-content: center; flex-wrap: wrap; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.06); }
+    html.web.kopf2 header nav:not(.nav-rechts) button { padding: 6px 10px; font-size: 14px; }
+  }
+  @media (max-width: 1100px) and (min-width: 761px) {
+    html.web header nav .nav-jackpot { padding: 5px 9px; margin-right: 0; } html.web .nav-jackpot > span:last-child { display: none; }
+    html.web .web-clan { display: none !important; }
+  }
+  @media (max-width: 900px) and (min-width: 761px) {
+    html.web header nav .nav-shop > span:last-child { display: none; }
+    html.web .kopf-advent { display: none !important; }
+  }
   /* ===== Handy (Web) ===== */
   @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
     html.web header { flex-wrap: wrap; gap: 6px 8px; padding: 8px 10px 6px; }
@@ -3956,7 +3976,7 @@ HTML = r"""<!DOCTYPE html>
   /* 0.47 (Web): 1337 Shop – echte Belohnungen für Tickets */
   html.web header nav button.nav-shop { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 10px; margin-right: 6px; border-radius: 10px; font-weight: 900; color: #e8dcff;
     background: linear-gradient(135deg, #1d0f3d, #3b1a7a 55%, #1d0f3d); border: 1.5px solid #a98bff; box-shadow: 0 0 12px rgba(150,110,255,.4), inset 0 0 10px rgba(170,140,255,.2); text-shadow: 0 1px 0 #000; }
-  @media (max-width: 1800px) { html.web header nav.nav-rechts button[data-seite="hilfe"], html.web header nav.nav-rechts button[data-seite="einstellungen"] { font-size: 0 !important; padding: 6px 7px !important; }
+  @media (min-width: 0px) { html.web header nav.nav-rechts button[data-seite="hilfe"], html.web header nav.nav-rechts button[data-seite="einstellungen"] { font-size: 0 !important; padding: 6px 7px !important; }
     html.web header nav.nav-rechts button[data-seite="hilfe"]::before { content: "❓"; font-size: 16px; } html.web header nav.nav-rechts button[data-seite="einstellungen"]::before { content: "⚙️"; font-size: 16px; } }
   html.web header nav button.nav-shop.nav-shop-mobil { display: none; }
   .web-zoom { display: none; align-items: center; gap: 4px; margin-left: 6px; font-size: 12px; color: var(--grau); font-weight: 800; }
@@ -5293,11 +5313,26 @@ if (WEB) {
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
+  setTimeout(kopfPruefen, 0); addEventListener("resize", () => { clearTimeout(kopfPruefen.t); kopfPruefen.t = setTimeout(kopfPruefen, 80); });
+  if (window.ResizeObserver) new ResizeObserver(() => { clearTimeout(kopfPruefen.t); kopfPruefen.t = setTimeout(kopfPruefen, 80); }).observe(r);
   setTimeout(chatStart, 0);
   setTimeout(onlineStart, 1500);
   setTimeout(besuchStart, 900);
   setTimeout(svwEinbauen, 0);
-  // Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
+  // 0.50.5: Passt die Kopfzeile nicht in eine Reihe (Fensterbreite, Sprache, neue Knöpfe), zwei Reihen statt gequetschter Knöpfe
+function kopfPruefen() {
+  const de = document.documentElement, h = document.querySelector("header"), r = document.querySelector("header nav.nav-rechts"), n = document.querySelector("header nav:not(.nav-rechts)");
+  if (!h || !r || !n || innerWidth <= 760) { de.classList.remove("kopf2"); return; }
+  de.classList.remove("kopf2");
+  const knopf = n.querySelector("button"), zeile = knopf ? knopf.offsetHeight * 1.6 : 50;
+  // Überschneiden sich rechte Gruppe und Navigation? (rechte Gruppe läuft bei Platzmangel nach links über – das zählt scrollWidth nicht)
+  const kinder = el => [...el.children].filter(k => k.offsetWidth).map(k => k.getBoundingClientRect());
+  const rl = Math.min(...kinder(r).map(b => b.left)), nr = Math.max(...kinder(n).map(b => b.right)), ll = Math.max(...[...document.querySelectorAll("header .kopf-links > *")].filter(k => k.offsetWidth).map(k => k.getBoundingClientRect().right), 0);
+  const nl = Math.min(...kinder(n).map(b => b.left));
+  const zuEng = rl < nr + 10 || nl < ll + 6 || n.offsetHeight > zeile || h.scrollWidth > h.clientWidth + 2;
+  de.classList.toggle("kopf2", zuEng);
+}
+// Discord mit dem Roblox-Konto verknüpfen (für Pings bei eigenen Hatches)
   const dcZeichnen = async (code) => {
     const box = document.getElementById("web-dc-link"); if (!box) return;
     let st; try { st = await pywebview.api.discord_status(); } catch (e) { return; }

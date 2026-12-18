@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.39.3
+## 🆕 Was ist neu in 10.39.4
+
+- **1337tracker.com:** Kopfzeile bricht bei schmalen Fenstern sauber in zwei Reihen um statt Knöpfe zu quetschen.
+
+## Was war neu in 10.39.3
 
 - **1337tracker.com:** Egg Battle mit den echten Eggs, Pets und Chancen aus dem Spiel; das gehatchte Pet überlappt nicht mehr mit dem nächsten Ei.
 
