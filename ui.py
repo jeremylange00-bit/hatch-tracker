@@ -670,6 +670,11 @@ HTML = r"""<!DOCTYPE html>
     background: linear-gradient(135deg, #ffe08a, #f2bf3a 45%, #d99a1c); filter: drop-shadow(0 2px 6px rgba(240,180,50,.35));
     -webkit-mask: radial-gradient(circle 6px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 6px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat; transition: transform .15s; }
   .kopf-tickets.an { display: flex; } .kopf-tickets:hover { transform: translateY(-1px); }
+  /* 0.47.1 (Web): Währung heißt „Sterne“ – runde Pille statt Ticket mit Kerben */
+  html.web .kopf-tickets { -webkit-mask: none; mask: none; border-radius: 999px; padding: 0 14px 0 10px; }
+  html.web .kopf-tickets .ks { display: none; }
+  html.web .kopf-tickets .tk-stern { width: 17px; height: 17px; background: linear-gradient(160deg, #fff7d0, #ffcf40 50%, #c98400); filter: drop-shadow(0 0 3px rgba(255,255,255,.8)) drop-shadow(0 1px 0 rgba(120,70,0,.6)); animation: rsfunkelstern 3s ease-in-out infinite; }
+  @keyframes rsfunkelstern { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.12) rotate(18deg); } }
   .kopf-tickets.aktiv { filter: drop-shadow(0 0 8px rgba(255,220,120,.9)); }
   .kopf-tickets::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 30%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.6), transparent); transform: translateX(-150%) skewX(-20deg); animation: ktglanz 5s linear infinite; pointer-events: none; }
   @keyframes ktglanz { 0% { transform: translateX(-150%) skewX(-20deg); } 25%, 100% { transform: translateX(450%) skewX(-20deg); } }
@@ -3350,7 +3355,7 @@ HTML = r"""<!DOCTYPE html>
     html.web .web-clan, html.web .kopf-advent, html.web .lv-karte { display: none !important; }
     html.web .kopf-links .wer { min-width: 0; } html.web .kopf-links .wer b, html.web .kopf-links .wer .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 34vw; display: block; }
     html.web header nav.nav-rechts { order: 2; flex: 0 0 auto; gap: 4px; flex-wrap: nowrap; }
-    html.web header nav.nav-rechts > button:not(.nav-jackpot), html.web .web-online, html.web .web-sprache { display: none !important; }
+    html.web header nav.nav-rechts > button:not(.nav-jackpot):not(.nav-shop), html.web .web-online, html.web .web-sprache { display: none !important; }
     html.web header nav .nav-jackpot { padding: 5px 9px; margin-right: 0; } html.web .nav-jackpot > span:last-child { display: none; }
     html.web .kopf-tickets { padding: 0 9px 0 8px; } html.web .bs-knopf { padding: 3px 8px 6px 6px; }
     html.web .bs-karte { position: fixed; left: 10px; right: 10px; top: 96px; width: auto; }
@@ -3745,8 +3750,11 @@ HTML = r"""<!DOCTYPE html>
   .tku-alle { max-width: 900px; margin: 0 auto 18px; } .tku-alle summary { cursor: pointer; font-weight: 900; padding: 10px 12px; border-radius: 12px; background: rgba(231,76,60,.06); border: 1px dashed rgba(231,76,60,.45); }
   .tku-alle summary small { font-weight: 600; color: var(--grau); margin-left: 6px; } .tku-alle .tku-admin { margin-top: 10px; }
   /* 0.47 (Web): 1337 Shop – echte Belohnungen für Tickets */
-  html.web header nav button.nav-shop { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; margin-left: 6px; border-radius: 10px; font-weight: 900; color: #e8dcff;
+  html.web header nav button.nav-shop { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 10px; margin-right: 6px; border-radius: 10px; font-weight: 900; color: #e8dcff;
     background: linear-gradient(135deg, #1d0f3d, #3b1a7a 55%, #1d0f3d); border: 1.5px solid #a98bff; box-shadow: 0 0 12px rgba(150,110,255,.4), inset 0 0 10px rgba(170,140,255,.2); text-shadow: 0 1px 0 #000; }
+  @media (max-width: 1800px) { html.web header nav.nav-rechts button[data-seite="hilfe"], html.web header nav.nav-rechts button[data-seite="einstellungen"] { font-size: 0 !important; padding: 6px 7px !important; }
+    html.web header nav.nav-rechts button[data-seite="hilfe"]::before { content: "❓"; font-size: 16px; } html.web header nav.nav-rechts button[data-seite="einstellungen"]::before { content: "⚙️"; font-size: 16px; } }
+  html.web header nav button.nav-shop.nav-shop-mobil { display: none; }
   html.web header nav button.nav-shop:hover { box-shadow: 0 0 18px rgba(160,120,255,.7); color: #fff; }
   html.web header nav button.nav-shop.aktiv { background: linear-gradient(135deg, #3b1a7a, #6a3bd6 55%, #3b1a7a); color: #fff; border-color: #e3d6ff; box-shadow: 0 0 20px rgba(170,130,255,.8); }
   .nav-shop .ns-ic { display: inline-block; animation: lvtwippen 2.6s ease-in-out infinite; }
@@ -3767,7 +3775,7 @@ HTML = r"""<!DOCTYPE html>
   .rs-wallet { flex: none; min-width: 220px; padding: 16px 20px; border-radius: 18px; text-align: center; background: rgba(0,0,0,.35); border: 1px solid rgba(255,215,110,.45); box-shadow: inset 0 0 24px rgba(255,200,80,.12); }
   .rs-wallet small { display: block; font-size: 11px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: #ffe7a8; opacity: .8; }
   .rs-wallet b { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 36px; font-weight: 900; color: #ffd36b; text-shadow: 0 0 18px rgba(255,200,80,.5); margin: 4px 0; }
-  .rs-wallet b .tk-stern { width: 26px; height: 26px; }
+  .rs-wallet b .tk-stern { width: 28px; height: 28px; background: linear-gradient(160deg, #fff7d0, #ffcf40 50%, #c98400); filter: drop-shadow(0 0 8px rgba(255,210,80,.8)); animation: rsfunkelstern 3s ease-in-out infinite; }
   .rs-wallet span:last-child { display: block; font-size: 11.5px; color: #b9b2c9; line-height: 1.35; }
   .rs-schritte { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; }
   .rs-schritte div { flex: 1 1 200px; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); font-size: 13px; color: #cfd0d8; }
@@ -3799,6 +3807,22 @@ HTML = r"""<!DOCTYPE html>
   .rs-geheim::after { content: ""; position: absolute; inset: 4px; border-radius: 22px; background: radial-gradient(circle at 50% 40%, #2a1f45, #120d1f); }
   .rs-geheim span { position: relative; z-index: 1; font-size: 68px; font-weight: 900; color: #fff; text-shadow: 0 0 18px rgba(200,160,255,.9); animation: lvtwippen 2.4s ease-in-out infinite; }
   .rs-muenzen { position: relative; font-size: 76px; line-height: 1; filter: drop-shadow(0 0 16px rgba(63,216,255,.55)); animation: schwebt 3s ease-in-out infinite; }
+  .rs-sub .rs-stufe, .rs-sub .rs-shiny, .rs-vorschau .rs-stufe, .rs-vorschau .rs-shiny { font-weight: 900; font-size: 14px; letter-spacing: .02em; }
+  .rs-stufe.s2 { text-shadow: 0 0 10px rgba(241,196,15,.45); } .rs-stufe.s3 { text-shadow: 0 0 10px rgba(46,204,113,.55); } .rs-stufe.s4 { text-shadow: 0 0 10px rgba(175,110,220,.55); }
+  .rs-shiny { position: relative; display: inline-block; background: linear-gradient(100deg, #e0a400 0%, #ffd84a 30%, #fffbe0 48%, #ffd84a 62%, #e0a400 100%); background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 6px rgba(255,210,80,.65)); animation: rsglitzer 2.4s linear infinite; }
+  .rs-shiny::after { content: "✦"; position: absolute; top: -7px; right: -9px; font-size: 10px; color: #fff6c2; -webkit-text-fill-color: #fff6c2; animation: rsfunkel 1.6s ease-in-out infinite; }
+  @keyframes rsglitzer { from { background-position: 150% 0; } to { background-position: -100% 0; } }
+  @keyframes rsfunkel { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(90deg); } }
+  .rs-karte.shiny .rs-bild::after { content: "✨"; position: absolute; top: 8px; right: 10px; font-size: 20px; animation: rsfunkel 2s ease-in-out infinite; }
+  .rs-karte.shiny { box-shadow: 0 10px 26px rgba(0,0,0,.35), 0 0 22px rgba(255,214,90,.25); }
+  .rs-info { font-size: 12px; color: var(--grau); margin-top: 2px; }
+  .rs-menge { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 12px; font-weight: 800; }
+  .rs-menge > span { margin-right: 6px; color: var(--grau); font-size: 13px; }
+  .rs-menge button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(170,140,255,.5); background: #1d1530; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
+  .rs-menge button.rs-max { width: auto; padding: 0 12px; font-size: 13px; background: linear-gradient(135deg, #3b1a7a, #6a3bd6); }
+  .rs-menge input { width: 70px; height: 34px; text-align: center; border-radius: 10px; border: 1px solid var(--rand); background: #0f1015; color: var(--text); font: inherit; font-size: 16px; font-weight: 900; }
+  .rs-rechnung .minus { color: #ff8a7a; }
   .rs-name { font-size: 18px; font-weight: 900; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
   .rs-sub { font-size: 12.5px; color: var(--grau); margin-top: 3px; min-height: 16px; }
   .rs-vorrat { align-self: stretch; height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); margin: 12px 4px 4px; overflow: hidden; }
@@ -3864,7 +3888,7 @@ HTML = r"""<!DOCTYPE html>
     .rs-bild { width: 112px; height: 112px; } .rs-bild img { width: 96px; height: 96px; } .rs-geheim { width: 92px; height: 92px; } .rs-geheim span { font-size: 52px; } .rs-muenzen { font-size: 58px; }
     .rs-oben { flex-wrap: wrap; justify-content: center; } .rs-tag { font-size: 10px; letter-spacing: .08em; } .rs-knapp { font-size: 10px; }
     .rs-karte { padding: 12px 10px 14px; } .rs-name { font-size: 15px; } .rs-kauf { font-size: 15px; padding: 9px 8px; }
-    html.web header nav button.nav-shop { order: -1; margin: 0 4px 0 0; padding: 5px 11px; flex: none; }
+    html.web header nav.nav-rechts button.nav-shop { display: none !important; } html.web header nav button.nav-shop.nav-shop-mobil { display: inline-flex; order: -1; flex: none; margin: 0 4px 0 0; padding: 5px 11px; }
   }
   /* Token-Jackpot: eigener Knopf rechts oben neben den Tickets – hebt sich von den Tabs ab */
   header nav .nav-jackpot { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; border-radius: 10px; font-weight: 900; color: #ffe7a8;
@@ -3954,6 +3978,9 @@ HTML = r"""<!DOCTYPE html>
   .tk-z { display: inline-flex; align-items: center; gap: 4px; font-weight: 900; }
   .tk-z::after { content: ""; width: 15px; height: 10px; flex: none; border-radius: 2px; background: linear-gradient(135deg, #ffe08a, #e0a82a);
     -webkit-mask: radial-gradient(circle 2.5px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 2.5px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat; }
+  html.web .tk-z::after { width: 14px; height: 14px; border-radius: 0; -webkit-mask: none; mask: none; background: linear-gradient(160deg, #fff1b0, #ffc93a 55%, #e09a10);
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); filter: drop-shadow(0 0 3px rgba(255,200,60,.6)); }
+  html.web .shop-kauf .tk-z::after { background: linear-gradient(160deg, #6b4800, #3b2600); filter: none; }
   .tk-gross { display: inline-flex; align-items: center; gap: 8px; font-size: 30px; font-weight: 900; color: #ffd36b; }
   .tk-gross::after { content: ""; width: 30px; height: 20px; border-radius: 3px; background: linear-gradient(135deg, #ffe08a, #e0a82a);
     -webkit-mask: radial-gradient(circle 4px at 0 50%, #0000 95%, #000) left / 51% 100% no-repeat, radial-gradient(circle 4px at 100% 50%, #0000 95%, #000) right / 51% 100% no-repeat; }
@@ -5005,6 +5032,10 @@ if (WEB) {
   const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
   // 0.44: Token-Jackpot als eigener Tab (gleich nach Spiele)
   const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Token-Jackpot</span>`; r.prepend(jpb);   // rechts oben neben den eigenen Tickets
+  // 0.47: 1337 Shop – rechts oben zwischen Sternen und Jackpot
+  const shb = document.createElement("button"); shb.dataset.seite = "shop"; shb.className = "nav-shop"; shb.innerHTML = `<i class="ns-glanz"></i><span class="ns-ic">🛒</span><span>Shop</span>`; r.prepend(shb);
+  const shm = shb.cloneNode(true); shm.classList.add("nav-shop-mobil"); n.appendChild(shm);   // am Handy vorne in der wischbaren Tab-Leiste
+  setTimeout(() => [["hilfe", arT("Hilfe", "Help")], ["einstellungen", arT("Einstellungen", "Settings")]].forEach(([k, t]) => { const b = r.querySelector(`[data-seite="${k}"]`); if (b) b.title = t; }), 0);
   // 0.44: Index und Multiplier als Dropdown unter Profile – mehr Platz in der Leiste
   const pb = n.querySelector('[data-seite="profile"]'), ib = n.querySelector('[data-seite="index"]');
   if (pb && ib) {
@@ -5016,8 +5047,8 @@ if (WEB) {
     document.addEventListener("click", ev => { if (!dd.contains(ev.target)) dd.classList.remove("auf"); else if (ev.target.closest(".nd-menue button")) dd.classList.remove("auf"); });
   }
   if (document.documentElement.classList.contains("xmas")) { const evb = document.createElement("button"); evb.dataset.seite = "event"; evb.textContent = "Event"; n.appendChild(evb); }
-  // 0.47: 1337 Shop – echte Belohnungen für Tickets, als hervorgehobener letzter Tab (am Handy ganz vorne)
-  const shb = document.createElement("button"); shb.dataset.seite = "shop"; shb.className = "nav-shop"; shb.innerHTML = `<i class="ns-glanz"></i><span class="ns-ic">🛒</span><span>Shop</span>`; n.appendChild(shb);
+  // 0.47.1: Die Währung heißt im Web „Sterne“
+  document.querySelectorAll(".rad-guthaben .l").forEach(l => { if (l.textContent === "Deine Tickets") l.textContent = "Deine Sterne"; });
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
   r.appendChild(hb); r.appendChild(n.querySelector('[data-seite="einstellungen"]')); h.appendChild(r);
   setTimeout(hilfeZeichnen, 0);
@@ -7776,7 +7807,7 @@ function tkuMitmachen() {
     <ul><li>${arT("Du bist mindestens 18 Jahre alt.", "You are at least 18 years old.")}</li>
       <li><b>${arT("Du nimmst nur mit deinem Main-Account teil.", "You only take part with your main account.")}</b> ${arT("Zweit-Accounts sind verboten.", "Alt accounts are not allowed.")}</li>
       <li>${arT("Pro Gerät kann nur ein Account teilnehmen.", "Only one account per device can take part.")}</li>
-      <li>${arT("Es zählen nur Tickets aus Hatches ab deinem Beitritt – frühestens ab dem Rundenstart. Bei jeder neuen Runde musst du neu beitreten.", "Only tickets from hatches after you join count – at the earliest from the round start. You have to join again for every new round.")}</li>
+      <li>${arT("Es zählen nur Sterne aus Hatches ab deinem Beitritt – frühestens ab dem Rundenstart. Bei jeder neuen Runde musst du neu beitreten.", "Only stars from hatches after you join count – at the earliest from the round start. You have to join again for every new round.")}</li>
       ${min ? `<li>${arT(`Dein Roblox-Account muss mindestens ${min} Tage alt sein.`, `Your Roblox account must be at least ${min} days old.`)}</li>` : ""}
       <li class="warn">${arT("Wer gegen diese Regeln verstößt, wird dauerhaft von der Token-Jackpot ausgeschlossen – auch rückwirkend vom Gewinn.", "Anyone who breaks these rules is permanently excluded from the token jackpot – including any prize.")}</li></ul>
     <label class="tku-ok"><input type="checkbox" id="tku-regel-ok"> <span>${arT("Ich habe die Regeln gelesen und halte mich daran.", "I've read the rules and will follow them.")}</span></label>
@@ -7856,22 +7887,24 @@ function bsName(a) {
   return esc(a.pet || "");
 }
 function bsSub(a) {
+  if (a.art === "pet") {
+    const st = [a.shiny ? `<span class="rs-shiny">Shiny</span>` : "", a.tier > 1 ? `<span class="rs-stufe s${a.tier}">${BS_STUFE[a.tier]}</span>` : ""].filter(Boolean).join(" ");
+    return (st || "Normal") + (a.info ? `<div class="rs-info">${esc(a.info)}</div>` : "");
+  }
   if (a.info) return esc(a.info);
   if (a.art === "tokens") return arT("Direkt in dein Spiel", "Straight to your game");
-  if (a.art === "geheim") return arT("Überraschung – welches genau, siehst du bei der Übergabe", "Surprise – you'll see which one at hand-over");
-  const st = [a.shiny ? "Shiny" : "", a.tier > 1 ? BS_STUFE[a.tier] : ""].filter(Boolean).join(" ");
-  return st || "Normal";
+  return arT("Überraschung – welches genau, siehst du bei der Übergabe", "Surprise – you'll see which one at hand-over");
 }
 function bsTag(a) { return a.art === "tokens" ? "Tokens" : a.art === "geheim" ? (a.rar ? "? " + bsCap(a.rar) : "Mystery") : bsCap(a.rar) || "Pet"; }
 function bsKarte(a, i, d) {
-  const aus = a.rest <= 0, hab = a.meine >= a.pro_spieler, fehlt = Math.max(0, a.preis - d.tickets);
+  const aus = a.rest <= 0, hab = a.pro_spieler > 0 && a.meine >= a.pro_spieler, fehlt = Math.max(0, a.preis - d.tickets);
   const knopf = hab ? `<button class="rs-kauf gekauft" disabled>✓ ${arT("Gekauft", "Bought")}</button>`
     : `<button class="rs-kauf" data-bskauf="${a.id}" ${aus ? "disabled" : ""}><span class="tk-stern"></span>${a.preis.toLocaleString("de-DE")}</button>`;
-  return `<div class="rs-karte art-${a.art} rar-${esc(a.rar || "")}${aus ? " aus" : ""}" style="--d:${Math.min(i, 12) * 70}ms"><i class="rs-glanz"></i>
+  return `<div class="rs-karte art-${a.art} rar-${esc(a.rar || "")}${aus ? " aus" : ""}${a.shiny ? " shiny" : ""}" style="--d:${Math.min(i, 12) * 70}ms"><i class="rs-glanz"></i>
     <div class="rs-oben"><span class="rs-tag">${esc(bsTag(a))}</span>${!aus && a.rest <= 2 ? `<span class="rs-knapp">🔥 ${arT(`Nur noch ${a.rest}`, `Only ${a.rest} left`)}</span>` : ""}</div>
     ${bsBild(a)}<div class="rs-name">${bsName(a)}</div><div class="rs-sub">${bsSub(a)}</div>
-    <div class="rs-vorrat"><i style="width:${a.vorrat ? a.rest / a.vorrat * 100 : 0}%"></i></div><div class="rs-vz">${arT(`${a.rest} von ${a.vorrat} übrig`, `${a.rest} of ${a.vorrat} left`)}${a.pro_spieler > 1 ? ` · ${arT(`max. ${a.pro_spieler} pro Spieler`, `max. ${a.pro_spieler} per player`)}` : ""}</div>
-    ${knopf}${!aus && !hab && fehlt ? `<div class="rs-fehlt">${arT(`Dir fehlen noch ${fehlt.toLocaleString("de-DE")} Tickets`, `You need ${fehlt.toLocaleString("de-DE")} more tickets`)}</div>` : ""}
+    <div class="rs-vorrat"><i style="width:${a.vorrat ? a.rest / a.vorrat * 100 : 0}%"></i></div><div class="rs-vz">${arT(`${a.rest} von ${a.vorrat} übrig`, `${a.rest} of ${a.vorrat} left`)}${a.pro_spieler > 1 ? ` · ${arT(`max. ${a.pro_spieler} pro Spieler`, `max. ${a.pro_spieler} per player`)}` : ""}${a.meine && !hab ? ` · ${arT(`${a.meine} gekauft`, `${a.meine} bought`)}` : ""}</div>
+    ${knopf}${!aus && !hab && fehlt ? `<div class="rs-fehlt">${arT(`Dir fehlen noch ${fehlt.toLocaleString("de-DE")} Sterne`, `You need ${fehlt.toLocaleString("de-DE")} more stars`)}</div>` : ""}
     ${aus ? `<div class="rs-stempel">${arT("AUSVERKAUFT", "SOLD OUT")}</div>` : ""}</div>`;
 }
 const bsStatus = s => s === "erledigt" ? `<span class="rs-st erledigt">✓ ${arT("Erhalten", "Delivered")}</span>` : s === "abgelehnt" ? `<span class="rs-st abgelehnt">↩ ${arT("Erstattet", "Refunded")}</span>` : `<span class="rs-st offen">⏳ ${arT("Wird übergeben", "Being delivered")}</span>`;
@@ -7883,13 +7916,13 @@ function bsZeichnen() {
   const aktiv = d.angebote.filter(a => a.aktiv);
   const sortiert = [...aktiv].sort((a, b) => (a.rest <= 0) - (b.rest <= 0));
   box.innerHTML = `<div class="rs-hero"><div class="rs-hero-txt"><span class="rs-kicker">1337 SHOP</span>
-      <h1>${arT("Echte Belohnungen<br>für deine Tickets", "Real rewards<br>for your tickets")}</h1>
+      <h1>${arT("Echte Belohnungen<br>für deine Sterne", "Real rewards<br>for your stars")}</h1>
       <p>${arT("Pets, Supremes und Tokens – Itz_Oxy übergibt sie dir direkt im Spiel. Es gibt nur wenige pro Angebot: wer zuerst kommt …", "Pets, Supremes and tokens – Itz_Oxy hands them to you right in the game. Each offer is limited: first come, first served …")}</p></div>
-    <div class="rs-wallet"><small>${arT("Dein Guthaben", "Your balance")}</small><b><span class="tk-stern"></span>${(d.tickets || 0).toLocaleString("de-DE")}</b><span>${arT("Tickets bekommst du für Hatches, tägliche Besuche und Schiffe versenken.", "You get tickets for hatches, daily visits and Sea Battle.")}</span></div></div>
-    <div class="rs-schritte"><div><b>1</b>${arT("Belohnung aussuchen und mit Tickets kaufen", "Pick a reward and buy it with tickets")}</div><div><b>2</b>${arT("Itz_Oxy bekommt deine Bestellung auf Discord", "Itz_Oxy gets your order on Discord")}</div><div><b>3</b>${arT("Übergabe im Spiel – fertig!", "Hand-over in the game – done!")}</div></div>
+    <div class="rs-wallet"><small>${arT("Dein Guthaben", "Your balance")}</small><b><span class="tk-stern"></span>${(d.tickets || 0).toLocaleString("de-DE")}</b><span>${arT("Sterne bekommst du für Hatches, tägliche Besuche und Schiffe versenken.", "You get stars for hatches, daily visits and Sea Battle.")}</span></div></div>
+    <div class="rs-schritte"><div><b>1</b>${arT("Belohnung aussuchen und mit Sternen kaufen", "Pick a reward and buy it with stars")}</div><div><b>2</b>${arT("Itz_Oxy bekommt deine Bestellung auf Discord", "Itz_Oxy gets your order on Discord")}</div><div><b>3</b>${arT("Übergabe im Spiel – fertig!", "Hand-over in the game – done!")}</div></div>
     ${sortiert.length ? `<div class="rs-raster">${sortiert.map((a, i) => bsKarte(a, i, d)).join("")}</div>`
-      : `<div class="rs-leer">🛒<b>${arT("Gerade ist der Shop leer", "The shop is empty right now")}</b>${arT("Neue Belohnungen kommen bald – schau wieder vorbei und sammle schon mal Tickets.", "New rewards are coming soon – check back and keep collecting tickets.")}</div>`}
-    ${d.meine.length ? `<div class="rs-abschnitt">📦 ${arT("Deine Bestellungen", "Your orders")}</div><div class="rs-best">${d.meine.map(k => `<div><b>${esc(k.was)}</b><small>${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} Tickets</small>${bsStatus(k.status)}${k.notiz ? `<div class="rs-notiz">💬 ${esc(k.notiz)}</div>` : ""}</div>`).join("")}</div>` : ""}
+      : `<div class="rs-leer">🛒<b>${arT("Gerade ist der Shop leer", "The shop is empty right now")}</b>${arT("Neue Belohnungen kommen bald – schau wieder vorbei und sammle schon mal Sterne.", "New rewards are coming soon – check back and keep collecting stars.")}</div>`}
+    ${d.meine.length ? `<div class="rs-abschnitt">📦 ${arT("Deine Bestellungen", "Your orders")}</div><div class="rs-best">${d.meine.map(k => `<div><b>${esc(k.was)}</b><small>${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} ${arT("Sterne", "stars")}</small>${bsStatus(k.status)}${k.notiz ? `<div class="rs-notiz">💬 ${esc(k.notiz)}</div>` : ""}</div>`).join("")}</div>` : ""}
     <div class="rs-fuss">💬 ${arT("Fragen? Discord:", "Questions? Discord:")} <b>${esc(d.admin_discord)}</b> · <button class="knopf grau klein" data-bstitel>🎖️ ${arT("Titel-Shop", "Title shop")}</button></div>
     ${d.admin ? bsAdminHTML(d) : ""}`;
   box.querySelectorAll("[data-bskauf]").forEach(b => b.onclick = () => bsKaufen(+b.dataset.bskauf));
@@ -7899,38 +7932,47 @@ function bsZeichnen() {
 function bsKaufen(id) {
   const d = BS.d, a = d && d.angebote.find(x => x.id === id); if (!a || $("tku-alter")) return;
   const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter rs-fenster";
-  const danach = d.tickets - a.preis;
+  const erlaubt = Math.min(a.rest, a.pro_spieler ? a.pro_spieler - a.meine : Infinity), leistbar = Math.floor(d.tickets / a.preis);
+  const maxM = Math.max(1, Math.min(erlaubt, leistbar)); let menge = 1;
   o.innerHTML = `<div class="tku-alter-box"><h3>🛒 ${arT("Kauf bestätigen", "Confirm purchase")}</h3>
     <div class="rs-vorschau rs-karte art-${a.art} rar-${esc(a.rar || "")}" style="animation:none">${bsBild(a)}<div><div class="rs-name">${bsName(a)}</div><div class="rs-sub">${bsSub(a)}</div></div></div>
-    <div class="rs-rechnung"><span>${arT("Preis", "Price")}</span><span>${a.preis.toLocaleString("de-DE")} Tickets</span><span>${arT("Danach hast du", "Afterwards you have")}</span><span class="neu">${danach.toLocaleString("de-DE")} Tickets</span></div>
+    ${erlaubt > 1 ? `<div class="rs-menge"><span>${arT("Anzahl", "Quantity")}</span><button data-rsm="-1">−</button><input type="number" id="rs-menge" min="1" max="${maxM}" value="1"><button data-rsm="1">+</button><button class="rs-max" data-rsm="max">${arT("Max", "Max")} (${maxM})</button></div>` : ""}
+    <div class="rs-rechnung"><span>${arT("Preis", "Price")}</span><span id="rs-preis"></span><span>${arT("Danach hast du", "Afterwards you have")}</span><span class="neu" id="rs-danach"></span></div>
     <label class="jp-feld"><span>${arT("Dein Discord-Name", "Your Discord name")}${d.discord_verknuepft ? ` <small>(${arT("optional – dein Discord ist verknüpft", "optional – your Discord is linked")})</small>` : ""}</span><input id="rs-discord" maxlength="40" placeholder="${arT("z. B. oxy_1337", "e.g. oxy_1337")}"></label>
-    <p class="rs-hinweis">${arT("Itz_Oxy meldet sich bei dir und übergibt die Belohnung im Spiel. Die Tickets werden jetzt abgezogen – wird die Bestellung abgelehnt, bekommst du sie zurück. Nur dein Main-Account, Zweit-Accounts werden gesperrt.", "Itz_Oxy will contact you and hand over the reward in the game. The tickets are taken now – if the order is declined, you get them back. Main account only, alt accounts get banned.")}</p>
+    <p class="rs-hinweis">${arT("Itz_Oxy meldet sich bei dir und übergibt die Belohnung im Spiel. Die Sterne werden jetzt abgezogen – wird die Bestellung abgelehnt, bekommst du sie zurück. Nur dein Main-Account, Zweit-Accounts werden gesperrt.", "Itz_Oxy will contact you and hand over the reward in the game. The stars are taken now – if the order is declined, you get them back. Main account only, alt accounts get banned.")}</p>
     <div class="meldung" id="rs-m"></div>
     <div class="tku-alter-k"><button class="knopf grau" data-bsk="0">${arT("Abbrechen", "Cancel")}</button><button class="knopf" data-bsk="1">✓ ${arT("Jetzt kaufen", "Buy now")}</button></div></div>`;
   document.body.appendChild(o);
+  const rechnen = () => { const mi = o.querySelector("#rs-menge"); if (mi) { menge = Math.max(1, Math.min(maxM, parseInt(mi.value) || 1)); if (String(menge) !== mi.value) mi.value = menge; }
+    o.querySelector("#rs-preis").textContent = (a.preis * menge).toLocaleString("de-DE") + " " + arT("Sterne", "stars") + (menge > 1 ? ` (${menge} × ${a.preis.toLocaleString("de-DE")})` : "");
+    const rest = d.tickets - a.preis * menge, dn = o.querySelector("#rs-danach"); dn.textContent = rest.toLocaleString("de-DE") + " " + arT("Sterne", "stars"); dn.classList.toggle("minus", rest < 0); };
+  o.querySelectorAll("[data-rsm]").forEach(b => b.onclick = () => { const mi = o.querySelector("#rs-menge"); mi.value = b.dataset.rsm === "max" ? maxM : (parseInt(mi.value) || 1) + +b.dataset.rsm; rechnen(); });
+  const mi0 = o.querySelector("#rs-menge"); if (mi0) mi0.oninput = rechnen;
+  rechnen();
   o.onclick = e => { if (e.target === o) o.remove(); };
   o.querySelector('[data-bsk="0"]').onclick = () => o.remove();
   o.querySelector('[data-bsk="1"]').onclick = async ev => {
     const b = ev.currentTarget, m = o.querySelector("#rs-m"), dc = o.querySelector("#rs-discord").value.trim();
     if (!dc && !d.discord_verknuepft) { m.className = "meldung fehler"; m.textContent = arT("Gib deinen Discord-Namen an, damit Itz_Oxy dich erreichen kann.", "Enter your Discord name so Itz_Oxy can reach you."); return; }
-    b.disabled = true; let r = null; try { r = await pywebview.api.belohnung_kaufen(a.id, dc); } catch (e) {}
+    b.disabled = true; let r = null; try { r = await pywebview.api.belohnung_kaufen(a.id, dc, menge); } catch (e) {}
     if (r && r.ok) {
       o.querySelector(".tku-alter-box").innerHTML = `<div class="rs-fertig"><div class="tku-alter-ic">🎉</div><h3>${arT("Bestellt!", "Ordered!")}</h3>
-        <p>${arT(`<b>${bsName(a)}</b> gehört bald dir. Itz_Oxy bekommt deine Bestellung auf Discord und meldet sich für die Übergabe im Spiel.`, `<b>${bsName(a)}</b> will soon be yours. Itz_Oxy gets your order on Discord and will contact you for the hand-over in the game.`)}</p>
+        <p>${arT(`<b>${menge > 1 ? menge + "× " : ""}${bsName(a)}</b> gehört bald dir. Itz_Oxy bekommt deine Bestellung auf Discord und meldet sich für die Übergabe im Spiel.`, `<b>${menge > 1 ? menge + "× " : ""}${bsName(a)}</b> will soon be yours. Itz_Oxy gets your order on Discord and will contact you for the hand-over in the game.`)}</p>
         <div class="tku-alter-k"><button class="knopf" data-bsk="0">OK</button></div></div>`;
       o.querySelector('[data-bsk="0"]').onclick = () => o.remove();
       bsKonfetti(); bsLaden(); return;
     }
     b.disabled = false; m.className = "meldung fehler";
     const f = r && r.fehler;
-    m.textContent = f === "tickets" ? arT("Dafür hast du nicht genug Tickets.", "You don't have enough tickets for this.")
+    m.textContent = f === "tickets" ? arT("Dafür hast du nicht genug Sterne.", "You don't have enough stars for this.")
       : f === "ausverkauft" ? arT("Zu spät – gerade ausverkauft.", "Too late – just sold out.")
+      : f === "zu_wenig_da" ? arT(`So viele gibt es nicht mehr – noch ${r.rest} übrig.`, `There aren't that many left – only ${r.rest}.`)
       : f === "limit" ? arT("Davon hast du schon so viele gekauft, wie erlaubt sind.", "You've already bought as many of these as allowed.")
       : f === "gesperrt" ? arT("Dein Account ist vom Shop ausgeschlossen.", "Your account is excluded from the shop.")
       : f === "konto_jung" || f === "konto_unbekannt" ? arT(`Dein Roblox-Account muss mindestens ${r.min_tage} Tage alt sein.`, `Your Roblox account must be at least ${r.min_tage} days old.`)
       : f === "discord" ? arT("Gib deinen Discord-Namen an, damit Itz_Oxy dich erreichen kann.", "Enter your Discord name so Itz_Oxy can reach you.")
       : f === "zu_viele" ? arT("Zu viele Versuche – warte kurz.", "Too many tries – wait a moment.") : arT("Das ging nicht.", "That didn't work.");
-    if (f === "ausverkauft" || f === "limit") bsLaden();
+    if (f === "ausverkauft" || f === "limit" || f === "zu_wenig_da") bsLaden();
   };
 }
 function bsKonfetti() {
@@ -7960,14 +8002,15 @@ function bsAdminHTML(d) {
         <div class="rs-vorlagen">${arT("Vorlagen:", "Presets:")} ${["Supreme", "Secret", "Golden Secret", "Secret – newest update", "Divine"].map(v => `<button class="knopf grau klein" data-bsvorlage="${esc(v)}">${esc(v)}</button>`).join("")}</div>
         <label>${arT("Farbe / Seltenheit", "Colour / rarity")}<select data-bsf="rar">${BS_RAR.map(r => `<option value="${r}" ${sel(F.rar || "", r)}>${r ? bsCap(r) : arT("– neutral –", "– neutral –")}</option>`).join("")}</select></label>`
       : `<label>${arT("Anzahl Tokens", "Amount of tokens")}<input type="number" min="1" data-bsf="tokens" value="${esc(F.tokens || "")}" placeholder="5000"></label>`}
-      <label>${arT("Preis (Tickets)", "Price (tickets)")}<input type="number" min="1" data-bsf="preis" value="${esc(F.preis || "")}"></label>
+      <label>${arT("Preis (Sterne)", "Price (stars)")}<input type="number" min="1" data-bsf="preis" value="${esc(F.preis || "")}"></label>
       <label>${arT("Stückzahl", "Quantity")}<input type="number" min="1" data-bsf="vorrat" value="${esc(F.vorrat || "")}" placeholder="3"></label>
-      <label>${arT("Max. pro Spieler", "Max. per player")}<input type="number" min="1" data-bsf="pro_spieler" value="${esc(F.pro_spieler || 1)}"></label>
+      <label>${arT("Max. pro Spieler", "Max. per player")}<input type="number" min="1" data-bsf="pro_spieler" value="${esc(F.pro_spieler || 1)}" ${F.unbegrenzt ? "disabled" : ""}></label>
+      <label class="haken"><input type="checkbox" data-bsf="unbegrenzt" ${F.unbegrenzt ? "checked" : ""}> ♾️ ${arT("Unbegrenzt pro Spieler", "Unlimited per player")}</label>
       <label class="rs-weit">${arT("Beschreibung (optional)", "Description (optional)")}<input data-bsf="info" maxlength="160" value="${esc(F.info || "")}" placeholder="${arT("z. B. aus dem neuesten Update", "e.g. from the newest update")}"></label>
       <div class="rs-form-k"><button class="knopf" data-bsspeichern>${F.id ? "💾 " + arT("Speichern", "Save") : "➕ " + arT("Ins Shop-Fenster stellen", "Put in the shop")}</button>${F.id ? `<button class="knopf grau" data-bsneu>${arT("Abbrechen", "Cancel")}</button>` : ""}<span class="meldung" id="rs-am"></span></div>
     </div>
     <div class="rs-abschnitt">🗂️ ${arT("Alle Angebote", "All offers")}</div>
-    <div class="rs-al">${d.angebote.length ? d.angebote.map(a => `<div class="${a.aktiv ? "" : "inaktiv"}"><b>${esc(a.was)}</b><small>${a.preis.toLocaleString("de-DE")} T · ${a.verkauft}/${a.vorrat} ${arT("verkauft", "sold")} · max ${a.pro_spieler}</small>
+    <div class="rs-al">${d.angebote.length ? d.angebote.map(a => `<div class="${a.aktiv ? "" : "inaktiv"}"><b>${esc(a.was)}</b><small>${a.preis.toLocaleString("de-DE")} T · ${a.verkauft}/${a.vorrat} ${arT("verkauft", "sold")} · ${a.pro_spieler ? "max " + a.pro_spieler : "♾️ " + arT("unbegrenzt", "unlimited")}</small>
         <button class="knopf grau klein" data-bsedit="${a.id}">✏️</button><button class="knopf grau klein" data-bsaktiv="${a.id}" data-an="${a.aktiv ? 0 : 1}">${a.aktiv ? "👁️ " + arT("Ausblenden", "Hide") : "👁️ " + arT("Zeigen", "Show")}</button><button class="knopf rot klein" data-bsweg="${a.id}">🗑️</button></div>`).join("")
       : `<div><small>${arT("Noch keine Angebote.", "No offers yet.")}</small></div>`}</div>
   </div></details>`;
@@ -7978,24 +8021,25 @@ function bsAdminBinden(box) {
   const formLesen = () => box.querySelectorAll("[data-bsf]").forEach(i => { F[i.dataset.bsf] = i.type === "checkbox" ? i.checked : i.value; });
   const akt = async (aktion, werte) => { let r = null; try { r = await pywebview.api.belohnung_admin(aktion, werte); } catch (e) {} return r; };
   box.querySelectorAll("[data-bsart]").forEach(b => b.onclick = () => { formLesen(); F.art = b.dataset.bsart; bsZeichnen(); });
+  const ub = box.querySelector('[data-bsf="unbegrenzt"]'); if (ub) ub.onchange = () => { formLesen(); bsZeichnen(); };
   box.querySelectorAll("[data-bsvorlage]").forEach(b => b.onclick = () => { formLesen(); F.titel = b.dataset.bsvorlage; bsZeichnen(); });
   const neu = box.querySelector("[data-bsneu]"); if (neu) neu.onclick = () => { BS.form = {art: F.art, tier: 1, pro_spieler: 1}; bsZeichnen(); };
   box.querySelector("[data-bsspeichern]").onclick = async ev => {
     formLesen(); const m = box.querySelector("#rs-am"); ev.currentTarget.disabled = true;
-    const r = await akt("speichern", {...F, shiny: !!F.shiny});
+    const r = await akt("speichern", {...F, shiny: !!F.shiny, unbegrenzt: !!F.unbegrenzt});
     if (r && r.ok) { BS.form = {art: F.art, tier: 1, pro_spieler: 1}; bsLaden(); return; }
     ev.currentTarget.disabled = false; m.className = "meldung fehler";
     m.textContent = {pet: arT("Dieses Pet gibt es nicht – bitte aus der Liste wählen.", "That pet doesn't exist – pick one from the list."), titel: arT("Gib einen Titel ein.", "Enter a title."),
       vorrat: arT("Es wurden schon mehr verkauft.", "More have already been sold."), eingabe: arT("Preis, Stückzahl (und Tokens) ausfüllen.", "Fill in price, quantity (and tokens).")}[r && r.fehler] || arT("Das ging nicht.", "That didn't work.");
   };
   box.querySelectorAll("[data-bsedit]").forEach(b => b.onclick = () => { const a = BS.d.angebote.find(x => x.id === +b.dataset.bsedit); if (!a) return;
-    BS.form = {id: a.id, art: a.art, titel: a.titel || "", info: a.info || "", pet: a.pet || "", tier: a.tier || 1, shiny: !!a.shiny, rar: a.art === "geheim" ? a.rar || "" : "", tokens: a.tokens || "", preis: a.preis, vorrat: a.vorrat, pro_spieler: a.pro_spieler};
+    BS.form = {id: a.id, art: a.art, titel: a.titel || "", info: a.info || "", pet: a.pet || "", tier: a.tier || 1, shiny: !!a.shiny, rar: a.art === "geheim" ? a.rar || "" : "", tokens: a.tokens || "", preis: a.preis, vorrat: a.vorrat, pro_spieler: a.pro_spieler || 1, unbegrenzt: !a.pro_spieler};
     BS.adminAuf = true; bsZeichnen(); box.querySelector(".rs-form").scrollIntoView({behavior: "smooth", block: "center"}); });
   box.querySelectorAll("[data-bsaktiv]").forEach(b => b.onclick = async () => { await akt("aktiv", {id: +b.dataset.bsaktiv, an: b.dataset.an === "1"}); bsLaden(); });
   box.querySelectorAll("[data-bsweg]").forEach(b => b.onclick = async () => { if (!confirm(arT("Angebot löschen? (Mit Käufen wird es nur ausgeblendet.)", "Delete offer? (With purchases it is only hidden.)"))) return; await akt("loeschen", {id: +b.dataset.bsweg}); bsLaden(); });
   box.querySelectorAll("[data-bsakt]").forEach(b => b.onclick = async () => {
     const id = +b.dataset.id, notiz = (box.querySelector(`[data-bsnotiz="${id}"]`) || {}).value || "";
-    if (b.dataset.bsakt === "ablehnen" && !confirm(arT("Bestellung ablehnen? Der Spieler bekommt seine Tickets zurück.", "Decline order? The player gets their tickets back."))) return;
+    if (b.dataset.bsakt === "ablehnen" && !confirm(arT("Bestellung ablehnen? Der Spieler bekommt seine Sterne zurück.", "Decline order? The player gets their stars back."))) return;
     b.disabled = true; await akt(b.dataset.bsakt, {id, notiz}); bsLaden(); });
   box.querySelectorAll(".rs-admin [data-profil]").forEach(a => a.onclick = e => { e.preventDefault(); lvProfilZeigen(a.dataset.profil); });
 }
@@ -8016,7 +8060,7 @@ function tkuAlter() {
   if (!TKU.r || TKU.r.alter_ok || TKU.r.admin || $("tku-alter")) return;
   const o = document.createElement("div"); o.id = "tku-alter"; o.className = "tku-alter";
   o.innerHTML = `<div class="tku-alter-box"><div class="tku-alter-ic">18+</div><h3>${arT("Bist du mindestens 18 Jahre alt?", "Are you at least 18 years old?")}</h3>
-    <p>${arT("In der Ticket-Übersicht gibt es Preise. Sie ist nur für Spieler ab 18 Jahren – und nur wer das bestätigt, kann einen Preis gewinnen.", "The ticket overview comes with prizes. It's only for players aged 18 and over – and only those who confirm can win a prize.")}</p>
+    <p>${arT("In der Sterne-Übersicht gibt es Preise. Sie ist nur für Spieler ab 18 Jahren – und nur wer das bestätigt, kann einen Preis gewinnen.", "The star overview comes with prizes. It's only for players aged 18 and over – and only those who confirm can win a prize.")}</p>
     <div class="tku-alter-k"><button class="knopf grau" data-alter="0">${arT("Nein", "No")}</button><button class="knopf" data-alter="1">${arT("Ja, ich bin 18 oder älter", "Yes, I'm 18 or older")}</button></div></div>`;
   document.body.appendChild(o);
   o.querySelectorAll("[data-alter]").forEach(b => b.onclick = async () => {
@@ -8027,10 +8071,10 @@ function tkuAlter() {
 }
 function tkuZeichnen() {
   const box = $("ticket-jackpot"), d = TKU.d; if (!box) return;
-  if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Tickets …", "Loading tickets …")}</div>`; return; }
+  if (!d) { box.innerHTML = `<div class="leer">${arT("Lade Sterne …", "Loading stars …")}</div>`; return; }
   const ich = String(lvIch()), L = d.liste, admin = !!d.admin, zahl = n => n.toLocaleString("de-DE");
   const wahl = L.find(x => x.uid === TKU.wahl);
-  const adminBox = !admin ? "" : `<div class="tku-admin"><div class="tku-a-kopf">🛠️ ${arT("Tickets vergeben oder nehmen", "Give or take tickets")} <small>${arT("nur für dich sichtbar", "only visible to you")}</small></div>
+  const adminBox = !admin ? "" : `<div class="tku-admin"><div class="tku-a-kopf">🛠️ ${arT("Sterne vergeben oder nehmen", "Give or take stars")} <small>${arT("nur für dich sichtbar", "only visible to you")}</small></div>
     <div class="tku-a-zeile"><input list="tku-namen" id="tku-wer" placeholder="${arT("Spieler (Name)", "Player (name)")}" value="${esc(wahl ? wahl.anzeige : TKU.wer)}" autocomplete="off">
       <datalist id="tku-namen">${L.map(x => `<option value="${esc(x.anzeige)}">${esc(x.name)} · ${zahl(x.tickets)}</option>`).join("")}</datalist>
       <input type="number" id="tku-menge" placeholder="${arT("Menge", "Amount")}" min="1" value="${esc(TKU.menge)}">
@@ -8056,7 +8100,7 @@ function tkuZeichnen() {
       <div class="jp-zeilen"><span class="jp-pill">⏳ ${ru.vorbei ? "🏁" : `${arT("noch", "")} ${rest}`.trim()}</span><span class="jp-pill">👥 ${zahl(R.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
         ${ru.spenden && ru.spenden.length ? `<span class="jp-pill">💝 ${zahl(ru.tokens - ru.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
       ${ichTeil}</div>
-      <div class="tku-r-info">${arT("Gezählt werden nur Tickets aus deinen Hatches ab deiner Teilnahme in dieser Runde – Spiele und Besuche auf der Seite zählen hier nicht. Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only tickets from your hatches after joining this round count – games and visits on the site don't count here. Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
+      <div class="tku-r-info">${arT("Gezählt werden nur Sterne aus deinen Hatches ab deiner Teilnahme in dieser Runde – Spiele und Besuche auf der Seite zählen hier nicht. Wer am Ende vorne liegt, gewinnt den Jackpot. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Only stars from your hatches after joining this round count – games and visits on the site don't count here. Whoever is ahead at the end wins the jackpot. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>
       ${R.gesperrt ? `<div class="meldung fehler" style="margin:0 0 8px">${arT("Du bist dauerhaft von der Token-Jackpot ausgeschlossen.", "You are permanently excluded from the token jackpot.")}${R.sperre_grund ? ` (${esc(R.sperre_grund)})` : ""}</div>` : ""}
       <div class="jp-liste-kopf">${arT("Stand der Runde", "Round standings")}</div>
       <div class="tku-r-liste">${R.liste.length ? R.liste.map((x, i) => `<div class="tku-r-z${x.uid === ich ? " ich" : ""}${i < 3 ? " p" + (i + 1) : ""}" data-profil="${x.uid}"><b>${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b>${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<span>${esc(x.anzeige)}</span><em class="tk-z">${zahl(x.tickets)}</em></div>`).join("")
@@ -8068,7 +8112,7 @@ function tkuZeichnen() {
             <span class="jp-pill">👥 ${zahl(R.naechste.teilnehmer || 0)} ${arT("Teilnehmer", "participants")}</span>
             ${(R.naechste.spenden || []).length ? `<span class="jp-pill">💝 ${zahl(R.naechste.tokens - R.naechste.basis)} ${arT("gespendet", "donated")}</span>` : ""}</div>
           ${ichTeil}</div>
-          <div class="tku-r-info">${arT("Tritt schon jetzt bei – gezählt werden nur Tickets aus Hatches, für alle erst ab dem Start, so starten alle gleichzeitig. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Join now – only tickets from hatches count, and for everyone only from the start, so everybody starts at the same time. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>`
+          <div class="tku-r-info">${arT("Tritt schon jetzt bei – gezählt werden nur Sterne aus Hatches, für alle erst ab dem Start, so starten alle gleichzeitig. Teilnehmen nur ab 18 Jahren und nur mit dem Main-Account – Zweit-Accounts führen zum dauerhaften Ausschluss.", "Join now – only stars from hatches count, and for everyone only from the start, so everybody starts at the same time. 18+ only and main account only – alt accounts lead to a permanent exclusion.")}</div>`
       : `<div class="jp-hero leer"><div class="jp-label">Token-Jackpot</div><div class="jp-betrag"><span>${arT("Bald", "Soon")}</span></div><div class="tku-r-info">${arT("Gerade läuft keine Runde. Die nächste startet bald.", "No round is running right now. The next one starts soon.")}</div></div>`}
     ${tr && (tr.spenden || []).length ? `<div class="tku-r-spenden"><div class="tku-r-sp-kopf">💝 ${arT("Der Topf ist gewachsen – danke an", "The pot has grown – thanks to")}</div>${(() => {
         const karte = x => `<div class="tku-r-sp" data-profil="${x.uid}">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : "<i></i>"}<b>+${zahl(x.tokens)} Tokens</b><span>${arT("von", "from")} ${esc(x.name)}</span></div>`;
@@ -8077,7 +8121,7 @@ function tkuZeichnen() {
         return `<div class="sp-band"><div class="sp-spur" style="animation-duration:${Math.max(18, tr.spenden.length * 7)}s">${reihe}${reihe}</div></div>`; })()}
       ${R.admin ? `<div class="sp-admin">${tr.spenden.map(x => `<span>${esc(x.name)} +${zahl(x.tokens)} <button class="tku-sp-weg" data-spweg="${x.id}">${arT("Löschen", "Delete")}</button></span>`).join("")}</div>` : ""}
       <div class="tku-r-sp-basis">${arT("Grundpreis", "Base prize")} ${zahl(tr.basis)} Tokens + ${zahl(tr.tokens - tr.basis)} ${arT("gespendet", "donated")}</div></div>` : ""}
-    ${R.frueher && R.frueher.length ? `<div class="jp-liste-kopf">${arT("Frühere Gewinner", "Past winners")}</div><div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : arT("kein Gewinner", "no winner")} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} Tickets` : ""}</span>`).join("")}</div>` : ""}
+    ${R.frueher && R.frueher.length ? `<div class="jp-liste-kopf">${arT("Frühere Gewinner", "Past winners")}</div><div class="tku-r-frueher">${R.frueher.map(f => `<span>🏆 ${f.name ? esc(f.name) : arT("kein Gewinner", "no winner")} · ${zahl(f.tokens)} Tokens${f.tickets ? ` · ${zahl(f.tickets)} ${arT("Sterne", "stars")}` : ""}</span>`).join("")}</div>` : ""}
     ${R.admin ? `<div class="tku-r-admin">${ru ? `<b>🛠️ ${arT("Laufende Runde", "Current round")}</b>
       <label>${arT("Grundpreis", "Base prize")} <input type="number" id="tku-r-tokens" min="0" value="${ru.basis}" title="${arT("Grundpreis von dir – Spenden kommen automatisch dazu", "Your base prize – donations are added automatically")}"></label>
       <label>${arT("Ende", "Ends")} <input type="datetime-local" id="tku-r-ende" value="${iso(ru.ende)}"></label>
@@ -8100,7 +8144,7 @@ function tkuZeichnen() {
   </div>`;
   box.innerHTML = `<div class="jp-titel"><span class="tk-gross" style="font-size:inherit;color:inherit">TOKEN-JACKPOT</span></div>
     ${runde}
-    ${admin ? `<details class="tku-alle"${TKU.offen ? " open" : ""}><summary>🛠️ ${arT("Guthaben aller Spieler und Tickets vergeben", "All balances and giving tickets")} <small>${arT("nur für dich sichtbar", "only visible to you")} · ${zahl(d.gesamt)} ${arT("Tickets im Umlauf", "tickets in circulation")}</small></summary>
+    ${admin ? `<details class="tku-alle"${TKU.offen ? " open" : ""}><summary>🛠️ ${arT("Guthaben aller Spieler und Sterne vergeben", "All balances and giving stars")} <small>${arT("nur für dich sichtbar", "only visible to you")} · ${zahl(d.gesamt)} ${arT("Sterne im Umlauf", "stars in circulation")}</small></summary>
       ${adminBox}
       <div class="lvr-liste tku-liste">${L.map((sp, i) => `<div class="lvr-z${sp.uid === ich ? " ich" : ""}" data-profil="${sp.uid}">
         <b class="lvr-p">${i + 1}</b>${sp.avatar ? `<img src="${esc(sp.avatar)}" alt="">` : "<i></i>"}<div class="lvr-n"><b>${esc(sp.anzeige)}</b><small>${sp.titel ? lvTitelHTML(sp.titel) : ""}</small></div>
@@ -9588,8 +9632,8 @@ async function svwLaden(zeichnen) {
   try { svPruefen(); } catch (e) {}
 }
 function svwFehler(f) {
-  return {tickets: arT("Dafür hast du nicht genug Tickets.", "You don't have enough tickets."), laeuft: arT("Du bist schon in einem Spiel.", "You're already in a game."),
-    einsatz: arT(`Einsatz: 0 bis ${SVW.max} Tickets.`, `Stake: 0 to ${SVW.max} tickets.`), dran: arT("Du bist nicht dran.", "It's not your turn."),
+  return {tickets: arT("Dafür hast du nicht genug Sterne.", "You don't have enough stars."), laeuft: arT("Du bist schon in einem Spiel.", "You're already in a game."),
+    einsatz: arT(`Einsatz: 0 bis ${SVW.max} Sterne.`, `Stake: 0 to ${SVW.max} stars.`), dran: arT("Du bist nicht dran.", "It's not your turn."),
     leer: arT("Da ist nichts mehr zu treffen.", "There's nothing left to hit there."), flotte: arT("Die Flotte ist ungültig.", "Invalid fleet.")}[f] || arT("Das geht gerade nicht.", "That's not possible right now.");
 }
 function svwTab(t) {
@@ -9613,7 +9657,7 @@ function shopZeichnen(meldung) {
   const aktiv = (lvProfil(lvIch()) || {}).titelId;
   box.innerHTML = `<div class="shop-kopf"><div><div class="shop-titel">🛍️ ${arT("TICKET-SHOP", "TICKET SHOP")}</div>
       <div class="rang-unter">${arT("Exklusive Titel, die es nur hier gibt. Einmal gekauft, gehören sie dir für immer – im Profil kannst du jederzeit wechseln.", "Exclusive titles you can only get here. Once bought they're yours forever – switch any time in your profile.")}</div></div>
-      <div class="shop-gut"><small>${arT("Deine Tickets", "Your tickets")}</small><span class="tk-gross">${(d.guthaben || 0).toLocaleString("de-DE")}</span></div></div>
+      <div class="shop-gut"><small>${arT("Deine Sterne", "Your stars")}</small><span class="tk-gross">${(d.guthaben || 0).toLocaleString("de-DE")}</span></div></div>
     ${meldung ? `<div class="meldung ${meldung[0]}" style="text-align:center">${esc(meldung[1])}</div>` : ""}
     <div class="shop-gitter">${d.titel.map(t => { const kann = d.guthaben >= t.preis, an = aktiv === t.id;
       return `<div class="shop-k st-rand-${t.s}${t.hab ? " hab" : ""}${an ? " an" : ""}">
@@ -9621,10 +9665,10 @@ function shopZeichnen(meldung) {
         <div class="shop-stufe st-${t.s}">${LV_TSTUFE[t.s]}</div>
         ${t.hab ? (an ? `<button class="knopf grau klein" disabled>✓ ${arT("Ausgerüstet", "Equipped")}</button>` : `<button class="knopf klein" data-shopan="${t.id}">${arT("Ausrüsten", "Equip")}</button>`)
           : `<button class="shop-kauf" data-shopkauf="${t.id}" ${kann ? "" : "disabled"}><span class="tk-z">${t.preis.toLocaleString("de-DE")}</span><b>${arT("Kaufen", "Buy")}</b></button>`}
-        ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Tickets", "more tickets")}</small>` : ""}</div>`; }).join("")}</div>
-    <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Tickets", "How to earn tickets")}</b><br>
-      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Tickets pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Tickets, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
-        "🥚 Hatches: 1 to 22 tickets per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 tickets, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
+        ${!t.hab && !kann ? `<small class="shop-fehlt">${arT("Noch", "Need")} ${(t.preis - d.guthaben).toLocaleString("de-DE")} ${arT("Sterne", "more stars")}</small>` : ""}</div>`; }).join("")}</div>
+    <div class="bj-regeln" style="max-width:900px;margin:18px auto 0"><b>${arT("So verdienst du Sterne", "How to earn stars")}</b><br>
+      ${arT("🥚 Hatches: je nach Seltenheit 1 bis 22 Sterne pro Hatch, ohne Tageslimit · 🔥 Täglicher Besuch: 2 bis 10 Sterne, jede volle Woche +20 · ⚓ Schiffe versenken: +10 für die ersten 5 Siege am Tag, gegen Bots 1 bis 8",
+        "🥚 Hatches: 1 to 22 stars per hatch depending on rarity, no daily limit · 🔥 Daily visit: 2 to 10 stars, +20 for every full week · ⚓ Sea Battle: +10 for your first 5 wins each day, 1 to 8 against bots")}</div>`;
   box.querySelectorAll("[data-shopkauf]").forEach(b => b.onclick = async () => {
     const t = d.titel.find(x => x.id === b.dataset.shopkauf);
     if (!b.classList.contains("sicher")) { b.classList.add("sicher"); b.querySelector("b").textContent = arT("Wirklich kaufen?", "Really buy?"); setTimeout(() => { if (b.isConnected) shopZeichnen(); }, 3500); return; }
@@ -9633,7 +9677,7 @@ function shopZeichnen(meldung) {
     if (r && r.stand) { SHOP.d = r.stand; SVW.guthaben = r.stand.guthaben; zeichneKopfTickets(); }
     if (r && r.ok) { lvCache.t = 0; try { await hole1(); } catch (e) {} lvKopf(); shopZeichnen(["ok", arT(`✓ Gekauft und ausgerüstet: ${t.de}`, `✓ Bought and equipped: ${t.en}`)]);
       try { radKonfetti($("web-shop").querySelector(".shop-k.an") || $("web-shop"), 120); } catch (e) {} }
-    else shopZeichnen(["fehler", r && r.fehler === "tickets" ? arT("Dafür hast du nicht genug Tickets.", "You don't have enough tickets.") : arT("Das geht gerade nicht.", "That's not possible right now.")]);
+    else shopZeichnen(["fehler", r && r.fehler === "tickets" ? arT("Dafür hast du nicht genug Sterne.", "You don't have enough stars.") : arT("Das geht gerade nicht.", "That's not possible right now.")]);
   });
   box.querySelectorAll("[data-shopan]").forEach(b => b.onclick = async () => { b.disabled = true; await pywebview.api.titel_setzen(b.dataset.shopan); lvCache.t = 0; try { await hole1(); } catch (e) {} lvKopf(); shopZeichnen(); });
 }
@@ -9641,12 +9685,12 @@ function svwEinbauen() {
   const seite = $("seite-arena"), sp = $("spiel-schiffe"); if (!seite || !sp) return;
   const nr = document.querySelector("header nav.nav-rechts"); if (nr) nr.prepend($("kopf-tickets"));
   const tabs = document.createElement("div"); tabs.className = "web-spieltabs";
-  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button><button data-wt="shop">🛍️ ${arT("Ticket-Shop", "Ticket Shop")}</button>`;
+  tabs.innerHTML = `<button data-wt="duelle" class="an">⚔️ ${arT("Pet-Duelle", "Pet Duels")}</button><button data-wt="schiffe">⚓ ${arT("Schiffe versenken", "Sea Battle")}</button><button data-wt="shop">🛍️ ${arT("Sterne-Shop", "Star Shop")}</button>`;
   seite.prepend(tabs); seite.appendChild(sp);
   const shop = document.createElement("div"); shop.id = "web-shop"; shop.style.display = "none"; seite.appendChild(shop);
   const neu = sp.querySelector(".sv-neu");
   if (neu) neu.insertAdjacentHTML("afterend", `<div class="karte sv-botkarte"><div class="label">🤖 ${arT("Gegen einen Bot", "Against a bot")}</div>
-    <div class="hinweis" style="margin:2px 0 10px">${arT("Keiner online? Spiel gegen den Computer. Kein Einsatz – für deine ersten 5 Bot-Siege am Tag gibt es Tickets.", "Nobody online? Play the computer. No stake – your first 5 bot wins each day give tickets.")}</div>
+    <div class="hinweis" style="margin:2px 0 10px">${arT("Keiner online? Spiel gegen den Computer. Kein Einsatz – für deine ersten 5 Bot-Siege am Tag gibt es Sterne.", "Nobody online? Play the computer. No stake – your first 5 bot wins each day give stars.")}</div>
     <div class="sv-bots">${[["leicht", "🙂", arT("Leicht", "Easy")], ["mittel", "😐", arT("Mittel", "Medium")], ["schwer", "😠", arT("Schwer", "Hard")], ["extrem", "💀", arT("Extrem", "Extreme")]]
       .map(([k, ic, n]) => `<button class="sv-botw sv-bot-${k}" data-svbot="${k}"><i>${ic}</i><b>${n}</b><small class="tk-z">+<span data-svbotlohn="${k}">?</span></small></button>`).join("")}</div>
     <div class="hinweis sv-bot-rest" id="sv-bot-rest" style="margin:8px 0 0"></div></div>`);
@@ -9655,9 +9699,9 @@ function svwEinbauen() {
   const ez = $("sv-einsatz").closest(".eb-opt"); if (ez) ez.style.display = "none";
   const ru = sp.querySelector(".bingo-kopf .rang-unter"); if (ru) ru.textContent = arT("Versenke die Flotte deines Gegners, bevor er deine erwischt.", "Sink your opponent's fleet before they get yours.");
   $("sv-schnell").style.display = "none";
-  const hw = sp.querySelector(".sv-neu .hinweis"); if (hw) hw.textContent = arT("Wer die Flotte des Gegners versenkt, bekommt +10 Tickets (die ersten 5 Siege am Tag).", "Sink your opponent's fleet to get +10 tickets (your first 5 wins each day).");
+  const hw = sp.querySelector(".sv-neu .hinweis"); if (hw) hw.textContent = arT("Wer die Flotte des Gegners versenkt, bekommt +10 Sterne (die ersten 5 Siege am Tag).", "Sink your opponent's fleet to get +10 stars (your first 5 wins each day).");
   const rg = sp.querySelector(".bj-regeln");
-  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Hier wird nichts gesetzt. Wer die gegnerische Flotte versenkt, bekommt +10 Tickets – für die ersten 5 Siege am Tag (Aufgeben zählt nicht). Gegen Bots gibt es für die ersten 5 Siege am Tag 1 bis 8 Tickets je nach Stufe.", "Nothing is staked here. Sink your opponent's fleet to get +10 tickets – for your first 5 wins each day (giving up doesn't count). Against bots your first 5 wins each day give 1 to 8 tickets depending on the level.")}</span>`);
+  if (rg) rg.insertAdjacentHTML("beforeend", `<br><b>🎟️ Tickets</b><br><span>${arT("Hier wird nichts gesetzt. Wer die gegnerische Flotte versenkt, bekommt +10 Sterne – für die ersten 5 Siege am Tag (Aufgeben zählt nicht). Gegen Bots gibt es für die ersten 5 Siege am Tag 1 bis 8 Sterne je nach Stufe.", "Nothing is staked here. Sink your opponent's fleet to get +10 stars – for your first 5 wins each day (giving up doesn't count). Against bots your first 5 wins each day give 1 to 8 stars depending on the level.")}</span>`);
   tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) svwTab(b.dataset.wt); });
   let t = "duelle"; try { t = localStorage.getItem("spiele-tab") || "duelle"; } catch (e) {}
   svwTab(t);
@@ -14721,7 +14765,7 @@ function zeichneAdminTickets() {
     zeichneAdminTickets();
   });
   const liste = adminVergaben();
-  $("admin-verlauf").innerHTML = liste.length ? `<table class="vergleich"><tr><th>Wann</th><th>Spieler</th><th>Tickets</th><th>Grund</th></tr>
+  $("admin-verlauf").innerHTML = liste.length ? `<table class="vergleich"><tr><th>Wann</th><th>Spieler</th><th>${WEB ? arT("Sterne", "Stars") : "Tickets"}</th><th>Grund</th></tr>
     ${liste.map(x => { const k = D.konten.find(k => String(k.id) === x.uid) || {name: x.uid};
       return `<tr><td>${new Date(x.zeit).toLocaleString("de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}</td>
         <td>${esc(k.anzeige || k.name)}</td><td><b style="color:${x.betrag < 0 ? "#ed4245" : "#2ecc71"}">${vz(x.betrag)}</b></td>
@@ -14835,7 +14879,7 @@ function zeichneKopfTickets() {
   if (WEB) {
     const g = SVW.guthaben; box.classList.toggle("an", g != null); if (g == null) return;
     box.innerHTML = `<span class="ki tk-stern"></span><span class="ks"></span><span class="kz">${g.toLocaleString("de-DE")}</span>`;
-    box.title = arT("Deine Tickets – klicken für den 1337 Shop", "Your tickets – click for the 1337 Shop");
+    box.title = arT("Deine Sterne – klicken für den 1337 Shop", "Your stars – click for the 1337 Shop");
     if (kopfTicketsAlt !== null && g > kopfTicketsAlt) { box.classList.remove("plus"); void box.offsetWidth; box.classList.add("plus"); }
     kopfTicketsAlt = g; return;
   }
@@ -14957,8 +15001,8 @@ const arTitelOk = (st, f, n) => { const v = (st || {})[f] || 0; return f === "ap
 if (WEB) [["admin", "Admin", "Admin von 1337tracker", "1337tracker admin", "l", 2], ["moderator", "Moderator", "Moderator von 1337tracker", "1337tracker moderator", "l", 1]]
   .forEach(([id, n, ide, ien, s, w]) => LV_TITEL.push({id, n, info: arT(ide, ien), s, team: true, ok: a => ((a.st || {}).rolle || 0) >= w}));
 // Web: Titel aus dem Ticket-Shop (gekauft = freigeschaltet)
-const SHOP_TITEL = [["shop_matrose", "Ticketjäger", "Ticket Hunter", "g", 25], ["shop_schneeflocke", "Ticketflocke", "Ticket Flake", "s", 50], ["shop_nachteule", "Goldticket", "Golden Ticket", "s", 80], ["shop_admiral", "Ticketkapitän", "Ticket Captain", "e", 120], ["shop_sternenjaeger", "Sternenticket", "Star Ticket", "e", 180], ["shop_phantom", "Ticketphantom", "Ticket Phantom", "l", 250], ["shop_ticketbaron", "Ticketbaron", "Ticket Baron", "l", 350], ["shop_kaiser", "Ticketkaiser", "Ticket Emperor", "m", 500]];
-if (WEB) SHOP_TITEL.forEach(([id, de, en, s, preis]) => LV_TITEL.push({id, n: arT(de, en), info: arT(`Ticket-Shop · ${preis} Tickets`, `Ticket shop · ${preis} tickets`), s, shop: true,
+const SHOP_TITEL = [["shop_matrose", "Sternjäger", "Star Hunter", "g", 25], ["shop_schneeflocke", "Sternflocke", "Star Flake", "s", 50], ["shop_nachteule", "Goldstern", "Golden Star", "s", 80], ["shop_admiral", "Sternkapitän", "Star Captain", "e", 120], ["shop_sternenjaeger", "Sternschnuppe", "Shooting Star", "e", 180], ["shop_phantom", "Sternphantom", "Star Phantom", "l", 250], ["shop_ticketbaron", "Sternbaron", "Star Baron", "l", 350], ["shop_kaiser", "Sternkaiser", "Star Emperor", "m", 500]];
+if (WEB) SHOP_TITEL.forEach(([id, de, en, s, preis]) => LV_TITEL.push({id, n: arT(de, en), info: arT(`Sterne-Shop · ${preis} Sterne`, `Star shop · ${preis} stars`), s, shop: true,
   ok: a => (((a || {}).st || {}).gekauft || []).includes(id)}));
 if (WEB) AR_TITEL.forEach(([id, de, en, s, f, n]) => LV_TITEL.push({id, n: arT(de, en), info: arTitelInfo(f, n), s, arena: true, f, wert: n, ok: a => arTitelOk(a.st, f, n)}));
 const LV_TSTUFE = {g: "Gewöhnlich", s: "Selten", e: "Episch", l: "Legendär", m: "Mythisch", x: "Einzigartig"};
@@ -15159,7 +15203,7 @@ function lvProfilZeigen(uid, reiter) {
     const naechster = LV_SKINS.find(s => s.lv > a.l);
     inhalt = `<div class="lv-ueber"><div class="lv-vitrine" style="--vc:${lvRang(S.lv).farbe}">${turm(S.id, true)}<b>${esc(S.n)}</b><small>${naechster ? `Nächster Turm: ${esc(naechster.n)} ab Level ${naechster.lv}` : "Alle Türme gesammelt"}</small></div>
       <div class="lv-ueber-r"><div class="lv-p-titel2" style="margin-top:0">Pet Battles</div><div class="lv-p-raster">${kachel("Spiele", st.pkSpiele || 0)}${kachel("Siege", st.pkSiege || 0)}${kachel("Endbosse", st.endbosse || 0)}${kachel("Mini-Bosse", st.minis || 0)}${kachel("Beste Welle", st.besteWelle || 0)}${kachel("Duelle", st.duelle || 0)}${kachel("Lieblings-Familie", famT)}</div>
-      <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel("Tickets", tickets.toLocaleString("de-DE"))}</div></div></div>
+      <div class="lv-p-titel2">Tracker und Spiele</div><div class="lv-p-raster">${kachel("Hatches", hatches)}${kachel("Hatch des Tages", st.htag || 0)}${kachel("Hatch des Monats", st.hmonat || 0)}${kachel("Bingo-Reihen", st.bingo || 0)}${kachel("Glücksspiel-Siege", st.glueck || 0)}${kachel("Schiffe versenken", st.schiffe || 0)}${kachel(WEB ? "Sterne" : "Tickets", tickets.toLocaleString("de-DE"))}</div></div></div>
       <div class="lv-p-titel2">Letzte XP</div><div class="lv-k-q">${a.q.slice(0, 6).map(q => `<div><span>${esc(q.text)}</span><b>+${q.xp.toLocaleString("de-DE")}</b></div>`).join("") || "<div><span>Noch keine XP.</span></div>"}</div>`;
   } else if (lvProfilReiter === "tuerme") {
     inhalt = `<div class="lv-alb-kopf"><b>${skinsOk} von ${LV_SKINS.length} Türmen gesammelt</b><div class="lv-alb-bar"><i style="width:${skinsOk / LV_SKINS.length * 100}%"></i></div></div>

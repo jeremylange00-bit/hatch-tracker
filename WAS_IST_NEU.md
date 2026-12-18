@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.0
+## 🆕 Was ist neu in 10.36.1
+
+- **1337tracker.com:** Tickets heißen jetzt Sterne; Shop: mehrere auf einmal kaufen, Shiny/Stufen farbig.
+
+## Was war neu in 10.36.0
 
 - **1337tracker.com:** neuer 1337 Shop (echte Belohnungen für Tickets); Token-Jackpot zählt nur noch Hatches.
 
