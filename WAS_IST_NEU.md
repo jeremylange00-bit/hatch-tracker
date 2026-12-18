@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.0
+## 🆕 Was ist neu in 10.40.1
+
+- **1337tracker.com:** Avatar-Rahmen im Profil-Chip sitzt wieder gerade.
+
+## Was war neu in 10.40.0
 
 - **1337tracker.com:** Neue Kopfzeile mit Profil-Chip rechts oben (Avatar, Sterne, Streak) und Menü für Clan, Hilfe, Einstellungen und Sprache.
 

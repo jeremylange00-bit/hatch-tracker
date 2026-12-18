@@ -3377,7 +3377,9 @@ HTML = r"""<!DOCTYPE html>
   .kc { position: relative; flex: none; }
   .kc-haupt { display: flex; align-items: center; gap: 10px; padding: 3px 6px 3px 3px; border-radius: 999px; border: 1px solid #2a3832; background: #121e1a; cursor: pointer; }
   .kc-haupt:hover, .kc.auf .kc-haupt { border-color: #3d5048; }
-  .kc-ava { position: relative; display: flex; } .kc-ava .lv-ava { zoom: .6; margin: 0 !important; }
+  /* gleichmäßig verkleinern (zoom rundet Ring, Rahmen und Bild einzeln – dann sitzt der Rahmen schief) */
+  .kc-ava { position: relative; width: 36px; height: 36px; flex: none; }
+  html.web .kc-ava .lv-ava { position: absolute; left: 0; top: 0; margin: 0 !important; transform: scale(.643) !important; transform-origin: 0 0 !important; }
   .kc.admin .kc-ava::after { content: ""; position: absolute; z-index: 5; left: 1px; top: 1px; width: 10px; height: 10px; border-radius: 50%; background: #3ddc84; border: 2px solid #121e1a; }
   .kc-text { display: grid; gap: 2px; line-height: 1.15; min-width: 0; }
   .kc-name .wer { display: flex; align-items: center; gap: 6px; } .kc-name .wer b { font-size: 14px; } .kc-name .lv-titel { font-size: 12px; }
