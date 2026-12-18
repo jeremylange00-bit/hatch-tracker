@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.1
+## 🆕 Was ist neu in 10.38.2
+
+- **1337tracker.com:** Gift-Map: Live-Erkennung findet die Delivery List überall im Fenster (jede Fenstergröße, 4K) und hakt keine Häuser mehr durch Lesefehler ab.
+
+## Was war neu in 10.38.1
 
 - **1337tracker.com:** Gift-Map: Live-Erkennung der Delivery List, Karte auch im Opera-Overlay.
 

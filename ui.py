@@ -6971,7 +6971,7 @@ function planen(startK, ziele, anker) {
       try { strom = await navigator.mediaDevices.getDisplayMedia({video: {displaySurface: "window", frameRate: {max: 5}}, audio: false, selfBrowserSurface: "exclude", surfaceSwitching: "include"}); }
       catch (e) { return; }
     }
-    LIVE.an = true; LIVE.stream = strom; LIVE.status = "laden"; LIVE.letzter = LIVE.angewandt = null; liveAnzeigen();
+    LIVE.an = true; LIVE.stream = strom; LIVE.status = "laden"; LIVE.letzter = LIVE.angewandt = LIVE.bereich = LIVE.groesse = null; LIVE.erst = true; LIVE.fehl = 0; liveAnzeigen();
     const spur = strom.getVideoTracks()[0];
     spur.addEventListener("ended", liveStop);
     try { LIVE.cap = "ImageCapture" in window ? new ImageCapture(spur) : null; } catch (e) { LIVE.cap = null; }
@@ -6995,19 +6995,45 @@ function planen(startK, ziele, anker) {
     if (LIVE.cap) { try { return await LIVE.cap.grabFrame(); } catch (e) {} }
     const v = LIVE.video; return v && v.videoWidth ? v : null;
   }
+  // Schritt 1: ganzes Fenster lesen und die Delivery List finden (Überschrift oder „House #“-Wörter) → Bereich merken.
+  // Schritt 2: danach nur noch diesen Bereich lesen, vergrößert – das ist schnell und genau, egal wo die Liste im Fenster ist.
+  function gmBereichFinden(words, W, H) {
+    const kopf = words.find(w => /deliv|very\s*l|eryl/i.test(w.text));
+    // Höhe aus der Breite der Überschrift schätzen (das Geschenk-Symbol daneben macht die Box sonst zu hoch); unten und links sind verlässlich
+    const zeilenH = (() => { const l = words.filter(w => /ouse/i.test(w.text) && w.confidence > 60).map(w => w.bbox.y1 - w.bbox.y0).sort((p, q) => p - q); return l.length ? l[l.length >> 1] : Infinity; })();
+    if (kopf) { const b = kopf.bbox, h = Math.min(b.y1 - b.y0, (b.x1 - b.x0) / 5.2, zeilenH * 2.2), cx = b.x0 + 2.6 * h;
+      if (h > 4) return {x0: Math.max(0, cx - 3.2 * h), y0: Math.max(0, b.y1 - 1.3 * h), x1: Math.min(W, cx + 3.6 * h), y1: Math.min(H, b.y1 + 14 * h), h}; }
+    const haus = words.filter(w => /ouse/i.test(w.text) && w.confidence > 60);
+    if (haus.length >= 2) { const med = l => l.slice().sort((p, q) => p - q)[l.length >> 1];   // Median: einzelne falsch erkannte Wörter stören nicht
+      const rh = med(haus.map(w => w.bbox.y1 - w.bbox.y0)), x = med(haus.map(w => w.bbox.x0)), ys = haus.filter(w => Math.abs(w.bbox.x0 - x) < 2 * rh).map(w => w.bbox.y0);
+      return {x0: Math.max(0, x - 1.5 * rh), y0: Math.max(0, Math.min(...ys) - 3 * rh), x1: Math.min(W, x + 10 * rh), y1: Math.min(H, Math.max(...ys) + 12 * rh), h: rh * 2}; }
+    return null;
+  }
   async function liveRunde() {
     if (!LIVE.an || LIVE.beschaeftigt || !LIVE.worker) return;
     LIVE.beschaeftigt = true;
     try {
       const b = await liveBild();
       if (b) {
-        // Die Liste ist rechts am Rand – nur das rechte Bilddrittel lesen (schneller und weniger Fehler)
-        const W = b.width || b.videoWidth, H = b.height || b.videoHeight, x0 = Math.floor(W * .6), bw = W - x0, f = Math.min(1, 900 / bw);
-        const c = LIVE.c || (LIVE.c = document.createElement("canvas")); c.width = Math.round(bw * f); c.height = Math.round(H * f);
-        c.getContext("2d").drawImage(b, x0, 0, bw, H, 0, 0, c.width, c.height);
+        const W = b.width || b.videoWidth, H = b.height || b.videoHeight, c = LIVE.c || (LIVE.c = document.createElement("canvas")), g = c.getContext("2d");
+        if (LIVE.groesse !== W + "x" + H) { LIVE.groesse = W + "x" + H; LIVE.bereich = null; }   // Fenstergröße geändert → neu suchen
+        if (!LIVE.bereich) {
+          const f = Math.min(2, 1600 / W); c.width = Math.round(W * f); c.height = Math.round(H * f); g.drawImage(b, 0, 0, c.width, c.height);
+          const {data} = await LIVE.worker.recognize(c, {}, {text: true, blocks: true});
+          const words = (data.blocks || []).flatMap(bl => bl.paragraphs.flatMap(p => p.lines.flatMap(l => l.words)));
+          const r = gmBereichFinden(words, c.width, c.height);
+          if (r) { LIVE.bereich = {x0: r.x0 / f, y0: r.y0 / f, x1: r.x1 / f, y1: r.y1 / f, h: r.h / f}; LIVE.fehl = 0; }
+          else if (LIVE.an && LIVE.status !== "weg" && LIVE.status !== "suche") { LIVE.status = "suche"; liveAnzeigen(); }
+        }
+        if (LIVE.bereich) {
+          const r = LIVE.bereich, bw = r.x1 - r.x0, bh = r.y1 - r.y0, s = Math.max(1, Math.min(4, 48 / r.h)); g.imageSmoothingQuality = "high";
+          c.width = Math.round(bw * s); c.height = Math.round(bh * s); g.drawImage(b, r.x0, r.y0, bw, bh, 0, 0, c.width, c.height);
+          const {data} = await LIVE.worker.recognize(c);
+          const e = gmListeLesen(data.text);
+          if (!e.sichtbar) { if (++LIVE.fehl >= 3) LIVE.bereich = null; } else LIVE.fehl = 0;
+          if (LIVE.an) liveAnwenden(e);
+        }
         if (b.close) b.close();
-        const {data} = await LIVE.worker.recognize(c);
-        if (LIVE.an) liveAnwenden(gmListeLesen(data.text));
       }
     } catch (e) {}
     LIVE.beschaeftigt = false;
@@ -7015,11 +7041,15 @@ function planen(startK, ziele, anker) {
   function liveAnwenden(r) {
     if (!r.sichtbar) { if (LIVE.status !== "weg") { LIVE.status = "weg"; liveAnzeigen(); } return; }
     const key = [...r.n].sort((a, b) => a - b).join(",");
-    if (key !== LIVE.letzter) { LIVE.letzter = key; return; }   // erst übernehmen, wenn zweimal hintereinander dasselbe gelesen wurde
+    // Erst übernehmen, wenn mehrmals hintereinander dasselbe gelesen wurde: neue Häuser nach 2 Lesungen,
+    // Häuser streichen erst nach 3 – damit ein einzelner Lesefehler nie ein Haus abhakt
+    if (key !== LIVE.letzter) { LIVE.letzter = key; LIVE.gleich = 1; return; }
+    LIVE.gleich = (LIVE.gleich || 1) + 1;
     const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = r.n.length;
     if (key === LIVE.angewandt) { if (vorher !== "ok") liveAnzeigen(); return; }
-    LIVE.angewandt = key;
-    const neuS = new Set(r.n), alt = gewaehlt.slice(), weg = alt.filter(n => !neuS.has(n)), dazu = r.n.filter(n => !alt.includes(n));
+    const neuS = new Set(r.n), alt = LIVE.erst ? [] : gewaehlt.slice(), weg = alt.filter(n => !neuS.has(n)), dazu = r.n.filter(n => !alt.includes(n));
+    if (weg.length && LIVE.gleich < 3) { if (vorher !== "ok") liveAnzeigen(); return; }
+    LIVE.angewandt = key; LIVE.erst = false;
     if (!alt.length || (dazu.length && weg.length)) vonHaus = null;   // neue Liste: Route beginnt beim Start (Gifts)
     else if (weg.length) { const abg = letzteOrd.filter(n => weg.includes(n)); vonHaus = ANKER[abg.length ? abg[abg.length - 1] : weg[weg.length - 1]]; }   // abgegeben: weiter ab diesem Haus
     gewaehlt = alt.filter(n => neuS.has(n)).concat(dazu);
