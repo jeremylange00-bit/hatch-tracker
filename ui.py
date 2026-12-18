@@ -8025,12 +8025,13 @@ function bsAdminBinden(box) {
   box.querySelectorAll("[data-bsvorlage]").forEach(b => b.onclick = () => { formLesen(); F.titel = b.dataset.bsvorlage; bsZeichnen(); });
   const neu = box.querySelector("[data-bsneu]"); if (neu) neu.onclick = () => { BS.form = {art: F.art, tier: 1, pro_spieler: 1}; bsZeichnen(); };
   box.querySelector("[data-bsspeichern]").onclick = async ev => {
-    formLesen(); const m = box.querySelector("#rs-am"); ev.currentTarget.disabled = true;
+    const knopf = ev.currentTarget; formLesen(); const m = box.querySelector("#rs-am"); knopf.disabled = true;
     const r = await akt("speichern", {...F, shiny: !!F.shiny, unbegrenzt: !!F.unbegrenzt});
     if (r && r.ok) { BS.form = {art: F.art, tier: 1, pro_spieler: 1}; bsLaden(); return; }
-    ev.currentTarget.disabled = false; m.className = "meldung fehler";
+    knopf.disabled = false; m.className = "meldung fehler";
     m.textContent = {pet: arT("Dieses Pet gibt es nicht – bitte aus der Liste wählen.", "That pet doesn't exist – pick one from the list."), titel: arT("Gib einen Titel ein.", "Enter a title."),
       vorrat: arT("Es wurden schon mehr verkauft.", "More have already been sold."), eingabe: arT("Preis, Stückzahl (und Tokens) ausfüllen.", "Fill in price, quantity (and tokens).")}[r && r.fehler] || arT("Das ging nicht.", "That didn't work.");
+    const leer = ["preis", "vorrat", "tokens"].map(k => box.querySelector(`[data-bsf="${k}"]`)).find(i => i && !i.value.trim()); if (leer) leer.focus();
   };
   box.querySelectorAll("[data-bsedit]").forEach(b => b.onclick = () => { const a = BS.d.angebote.find(x => x.id === +b.dataset.bsedit); if (!a) return;
     BS.form = {id: a.id, art: a.art, titel: a.titel || "", info: a.info || "", pet: a.pet || "", tier: a.tier || 1, shiny: !!a.shiny, rar: a.art === "geheim" ? a.rar || "" : "", tokens: a.tokens || "", preis: a.preis, vorrat: a.vorrat, pro_spieler: a.pro_spieler || 1, unbegrenzt: !a.pro_spieler};

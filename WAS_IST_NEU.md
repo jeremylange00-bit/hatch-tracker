@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.3
+## 🆕 Was ist neu in 10.36.4
+
+- **1337tracker.com:** Shop-Formular zeigt Fehler wieder an.
+
+## Was war neu in 10.36.3
 
 - **1337tracker.com:** Sterne-Anzeige ist nur noch Anzeige (Shop über den Shop-Knopf).
 
