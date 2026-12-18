@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.37.0
+## 🆕 Was ist neu in 10.37.1
+
+- **1337tracker.com:** Sterne-Statistik für den Admin.
+
+## Was war neu in 10.37.0
 
 - **1337tracker.com:** Neue Sterne-Tabelle für Hatches (viel mehr Sterne).
 

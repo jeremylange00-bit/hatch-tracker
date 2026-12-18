@@ -3896,6 +3896,29 @@ HTML = r"""<!DOCTYPE html>
     .rs-karte { padding: 12px 10px 14px; } .rs-name { font-size: 15px; } .rs-kauf { font-size: 15px; padding: 9px 8px; }
     html.web header nav.nav-rechts button.nav-shop { display: none !important; } html.web header nav button.nav-shop.nav-shop-mobil { display: inline-flex; order: -1; flex: none; margin: 0 4px 0 0; padding: 5px 11px; }
   }
+  /* 0.48.1: Sterne-Statistik (Admin) */
+  html.web #seite-statistik { max-width: 1180px; margin: 0 auto; padding-top: 10px; }
+  .st-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .st-kopf h2 { margin: 0; font-size: 22px; color: #fff; text-transform: none; letter-spacing: 0; } .st-kopf h2 small { font-size: 12px; color: var(--grau); font-weight: 700; margin-left: 6px; }
+  .st-zeit { display: flex; gap: 6px; flex-wrap: wrap; } .st-zeit button { padding: 6px 12px; border-radius: 10px; border: 1px solid var(--rand); background: var(--panel); color: #cfd0d8; font: inherit; font-weight: 800; cursor: pointer; }
+  .st-zeit button.an { background: linear-gradient(135deg, #3b1a7a, #6a3bd6); color: #fff; border-color: #a98bff; }
+  .st-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .st-k { padding: 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); display: flex; flex-direction: column; gap: 2px; }
+  .st-k b { font-size: 26px; font-weight: 900; color: #ffd36b; } .st-k span { font-size: 13px; font-weight: 700; } .st-k small { font-size: 11.5px; color: var(--grau); }
+  .st-block { padding: 14px 16px; border-radius: 14px; background: var(--panel); border: 1px solid var(--rand); margin-bottom: 14px; }
+  .st-block h3 { margin: 0 0 10px; font-size: 15px; }
+  .st-q { display: grid; grid-template-columns: 170px 1fr 70px 48px; gap: 10px; align-items: center; font-size: 13.5px; padding: 4px 0; }
+  .st-q b { text-align: right; } .st-q em { font-style: normal; color: var(--grau); text-align: right; }
+  .st-bar { height: 12px; border-radius: 99px; background: rgba(255,255,255,.06); overflow: hidden; } .st-bar i { display: block; height: 100%; border-radius: 99px; }
+  .st-tage { display: flex; gap: 6px; align-items: flex-end; height: 190px; overflow-x: auto; padding-bottom: 2px; }
+  .st-tag { flex: 1 0 26px; display: flex; flex-direction: column; align-items: center; gap: 3px; height: 100%; justify-content: flex-end; }
+  .st-saeule { width: 100%; max-width: 46px; flex: 1; display: flex; flex-direction: column-reverse; border-radius: 6px; overflow: hidden; background: rgba(255,255,255,.03); }
+  .st-saeule i { display: block; width: 100%; }
+  .st-tag small { font-size: 10.5px; color: var(--grau); } .st-tag b { font-size: 11px; min-height: 14px; }
+  .st-legende { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: #cfd0d8; } .st-legende i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; }
+  .st-tab td a { color: inherit; text-decoration: none; } .st-tab td a:hover { text-decoration: underline; }
+  .st-tipp { padding: 12px 16px; border-radius: 14px; border: 1px dashed rgba(255,211,107,.5); background: rgba(255,211,107,.06); font-size: 14px; margin-bottom: 24px; }
+  @media (max-width: 760px) { .st-q { grid-template-columns: 110px 1fr 56px 40px; font-size: 12.5px; } }
   /* Token-Jackpot: eigener Knopf rechts oben neben den Tickets – hebt sich von den Tabs ab */
   header nav .nav-jackpot { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 6px; margin-right: 6px; padding: 5px 13px; border-radius: 10px; font-weight: 900; color: #ffe7a8;
     background: linear-gradient(135deg, #3a1f00, #6b3a00 55%, #3a1f00); border: 1.5px solid #ffcf5a; box-shadow: 0 0 12px rgba(255,190,60,.35), inset 0 0 10px rgba(255,200,80,.2); text-shadow: 0 1px 0 #000; }
@@ -4947,6 +4970,7 @@ HTML = r"""<!DOCTYPE html>
   <section class="seite" id="seite-arena"><div id="arena"></div></section>
   <section class="seite" id="seite-jackpot"><div id="ticket-jackpot"></div></section>
   <section class="seite" id="seite-shop"><div id="bshop"></div></section>
+  <section class="seite" id="seite-statistik"><div id="sterne-stat"></div></section>
   <section class="seite" id="seite-mult"><div id="mult"></div></section>
   <section class="seite" id="seite-handel"><div id="handel"></div></section>
   <section class="seite" id="seite-event"><div id="gm" class="gm"></div></section>
@@ -6817,6 +6841,7 @@ function zeige(name) {
   if (name === "mult" && WEB) multLaden();
   if (name === "jackpot" && WEB) { tkuZeichnen(); tkuLaden().then(tkuAlter); }
   if (name === "shop" && WEB) { bsZeichnen(); bsLaden(); }
+  if (name === "statistik" && WEB) { stZeichnen(); stLaden(); }
   if (name === "handel" && WEB) handelLaden();
   if (name === "event" && WEB) gmStart();
   if (name === "clans") zeichneClans();
@@ -8025,6 +8050,7 @@ function bsAdminHTML(d) {
   const petOpt = (BS.pets || []).map(p => `<option value="${esc(p.n)}">${esc(p.n)}${p.p ? ` · ${p.p}%` : ""} · ${esc(p.r)}</option>`).join("");
   const offen = (d.bestellungen || []).filter(k => k.status === "offen"), alt = (d.bestellungen || []).filter(k => k.status !== "offen");
   return `<details class="rs-admin" ${BS.adminAuf ? "open" : ""}><summary>🛠️ ${arT("Shop verwalten", "Manage shop")}${offen.length ? ` · <span class="rs-st offen">${offen.length} ${arT("offen", "open")}</span>` : ""}</summary><div class="rs-admin-in">
+    <div style="margin:4px 0 12px"><button class="knopf" data-rsstat>📊 ${arT("Sterne-Statistik öffnen", "Open star statistics")}</button></div>
     <div class="rs-abschnitt">📬 ${arT("Bestellungen", "Orders")}</div>
     <div class="rs-al">${offen.length ? offen.map(k => `<div><b>${esc(k.was)}</b><span>👤 <a href="#" data-profil="${esc(k.uid)}">${esc(k.name)}</a></span><small>${k.discord_id ? "Discord ✓" : ""}${k.discord ? ` <code>${esc(k.discord)}</code>` : ""} · ${bsZeit(k.zeit)} · ${k.preis.toLocaleString("de-DE")} ★</small>
         <input type="text" data-bsnotiz="${k.id}" maxlength="120" placeholder="${arT("Notiz für den Spieler (z. B. welches Pet)", "Note for the player (e.g. which pet)")}"><button class="knopf klein" data-bsakt="erledigt" data-id="${k.id}">✓ ${arT("Übergeben", "Delivered")}</button><button class="knopf klein rot" data-bsakt="ablehnen" data-id="${k.id}">✕ ${arT("Ablehnen", "Decline")}</button></div>`).join("")
@@ -8080,7 +8106,56 @@ function bsAdminBinden(box) {
     const id = +b.dataset.id, notiz = (box.querySelector(`[data-bsnotiz="${id}"]`) || {}).value || "";
     if (b.dataset.bsakt === "ablehnen" && !confirm(arT("Bestellung ablehnen? Der Spieler bekommt seine Sterne zurück.", "Decline order? The player gets their stars back."))) return;
     b.disabled = true; await akt(b.dataset.bsakt, {id, notiz}); bsLaden(); });
+  const sb = box.querySelector("[data-rsstat]"); if (sb) sb.onclick = () => zeige("statistik");
   box.querySelectorAll(".rs-admin [data-profil]").forEach(a => a.onclick = e => { e.preventDefault(); lvProfilZeigen(a.dataset.profil); });
+}
+
+// ---------------- 0.48.1 (Web): Sterne-Statistik – nur für den Admin: wie viele Sterne werden verteilt und wofür
+const ST = {tage: 7, d: null, laedt: false};
+const ST_Q = {hatch: ["🥚", "Hatches", "Hatches", "#ffd36b"], besuch: ["🔥", "Tägl. Besuch", "Daily visit", "#ff9f43"], schiffe: ["⚓", "Schiffe (Spieler)", "Sea Battle (players)", "#3fd8ff"],
+  bots: ["🤖", "Schiffe (Bots)", "Sea Battle (bots)", "#b57cff"], admin: ["🛡️", "Von dir vergeben", "Given by you", "#9aa3b5"], erstattet: ["↩", "Erstattet", "Refunded", "#7dff9a"], sonstiges: ["•", "Sonstiges", "Other", "#666"]};
+async function stLaden() {
+  if (ST.laedt) return; ST.laedt = true;
+  try { ST.d = await pywebview.api.sterne_statistik(ST.tage); } catch (e) { ST.d = null; }
+  ST.laedt = false; stZeichnen();
+}
+function stZeichnen() {
+  const box = $("sterne-stat"); if (!box) return;
+  const d = ST.d, z = n => Math.round(n).toLocaleString("de-DE");
+  const kopf = `<div class="st-kopf"><h2>📊 ${arT("Sterne-Statistik", "Star statistics")} <small>${arT("nur für dich sichtbar", "only visible to you")}</small></h2>
+    <div class="st-zeit">${[7, 14, 30].map(t => `<button class="${ST.tage === t ? "an" : ""}" data-sttage="${t}">${t} ${arT("Tage", "days")}</button>`).join("")}<button data-stzurueck>🛒 ${arT("Zum Shop", "To the shop")}</button></div></div>`;
+  if (!d) { box.innerHTML = kopf + `<div class="leer">${ST.laedt ? arT("Lade …", "Loading …") : arT("Nur für den Admin.", "Admin only.")}</div>`; stBinden(box); return; }
+  const q = Object.entries(d.quellen).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...d.pro_tag.map(t => Object.keys(ST_Q).reduce((s, k) => s + (t[k] || 0), 0)));
+  const reihe = Object.keys(ST_Q).filter(k => d.quellen[k]);
+  const kachel = (w, l, u) => `<div class="st-k"><b>${w}</b><span>${l}</span>${u ? `<small>${u}</small>` : ""}</div>`;
+  box.innerHTML = kopf + `
+    <div class="st-kacheln">
+      ${kachel(z(d.verdient), arT(`verdient in ${d.tage} Tagen`, `earned in ${d.tage} days`))}
+      ${kachel(z(d.schnitt_tag), arT("Ø pro aktivem Spieler und Tag", "Ø per active player per day"), arT(`1 Woche ≈ ${z(d.schnitt_tag * 7)}`, `1 week ≈ ${z(d.schnitt_tag * 7)}`))}
+      ${kachel(z(d.median), arT(`Median pro Spieler (${d.tage} Tage)`, `Median per player (${d.tage} days)`))}
+      ${kachel(d.aktive, arT("aktive Spieler", "active players"), arT("mit mindestens 1 Stern", "with at least 1 star"))}
+      ${kachel(z(d.ausgaben.titel + d.ausgaben.shop), arT("ausgegeben", "spent"), `🎖️ ${z(d.ausgaben.titel)} · 🛒 ${z(d.ausgaben.shop)}`)}
+      ${kachel(z(d.umlauf), arT("Sterne im Umlauf", "stars in circulation"), arT("alle Guthaben zusammen", "all balances together"))}
+    </div>
+    <div class="st-block"><h3>${arT("Woher kommen die Sterne?", "Where do the stars come from?")}</h3>
+      ${q.length ? q.map(([k, n]) => { const i = ST_Q[k] || ST_Q.sonstiges; const pz = d.verdient ? n / d.verdient * 100 : 0;
+        return `<div class="st-q"><span>${i[0]} ${arT(i[1], i[2])}</span><div class="st-bar"><i style="width:${pz}%;background:${i[3]}"></i></div><b>${z(n)}</b><em>${pz.toFixed(0)} %</em></div>`; }).join("")
+      : `<div class="leer">${arT("In diesem Zeitraum wurden noch keine Sterne verdient.", "No stars were earned in this period yet.")}</div>`}</div>
+    <div class="st-block"><h3>${arT("Pro Tag", "Per day")}</h3>
+      <div class="st-tage">${d.pro_tag.map(t => { const sum = reihe.reduce((s, k) => s + (t[k] || 0), 0);
+        return `<div class="st-tag" title="${t.tag}: ${z(sum)}"><div class="st-saeule">${reihe.map(k => t[k] ? `<i style="height:${t[k] / max * 100}%;background:${ST_Q[k][3]}"></i>` : "").join("")}</div><small>${t.tag.slice(8, 10)}.${t.tag.slice(5, 7)}.</small><b>${sum ? z(sum) : ""}</b></div>`; }).join("")}</div>
+      <div class="st-legende">${reihe.map(k => `<span><i style="background:${ST_Q[k][3]}"></i>${arT(ST_Q[k][1], ST_Q[k][2])}</span>`).join("")}</div></div>
+    <div class="st-block"><h3>${arT("Wer hat am meisten verdient?", "Who earned the most?")}</h3>
+      <table class="vergleich st-tab"><tr><th>${arT("Spieler", "Player")}</th><th>${arT("Gesamt", "Total")}</th>${reihe.map(k => `<th>${ST_Q[k][0]}</th>`).join("")}</tr>
+      ${d.top.map(sp => `<tr><td><a href="#" data-profil="${esc(sp.uid)}">${esc(sp.name)}</a></td><td>${z(sp.summe)}</td>${reihe.map(k => `<td>${sp.quellen[k] ? z(sp.quellen[k]) : "–"}</td>`).join("")}</tr>`).join("")}</table></div>
+    <div class="st-tipp">💡 ${arT(`Preis-Hilfe: Ein aktiver Spieler verdient im Schnitt ${z(d.schnitt_tag)} Sterne am Tag. Soll etwas 1 Tag kosten → ${z(d.schnitt_tag)} Sterne, 3 Tage → ${z(d.schnitt_tag * 3)}, 1 Woche → ${z(d.schnitt_tag * 7)}.`,
+      `Price helper: an active player earns ${z(d.schnitt_tag)} stars a day on average. 1 day → ${z(d.schnitt_tag)} stars, 3 days → ${z(d.schnitt_tag * 3)}, 1 week → ${z(d.schnitt_tag * 7)}.`)}</div>`;
+  stBinden(box);
+}
+function stBinden(box) {
+  box.querySelectorAll("[data-sttage]").forEach(b => b.onclick = () => { ST.tage = +b.dataset.sttage; ST.d = null; stZeichnen(); stLaden(); });
+  const z = box.querySelector("[data-stzurueck]"); if (z) z.onclick = () => zeige("shop");
+  box.querySelectorAll("[data-profil]").forEach(a => a.onclick = e => { e.preventDefault(); lvProfilZeigen(a.dataset.profil); });
 }
 function tkuTeilnehmerHTML(t) {
   const datum = s => new Date(s * 1000).toLocaleDateString("de-DE");
