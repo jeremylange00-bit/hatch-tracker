@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.38.3
+## 🆕 Was ist neu in 10.38.4
+
+- **1337tracker.com:** Gift-Map: Wege um Eggs und Leaderboard, gewählte Häuser deutlich hervorgehoben.
+
+## Was war neu in 10.38.3
 
 - **1337tracker.com:** Gift-Map neu gezeichnet: echte Häuser, Wege, Bäume und Laternen der Christmas-Map.
 
