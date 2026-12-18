@@ -3817,6 +3817,11 @@ HTML = r"""<!DOCTYPE html>
   .rs-karte.shiny .rs-bild::after { content: "✨"; position: absolute; top: 8px; right: 10px; font-size: 20px; animation: rsfunkel 2s ease-in-out infinite; }
   .rs-karte.shiny { box-shadow: 0 10px 26px rgba(0,0,0,.35), 0 0 22px rgba(255,214,90,.25); }
   .rs-info { font-size: 12px; color: var(--grau); margin-top: 2px; }
+  .rs-schieber { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); z-index: 3; display: flex; gap: 4px; opacity: .25; transition: opacity .15s; }
+  .rs-karte:hover .rs-schieber { opacity: 1; }
+  .rs-schieber button { width: 30px; height: 26px; border-radius: 8px; border: 1px solid rgba(170,140,255,.6); background: rgba(29,21,48,.9); color: #fff; font-size: 12px; cursor: pointer; }
+  .rs-karte[draggable="true"] { cursor: grab; } .rs-karte.zieht { opacity: .4; } .rs-karte.ziel { outline: 2px dashed #a98bff; outline-offset: 4px; }
+  @media (hover: none) { .rs-schieber { opacity: 1; } }
   .rs-menge { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 0 12px; font-weight: 800; }
   .rs-menge > span { margin-right: 6px; color: var(--grau); font-size: 13px; }
   .rs-menge button { width: 34px; height: 34px; border-radius: 10px; border: 1px solid rgba(170,140,255,.5); background: #1d1530; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
@@ -7879,7 +7884,10 @@ function bsBild(a, klein) {
   if (a.art === "tokens") return `<div class="rs-bild"><div class="rs-muenzen">🪙</div></div>`;
   if (a.art === "geheim") return `<div class="rs-bild"><div class="rs-geheim"><span>?</span></div></div>`;
   const u = a.bild && bild(a.bild);
-  return `<div class="rs-bild">${u ? `<img src="${esc(u)}" alt="">` : `<div class="rs-geheim"><span>🐾</span></div>`}${a.wert ? `<span class="rs-wert">${esc(a.wert)}</span>` : ""}</div>`;
+  // Wert und Event-Währung (z. B. Christmas Candies) wechseln sich ab – wie auf den Hatch-Karten
+  const w = []; if (a.wert) w.push(esc(a.wert)); if (a.wert && istCandy(a)) w.push(`${spezialIcon(a.spezial.name)} ${esc(a.spezial.wert)}`);
+  const chip = w.length > 1 ? `<span class="rs-wert"><span class="wert wechsel w${w.length}">${w.map(x => `<b>${x}</b>`).join("")}</span></span>` : w.length ? `<span class="rs-wert">${w[0]}</span>` : "";
+  return `<div class="rs-bild">${u ? `<img src="${esc(u)}" alt="">` : `<div class="rs-geheim"><span>🐾</span></div>`}${chip}</div>`;
 }
 function bsName(a) {
   if (a.art === "tokens") return `${(a.tokens || 0).toLocaleString("de-DE")} Tokens`;
@@ -7900,7 +7908,8 @@ function bsKarte(a, i, d) {
   const aus = a.rest <= 0, hab = a.pro_spieler > 0 && a.meine >= a.pro_spieler, fehlt = Math.max(0, a.preis - d.tickets);
   const knopf = hab ? `<button class="rs-kauf gekauft" disabled>✓ ${arT("Gekauft", "Bought")}</button>`
     : `<button class="rs-kauf" data-bskauf="${a.id}" ${aus ? "disabled" : ""}><span class="tk-stern"></span>${a.preis.toLocaleString("de-DE")}</button>`;
-  return `<div class="rs-karte art-${a.art} rar-${esc(a.rar || "")}${aus ? " aus" : ""}${a.shiny ? " shiny" : ""}" style="--d:${Math.min(i, 12) * 70}ms"><i class="rs-glanz"></i>
+  return `<div class="rs-karte art-${a.art} rar-${esc(a.rar || "")}${aus ? " aus" : ""}${a.shiny ? " shiny" : ""}" data-rsid="${a.id}" ${d.admin ? 'draggable="true"' : ""} style="--d:${Math.min(i, 12) * 70}ms"><i class="rs-glanz"></i>
+    ${d.admin ? `<div class="rs-schieber" title="${arT("Verschieben (oder Karte ziehen)", "Move (or drag the card)")}"><button data-rsschieb="-1">◀</button><button data-rsschieb="1">▶</button></div>` : ""}
     <div class="rs-oben"><span class="rs-tag">${esc(bsTag(a))}</span>${!aus && a.rest <= 2 ? `<span class="rs-knapp">🔥 ${arT(`Nur noch ${a.rest}`, `Only ${a.rest} left`)}</span>` : ""}</div>
     ${bsBild(a)}<div class="rs-name">${bsName(a)}</div><div class="rs-sub">${bsSub(a)}</div>
     <div class="rs-vorrat"><i style="width:${a.vorrat ? a.rest / a.vorrat * 100 : 0}%"></i></div><div class="rs-vz">${arT(`${a.rest} von ${a.vorrat} übrig`, `${a.rest} of ${a.vorrat} left`)}${a.pro_spieler > 1 ? ` · ${arT(`max. ${a.pro_spieler} pro Spieler`, `max. ${a.pro_spieler} per player`)}` : ""}${a.meine && !hab ? ` · ${arT(`${a.meine} gekauft`, `${a.meine} bought`)}` : ""}</div>
@@ -7914,7 +7923,7 @@ function bsZeichnen() {
   const d = BS.d;
   if (!d) { box.innerHTML = `<div class="leer">${arT("Lade den Shop …", "Loading the shop …")}</div>`; return; }
   const aktiv = d.angebote.filter(a => a.aktiv);
-  const sortiert = [...aktiv].sort((a, b) => (a.rest <= 0) - (b.rest <= 0));
+  const sortiert = aktiv;   // Reihenfolge bestimmt Itz_Oxy (Pfeile/Ziehen im Admin-Modus)
   box.innerHTML = `<div class="rs-hero"><div class="rs-hero-txt"><span class="rs-kicker">1337 SHOP</span>
       <h1>${arT("Echte Belohnungen<br>für deine Sterne", "Real rewards<br>for your stars")}</h1>
       <p>${arT("Pets, Supremes und Tokens – Itz_Oxy übergibt sie dir direkt im Spiel. Es gibt nur wenige pro Angebot: wer zuerst kommt …", "Pets, Supremes and tokens – Itz_Oxy hands them to you right in the game. Each offer is limited: first come, first served …")}</p></div>
@@ -7927,7 +7936,29 @@ function bsZeichnen() {
     ${d.admin ? bsAdminHTML(d) : ""}`;
   box.querySelectorAll("[data-bskauf]").forEach(b => b.onclick = () => bsKaufen(+b.dataset.bskauf));
   const ts = box.querySelector("[data-bstitel]"); if (ts) ts.onclick = () => { zeige("arena"); svwTab("shop"); };
-  if (d.admin) bsAdminBinden(box);
+  if (d.admin) { bsAdminBinden(box); bsSortierBinden(box); }
+}
+// Admin: Karten mit ◀ ▶ oder per Ziehen umsortieren – gespeichert wird die komplette Reihenfolge
+async function bsReihenfolge(ids) {
+  const sichtbar = new Set(ids), rest = BS.d.angebote.filter(a => !sichtbar.has(a.id)).map(a => a.id);
+  const neu = [...ids, ...rest], nach = new Map(BS.d.angebote.map(a => [a.id, a]));
+  BS.d.angebote = neu.map(i => nach.get(i)).filter(Boolean); bsZeichnen();
+  try { await pywebview.api.belohnung_admin("reihenfolge", {ids: neu}); } catch (e) {}
+}
+function bsSortierBinden(box) {
+  const ids = () => [...box.querySelectorAll(".rs-raster .rs-karte")].map(k => +k.dataset.rsid);
+  box.querySelectorAll("[data-rsschieb]").forEach(b => b.onclick = e => { e.stopPropagation();
+    const l = ids(), id = +b.closest(".rs-karte").dataset.rsid, i = l.indexOf(id), j = i + +b.dataset.rsschieb;
+    if (j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; bsReihenfolge(l); });
+  let zieh = null;
+  box.querySelectorAll(".rs-raster .rs-karte").forEach(k => {
+    k.addEventListener("dragstart", e => { zieh = +k.dataset.rsid; k.classList.add("zieht"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(zieh)); } catch (x) {} });
+    k.addEventListener("dragend", () => { k.classList.remove("zieht"); box.querySelectorAll(".rs-karte.ziel").forEach(x => x.classList.remove("ziel")); });
+    k.addEventListener("dragover", e => { if (zieh == null) return; e.preventDefault(); k.classList.add("ziel"); });
+    k.addEventListener("dragleave", () => k.classList.remove("ziel"));
+    k.addEventListener("drop", e => { e.preventDefault(); const ziel = +k.dataset.rsid; if (zieh == null || ziel === zieh) return;
+      const l = ids().filter(x => x !== zieh); l.splice(l.indexOf(ziel) + (ids().indexOf(zieh) < ids().indexOf(ziel) ? 1 : 0), 0, zieh); zieh = null; bsReihenfolge(l); });
+  });
 }
 function bsKaufen(id) {
   const d = BS.d, a = d && d.angebote.find(x => x.id === id); if (!a || $("tku-alter")) return;

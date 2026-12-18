@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.36.4
+## 🆕 Was ist neu in 10.36.5
+
+- **1337tracker.com:** Shop-Karten zeigen abwechselnd Wert und Candies; Admin kann Karten umsortieren.
+
+## Was war neu in 10.36.4
 
 - **1337tracker.com:** Shop-Formular zeigt Fehler wieder an.
 
