@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.4
+## 🆕 Was ist neu in 10.40.5
+
+- **1337tracker.com Achievements:** Christmas Prestige jetzt auch als eigene Kategorie auf der Achievement-Seite.
+
+## Was war neu in 10.40.4
 
 - **1337tracker.com Event-Tab:** Übersicht aller 12 Christmas-Prestige-Stufen mit Bedingungen und Belohnungen.
 

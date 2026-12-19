@@ -6121,6 +6121,7 @@ const ACH_EMO = {pet: "🐾", potion: "🧪", fruit: "🍎", box: "📦", auraDi
 // Kategorie-Texte (Spielbegriffe bleiben Englisch)
 const ACH_KAT = {
   christmasEvent2026: ["🎄", "Christmas Event", () => arT("Christmas Candies sammeln", "Collect Christmas Candies"), "Candies"],
+  christmasPrestige: ["🎄", "Christmas Prestige", () => arT("Total Candies, Snowballs und Gifts erreichen", "Reach total Candies, Snowballs and Gifts"), "Candies"],
   rebirths: ["🔁", "Rebirths", () => arT("Rebirths machen", "Do rebirths"), "Rebirths"],
   eggsOpened: ["🥚", "Hatcher", () => arT("Eggs öffnen", "Open eggs"), "Eggs"],
   auraRolls: ["🎲", "Roller", () => arT("Auras rollen", "Roll auras"), "Rolls"],
@@ -6143,6 +6144,7 @@ const ACH_KAT = {
 };
 function achTitel(k) { const s = (k.l[0] || {}).n || k.k; return (ACH_KAT[k.k] || [])[1] || s.replace(/\s+[IVXLCDM]+$/, ""); }
 function achZiel(k, z) {
+  if (k.k === "christmasPrestige") { const e = k.l.find(x => x.z === z); if (e && e.cpr) return `🍬 ${achZahl(e.cpr.candy)} · ❄️ ${achZahl(e.cpr.snow)} · 🎁 ${achZahl(e.cpr.gifts)}`; }
   if (k.k === "timePlayed") { const t = [[86400, arT(" Tage", " days"), arT(" Tag", " day")], [3600, arT(" Std.", " h"), arT(" Std.", " h")], [60, " Min.", " min"]];
     for (const [s, m, e] of t) if (z >= s) { const n = Math.round(z / s * 10) / 10; return n.toLocaleString(arEn() ? "en-US" : "de-DE") + (n === 1 ? e : m); } return z + " s"; }
   if (k.k === "dungeon") return arT("Raum ", "Room ") + z;
@@ -6180,10 +6182,16 @@ async function achLaden() {
   try { ACH.daten = await pywebview.api.erfolge(); } catch (e) { ACH.daten = null; }
   ACH.laedt = false; achZeichnen();
 }
+function achKats() {   // Christmas Prestige als eigene Kategorie direkt hinter dem Christmas Event
+  const kats = ACH.daten.kats.slice(), pr = ACH.daten.prestige || [], i = kats.findIndex(k => k.k === "christmasEvent2026");
+  if (pr.length) kats.splice(i + 1, 0, {k: "christmasPrestige", icon: i >= 0 ? kats[i].icon : 0, o: 0, text: "",
+    l: pr.map(e => ({n: e.n, z: e.candy, cpr: e, b: e.b}))});
+  return kats;
+}
 function achZeichnen() {
   const box = $("erfolge"); if (!box) return;
   if (!ACH.daten) { box.innerHTML = `<div class="leer">${ACH.laedt ? arT("Achievements werden geladen …", "Loading achievements …") : arT("Konnte nicht geladen werden.", "Couldn't be loaded.")}</div>`; return; }
-  const kats = ACH.daten.kats, stand = ACH.daten.stand || {};
+  const kats = achKats(), stand = ACH.daten.stand || {};
   if (!ACH.wahl || !kats.some(k => k.k === ACH.wahl)) ACH.wahl = (kats.find(k => k.k === "rebirths") || kats[0]).k;
   const k = kats.find(x => x.k === ACH.wahl), alle = kats.reduce((s, x) => s + x.l.length, 0);
   const gesamt = achBonus(kats.flatMap(x => x.l)).filter(x => ["Luck", "Gems", "Clicks"].includes(x.n));
