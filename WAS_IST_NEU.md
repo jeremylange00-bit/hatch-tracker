@@ -1,6 +1,6 @@
 ## 🆕 Was ist neu in 10.40.7
 
-- **1337tracker.com Event-Tab:** neuer Unter-Tab „Gingerbread Coins“ – Rangliste mit Stand und Coins pro Stunde.
+- **1337tracker.com Event-Tab:** neuer Unter-Tab „Gingerbread Coins“ – die offizielle Spiel-Rangliste mit deinem eigenen Platz oben und Coins pro Stunde.
 
 ## Was war neu in 10.40.6
 

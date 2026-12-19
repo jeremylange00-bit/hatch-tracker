@@ -3420,6 +3420,7 @@ HTML = r"""<!DOCTYPE html>
   .gm-live.an { grid-template-columns: minmax(0,1fr) auto; align-items: center; border-style: solid; } .gm-live.an small { grid-column: 1 / -1; }
   .cpr { margin-top: 18px; } .cpr-boni { margin: 6px 0 12px; } .cpr-beds { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; } .cpr-bed { display: inline-flex; align-items: baseline; gap: 4px; } .cpr-bed i { font-style: normal; } .cpr-bed b { font-size: 16px; } .cpr-bed small { opacity: .7; }
   .ev-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; } .ev-tabs button { background: var(--karte, #1f2127); border: 1px solid var(--rand); color: inherit; padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; opacity: .75; } .ev-tabs button:hover { opacity: 1; } .ev-tabs button.an { opacity: 1; border-color: #ed4245; background: rgba(237,66,69,.15); } .evt-panel[hidden] { display: none !important; } .cpr.evt-panel { margin-top: 0; }
+  .evg-ich { margin: 4px 0 14px; border-color: #f5c542 !important; box-shadow: 0 0 0 1px rgba(245,197,66,.35); } .evg-nicht { margin: 4px 0 14px; font-weight: 600; }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6957,27 +6958,20 @@ function evTabs() {
 // Gingerbread Coins (Bäckerei): Rangliste der Spieler mit Token – aktueller Stand und Zuwachs pro Stunde
 function evgZeichnen() {
   const box = $("evg"), d = EV.d; if (!box || !d) return;
-  const offiziell = d.ginger_offiziell || [], quelle = EV.gquelle || (offiziell.length ? "spiel" : "tracker"), nach = EV.gnach || "gesamt";
-  const tempo = {}; (d.ginger || []).forEach(p => tempo[p.uid] = p.ginger_h);
-  let zeilen = quelle === "spiel"
-    ? offiziell.map(p => ({uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: "", wert: p.w, h: tempo[p.uid]}))
-    : (d.ginger || []).map(p => ({uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan ? `[${p.clan}]` : "", wert: p.ginger, h: p.ginger_h}));
-  if (quelle === "tracker" && nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0));
-  const max = Math.max(1, ...zeilen.map(z => (quelle === "tracker" && nach === "h" ? z.h : z.wert) || 0));
-  const info = quelle === "spiel"
-    ? arT("Die offizielle Rangliste aus dem Spiel: Total Gingerbread Coins (alle je verdienten Coins), Top 100 – direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ gibt es nur für Spieler mit Token im Tracker.", "The official in-game leaderboard: Total Gingerbread Coins (all coins ever earned), top 100 – straight from PowerfulStudio, every ~10 minutes. “Per hour” only shows for players with a token in the tracker.")
-    : arT("Gingerbread Coins aus der Bäckerei – von allen Spielern, die ihren Token im Tracker hinterlegt haben. „Stand“ sind die Coins, die man gerade hat (Ausgeben senkt ihn); „Pro Stunde“ zählt nur, was dazukommt. Die Rangliste im Spiel zählt dagegen alle je verdienten Coins.", "Gingerbread Coins from the bakery – from every player who added their token to the tracker. “Balance” is the coins someone has right now (spending lowers it); “Per hour” only counts gains. The in-game leaderboard counts all coins ever earned instead.");
-  box.innerHTML = `<h3 class="ev-titel">🍪 Gingerbread Coins</h3>
-    <div class="ev-leiste"><div class="ev-tabs"><button data-evgq="spiel" class="${quelle === "spiel" ? "an" : ""}">🏆 ${arT("Spiel-Rangliste", "Game leaderboard")}</button><button data-evgq="tracker" class="${quelle === "tracker" ? "an" : ""}">📈 ${arT("Tracker (Tempo)", "Tracker (rate)")}</button></div>
-      ${quelle === "tracker" ? `<div class="ev-tabs klein"><button data-evgnach="gesamt" class="${nach === "gesamt" ? "an" : ""}">${arT("Stand", "Balance")}</button><button data-evgnach="h" class="${nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div>` : "<div></div>"}</div>
-    <p class="ev-info">${info}</p>
-    <div class="evc-liste">${zeilen.length ? zeilen.map((z, i) => `<div class="evc${i === 0 ? " eins" : ""}${z.ich ? " ich" : ""}">
-      <b class="evc-p">${i + 1}</b>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</div>
-      <div class="evc-w"><b>${evZahl(z.wert)}</b><small>Coins</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
-      <div class="evc-bar"><i style="width:${Math.max(2, ((quelle === "tracker" && nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>`).join("")
+  const alle = d.ginger_offiziell || [], ich = alle.find(p => p.uid === d.ich);
+  const liste = alle.filter(p => p.platz <= 100);
+  const max = Math.max(1, ...liste.map(z => z.w || 0));
+  const zeile = (z, extra = "") => `<div class="evc${z.platz === 1 ? " eins" : ""}${z.uid === d.ich ? " ich" : ""}${extra}">
+      <b class="evc-p">${z.platz}</b>${z.avatar ? `<img src="${esc(z.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${extra ? `<small>${arT("Dein Platz", "Your rank")}</small>` : ""}</div>
+      <div class="evc-w"><b>${evZahl(z.w)}</b><small>Coins</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
+      <div class="evc-bar"><i style="width:${Math.max(2, Math.min(100, (z.w || 0) / max * 100)).toFixed(1)}%"></i></div></div>`;
+  const eigen = ich ? zeile(ich, " evg-ich")
+    : `<div class="ev-info evg-nicht">${alle.length ? arT(`Du bist noch nicht in den Top ${alle.length} – back weiter! 🍪`, `You're not in the top ${alle.length} yet – keep baking! 🍪`) : ""}</div>`;
+  box.innerHTML = `<h3 class="ev-titel">🍪 Total Gingerbread Coins</h3>
+    <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, straight from PowerfulStudio, every ~10 minutes. “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
+    ${eigen}
+    <div class="evc-liste">${liste.length ? liste.map(z => zeile(z)).join("")
       : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
-  box.querySelectorAll("[data-evgnach]").forEach(b => b.addEventListener("click", () => { EV.gnach = b.dataset.evgnach; evgZeichnen(); }));
-  box.querySelectorAll("[data-evgq]").forEach(b => b.addEventListener("click", () => { EV.gquelle = b.dataset.evgq; evgZeichnen(); }));
 }
 function evStart() {
   evLaden();
