@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.5
+## 🆕 Was ist neu in 10.40.6
+
+- **1337tracker.com Event-Tab:** Unter-Tabs – Gift-Map zuerst, dann Snow & Candy und Christmas Prestige.
+
+## Was war neu in 10.40.5
 
 - **1337tracker.com Achievements:** Christmas Prestige jetzt auch als eigene Kategorie auf der Achievement-Seite.
 
