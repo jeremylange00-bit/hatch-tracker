@@ -6937,13 +6937,14 @@ function cprZeichnen() {
 function evTabs() {
   const box = $("gm"); if (!box || $("ev-tabs")) return;
   const gmTeil = document.createElement("div"); gmTeil.className = "evt-panel"; gmTeil.dataset.evt = "gm";
-  [...box.children].filter(c => c.id !== "ev" && c.id !== "cpr").forEach(c => gmTeil.appendChild(c));
+  [...box.children].filter(c => !["ev", "evg", "cpr"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
   const tabs = document.createElement("div"); tabs.className = "ev-tabs"; tabs.id = "ev-tabs";
-  const liste = [["gm", "🎁 Gift-Map"], ["ev", "❄️ Snow & 🍬 Candy"], ["cpr", "🎄 Christmas Prestige"]];
+  const liste = [["gm", "🎁 Gift-Map"], ["ev", "❄️ Snow & 🍬 Candy"], ["evg", "🍪 Gingerbread Coins"], ["cpr", "🎄 Christmas Prestige"]];
   tabs.innerHTML = liste.map(([k, t]) => `<button data-evt="${k}">${t}</button>`).join("");
   box.prepend(gmTeil); box.prepend(tabs);
   $("ev").classList.add("evt-panel"); $("ev").dataset.evt = "ev";
   $("cpr").classList.add("evt-panel"); $("cpr").dataset.evt = "cpr";
+  $("evg").classList.add("evt-panel"); $("evg").dataset.evt = "evg";
   const zeigen = k => {
     box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== k);
     tabs.querySelectorAll("button").forEach(b => b.classList.toggle("an", b.dataset.evt === k));
@@ -6952,6 +6953,23 @@ function evTabs() {
   };
   tabs.addEventListener("click", e => { const b = e.target.closest("button[data-evt]"); if (b) zeigen(b.dataset.evt); });
   zeigen("gm");
+}
+// Gingerbread Coins (Bäckerei): Rangliste der Spieler mit Token – aktueller Stand und Zuwachs pro Stunde
+function evgZeichnen() {
+  const box = $("evg"), d = EV.d; if (!box || !d) return;
+  const nach = EV.gnach || "gesamt";
+  const zeilen = (d.ginger || []).map(p => ({uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan ? `[${p.clan}]` : "", wert: p.ginger, h: p.ginger_h}));
+  if (nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0));
+  const max = Math.max(1, ...zeilen.map(z => (nach === "h" ? z.h : z.wert) || 0));
+  box.innerHTML = `<h3 class="ev-titel">🍪 Gingerbread Coins</h3>
+    <div class="ev-leiste"><div></div><div class="ev-tabs klein"><button data-evgnach="gesamt" class="${nach === "gesamt" ? "an" : ""}">${arT("Stand", "Balance")}</button><button data-evgnach="h" class="${nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
+    <p class="ev-info">${arT("Gingerbread Coins aus der Bäckerei – von allen Spielern, die ihren Token im Tracker hinterlegt haben. „Stand“ sind die Coins, die man gerade hat (Ausgeben senkt ihn); „Pro Stunde“ zählt nur, was dazukommt. Die Rangliste im Spiel zählt dagegen alle je verdienten Coins.", "Gingerbread Coins from the bakery – from every player who added their token to the tracker. “Balance” is the coins someone has right now (spending lowers it); “Per hour” only counts gains. The in-game leaderboard counts all coins ever earned instead.")}</p>
+    <div class="evc-liste">${zeilen.length ? zeilen.map((z, i) => `<div class="evc${i === 0 ? " eins" : ""}${z.ich ? " ich" : ""}">
+      <b class="evc-p">${i + 1}</b>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</div>
+      <div class="evc-w"><b>${evZahl(z.wert)}</b><small>Coins</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
+      <div class="evc-bar"><i style="width:${Math.max(2, ((nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>`).join("")
+      : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
+  box.querySelectorAll("[data-evgnach]").forEach(b => b.addEventListener("click", () => { EV.gnach = b.dataset.evgnach; evgZeichnen(); }));
 }
 function evStart() {
   evLaden();
@@ -6997,6 +7015,7 @@ function evZeichnen() {
   }));
   box.querySelectorAll("[data-evms]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); EV.msort = b.dataset.evms; evZeichnen(); }));
   box.querySelectorAll("[data-evm]").forEach(r => r.addEventListener("click", e => { e.stopPropagation(); const u = +r.dataset.evm; EV.mitglied = EV.mitglied === u ? null : u; evZeichnen(); }));
+  evgZeichnen();
 }
 // Aufklappen: Mitglieder eines Clans und Verlauf eines Spielers (15 Min / 1 / 6 / 12 / 24 Std)
 EV.clans = {};
@@ -7059,7 +7078,7 @@ function gmStart() {
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
-  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev cpr" id="cpr"></div>`;
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev cpr" id="cpr"></div>`;
   evTabs();
   evStart(); cprLaden();
 // ---------- Karte: echte Positionen aus der Christmas-Map (Häuser, Wege, Bäume, Laternen) ----------

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.6
+## 🆕 Was ist neu in 10.40.7
+
+- **1337tracker.com Event-Tab:** neuer Unter-Tab „Gingerbread Coins“ – Rangliste mit Stand und Coins pro Stunde.
+
+## Was war neu in 10.40.6
 
 - **1337tracker.com Event-Tab:** Unter-Tabs – Gift-Map zuerst, dann Snow & Candy und Christmas Prestige.
 
