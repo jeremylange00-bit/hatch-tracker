@@ -7292,7 +7292,7 @@ function planen(startK, ziele, anker) {
       // Overlay gleich mit öffnen – klappt, solange der Klick noch „frisch“ ist; sonst bietet die Live-Box einen Knopf dafür an
       if (!PIP && !VPIP && (!navigator.userActivation || navigator.userActivation.isActive)) setTimeout(() => $("gm-overlay").click(), 0);
     }
-    LIVE.an = true; LIVE.stream = strom; LIVE.status = "laden"; LIVE.letzter = LIVE.angewandt = LIVE.bereich = LIVE.groesse = null; LIVE.erst = true; LIVE.fehl = 0; liveAnzeigen();
+    LIVE.an = true; LIVE.stream = strom; LIVE.status = "laden"; LIVE.letzter = LIVE.angewandt = LIVE.bereich = LIVE.groesse = null; LIVE.hist = []; LIVE.erst = true; LIVE.fehl = 0; liveAnzeigen();
     const spur = strom.getVideoTracks()[0];
     spur.addEventListener("ended", liveStop);
     try { LIVE.cap = "ImageCapture" in window ? new ImageCapture(spur) : null; } catch (e) { LIVE.cap = null; }
@@ -7369,20 +7369,24 @@ function planen(startK, ziele, anker) {
   }
   function liveAnwenden(r) {
     if (!r.sichtbar) {
-      if (LIVE.fehl >= 2) { LIVE.letzter = LIVE.angewandt = null; LIVE.gleich = 0; }   // Liste wirklich weg: die nächste wird neu übernommen (auch wenn dieselben Häuser drauf sind)
+      if (LIVE.fehl >= 2) { LIVE.letzter = LIVE.angewandt = null; LIVE.gleich = 0; LIVE.hist = []; }   // Liste wirklich weg: die nächste wird neu übernommen (auch wenn dieselben Häuser drauf sind)
       if (LIVE.status !== "weg") { LIVE.status = "weg"; liveAnzeigen(); } return; }
-    const key = [...r.n].sort((a, b) => a - b).join(",");
-    // Erst übernehmen, wenn mehrmals hintereinander dasselbe gelesen wurde: neue Häuser nach 2 Lesungen,
-    // Häuser streichen erst nach 3 – damit ein einzelner Lesefehler nie ein Haus abhakt
-    // Neue Liste nach dem Abholen (vorher nichts offen): sofort übernehmen, spätere Lesungen ergänzen fehlende Häuser
-    const frisch = !gewaehlt.length && r.n.length > 0 && LIVE.letzter !== key;
-    if (key !== LIVE.letzter && !frisch) { LIVE.letzter = key; LIVE.gleich = 1; return; }
-    if (frisch) { LIVE.letzter = key; LIVE.gleich = 1; }
-    LIVE.gleich = (LIVE.gleich || 1) + 1;
-    const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = r.n.length; if (!LIVE.gefunden) { LIVE.gefunden = true; liveAnzeigen(); }
-    if (key === LIVE.angewandt) { if (vorher !== "ok") liveAnzeigen(); return; }
-    const neuS = new Set(r.n), alt = LIVE.erst ? [] : gewaehlt.slice(), weg = alt.filter(n => !neuS.has(n)), dazu = r.n.filter(n => !alt.includes(n));
-    if (weg.length && LIVE.gleich < 3) { if (vorher !== "ok") liveAnzeigen(); return; }
+    // Abstimmung über die letzten Lesungen statt „zweimal genau gleich“: bei langen Listen liest die Texterkennung
+    // fast jedes Mal irgendeine Zeile anders (oder gar nicht) – dann wäre nie etwas übernommen worden.
+    // Haus kommt dazu, wenn es in 2 der letzten 3 Lesungen stand; es fliegt raus, wenn es in den letzten 3 fehlte.
+    const H = LIVE.hist = (LIVE.hist || []).concat([r.n.slice()]).slice(-5);
+    const zaehl = n => H.slice(-3).filter(l => l.includes(n)).length;
+    const alleN = [...new Set(H.flat())];
+    const frisch = !gewaehlt.length && r.n.length > 0;
+    const basis = LIVE.erst ? [] : gewaehlt.slice();
+    const dazuK = alleN.filter(n => !basis.includes(n) && (frisch || zaehl(n) >= 2));
+    const wegK = H.length >= 3 ? basis.filter(n => zaehl(n) === 0) : [];
+    const sollte = basis.filter(n => !wegK.includes(n)).concat(dazuK.filter(n => r.n.includes(n) || zaehl(n) >= 2));
+    const key = [...sollte].sort((a, b) => a - b).join(",");
+    const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = sollte.length; if (!LIVE.gefunden) { LIVE.gefunden = true; liveAnzeigen(); }
+    if (key === LIVE.angewandt || !sollte.length && !basis.length) { if (vorher !== "ok") liveAnzeigen(); return; }
+    const neuS = new Set(sollte), alt = basis, weg = alt.filter(n => !neuS.has(n)), dazu = sollte.filter(n => !alt.includes(n));
+    if (!weg.length && !dazu.length) { LIVE.angewandt = key; if (vorher !== "ok") liveAnzeigen(); return; }
     LIVE.angewandt = key; LIVE.erst = false;
     if (!alt.length || (dazu.length && weg.length)) vonHaus = null;   // neue Liste: Route beginnt beim Start (Gifts)
     else if (weg.length) { const abg = letzteOrd.filter(n => weg.includes(n)); vonHaus = ANKER[abg.length ? abg[abg.length - 1] : weg[weg.length - 1]]; }   // abgegeben: weiter ab diesem Haus
@@ -7390,7 +7394,7 @@ function planen(startK, ziele, anker) {
     eingabe.value = gewaehlt.join(" "); neu(); liveAnzeigen();
     if (dazu.length) { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.setValueAtTime(.08, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .25); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .25); } catch (e) {} }
   }
-  window.__gmLive = {start: liveStart, stop: liveStop, LIVE, gew: () => [gewaehlt.slice(), letzteOrd.slice()], vpTest: () => { const c = document.createElement("canvas"); c.width = 640; c.height = 620; VPIP = {c}; vpZeichnen(); return c; }};   // für Tests
+  window.__gmLive = {start: liveStart, stop: liveStop, LIVE, anwenden: liveAnwenden, gew: () => [gewaehlt.slice(), letzteOrd.slice()], vpTest: () => { const c = document.createElement("canvas"); c.width = 640; c.height = 620; VPIP = {c}; vpZeichnen(); return c; }};   // für Tests
   liveAnzeigen();
   setInterval(ovZeit, 1000);
   $("gm-overlay").addEventListener("click", async () => {

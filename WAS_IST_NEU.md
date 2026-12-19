@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.2
+## 🆕 Was ist neu in 10.40.3
+
+- **Gift-Map Live-Erkennung:** Lange Delivery Lists (10 Häuser und mehr) werden jetzt vollständig übernommen – vorher blieben manchmal nur die unteren Häuser hängen.
+
+## Was war neu in 10.40.2
 
 - **1337tracker.com:** Level-Karte am Profil-Chip in voller Größe, Shop und Jackpot farbig umrandet, Chat-Avatare öffnen das Profil.
 
