@@ -6957,19 +6957,27 @@ function evTabs() {
 // Gingerbread Coins (Bäckerei): Rangliste der Spieler mit Token – aktueller Stand und Zuwachs pro Stunde
 function evgZeichnen() {
   const box = $("evg"), d = EV.d; if (!box || !d) return;
-  const nach = EV.gnach || "gesamt";
-  const zeilen = (d.ginger || []).map(p => ({uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan ? `[${p.clan}]` : "", wert: p.ginger, h: p.ginger_h}));
-  if (nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0));
-  const max = Math.max(1, ...zeilen.map(z => (nach === "h" ? z.h : z.wert) || 0));
+  const offiziell = d.ginger_offiziell || [], quelle = EV.gquelle || (offiziell.length ? "spiel" : "tracker"), nach = EV.gnach || "gesamt";
+  const tempo = {}; (d.ginger || []).forEach(p => tempo[p.uid] = p.ginger_h);
+  let zeilen = quelle === "spiel"
+    ? offiziell.map(p => ({uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: "", wert: p.w, h: tempo[p.uid]}))
+    : (d.ginger || []).map(p => ({uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan ? `[${p.clan}]` : "", wert: p.ginger, h: p.ginger_h}));
+  if (quelle === "tracker" && nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0));
+  const max = Math.max(1, ...zeilen.map(z => (quelle === "tracker" && nach === "h" ? z.h : z.wert) || 0));
+  const info = quelle === "spiel"
+    ? arT("Die offizielle Rangliste aus dem Spiel: Total Gingerbread Coins (alle je verdienten Coins), Top 100 – direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ gibt es nur für Spieler mit Token im Tracker.", "The official in-game leaderboard: Total Gingerbread Coins (all coins ever earned), top 100 – straight from PowerfulStudio, every ~10 minutes. “Per hour” only shows for players with a token in the tracker.")
+    : arT("Gingerbread Coins aus der Bäckerei – von allen Spielern, die ihren Token im Tracker hinterlegt haben. „Stand“ sind die Coins, die man gerade hat (Ausgeben senkt ihn); „Pro Stunde“ zählt nur, was dazukommt. Die Rangliste im Spiel zählt dagegen alle je verdienten Coins.", "Gingerbread Coins from the bakery – from every player who added their token to the tracker. “Balance” is the coins someone has right now (spending lowers it); “Per hour” only counts gains. The in-game leaderboard counts all coins ever earned instead.");
   box.innerHTML = `<h3 class="ev-titel">🍪 Gingerbread Coins</h3>
-    <div class="ev-leiste"><div></div><div class="ev-tabs klein"><button data-evgnach="gesamt" class="${nach === "gesamt" ? "an" : ""}">${arT("Stand", "Balance")}</button><button data-evgnach="h" class="${nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
-    <p class="ev-info">${arT("Gingerbread Coins aus der Bäckerei – von allen Spielern, die ihren Token im Tracker hinterlegt haben. „Stand“ sind die Coins, die man gerade hat (Ausgeben senkt ihn); „Pro Stunde“ zählt nur, was dazukommt. Die Rangliste im Spiel zählt dagegen alle je verdienten Coins.", "Gingerbread Coins from the bakery – from every player who added their token to the tracker. “Balance” is the coins someone has right now (spending lowers it); “Per hour” only counts gains. The in-game leaderboard counts all coins ever earned instead.")}</p>
+    <div class="ev-leiste"><div class="ev-tabs"><button data-evgq="spiel" class="${quelle === "spiel" ? "an" : ""}">🏆 ${arT("Spiel-Rangliste", "Game leaderboard")}</button><button data-evgq="tracker" class="${quelle === "tracker" ? "an" : ""}">📈 ${arT("Tracker (Tempo)", "Tracker (rate)")}</button></div>
+      ${quelle === "tracker" ? `<div class="ev-tabs klein"><button data-evgnach="gesamt" class="${nach === "gesamt" ? "an" : ""}">${arT("Stand", "Balance")}</button><button data-evgnach="h" class="${nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div>` : "<div></div>"}</div>
+    <p class="ev-info">${info}</p>
     <div class="evc-liste">${zeilen.length ? zeilen.map((z, i) => `<div class="evc${i === 0 ? " eins" : ""}${z.ich ? " ich" : ""}">
       <b class="evc-p">${i + 1}</b>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</div>
       <div class="evc-w"><b>${evZahl(z.wert)}</b><small>Coins</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
-      <div class="evc-bar"><i style="width:${Math.max(2, ((nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>`).join("")
+      <div class="evc-bar"><i style="width:${Math.max(2, ((quelle === "tracker" && nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>`).join("")
       : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
   box.querySelectorAll("[data-evgnach]").forEach(b => b.addEventListener("click", () => { EV.gnach = b.dataset.evgnach; evgZeichnen(); }));
+  box.querySelectorAll("[data-evgq]").forEach(b => b.addEventListener("click", () => { EV.gquelle = b.dataset.evgq; evgZeichnen(); }));
 }
 function evStart() {
   evLaden();
