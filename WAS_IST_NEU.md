@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.3
+## 🆕 Was ist neu in 10.40.4
+
+- **1337tracker.com Event-Tab:** Übersicht aller 12 Christmas-Prestige-Stufen mit Bedingungen und Belohnungen.
+
+## Was war neu in 10.40.3
 
 - **Gift-Map Live-Erkennung:** Lange Delivery Lists (10 Häuser und mehr) werden jetzt vollständig übernommen – vorher blieben manchmal nur die unteren Häuser hängen.
 
