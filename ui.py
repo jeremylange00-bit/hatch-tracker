@@ -6987,7 +6987,7 @@ function evZeichnen() {
       ${m.beitrag != null ? `<div class="ev-k"><small>🏰 ${arT("Candy für deinen Clan", "Candy for your clan")}</small><b>${evZahl(m.beitrag)}</b><span class="ev-h">${arT("laut Clan", "per clan")}</span></div>` : ""}</div>
       <p class="ev-info">${arT("Aktualisiert sich jede Minute, solange diese Seite offen ist (10/15 Min brauchen dafür ein paar Minuten Anlauf). Gezählt wird nur, was dazukommt – Ausgeben zieht nichts ab.", "Updates every minute while this page is open (10/15 min need a few minutes to warm up). Only gains count – spending doesn't subtract.")}</p>`
     : `<p class="ev-info">${d.token ? arT("Dein Stand wird gerade geholt …", "Fetching your numbers …") : arT("Hinterlege deinen PowerfulStudio-Token unter Konto, dann siehst du hier deine Snowballs und Candy mit Tempo pro Stunde.", "Add your PowerfulStudio token under Account to see your snowballs and candy with your rate per hour here.")}</p>`;
-  const tabs = [["spiel", "🏆 " + arT("Spiel-Rangliste", "Game leaderboard")], ["candy", "🍬 " + arT("Clan-Candy", "Clan candy")], ["snow", "❄️ Snow"], ["clans", "🏰 Clans"]];
+  const tabs = [["spiel", "🍬 Candy"], ["snow", "❄️ Snow"], ["clans", "🏰 Clans"]];
   let zeilen = [];
   if (EV.tab === "spiel") zeilen = (d.candy_offiziell || []).filter(p => p.platz <= 100).map(p => ({key: "o" + p.uid, uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: "", wert: p.w, h: p.h, platz: p.platz}));
   else if (EV.tab === "clans") zeilen = (d.clans || []).map(c => ({key: "c" + c.id, cid: c.id, ich: false, bild: c.bild, name: `[${c.tag || "?"}]`, unter: c.mitglieder ? `${c.mitglieder} ${arT("Mitglieder", "members")}` : "", wert: c.candy, h: c.candy_h}));
