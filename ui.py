@@ -3440,7 +3440,7 @@ HTML = r"""<!DOCTYPE html>
   .elf-var { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .elf-var div { text-align: center; padding: 7px 4px; border-radius: 10px; background: rgba(0,0,0,.25); } .elf-var small { display: block; font-size: 11.5px; color: var(--grau, #9fb3a7); } .elf-var b { font-size: 17px; font-variant-numeric: tabular-nums; }
   .elf-var .sh b { color: #ffe06a; } .elf-var .rb b { background: linear-gradient(90deg, #ff5f6d, #ffc371, #7cf, #c58bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .elf-boosts { display: flex; flex-wrap: wrap; gap: 5px; } .elf-boosts span { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: rgba(62,224,74,.12); color: #8ef07a; font-weight: 600; }
-  .elf-craft { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--grau, #9fb3a7); } .elf-craft small { opacity: .75; }
+  .elf-craft { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 12.5px; color: var(--grau, #9fb3a7); padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.2); } .elf-craft b { color: #e8efe9; font-size: 12.5px; } .elf-craft span { color: #e8efe9; } .elf-craft small { flex-basis: 100%; opacity: .8; }
   .elf-quellen { display: flex; gap: 6px; flex-wrap: wrap; } .elf-q { display: flex; gap: 5px; align-items: baseline; font-size: 12px; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,.05); } .elf-q small { color: var(--grau, #9fb3a7); } .elf-q b { color: #f5c542; }
   .elf-st { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; } .elf-st-k { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 10px; }
   .elf-st-l div { display: flex; justify-content: space-between; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); } .elf-st-l b { color: #f5c542; font-variant-numeric: tabular-nums; }
@@ -6970,7 +6970,7 @@ function elfZeichnen() {
         <div class="elf-kopf">${url ? `<img src="${esc(url)}" alt="">` : `<i>🧝</i>`}<div><b>${esc(n)}</b><small style="color:${f}">${r}</small></div></div>
         <div class="elf-var"><div><small>Normal</small><b>${x(m)}</b></div><div class="sh"><small>✨ Shiny</small><b>${x(m * 2)}</b></div><div class="rb"><small>🌈 Rainbow</small><b>${x(m * 4)}</b></div></div>
         ${b.length ? `<div class="elf-boosts">${b.map(([bk, bv]) => `<span>+${+(bv * 100).toFixed(1)}% ${ELF_BOOST[bk] || bk}</span>`).join("")}</div>` : ""}
-        <div class="elf-craft"><span>✨ ${cs}× Normal</span><span>🌈 ${cr}× Shiny <small>(= ${cs * cr}× Normal)</small></span></div>
+        <div class="elf-craft"><b>🔨 Crafting</b><span>${cs} Normal → 1 ✨ Shiny</span><span>${cr} ✨ Shiny → 1 🌈 Rainbow</span><small>${arT(`Eine Rainbow kostet also ${cs * cr} normale.`, `So one Rainbow costs ${cs * cr} normal ones.`)}</small></div>
         ${quellen ? `<div class="elf-quellen">${quellen}</div>` : ""}
       </div>`; }).join("")}</div>
     <h3 class="ev-titel" style="margin-top:26px">🧦 Stockings</h3>
@@ -17398,7 +17398,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (a.hatches && WEB) wbHatches();
     if (a.index) { D.index = new Set(a.index); D.index_neu = a.index_neu || []; D.index_zeit = a.index_zeit; i = true; if (WEB) ixIndexNeu(); }
     if (WEB && (a.hatches || a.index) && D.index) { try { ixNeueHatches(); ixPipZeichnen(); } catch (e) { console.error(e); } }
-    if (a.bilder) { D.bilder = a.bilder; b = true; i = true; }
+    if (a.bilder) { D.bilder = a.bilder; b = true; i = true; try { if ($("elf") && !$("elf").hidden && $("elf").innerHTML) elfZeichnen(); } catch (e) {} }   // Icons kamen nach: offene Elfen-Übersicht neu zeichnen
     if (a.update) { D.update = a.update; zeichneUpdate(); }
     if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
     if (a.top) { D.top = a.top; b = true; }

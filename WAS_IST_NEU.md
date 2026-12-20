@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.12
+## 🆕 Was ist neu in 10.41.13
+
+- **Elves (Web):** Crafting-Kosten verständlicher („5 Normal → 1 Shiny · 3 Shiny → 1 Rainbow“); Elfen-Bilder erscheinen auch, wenn sie erst nach dem Öffnen geladen werden.
+
+## Was war neu in 10.41.12
 
 - **Event (Web):** Neuer Tab „🧝 Elves“ – alle Elfen mit Icon, Multiplikator in Normal/Shiny/Rainbow, Boosts, Crafting-Kosten und Stocking-Chancen.
 
