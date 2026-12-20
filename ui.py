@@ -7332,6 +7332,7 @@ const CC_FEHLER = {
   spieler: ["Diesen Roblox-Spieler finde ich nicht – nimm den Roblox-Namen (nicht den Anzeigenamen).", "I can't find that Roblox player – use the Roblox username (not the display name)."],
   daten: ["Für diesen Spieler gibt es noch keine Candy-Daten: Er muss in einem Clan sein, den wir verfolgen, oder in den Top 100 der Candy-Rangliste – und es braucht mindestens 30 Minuten Verlauf.", "No candy data for this player yet: they need to be in a clan we track or in the top 100 of the candy leaderboard – and it needs at least 30 minutes of history."],
   zu_viele: ["Kurz warten und nochmal versuchen.", "Wait a moment and try again."],
+  mult_falsch: ["Das passt nicht – mit diesem Multiplikator wären es über 400 %. Bitte so eingeben, wie er in den Settings steht, z. B. 6.83M.", "That doesn't fit – with this multiplier it would be over 400%. Please enter it as shown in Settings, e.g. 6.83M."],
 };
 async function ccPruefen() {
   CC.mult = ($("cc-mult") || {}).value || ""; CC.name = ($("cc-name") || {}).value || "";

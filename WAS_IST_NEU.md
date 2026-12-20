@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.21
+## 🆕 Was ist neu in 10.41.22
+
+- **Candy-Check (Web):** Multiplikator ohne Einheit („7“) zählt als Millionen; unmögliche Eingaben bekommen einen Hinweis.
+
+## Was war neu in 10.41.21
 
 - **Event (Web):** Candy-Check im Candy-Tab – Multiplikator eingeben und sehen, ob man so viel Candy bekommt, wie er verspricht (mit Rechnung, Verlauf und Tipps). Auch im Discord-Bot als /candycheck.
 
