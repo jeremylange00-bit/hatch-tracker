@@ -3422,7 +3422,7 @@ HTML = r"""<!DOCTYPE html>
   .ev-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; } .ev-tabs button { background: var(--karte, #1f2127); border: 1px solid var(--rand); color: inherit; padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; opacity: .75; } .ev-tabs button:hover { opacity: 1; } .ev-tabs button.an { opacity: 1; border-color: #ed4245; background: rgba(237,66,69,.15); } .evt-panel[hidden] { display: none !important; } .cpr.evt-panel { margin-top: 0; }
   .evg-ich { margin: 4px 0 14px; border-color: #f5c542 !important; box-shadow: 0 0 0 1px rgba(245,197,66,.35); } .evg-nicht { margin: 4px 0 14px; font-weight: 600; }
   .est-lg { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 0 0 10px; font-size: 14px; color: var(--grau); } .est-lg span { display: flex; align-items: center; gap: 6px; } .est-lg i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-  .est-w { position: relative; height: min(74vh, 760px); background: #06064a; border-radius: 16px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; } .est-w.zieht { cursor: grabbing; } .est-w svg { width: 100%; height: 100%; display: block; }
+  .est-w { position: relative; height: calc(100vh - 190px); min-height: 420px; width: min(calc(100vw - 40px), 2400px); left: 50%; transform: translateX(-50%); background: #06064a; border-radius: 16px; overflow: hidden; touch-action: none; cursor: grab; user-select: none; } .est-w.zieht { cursor: grabbing; } .est-w svg { width: 100%; height: 100%; display: block; } .est-w:fullscreen { width: 100vw; height: 100vh; left: 0; transform: none; border-radius: 0; }
   .est-n { cursor: pointer; } .est-n:hover polygon:nth-child(2) { filter: brightness(1.12); }
   .est-t { font: 900 17px "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #0d1640; stroke-width: 4px; } .est-p { font: 900 15px Arial, sans-serif; fill: #ffd34d; text-anchor: middle; paint-order: stroke; stroke: #3a1f00; stroke-width: 4px; } .est-i { font-size: 34px; text-anchor: middle; }
   .est-tip { position: absolute; z-index: 2; max-width: 260px; background: #fff; color: #1c2541; border-radius: 14px; padding: 10px 14px; box-shadow: 0 6px 20px rgba(0,0,0,.35); pointer-events: none; display: grid; gap: 2px; text-align: center; } .est-tip b { font-size: 17px; } .est-tip small { color: #6b7280; font-weight: 600; } .est-tip em { font-style: normal; font-weight: 800; color: #b7791f; }
@@ -7006,7 +7006,7 @@ function estZeichnen() {
     <div class="est-lg"><span><i style="background:#3ee04a"></i>${arT("mehr Gingerbread Coins", "more Gingerbread Coins")}</span><span><i style="background:#38d6ef"></i>${arT("Stockings & Elfen", "Stockings & elves")}</span><span><i style="background:#c58cff"></i>${arT("Christmas-Event (Eier, Pets, Gifts)", "Christmas event (eggs, pets, gifts)")}</span><span><i style="background:#8a93a8"></i>${arT("bringt kaum etwas", "barely helps")}</span><span>${arT("Preise in Gingerbread Coins · auch die Felder hinter den „?“", "Prices in Gingerbread Coins · including the fields behind the “?”")}</span></div>
     <div class="est-w" id="est-w"><svg id="est-svg" role="img" aria-label="Bakery Skilltree">${teile}</svg>
       <div class="est-tip" id="est-tip" hidden></div>
-      <div class="est-knoepfe"><button data-z="1.4" title="Zoom +">＋</button><button data-z="0.7" title="Zoom −">－</button><button data-z="0" title="${arT("Alles zeigen", "Show all")}">⤢</button></div>
+      <div class="est-knoepfe"><button data-z="1.4" title="Zoom +">＋</button><button data-z="0.7" title="Zoom −">－</button><button data-z="0" title="${arT("Alles zeigen", "Show all")}">⤢</button><button data-z="v" title="${arT("Vollbild", "Fullscreen")}">⛶</button></div>
       <div class="est-hilfe">${arT("Mausrad = zoomen · ziehen = verschieben · Feld antippen = Details", "Mouse wheel = zoom · drag = move · tap a field = details")}</div></div>`;
   const w = $("est-w"), svg = $("est-svg"), tip = $("est-tip");
   const back = EST.findIndex(e => e[0] === "Back"), bx = X(EST[back][2]), by = EST[back][3];
@@ -7015,7 +7015,7 @@ function estZeichnen() {
     vb.w = Math.min(Math.max(vb.w, 500), GES.w * 1.6); vb.h = vb.w * r.height / Math.max(1, r.width);
     vb.x = Math.min(Math.max(vb.x, GES.x - vb.w * .5), GES.x + GES.w - vb.w * .5); vb.y = Math.min(Math.max(vb.y, GES.y - vb.h * .5), GES.y + GES.h - vb.h * .5);
     svg.setAttribute("viewBox", `${vb.x.toFixed(1)} ${vb.y.toFixed(1)} ${vb.w.toFixed(1)} ${vb.h.toFixed(1)}`); };
-  const start = () => { const r = w.getBoundingClientRect(); vb.w = Math.min(1700, GES.w); vb.h = vb.w * r.height / Math.max(1, r.width); vb.x = bx - vb.w / 2; vb.y = by - vb.h * .55; setzen(); };
+  const start = () => { const r = w.getBoundingClientRect(); vb.w = Math.min(Math.max(1700, r.width * 1.25), GES.w); vb.h = vb.w * r.height / Math.max(1, r.width); vb.x = bx - vb.w / 2; vb.y = by - vb.h * .55; setzen(); };
   const alles = () => { const r = w.getBoundingClientRect(), q = r.height / Math.max(1, r.width); vb.w = Math.max(GES.w, GES.h / q); vb.x = GES.x + GES.w / 2 - vb.w / 2; vb.y = GES.y + GES.h / 2 - vb.w * q / 2; setzen(); };
   const zoom = (f, px, py) => { const r = w.getBoundingClientRect(); const ux = vb.x + (px - r.left) / r.width * vb.w, uy = vb.y + (py - r.top) / r.height * vb.h;
     vb.w /= f; vb.w = Math.min(Math.max(vb.w, 500), GES.w * 1.6); const nh = vb.w * r.height / r.width; vb.x = ux - (px - r.left) / r.width * vb.w; vb.y = uy - (py - r.top) / r.height * nh; setzen(); };
@@ -7037,8 +7037,11 @@ function estZeichnen() {
     tip.style.left = Math.min(r.width - tip.offsetWidth - 8, Math.max(8, px - r.left + 14)) + "px"; tip.style.top = Math.min(r.height - tip.offsetHeight - 8, Math.max(8, py - r.top - 20)) + "px"; };
   svg.addEventListener("mouseover", e => { if (zug && bewegt) return; const g = e.target.closest(".est-n"); if (g) zeigeTip(g, e.clientX, e.clientY); });
   svg.addEventListener("mouseleave", () => { tip.hidden = true; });
-  w.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => { const f = +b.dataset.z; if (!f) { alles(); return; } const r = w.getBoundingClientRect(); zoom(f, r.left + r.width / 2, r.top + r.height / 2); }));
+  w.querySelectorAll("[data-z]").forEach(b => b.addEventListener("click", () => {
+    if (b.dataset.z === "v") { try { document.fullscreenElement ? document.exitFullscreen() : w.requestFullscreen(); } catch (e) {} return; }
+    const f = +b.dataset.z; if (!f) { alles(); return; } const r = w.getBoundingClientRect(); zoom(f, r.left + r.width / 2, r.top + r.height / 2); }));
   window.addEventListener("resize", () => { if (!box.hidden) setzen(); });
+  document.addEventListener("fullscreenchange", () => setTimeout(setzen, 50));
 }
 function evStart() {
   evLaden();

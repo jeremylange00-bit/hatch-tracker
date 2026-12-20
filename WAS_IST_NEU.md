@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.3
+## 🆕 Was ist neu in 10.41.4
+
+- **Bakery Skilltree:** nutzt jetzt die volle Bildschirmbreite und -höhe, dazu ein Vollbild-Knopf.
+
+## Was war neu in 10.41.3
 
 - **Bakery Skilltree:** wie im Spiel – mit Mausrad/zwei Fingern zoomen, mit gedrückter Maus verschieben, Felder antippen für Details. Gestochen scharf in jeder Größe.
 
