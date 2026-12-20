@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.7
+## 🆕 Was ist neu in 10.40.8
+
+- **1337tracker.com Snow & Candy:** offizielle Spiel-Rangliste „Total Christmas Candies“ (Top 100) mit deinem Platz oben.
+
+## Was war neu in 10.40.7
 
 - **1337tracker.com Event-Tab:** neuer Unter-Tab „Gingerbread Coins“ – die offizielle Spiel-Rangliste mit deinem eigenen Platz oben und Coins pro Stunde.
 

@@ -6899,7 +6899,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
 // 0.30 (Web): Christmas Event – Gift-Map. Nummern eingeben, Häuser leuchten, Route über die Straßen (kürzeste Reihenfolge)
 const GM = {fertig: false};
 // 0.33 (Web): Christmas Event – Snowballs & Christmas Candy: eigener Stand mit Tempo, Ranglisten für Spieler und Clans
-const EV = {d: null, tab: "candy", nach: "gesamt", timer: null};
+const EV = {d: null, tab: "spiel", nach: "gesamt", timer: null};
 const EV_ENDUNG = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc"];
 function evZahl(n) {
   if (n == null || !isFinite(n)) return "–";
@@ -6987,18 +6987,21 @@ function evZeichnen() {
       ${m.beitrag != null ? `<div class="ev-k"><small>🏰 ${arT("Candy für deinen Clan", "Candy for your clan")}</small><b>${evZahl(m.beitrag)}</b><span class="ev-h">${arT("laut Clan", "per clan")}</span></div>` : ""}</div>
       <p class="ev-info">${arT("Aktualisiert sich jede Minute, solange diese Seite offen ist (10/15 Min brauchen dafür ein paar Minuten Anlauf). Gezählt wird nur, was dazukommt – Ausgeben zieht nichts ab.", "Updates every minute while this page is open (10/15 min need a few minutes to warm up). Only gains count – spending doesn't subtract.")}</p>`
     : `<p class="ev-info">${d.token ? arT("Dein Stand wird gerade geholt …", "Fetching your numbers …") : arT("Hinterlege deinen PowerfulStudio-Token unter Konto, dann siehst du hier deine Snowballs und Candy mit Tempo pro Stunde.", "Add your PowerfulStudio token under Account to see your snowballs and candy with your rate per hour here.")}</p>`;
-  const tabs = [["candy", "🍬 Candy"], ["snow", "❄️ Snow"], ["clans", "🏰 Clans"]];
+  const tabs = [["spiel", "🏆 " + arT("Spiel-Rangliste", "Game leaderboard")], ["candy", "🍬 " + arT("Clan-Candy", "Clan candy")], ["snow", "❄️ Snow"], ["clans", "🏰 Clans"]];
   let zeilen = [];
-  if (EV.tab === "clans") zeilen = (d.clans || []).map(c => ({key: "c" + c.id, cid: c.id, ich: false, bild: c.bild, name: `[${c.tag || "?"}]`, unter: c.mitglieder ? `${c.mitglieder} ${arT("Mitglieder", "members")}` : "", wert: c.candy, h: c.candy_h}));
+  if (EV.tab === "spiel") zeilen = (d.candy_offiziell || []).filter(p => p.platz <= 100).map(p => ({key: "o" + p.uid, uid: p.uid, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: "", wert: p.w, h: p.h, platz: p.platz}));
+  else if (EV.tab === "clans") zeilen = (d.clans || []).map(c => ({key: "c" + c.id, cid: c.id, ich: false, bild: c.bild, name: `[${c.tag || "?"}]`, unter: c.mitglieder ? `${c.mitglieder} ${arT("Mitglieder", "members")}` : "", wert: c.candy, h: c.candy_h}));
   else zeilen = (d[EV.tab] || []).map(p => ({key: "u" + p.uid, uid: p.uid, cid: EV.tab === "candy" ? p.clan_id : null, ich: p.uid === d.ich, bild: p.avatar, name: p.name, unter: p.clan ? `[${p.clan}]` : "", wert: p[EV.tab], h: p[EV.tab + "_h"]}));
   if (EV.nach === "h") zeilen.sort((a, b) => (b.h || 0) - (a.h || 0)); else zeilen.sort((a, b) => (b.wert || 0) - (a.wert || 0));
   const max = Math.max(1, ...zeilen.map(z => (EV.nach === "h" ? z.h : z.wert) || 0));
   const einheit = EV.tab === "snow" ? "Snowballs" : "Candy";
-  const hinweis = EV.tab === "snow" ? arT("Snowballs gibt es nur von Spielern, die ihren Token im Tracker hinterlegt haben.", "Snowballs only come from players who added their token to the tracker.")
+  const ichOff = EV.tab === "spiel" ? (d.candy_offiziell || []).find(p => p.uid === d.ich) : null;
+  const hinweis = EV.tab === "spiel" ? arT("Die offizielle Rangliste aus dem Spiel: Total Christmas Candies (alle je gesammelten Candies), Top 100 – direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ = Zuwachs in der letzten Stunde.", "The official in-game leaderboard: Total Christmas Candies (all candies ever collected), top 100 – straight from PowerfulStudio, every ~10 minutes. “Per hour” = gain in the last hour.")
+    : EV.tab === "snow" ? arT("Snowballs gibt es nur von Spielern, die ihren Token im Tracker hinterlegt haben.", "Snowballs only come from players who added their token to the tracker.")
     : EV.tab === "clans" ? arT("Offizieller Candy-Stand aller Clans aus der Top 100 und der Clans unserer Spieler – direkt von PowerfulStudio, alle ~10 Minuten. Klick auf einen Clan für die Mitglieder.", "Official candy of all top-100 clans and our players' clans – straight from PowerfulStudio, every ~10 minutes. Click a clan to see its members.")
     : arT("Candy, das die Spieler für ihren Clan gesammelt haben – alle ~10 Minuten. Klick auf einen Spieler für seinen Verlauf.", "Candy the players collected for their clan – every ~10 minutes. Click a player for their history.");
   const zeile = (z, i) => `<div class="evc${i === 0 ? " eins" : ""}${z.ich ? " ich" : ""}${(z.cid && EV.tab === "clans") || z.cid ? " klick" : ""}${(EV.tab === "clans" ? EV.offen === z.cid : EV.spieler === z.uid) ? " offen" : ""}" data-evk="${esc(z.key)}">
-      <b class="evc-p">${i + 1}</b>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</div>
+      <b class="evc-p">${z.platz && EV.nach !== "h" ? z.platz : i + 1}</b>${z.bild ? `<img src="${esc(z.bild)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${z.unter ? `<small>${esc(z.unter)}</small>` : ""}</div>
       <div class="evc-w"><b>${evZahl(z.wert)}</b><small>${einheit}</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
       <div class="evc-bar"><i style="width:${Math.max(2, ((EV.nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>
       ${EV.tab === "clans" && EV.offen === z.cid ? evClanHtml() : ""}${EV.tab === "candy" && EV.spieler === z.uid ? evSpielerHtml(z.uid) : ""}`;
@@ -7006,6 +7009,9 @@ function evZeichnen() {
     <div class="ev-leiste"><div class="ev-tabs">${tabs.map(([k, t]) => `<button data-evtab="${k}" class="${EV.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
       <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
     <p class="ev-info">${hinweis}</p>
+    ${EV.tab === "spiel" ? (ichOff ? `<div class="evc ich evg-ich"><b class="evc-p">${ichOff.platz}</b>${ichOff.avatar ? `<img src="${esc(ichOff.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(ichOff.name)}</b><small>${arT("Dein Platz", "Your rank")}</small></div>
+      <div class="evc-w"><b>${evZahl(ichOff.w)}</b><small>Candy</small></div><div class="evc-w gruen"><b>${ichOff.h == null ? "–" : "+" + evZahl(ichOff.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div><div class="evc-bar"><i style="width:100%"></i></div></div>`
+      : (d.candy_offiziell || []).length ? `<div class="ev-info evg-nicht">${arT("Du bist noch nicht in den Top 100.", "You're not in the top 100 yet.")}</div>` : "") : ""}
     <div class="evc-liste">${zeilen.length ? zeilen.map(zeile).join("") : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
   box.querySelectorAll("[data-evtab]").forEach(b => b.addEventListener("click", () => { EV.tab = b.dataset.evtab; EV.offen = EV.spieler = null; evZeichnen(); }));
   box.querySelectorAll("[data-evnach]").forEach(b => b.addEventListener("click", () => { EV.nach = b.dataset.evnach; evZeichnen(); }));
