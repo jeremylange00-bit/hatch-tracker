@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.8
+## 🆕 Was ist neu in 10.40.9
+
+- **1337tracker.com Event-Tab:** Tabs oben: Gift-Map, Candy, Clans, Gingerbread Coins, Christmas Prestige (Snow entfernt).
+
+## Was war neu in 10.40.8
 
 - **1337tracker.com Snow & Candy:** offizielle Spiel-Rangliste „Total Christmas Candies“ (Top 100) mit deinem Platz oben.
 

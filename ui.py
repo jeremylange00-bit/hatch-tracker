@@ -6940,22 +6940,21 @@ function evTabs() {
   const gmTeil = document.createElement("div"); gmTeil.className = "evt-panel"; gmTeil.dataset.evt = "gm";
   [...box.children].filter(c => !["ev", "evg", "cpr"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
   const tabs = document.createElement("div"); tabs.className = "ev-tabs"; tabs.id = "ev-tabs";
-  const liste = [["gm", "🎁 Gift-Map"], ["ev", "❄️ Snow & 🍬 Candy"], ["evg", "🍪 Gingerbread Coins"], ["cpr", "🎄 Christmas Prestige"]];
+  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["cpr", "🎄 Christmas Prestige"]];
   tabs.innerHTML = liste.map(([k, t]) => `<button data-evt="${k}">${t}</button>`).join("");
   box.prepend(gmTeil); box.prepend(tabs);
   $("ev").classList.add("evt-panel"); $("ev").dataset.evt = "ev";
   $("cpr").classList.add("evt-panel"); $("cpr").dataset.evt = "cpr";
   $("evg").classList.add("evt-panel"); $("evg").dataset.evt = "evg";
   const zeigen = k => {
-    box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== k);
+    const panel = k === "spiel" || k === "clans" ? "ev" : k;
+    if (panel === "ev") { EV.tab = k; EV.offen = EV.spieler = null; EV.nach = "gesamt"; evZeichnen(); }
+    box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== panel);
     tabs.querySelectorAll("button").forEach(b => b.classList.toggle("an", b.dataset.evt === k));
-    try { localStorage.setItem("evTab", k); } catch (e) {}
-    if (k === "gm" && typeof gmZeichnen === "function") try { gmZeichnen(); } catch (e) {}
   };
   tabs.addEventListener("click", e => { const b = e.target.closest("button[data-evt]"); if (b) zeigen(b.dataset.evt); });
   zeigen("gm");
 }
-// Gingerbread Coins (Bäckerei): Rangliste der Spieler mit Token – aktueller Stand und Zuwachs pro Stunde
 function evgZeichnen() {
   const box = $("evg"), d = EV.d; if (!box || !d) return;
   const alle = d.ginger_offiziell || [], ich = alle.find(p => p.uid === d.ich);
@@ -7005,8 +7004,8 @@ function evZeichnen() {
       <div class="evc-w"><b>${evZahl(z.wert)}</b><small>${einheit}</small></div><div class="evc-w gruen"><b>${z.h == null ? "–" : "+" + evZahl(z.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div>
       <div class="evc-bar"><i style="width:${Math.max(2, ((EV.nach === "h" ? z.h : z.wert) || 0) / max * 100).toFixed(1)}%"></i></div></div>
       ${EV.tab === "clans" && EV.offen === z.cid ? evClanHtml() : ""}${EV.tab === "candy" && EV.spieler === z.uid ? evSpielerHtml(z.uid) : ""}`;
-  box.innerHTML = `<h3 class="ev-titel">❄️ Snow & 🍬 Candy</h3>${mein}
-    <div class="ev-leiste"><div class="ev-tabs">${tabs.map(([k, t]) => `<button data-evtab="${k}" class="${EV.tab === k ? "an" : ""}">${t}</button>`).join("")}</div>
+  box.innerHTML = `<h3 class="ev-titel">${EV.tab === "clans" ? "🏰 Clans · Christmas Candy" : "🍬 Total Christmas Candies"}</h3>
+    <div class="ev-leiste"><div></div>
       <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
     <p class="ev-info">${hinweis}</p>
     ${EV.tab === "spiel" ? (ichOff ? `<div class="evc ich evg-ich"><b class="evc-p">${ichOff.platz}</b>${ichOff.avatar ? `<img src="${esc(ichOff.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(ichOff.name)}</b><small>${arT("Dein Platz", "Your rank")}</small></div>
