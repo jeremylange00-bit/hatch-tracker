@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.0
+## 🆕 Was ist neu in 10.41.1
+
+- **Gift-Map Live-Erkennung:** stabiler – sucht die Liste nicht mehr unnötig neu, wenn die verschnörkelte Überschrift mal nicht gelesen wird.
+
+## Was war neu in 10.41.0
 
 - **Gift-Map Live-Erkennung:** Wenn die Delivery List länger wird (sie wächst im Spiel nach oben), wird sie jetzt wieder komplett gelesen – vorher fehlten dann die oberen Häuser.
 

@@ -7428,7 +7428,7 @@ function planen(startK, ziele, anker) {
           const {data} = await LIVE.worker.recognize(c, {}, {text: true, blocks: true});
           const words = (data.blocks || []).flatMap(bl => bl.paragraphs.flatMap(p => p.lines.flatMap(l => l.words)));
           const r = gmBereichFinden(words, Infinity, Infinity);
-          if (r) { LIVE.fehl = 0; LIVE.bestaetigt = false; LIVE.bereich = {x0: Math.max(0, ox + r.x0 / f), y0: Math.max(0, oy + r.y0 / f - 10 * r.h / f), x1: Math.min(W, ox + r.x1 / f), y1: Math.min(H, oy + r.y1 / f), h: r.h / f}; }
+          if (r) { LIVE.fehl = 0; LIVE.bestaetigt = false; LIVE.bereich = {x0: Math.max(0, ox + r.x0 / f), y0: Math.max(0, oy + r.y0 / f - 6 * r.h / f), x1: Math.min(W, ox + r.x1 / f), y1: Math.min(H, oy + r.y1 / f), h: r.h / f}; }
           else if (LIVE.an && LIVE.status !== "weg" && LIVE.status !== "suche") { LIVE.status = "suche"; liveAnzeigen(); }
         }
         if (LIVE.bereich) {
@@ -7438,7 +7438,7 @@ function planen(startK, ziele, anker) {
           const e = gmListeLesen(data.text); LIVE.ms = Math.round(performance.now() - t0);
           if (!e.sichtbar) LIVE.fehl++; else { LIVE.fehl = 0; LIVE.bestaetigt = true; }
           LIVE.ohneKopf = e.sichtbar && !e.kopf ? (LIVE.ohneKopf || 0) + 1 : 0;
-          if (LIVE.ohneKopf >= 2) { LIVE.bereich = null; LIVE.ohneKopf = 0; }   // Liste nach oben gewachsen: Ausschnitt neu suchen, diese Lesung verwerfen
+          if (LIVE.ohneKopf >= 6) { LIVE.bereich = null; LIVE.ohneKopf = 0; }   // Überschrift lange nicht im Ausschnitt (Liste nach oben gewachsen): neu suchen – nicht bei einzelnen Lesefehlern der verschnörkelten Überschrift
           else if (LIVE.an) liveAnwenden(e);
         }
         if (b.close) b.close();
