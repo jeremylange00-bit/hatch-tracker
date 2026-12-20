@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.41.7
+## 🆕 Was ist neu in 10.41.8
+
+- **Index:** „Zuletzt neu im Index“ entfernt.
+- **Index-Liste (Web):** Exclusives haben jetzt eine eigene Preistabelle.
+
+## Was war neu in 10.41.7
 
 - **Index (Web):** „🔗 Liste zum Teilen“ – Link für Helfer: sie haken ab, was sie dir rübertauschen, tragen ihre Preise ein (ab Secret, Limiteds eigene Tabelle) und sehen ihre Summe.
 - **Event (Web):** Gingerbread-Rangliste jetzt Top 1000.

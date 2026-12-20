@@ -5170,8 +5170,7 @@ HTML = r"""<!DOCTYPE html>
 
   <section class="seite" id="seite-index">
     <div class="balken-reihe" id="index-balken"></div>
-    <h2>Zuletzt neu im Index</h2>
-    <div class="neu-liste" id="index-neu"></div>
+    <div class="neu-liste" id="index-neu" hidden></div>
     <div class="ix-kopf" id="ix-kopf" style="display:none">
       <div class="rl-umschalter ix-ansicht"><button data-ixa="eggs" class="an">🥚 Nach Eggs</button><button data-ixa="alle">🐾 Alle Pets</button></div>
       <button class="knopf ix-pip-knopf" id="ix-pip">📺 Index-Fenster</button>
