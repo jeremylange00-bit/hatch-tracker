@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.4
+## 🆕 Was ist neu in 10.41.5
+
+- **Bakery Skilltree:** neues Design im Spiel-Look – echte Icons aus dem Spiel, Preis-Pillen mit Gingerbread Coin, Spiel-Schrift, Hover-Effekte.
+
+## Was war neu in 10.41.4
 
 - **Bakery Skilltree:** nutzt jetzt die volle Bildschirmbreite und -höhe, dazu ein Vollbild-Knopf.
 
