@@ -5403,10 +5403,11 @@ if (WEB) {
   const acb = document.createElement("button"); acb.dataset.seite = "erfolge"; acb.textContent = "Achievements"; n.appendChild(acb);
   const hdb = document.createElement("button"); hdb.dataset.seite = "handel"; hdb.textContent = "Handel"; n.appendChild(hdb);
   // 0.44: Token-Jackpot als eigener Tab (gleich nach Spiele)
-  const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Token-Jackpot</span>`; r.prepend(jpb);   // rechts oben neben den eigenen Tickets
+  // 0.53.23: Token-Jackpot und 1337 Shop (Pets/Tokens gegen Sterne) abgeschaltet – keine Knöpfe mehr
+  if (false) {   const jpb = document.createElement("button"); jpb.dataset.seite = "jackpot"; jpb.className = "nav-jackpot"; jpb.innerHTML = `<i class="nj-glanz"></i><span class="nj-pokal">🏆</span><span>Token-Jackpot</span>`; r.prepend(jpb);   } // rechts oben neben den eigenen Tickets }
   // 0.47: 1337 Shop – rechts oben zwischen Sternen und Jackpot
-  const shb = document.createElement("button"); shb.dataset.seite = "shop"; shb.className = "nav-shop"; shb.innerHTML = `<i class="ns-glanz"></i><span class="ns-ic">🛒</span><span>Shop</span>`; r.prepend(shb);
-  const shm = shb.cloneNode(true); shm.classList.add("nav-shop-mobil"); n.appendChild(shm);   // am Handy vorne in der wischbaren Tab-Leiste
+  if (false) {   const shb = document.createElement("button"); shb.dataset.seite = "shop"; shb.className = "nav-shop"; shb.innerHTML = `<i class="ns-glanz"></i><span class="ns-ic">🛒</span><span>Shop</span>`; r.prepend(shb); }
+  if (false) { const shm = shb.cloneNode(true); shm.classList.add("nav-shop-mobil"); n.appendChild(shm); }   // am Handy vorne in der wischbaren Tab-Leiste
   setTimeout(() => [["hilfe", arT("Hilfe", "Help")], ["einstellungen", arT("Einstellungen", "Settings")]].forEach(([k, t]) => { const b = r.querySelector(`[data-seite="${k}"]`); if (b) b.title = t; }), 0);
   // 0.44: Index und Multiplier als Dropdown unter Profile – mehr Platz in der Leiste
   const pb = n.querySelector('[data-seite="profile"]'), ib = n.querySelector('[data-seite="index"]');
@@ -7864,6 +7865,7 @@ function planen(startK, ziele, anker) {
   addEventListener("pointerup", () => { ziehen = null; });
 }
 function zeige(name) {
+  if (WEB && (name === "jackpot" || name === "shop") && !(D.spiele && D.spiele.admin)) name = "start";   // abgeschaltet (0.53.23) – nur der Admin kommt noch hin (alte Bestellungen abwickeln)
   try { sessionStorage.setItem("hd-seite", name); } catch (e) {}   // nach dem Neuladen im selben Tab bleiben
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktiv", b.dataset.seite === name));
   $("kopf-tickets").classList.toggle("aktiv", name === "tickets");

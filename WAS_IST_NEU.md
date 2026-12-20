@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.19
+## 🆕 Was ist neu in 10.41.20
+
+- **Web:** Token-Jackpot und 1337 Shop (Pets/Tokens gegen Sterne) abgeschaltet.
+
+## Was war neu in 10.41.19
 
 - **Team-Rechner (Web):** Coins jetzt auf derselben Skala wie die Elf-Builds-Liste (7× Rainbow Shadow = 1,00×), dazu der Platz, auf dem dein Team in der Liste stünde.
 
