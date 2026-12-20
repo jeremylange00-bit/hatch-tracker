@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.9
+## 🆕 Was ist neu in 10.41.10
+
+- **Neu laden:** Nach F5 bleibst du auf der Seite (und im Event-Tab), die du offen hattest, statt auf der Startseite zu landen.
+
+## Was war neu in 10.41.9
 
 - **Event (Web):** Gingerbread- und Candy-Rangliste aktualisieren jede Minute (Gingerbread-Plätze 101–1000 alle 2 Minuten).
 

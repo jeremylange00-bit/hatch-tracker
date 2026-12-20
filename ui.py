@@ -6964,9 +6964,11 @@ function evTabs() {
     if (panel === "ev") { EV.tab = k; EV.offen = EV.spieler = null; EV.nach = "gesamt"; evZeichnen(); }
     box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== panel);
     tabs.querySelectorAll("button").forEach(b => b.classList.toggle("an", b.dataset.evt === k));
+    try { sessionStorage.setItem("hd-evt", k); } catch (e) {}
   };
   tabs.addEventListener("click", e => { const b = e.target.closest("button[data-evt]"); if (b) zeigen(b.dataset.evt); });
-  zeigen("gm");
+  let start = "gm"; try { start = sessionStorage.getItem("hd-evt") || "gm"; } catch (e) {}
+  zeigen(liste.some(([k]) => k === start) ? start : "gm");
 }
 function evgZeichnen() {
   const box = $("evg"), d = EV.d; if (!box || !d) return;
@@ -7617,6 +7619,7 @@ function planen(startK, ziele, anker) {
   addEventListener("pointerup", () => { ziehen = null; });
 }
 function zeige(name) {
+  try { sessionStorage.setItem("hd-seite", name); } catch (e) {}   // nach dem Neuladen im selben Tab bleiben
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktiv", b.dataset.seite === name));
   $("kopf-tickets").classList.toggle("aktiv", name === "tickets");
   if (name === "admin" && !(D.config && D.config.darf_belohnen)) name = "start";
@@ -17300,9 +17303,16 @@ function lvTitelNeu() {
   if (sig === lvTitelSig) return; const erst = lvTitelSig === null; lvTitelSig = sig; zeichneRangliste(); lvCache.t = 0; lvKopf();
 }
 let holeLeicht = true;   // 10.16.4: erster Abruf nur Konten & Co., große Daten (Spiele, Pets, Bilder, Index) direkt danach
+let seiteWiederDa = false;
+function seiteWiederherstellen() {   // nach F5: wieder auf die Seite, die vorher offen war
+  if (seiteWiederDa || !D.config) return; seiteWiederDa = true;
+  let n = null; try { n = sessionStorage.getItem("hd-seite"); } catch (e) {}
+  if (n && n !== "start" && $("seite-" + n)) { try { zeige(n); } catch (e) { console.error(e); } }
+}
 async function hole() {
   const leicht = holeLeicht;
   await hole1();
+  seiteWiederherstellen();
   let schnell = false; try { schnell = svLaeuftBeiMir() || pkLaeuftBeiMir(); } catch (e) {}
   setTimeout(hole, leicht ? 60 : schnell ? 700 : WEB ? (document.hidden ? 15000 : 4000) : 2000);   // laufende Seeschlacht: Schüsse schneller abholen
 }
