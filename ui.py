@@ -7070,7 +7070,7 @@ function gmListeLesen(text) {
     const m = z.match(/(?:h\w{0,2}use|ouse|use)\s*#\s*(\d{1,2})\b/i);
     if (m && +m[1] >= 1 && +m[1] <= 38 && !n.includes(+m[1])) n.push(+m[1]);
   }
-  return {sichtbar: kopf >= 0 || n.length > 0, n};
+  return {sichtbar: kopf >= 0 || n.length > 0, n, kopf: kopf >= 0};
 }
 function gmStart() {
   if (GM.fertig) { evLaden(); return; } GM.fertig = true;
@@ -7428,7 +7428,7 @@ function planen(startK, ziele, anker) {
           const {data} = await LIVE.worker.recognize(c, {}, {text: true, blocks: true});
           const words = (data.blocks || []).flatMap(bl => bl.paragraphs.flatMap(p => p.lines.flatMap(l => l.words)));
           const r = gmBereichFinden(words, Infinity, Infinity);
-          if (r) { LIVE.fehl = 0; LIVE.bestaetigt = false; LIVE.bereich = {x0: Math.max(0, ox + r.x0 / f), y0: Math.max(0, oy + r.y0 / f), x1: Math.min(W, ox + r.x1 / f), y1: Math.min(H, oy + r.y1 / f), h: r.h / f}; }
+          if (r) { LIVE.fehl = 0; LIVE.bestaetigt = false; LIVE.bereich = {x0: Math.max(0, ox + r.x0 / f), y0: Math.max(0, oy + r.y0 / f - 10 * r.h / f), x1: Math.min(W, ox + r.x1 / f), y1: Math.min(H, oy + r.y1 / f), h: r.h / f}; }
           else if (LIVE.an && LIVE.status !== "weg" && LIVE.status !== "suche") { LIVE.status = "suche"; liveAnzeigen(); }
         }
         if (LIVE.bereich) {
@@ -7437,7 +7437,9 @@ function planen(startK, ziele, anker) {
           const t0 = performance.now(), {data} = await LIVE.worker.recognize(c);
           const e = gmListeLesen(data.text); LIVE.ms = Math.round(performance.now() - t0);
           if (!e.sichtbar) LIVE.fehl++; else { LIVE.fehl = 0; LIVE.bestaetigt = true; }
-          if (LIVE.an) liveAnwenden(e);
+          LIVE.ohneKopf = e.sichtbar && !e.kopf ? (LIVE.ohneKopf || 0) + 1 : 0;
+          if (LIVE.ohneKopf >= 2) { LIVE.bereich = null; LIVE.ohneKopf = 0; }   // Liste nach oben gewachsen: Ausschnitt neu suchen, diese Lesung verwerfen
+          else if (LIVE.an) liveAnwenden(e);
         }
         if (b.close) b.close();
       }

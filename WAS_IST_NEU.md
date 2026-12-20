@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.40.9
+## 🆕 Was ist neu in 10.41.0
+
+- **Gift-Map Live-Erkennung:** Wenn die Delivery List länger wird (sie wächst im Spiel nach oben), wird sie jetzt wieder komplett gelesen – vorher fehlten dann die oberen Häuser.
+
+## Was war neu in 10.40.9
 
 - **1337tracker.com Event-Tab:** Tabs oben: Gift-Map, Candy, Clans, Gingerbread Coins, Christmas Prestige (Snow entfernt).
 
