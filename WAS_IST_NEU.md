@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.14
+## 🆕 Was ist neu in 10.41.15
+
+- **Event (Web):** Spielersuche in der Gingerbread-Rangliste (alle 1000 Plätze).
+
+## Was war neu in 10.41.14
 
 - **Elves (Web):** Schalter „🍀 Max Stocking Luck“ – zeigt die Stocking-Chancen mit vollem Skilltree-Luck (×1,5, gleiche Formel wie im Spiel).
 
