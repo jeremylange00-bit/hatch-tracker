@@ -3433,6 +3433,17 @@ HTML = r"""<!DOCTYPE html>
   .ev-uhr { position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; padding: 9px 14px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); font-size: 13.5px; color: var(--grau, #9fb3a7); overflow: hidden; }
   .ev-uhr:empty { display: none; } .ev-uhr b { color: #f5c542; font-variant-numeric: tabular-nums; font-size: 15px; } .ev-uhr i { font-style: normal; opacity: .5; }
   .ev-uhr-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.05); } .ev-uhr-bar i { display: block; height: 100%; background: linear-gradient(90deg, #f5a742, #f5c542); opacity: 1; transition: width 1s linear; }
+  .elf-regeln { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 4px 0 16px; } .elf-regeln div { padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 3px; } .elf-regeln b { font-size: 14.5px; } .elf-regeln span { font-size: 13px; color: var(--grau, #9fb3a7); }
+  .elf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+  .elf-k { position: relative; padding: 14px 16px; border-radius: 16px; background: linear-gradient(160deg, color-mix(in srgb, var(--f) 14%, transparent), rgba(255,255,255,.03) 55%); border: 1px solid color-mix(in srgb, var(--f) 40%, transparent); display: grid; gap: 10px; }
+  .elf-kopf { display: flex; align-items: center; gap: 12px; } .elf-kopf img, .elf-kopf i { width: 54px; height: 54px; object-fit: contain; font-size: 38px; font-style: normal; display: grid; place-items: center; } .elf-kopf b { display: block; font-size: 17px; } .elf-kopf small { font-size: 12.5px; font-weight: 700; }
+  .elf-var { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .elf-var div { text-align: center; padding: 7px 4px; border-radius: 10px; background: rgba(0,0,0,.25); } .elf-var small { display: block; font-size: 11.5px; color: var(--grau, #9fb3a7); } .elf-var b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .elf-var .sh b { color: #ffe06a; } .elf-var .rb b { background: linear-gradient(90deg, #ff5f6d, #ffc371, #7cf, #c58bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .elf-boosts { display: flex; flex-wrap: wrap; gap: 5px; } .elf-boosts span { font-size: 12px; padding: 3px 8px; border-radius: 999px; background: rgba(62,224,74,.12); color: #8ef07a; font-weight: 600; }
+  .elf-craft { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--grau, #9fb3a7); } .elf-craft small { opacity: .75; }
+  .elf-quellen { display: flex; gap: 6px; flex-wrap: wrap; } .elf-q { display: flex; gap: 5px; align-items: baseline; font-size: 12px; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,.05); } .elf-q small { color: var(--grau, #9fb3a7); } .elf-q b { color: #f5c542; }
+  .elf-st { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; } .elf-st-k { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 10px; }
+  .elf-st-l div { display: flex; justify-content: space-between; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); } .elf-st-l b { color: #f5c542; font-variant-numeric: tabular-nums; }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6935,6 +6946,38 @@ async function cprLaden() {
   if (!ACH.daten && !ACH.laedt) { ACH.laedt = true; try { ACH.daten = await pywebview.api.erfolge(); } catch (e) { ACH.daten = null; } ACH.laedt = false; }
   cprZeichnen();
 }
+// Elfen (aus der Map): Multiplikator Normal / Shiny ×2 / Rainbow ×4, Boosts (gelten für alle Varianten gleich), Crafting, Stocking-Chancen
+const ELF = [["basicElf","Basic Elf",103763452241032,"Common",1.1,{},10,8],["snowyElf","Snowy Elf",121501181119736,"Common",1.2,{},10,8],["gingerbreadElf","Gingerbread Elf",94880808165933,"Uncommon",1.35,{},8,6],["frozenElf","Frozen Elf",112808708793278,"Uncommon",1.5,{},8,6],["chocolateElf","Chocolate Elf",74960476463525,"Rare",1.75,{},7,5],["candyCaneElf","Candy Cane Elf",93736620014196,"Rare",2.0,{"cuttingSpeed":0.03},7,5],["ornamentElf","Ornament Elf",119081734114637,"Epic",2.5,{"decoratingSpeed":0.03},6,5],["crystalElf","Crystal Elf",96283767217149,"Legendary",3.5,{"bakingSpeed":0.05},5,4],["auroraElf","Aurora Elf",110351775185822,"Mythical",5.0,{"customerLuck":0.1},5,3],["shadowElf","Shadow Elf",78715519459540,"Eternal",8.0,{"cuttingSpeed":0.1,"bakingSpeed":0.07,"decoratingSpeed":0.1},4,3],["starlightElf","Starlight Elf",103239716274387,"Secret",15.0,{"shapeLuck":1.0,"doughLuck":1.0},3,3],["kingElf","King Elf",128226267135428,"Supreme",30.0,{"shapeLuck":2.5,"doughLuck":2.5,"cuttingSpeed":0.15,"bakingSpeed":0.15,"decoratingSpeed":0.15,"customerLuck":0.15},3,3]];
+const ELF_ST = [["Basic Stocking",126869191994945,500,[[45.0,"basicElf"],[30.0,"snowyElf"],[14.0,"gingerbreadElf"],[5.0,"frozenElf"],[1.0,"chocolateElf"],[0.2,"candyCaneElf"],[0.05,"ornamentElf"],[0.01,"crystalElf"],[0.001,"auroraElf"]]],["Chocolate Stocking",90115352457684,4000,[[35.0,"gingerbreadElf"],[28.0,"frozenElf"],[20.0,"chocolateElf"],[11.0,"candyCaneElf"],[4.5,"ornamentElf"],[1.2,"crystalElf"],[0.25,"auroraElf"],[0.05,"shadowElf"]]],["Frozen Stocking",127905692042016,50000,[[40.0,"chocolateElf"],[30.0,"candyCaneElf"],[18.0,"ornamentElf"],[8.01,"crystalElf"],[3.0,"auroraElf"],[0.9,"shadowElf"],[0.08,"starlightElf"],[0.01,"kingElf"]]]];
+const ELF_BOOST = {cuttingSpeed: "Cutting Speed", decoratingSpeed: "Decorating Speed", bakingSpeed: "Baking Speed", customerLuck: "Customer Luck", shapeLuck: "Shape Luck", doughLuck: "Dough Luck"};
+const ELF_FARBE = {Common: "#b8c4bd", Uncommon: "#5fd068", Rare: "#4aa8ff", Epic: "#b36bff", Legendary: "#ffb53b", Mythical: "#ff4d6d", Eternal: "#7af0ff", Secret: "#ff3b3b", Supreme: "#ffe14d"};
+function elfZeichnen() {
+  const box = $("elf"); if (!box) return;
+  const x = v => "x" + (+v.toFixed(2)).toLocaleString("en-US");
+  const pct = v => (v < 0.01 ? v.toFixed(3) : v < 1 ? +v.toFixed(2) : +v.toFixed(1)) + "%";
+  box.innerHTML = `<h3 class="ev-titel">🧝 Elves</h3>
+    <p class="ev-info">${arT("Alle Elfen aus den Stockings – mit Gingerbread-Multiplikator in Normal, Shiny und Rainbow, Extra-Boosts, Crafting-Kosten und Chancen.", "All elves from the stockings – with Gingerbread multiplier in Normal, Shiny and Rainbow, extra boosts, crafting cost and chances.")}</p>
+    <div class="elf-regeln">
+      <div><b>✨ Shiny</b><span>${arT("doppelter Gingerbread-Multiplikator", "double Gingerbread multiplier")}</span></div>
+      <div><b>🌈 Rainbow</b><span>${arT("4-facher Gingerbread-Multiplikator (aus Shinies gecraftet)", "4× Gingerbread multiplier (crafted from Shinies)")}</span></div>
+      <div><b>➕ ${arT("Zusammenrechnen", "Stacking")}</b><span>${arT("Ausgerüstete Elfen addieren sich: jede bringt (Multiplikator − 1). Boosts wie Baking Speed sind bei Shiny und Rainbow gleich.", "Equipped elves add up: each one gives (multiplier − 1). Boosts like Baking Speed stay the same for Shiny and Rainbow.")}</span></div>
+    </div>
+    <div class="elf-grid">${ELF.slice().reverse().map(([k, n, ico, r, m, boosts, cs, cr]) => {
+      const f = ELF_FARBE[r] || "#ccc", url = bild(ico);
+      const quellen = ELF_ST.map(([sn, , , c]) => { const t = c.find(z => z[1] === k); return t ? `<span class="elf-q"><small>${esc(sn.replace(" Stocking", ""))}</small><b>${pct(t[0])}</b></span>` : ""; }).join("");
+      const b = Object.entries(boosts);
+      return `<div class="elf-k" style="--f:${f}">
+        <div class="elf-kopf">${url ? `<img src="${esc(url)}" alt="">` : `<i>🧝</i>`}<div><b>${esc(n)}</b><small style="color:${f}">${r}</small></div></div>
+        <div class="elf-var"><div><small>Normal</small><b>${x(m)}</b></div><div class="sh"><small>✨ Shiny</small><b>${x(m * 2)}</b></div><div class="rb"><small>🌈 Rainbow</small><b>${x(m * 4)}</b></div></div>
+        ${b.length ? `<div class="elf-boosts">${b.map(([bk, bv]) => `<span>+${+(bv * 100).toFixed(1)}% ${ELF_BOOST[bk] || bk}</span>`).join("")}</div>` : ""}
+        <div class="elf-craft"><span>✨ ${cs}× Normal</span><span>🌈 ${cr}× Shiny <small>(= ${cs * cr}× Normal)</small></span></div>
+        ${quellen ? `<div class="elf-quellen">${quellen}</div>` : ""}
+      </div>`; }).join("")}</div>
+    <h3 class="ev-titel" style="margin-top:26px">🧦 Stockings</h3>
+    <div class="elf-st">${ELF_ST.map(([sn, ico, preis, c]) => `<div class="elf-st-k"><div class="elf-kopf">${bild(ico) ? `<img src="${esc(bild(ico))}" alt="">` : "<i>🧦</i>"}<div><b>${esc(sn)}</b><small>${evZahl(preis)} Gingerbread Coins</small></div></div>
+      <div class="elf-st-l">${c.map(([ch, k]) => { const e = ELF.find(z => z[0] === k) || []; return `<div><span style="color:${ELF_FARBE[e[3]] || "#ccc"}">${esc(e[1] || k)}</span><b>${pct(ch)}</b></div>`; }).join("")}</div></div>`).join("")}</div>
+    <p class="ev-info" style="margin-top:10px">${arT("Chancen ohne Stocking Luck (Skilltree erhöht sie).", "Chances without Stocking Luck (the skill tree raises them).")}</p>`;
+}
 function cprZeichnen() {
   const box = $("cpr"), l = (ACH.daten || {}).prestige; if (!box || !l || !l.length) return;
   const bed = (ico, w, t) => `<span class="cpr-bed"><i>${ico}</i><b>${achZahl(w)}</b><small>${t}</small></span>`;
@@ -6952,18 +6995,20 @@ function cprZeichnen() {
 function evTabs() {
   const box = $("gm"); if (!box || $("ev-tabs")) return;
   const gmTeil = document.createElement("div"); gmTeil.className = "evt-panel"; gmTeil.dataset.evt = "gm";
-  [...box.children].filter(c => !["ev", "evg", "est", "cpr"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
+  [...box.children].filter(c => !["ev", "evg", "est", "cpr", "elf"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
   const tabs = document.createElement("div"); tabs.className = "ev-tabs"; tabs.id = "ev-tabs";
-  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["est", "🌳 Bakery Skilltree"], ["cpr", "🎄 Christmas Prestige"]];
+  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["est", "🌳 Bakery Skilltree"], ["cpr", "🎄 Christmas Prestige"], ["elf", "🧝 Elves"]];
   tabs.innerHTML = liste.map(([k, t]) => `<button data-evt="${k}">${t}</button>`).join("");
   box.prepend(gmTeil); box.prepend(tabs);
   $("ev").classList.add("evt-panel"); $("ev").dataset.evt = "ev";
   $("cpr").classList.add("evt-panel"); $("cpr").dataset.evt = "cpr";
   $("evg").classList.add("evt-panel"); $("evg").dataset.evt = "evg";
   $("est").classList.add("evt-panel"); $("est").dataset.evt = "est";
+  $("elf").classList.add("evt-panel"); $("elf").dataset.evt = "elf";
   const zeigen = k => {
     const panel = k === "spiel" || k === "clans" ? "ev" : k;
     if (panel === "est") estZeichnen();
+    if (panel === "elf") elfZeichnen();
     if (panel === "ev") { EV.tab = k; EV.offen = EV.spieler = null; EV.nach = "gesamt"; evZeichnen(); }
     box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== panel);
     tabs.querySelectorAll("button").forEach(b => b.classList.toggle("an", b.dataset.evt === k));
@@ -7196,7 +7241,7 @@ function gmStart() {
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
-  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev" id="est"></div><div class="ev cpr" id="cpr"></div>`;
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev" id="est"></div><div class="ev cpr" id="cpr"></div><div class="ev" id="elf"></div>`;
   evTabs();
   evStart(); cprLaden();
 // ---------- Karte: echte Positionen aus der Christmas-Map (Häuser, Wege, Bäume, Laternen) ----------

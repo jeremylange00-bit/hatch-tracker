@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.11
+## 🆕 Was ist neu in 10.41.12
+
+- **Event (Web):** Neuer Tab „🧝 Elves“ – alle Elfen mit Icon, Multiplikator in Normal/Shiny/Rainbow, Boosts, Crafting-Kosten und Stocking-Chancen.
+
+## Was war neu in 10.41.11
 
 - **Event (Web):** Countdown bis zum nächsten Ranglisten-Update (Gingerbread und Candy) – ist er abgelaufen, lädt die Liste von selbst neu.
 
