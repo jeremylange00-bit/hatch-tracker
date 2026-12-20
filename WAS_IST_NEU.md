@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.17
+## 🆕 Was ist neu in 10.41.18
+
+- **Elf Builds (Web):** Team-Rechner jetzt als verschiebbares Fenster auf der Seite (wie das Punktesystem) statt Bild-in-Bild.
+
+## Was war neu in 10.41.17
 
 - **Elf Builds (Web):** Team-Rechner im Bild-in-Bild-Fenster – eigenes Team mit 5, 6 oder 7 Plätzen zusammenstellen und Multiplikator, Luck, Chancen und Coins live sehen (ohne Chrome/Edge direkt im Tab).
 

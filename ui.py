@@ -3463,9 +3463,8 @@ HTML = r"""<!DOCTYPE html>
   .elf-b-w b { font-size: 20px; color: #8ef07a; font-variant-numeric: tabular-nums; } .elf-b-w small { display: inline; margin-left: 4px; } .elf-b-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.07); margin-top: 5px; overflow: hidden; } .elf-b-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3ee04a, #ffe14d); }
   @media (max-width: 820px) { .elf-b { grid-template-columns: 34px minmax(0, 1fr) 90px; } .elf-b-z { display: none; } }
   .et-start { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 16px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(90deg, rgba(62,224,74,.12), rgba(255,255,255,.03)); border: 1px solid rgba(62,224,74,.35); } .et-start b { display: block; font-size: 16px; } .et-start small { font-size: 13px; color: var(--grau, #9fb3a7); }
-  .et-inline { margin: 0 0 18px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); max-width: 560px; }
-  body.etw { margin: 0; padding: 12px; background: #07130f; color: #e8efe9; font-family: inherit; overflow-y: auto; }
-  .et-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; } .et-kopf > b { font-size: 16px; }
+  .et-fenster { width: 440px; max-width: calc(100vw - 24px); } .et-fenster .et { padding: 12px 14px 14px; max-height: calc(100vh - 140px); overflow-y: auto; }
+  .et-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; } .et-kopf > span { font-size: 13px; color: var(--grau, #9fb3a7); }
   .et-slots { display: flex; align-items: center; gap: 4px; } .et-slots small { font-size: 12px; color: var(--grau, #9fb3a7); margin-right: 4px; }
   .et button { font: inherit; color: inherit; cursor: pointer; }
   .et-slots button, .et-var button { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 700; } .et-slots button.an, .et-var button.an { background: rgba(62,224,74,.18); border-color: #3ee04a; color: #b9f7b0; }
@@ -7009,11 +7008,9 @@ const ELF_BUILDS = [
 ];
 function elfbZeichnen() {
   const box = $("elfb"); if (!box) return;
-  box.innerHTML = `<div class="et-start"><div><b>📺 ${arT("Dein Team im Bild-in-Bild", "Your team in picture-in-picture")}</b><small>${arT("Elfen, Variante und Anzahl wählen (5, 6 oder 7 Plätze) – Multiplikator, Chancen und Coins siehst du sofort, auch über Roblox.", "Pick elves, variant and amount (5, 6 or 7 slots) – see multiplier, chances and coins instantly, even on top of Roblox.")}</small></div>
-    <button class="knopf" id="et-auf">📺 ${arT("Team-Rechner öffnen", "Open team calculator")}</button></div>
-    <div class="et et-inline" id="et-inline" hidden></div>` + elfBuildsHtml();
+  box.innerHTML = `<div class="et-start"><div><b>🧮 ${arT("Dein eigenes Team", "Your own team")}</b><small>${arT("Elfen, Variante und Anzahl wählen (5, 6 oder 7 Plätze) – Multiplikator, Chancen und Coins siehst du sofort. Das Fenster lässt sich verschieben und bleibt offen.", "Pick elves, variant and amount (5, 6 or 7 slots) – see multiplier, chances and coins instantly. The window can be moved and stays open.")}</small></div>
+    <button class="knopf" id="et-auf">🧮 ${arT("Team-Rechner", "Team calculator")}</button></div>` + elfBuildsHtml();
   $("et-auf").onclick = etOeffnen;
-  const inl = $("et-inline"); inl.addEventListener("click", etKlick); inl.addEventListener("change", etAenderung);
 }
 function elfBuildsHtml() {
   const basis = elfBuildWert([["shadowElf", 4, 7]]).v;
@@ -7037,7 +7034,6 @@ function elfBuildsHtml() {
 }
 // Team-Rechner (Bild-in-Bild): eigenes Elfen-Team zusammenstellen – Multiplikator, Chancen und Coins live
 const ET = (() => { let d = null; try { d = JSON.parse(localStorage.getItem("elf-team") || "null"); } catch (e) {} return d && d.team ? d : {slots: 7, team: [["shadowElf", 4, 3], ["auroraElf", 4, 3], ["starlightElf", 1, 1]]}; })();
-let ET_PIP = null;
 function etSpeichern() { try { localStorage.setItem("elf-team", JSON.stringify({slots: ET.slots, team: ET.team})); } catch (e) {} }
 function etVerteilung(t, L) { const c = elfChancen(t.map(([v, ch]) => [ch, v]), L), sum = c.reduce((a, z) => a + z[0], 0); return c.map(([ch, v]) => [v, ch / sum * 100]); }
 function etHtml() {
@@ -7046,7 +7042,7 @@ function etHtml() {
   const dough = etVerteilung(ELF_DOUGH, w.l), form = etVerteilung(ELF_FORM, w.l), kunde = etVerteilung(ELF_KUNDE, w.c);
   const DN = ["Gingerbread", "Vanilla", "Chocolate", "Peppermint", "Caramel", "Frozen", "Golden Honey", "Enchanted", "Starlight"], FN = ["Circle", "Gingerbread Man", "Star", "Snowflake", "Reindeer", "Christmas Tree", "Gingerbread House", "Santa", "Tutel"];
   const top = (vert, namen, n) => vert.map(([v, ch], i) => [namen[i], ch]).slice(-n).reverse().map(([nm, ch]) => `<div><span>${nm}</span><b>${pct(ch)}</b></div>`).join("");
-  return `<div class="et-kopf"><b>🧝 ${arT("Mein Elf-Team", "My elf team")}</b>
+  return `<div class="et-kopf"><span>${arT("Wie viele Elfen kannst du ausrüsten?", "How many elves can you equip?")}</span>
       <div class="et-slots"><small>${arT("Plätze", "Slots")}</small>${[5, 6, 7].map(n => `<button data-etslots="${n}" class="${ET.slots === n ? "an" : ""}">${n}</button>`).join("")}</div></div>
     <div class="et-team">${ET.team.map(([k, f, n], i) => { const e = ELF.find(x => x[0] === k) || ELF[0], u = bild(e[2]);
       return `<div class="et-z"><span class="elf-b-e f${f}">${u ? `<img src="${esc(u)}" alt="">` : "🧝"}</span>
@@ -7065,8 +7061,7 @@ function etHtml() {
     <p class="et-info">${arT("Mit vollem Skilltree und Bakery-Index. Speed-Boosts nicht eingerechnet.", "With full skill tree and bakery index. Speed boosts not included.")}</p>`;
 }
 function etZeichnen() {
-  const ziele = [ET_PIP && ET_PIP.document.getElementById("et"), $("et-inline")].filter(Boolean);
-  ziele.forEach(z => { z.innerHTML = etHtml(); });
+  const z = $("et"); if (z && $("et-fenster").style.display !== "none") z.innerHTML = etHtml();
 }
 function etKlick(e) {
   const b = e.target.closest("button"); if (!b) return;
@@ -7080,21 +7075,26 @@ function etKlick(e) {
   etSpeichern(); etZeichnen();
 }
 function etAenderung(e) { const s = e.target.closest("select[data-etelf]"); if (!s) return; ET.team[+s.dataset.etelf][0] = s.value; etSpeichern(); etZeichnen(); }
-async function etOeffnen() {
-  if (ET_PIP) { try { ET_PIP.focus(); } catch (e) {} return; }
-  if (!("documentPictureInPicture" in window)) {   // Firefox/Safari/Handy: im Tab anzeigen
-    const box = $("et-inline"); if (box) { box.hidden = false; etZeichnen(); box.scrollIntoView({behavior: "smooth", block: "start"}); } return;
+function etOeffnen() {   // verschiebbares Fenster wie das Punktesystem – bleibt offen, während man scrollt
+  let f = $("et-fenster");
+  if (!f) {
+    f = document.createElement("div"); f.id = "et-fenster"; f.className = "pf et-fenster";
+    f.innerHTML = `<div class="pf-kopf"><b>🧝 ${arT("Mein Elf-Team", "My elf team")}</b><button class="pf-zu" aria-label="✕">✕</button></div><div class="et" id="et"></div>`;
+    document.body.appendChild(f);
+    f.querySelector(".pf-zu").onclick = () => { f.style.display = "none"; };
+    const kopf = f.querySelector(".pf-kopf");
+    kopf.addEventListener("pointerdown", ev => {
+      if (ev.target.closest("button")) return;
+      const r = f.getBoundingClientRect(), dx = ev.clientX - r.left, dy = ev.clientY - r.top;
+      kopf.setPointerCapture(ev.pointerId); f.classList.add("zieht");
+      const zug = e => { f.style.left = Math.max(0, Math.min(innerWidth - 60, e.clientX - dx)) + "px"; f.style.top = Math.max(0, Math.min(innerHeight - 40, e.clientY - dy)) + "px"; f.style.right = "auto"; };
+      const los = () => { kopf.removeEventListener("pointermove", zug); f.classList.remove("zieht"); try { localStorage.setItem("et-pos", JSON.stringify([f.style.left, f.style.top])); } catch (e) {} };
+      kopf.addEventListener("pointermove", zug); kopf.addEventListener("pointerup", los, {once: true});
+    });
+    try { const p = JSON.parse(localStorage.getItem("et-pos") || "null"); if (p) { f.style.left = p[0]; f.style.top = p[1]; f.style.right = "auto"; } } catch (e) {}
+    const et = $("et"); et.addEventListener("click", etKlick); et.addEventListener("change", etAenderung);
   }
-  let w; try { w = await documentPictureInPicture.requestWindow({width: 420, height: 720}); } catch (e) { return; }
-  ET_PIP = w;
-  for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
-    catch (e) { if (ss.href) { const l = w.document.createElement("link"); l.rel = "stylesheet"; l.href = ss.href; w.document.head.appendChild(l); } } }
-  w.document.documentElement.className = document.documentElement.className;
-  w.document.title = "Elf Team · 1337tracker"; w.document.body.className = "etw";
-  w.document.body.innerHTML = `<div id="et" class="et"></div>`;
-  const et = w.document.getElementById("et"); et.addEventListener("click", etKlick); et.addEventListener("change", etAenderung);
-  w.addEventListener("pagehide", () => { ET_PIP = null; });
-  etZeichnen();
+  f.style.display = ""; etZeichnen();
 }
 let ELF_LUCK = false;
 const ELF_MAX_LUCK = 1.5;   // Stocking Luck I–III im Skilltree: +10 % +15 % +25 % – andere Quellen gibt es nicht
