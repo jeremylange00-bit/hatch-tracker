@@ -3449,6 +3449,19 @@ HTML = r"""<!DOCTYPE html>
   .elf-luck.an .elf-luck-sw { background: #3ee04a; } .elf-luck.an .elf-luck-sw::after { left: 21px; } .elf-luck b { display: block; font-size: 14.5px; } .elf-luck small { font-size: 12.5px; color: var(--grau, #9fb3a7); }
   .evg-suche { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; } .evg-suche input { flex: 1; max-width: 380px; background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14); color: inherit; border-radius: 10px; padding: 9px 12px; font: inherit; } .evg-suche input:focus { outline: none; border-color: #f5c542; } .evg-suche span { font-size: 13px; color: var(--grau, #9fb3a7); }
   .evc[hidden] { display: none !important; }
+  .elf-b-sub { font-size: 13px; font-weight: 600; color: var(--grau, #9fb3a7); margin-left: 6px; }
+  .elf-b-tipps { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin: 6px 0 14px; } .elf-b-tipps div { padding: 11px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 3px; } .elf-b-tipps b { font-size: 14.5px; } .elf-b-tipps span { font-size: 13px; color: var(--grau, #9fb3a7); }
+  .elf-b-liste { display: grid; gap: 8px; }
+  .elf-b { display: grid; grid-template-columns: 44px minmax(0, 1fr) 96px 80px 200px; align-items: center; gap: 14px; padding: 10px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.08); }
+  .elf-b:first-child { border-color: rgba(255,225,77,.55); background: linear-gradient(90deg, rgba(255,225,77,.12), rgba(255,255,255,.03) 60%); } .elf-b.basis { border-style: dashed; }
+  .elf-b-p { font-size: 22px; text-align: center; color: var(--grau, #9fb3a7); } .elf-b:first-child .elf-b-p { color: #ffe14d; }
+  .elf-b-team { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .elf-b-n { flex-basis: 100%; font-size: 13px; color: var(--grau, #9fb3a7); } .elf-b-n em { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #ffe14d; color: #2a2100; margin-left: 4px; }
+  .elf-b-e { position: relative; width: 44px; height: 44px; border-radius: 11px; background: rgba(0,0,0,.3); border: 2px solid rgba(255,255,255,.12); display: grid; place-items: center; font-size: 26px; } .elf-b-e img { width: 38px; height: 38px; object-fit: contain; }
+  .elf-b-e.f2 { border-color: #d9e2ea; } .elf-b-e.f4 { border-color: transparent; background: linear-gradient(rgba(10,25,20,.95), rgba(10,25,20,.95)) padding-box, linear-gradient(135deg, #ff5f6d, #ffc371, #7cf, #c58bff) border-box; }
+  .elf-b-e i { position: absolute; right: -6px; bottom: -6px; font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 5px; border-radius: 7px; background: #0d1f19; border: 1px solid rgba(255,255,255,.2); }
+  .elf-b-z small, .elf-b-w small { display: block; font-size: 11.5px; color: var(--grau, #9fb3a7); } .elf-b-z b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .elf-b-w b { font-size: 20px; color: #8ef07a; font-variant-numeric: tabular-nums; } .elf-b-w small { display: inline; margin-left: 4px; } .elf-b-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.07); margin-top: 5px; overflow: hidden; } .elf-b-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3ee04a, #ffe14d); }
+  @media (max-width: 820px) { .elf-b { grid-template-columns: 34px minmax(0, 1fr) 90px; } .elf-b-z { display: none; } }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6956,6 +6969,47 @@ const ELF = [["basicElf","Basic Elf",103763452241032,"Common",1.1,{},10,8],["sno
 const ELF_ST = [["Basic Stocking",126869191994945,500,[[45.0,"basicElf"],[30.0,"snowyElf"],[14.0,"gingerbreadElf"],[5.0,"frozenElf"],[1.0,"chocolateElf"],[0.2,"candyCaneElf"],[0.05,"ornamentElf"],[0.01,"crystalElf"],[0.001,"auroraElf"]]],["Chocolate Stocking",90115352457684,4000,[[35.0,"gingerbreadElf"],[28.0,"frozenElf"],[20.0,"chocolateElf"],[11.0,"candyCaneElf"],[4.5,"ornamentElf"],[1.2,"crystalElf"],[0.25,"auroraElf"],[0.05,"shadowElf"]]],["Frozen Stocking",127905692042016,50000,[[40.0,"chocolateElf"],[30.0,"candyCaneElf"],[18.0,"ornamentElf"],[8.01,"crystalElf"],[3.0,"auroraElf"],[0.9,"shadowElf"],[0.08,"starlightElf"],[0.01,"kingElf"]]]];
 const ELF_BOOST = {cuttingSpeed: "Cutting Speed", decoratingSpeed: "Decorating Speed", bakingSpeed: "Baking Speed", customerLuck: "Customer Luck", shapeLuck: "Shape Luck", doughLuck: "Dough Luck"};
 const ELF_FARBE = {Common: "#b8c4bd", Uncommon: "#5fd068", Rare: "#4aa8ff", Epic: "#b36bff", Legendary: "#ffb53b", Mythical: "#ff4d6d", Eternal: "#7af0ff", Secret: "#ff3b3b", Supreme: "#ffe14d"};
+// Beste Builds (7 Plätze): Multiplikator × Ø Cookie-Wert (Dough × Form mit Luck) × Ø Kunden-Wert – Werte aus der Map
+const ELF_DOUGH = [[1,54.5867],[2,25],[3,12.5],[5,5],[12,2],[25,0.666667],[100,0.2],[300,0.04],[1000,0.00666667]];
+const ELF_FORM = [[10,50],[15,33.333333],[20,16.666667],[30,6.666667],[40,2.5],[80,1],[150,0.25],[500,0.05],[3000,0.01]];
+const ELF_KUNDE = [[1,95],[10,4.9],[50,0.1]];
+function elfSchnitt(t, L) { let n = t.reduce((a, z) => a + z[1], 0), w = 0, g = 0; [...t].sort((a, b) => a[1] - b[1]).forEach((z, i, a) => { const x = i === a.length - 1 ? n : Math.min(z[1] * L, n); w += z[0] * x; g += x; n -= x; }); return w / g; }
+function elfBuildWert(team) {   // team: [[elfKey, faktor 1/2/4, anzahl], …]
+  let m = 1, l = 1.55, c = 1.45;
+  team.forEach(([k, f, n]) => { const e = ELF.find(z => z[0] === k); m += (e[4] * f - 1) * n; l += ((e[5].shapeLuck || 0)) * n; c += (e[5].customerLuck || 0) * n; });
+  return {m, l, c, v: m * elfSchnitt(ELF_DOUGH, l) * elfSchnitt(ELF_FORM, l) * elfSchnitt(ELF_KUNDE, c)};
+}
+const ELF_BUILDS = [
+  ["Endgame", [["kingElf", 4, 7]]], ["", [["kingElf", 2, 7]]], ["", [["kingElf", 1, 7]]],
+  ["", [["kingElf", 1, 6], ["starlightElf", 4, 1]]], ["", [["kingElf", 1, 6], ["shadowElf", 4, 1]]],
+  ["", [["kingElf", 1, 3], ["starlightElf", 1, 4]]], ["", [["kingElf", 1, 1], ["starlightElf", 1, 6]]],
+  ["", [["kingElf", 4, 1], ["shadowElf", 4, 6]]], ["", [["kingElf", 1, 1], ["shadowElf", 4, 6]]],
+  ["", [["starlightElf", 4, 7]]], ["", [["starlightElf", 2, 7]]], ["", [["starlightElf", 1, 7]]],
+  ["", [["starlightElf", 1, 6], ["shadowElf", 4, 1]]], ["", [["shadowElf", 4, 6], ["starlightElf", 1, 1]]],
+  ["", [["shadowElf", 4, 3], ["auroraElf", 4, 3], ["starlightElf", 1, 1]]],
+  ["", [["shadowElf", 4, 7]]], ["", [["auroraElf", 4, 7]]],
+];
+function elfbZeichnen() { const box = $("elfb"); if (box) box.innerHTML = elfBuildsHtml(); }
+function elfBuildsHtml() {
+  const basis = elfBuildWert([["shadowElf", 4, 7]]).v;
+  const zeilen = ELF_BUILDS.map(([tag, team]) => ({tag, team, w: elfBuildWert(team)})).sort((a, b) => b.w.v - a.w.v);
+  const maxLog = Math.log10(zeilen[0].w.v / basis * 10);
+  const vn = f => f === 4 ? "Rainbow" : f === 2 ? "Shiny" : "";
+  return `<h3 class="ev-titel">🏆 Elf Builds <small class="elf-b-sub">7 ${arT("Plätze", "slots")}</small></h3>
+    <div class="elf-b-tipps">
+      <div><b>🍀 ${arT("Luck-Elfen zuerst", "Luck elves first")}</b><span>${arT("Jede Starlight und jeden King ausrüsten – egal welche Variante. Die restlichen Plätze nach Multiplikator.", "Equip every Starlight and King – any variant. Fill the rest by multiplier.")}</span></div>
+      <div><b>🔨 ${arT("Nur Überschuss craften", "Only craft extras")}</b><span>${arT("Luck zählt pro Elf, nicht pro Variante. Starlight & King erst craften, wenn du mehr hast, als Plätze frei sind – 3 normale ausgerüstet schlagen 1 Shiny.", "Luck counts per elf, not per variant. Only craft Starlight & King once you have more than you can equip – 3 normal ones equipped beat 1 Shiny.")}</span></div>
+      <div><b>🎯 ${arT("Customer Luck ist schwach", "Customer Luck is weak")}</b><span>${arT("+10 % bringen nur ca. +3 % Coins. Eine Rainbow Aurora zählt etwa wie eine x26-Elf.", "+10% only gives about +3% coins. A Rainbow Aurora counts about like an x26 elf.")}</span></div>
+    </div>
+    <div class="elf-b-liste">${zeilen.map((z, i) => { const rel = z.w.v / basis, br = Math.max(3, Math.log10(rel * 10) / maxLog * 100);
+      return `<div class="elf-b${rel === 1 ? " basis" : ""}"><b class="elf-b-p">${i + 1}</b>
+        <div class="elf-b-team">${z.team.map(([k, f, n]) => { const e = ELF.find(x => x[0] === k), u = bild(e[2]); return `<span class="elf-b-e f${f}" title="${esc((vn(f) + " " + e[1]).trim())}">${u ? `<img src="${esc(u)}" alt="">` : "🧝"}<i>${n}×</i></span>`; }).join("")}
+          <div class="elf-b-n">${z.team.map(([k, f, n]) => `${n}× ${(vn(f) + " " + ELF.find(x => x[0] === k)[1]).trim()}`).join(" + ")}${z.tag ? ` <em>${z.tag}</em>` : ""}</div></div>
+        <div class="elf-b-z"><small>${arT("Multiplikator", "Multiplier")}</small><b>x${Math.round(z.w.m)}</b></div>
+        <div class="elf-b-z"><small>Luck</small><b>×${z.w.l.toFixed(2)}</b></div>
+        <div class="elf-b-w"><b>${rel >= 10 ? Math.round(rel) : rel.toFixed(2)}×</b><small>${arT("Coins", "coins")}</small><div class="elf-b-bar"><i style="width:${br.toFixed(1)}%"></i></div></div></div>`; }).join("")}</div>
+    <p class="ev-info" style="margin-top:8px">${arT("Coins im Vergleich zu 7× Rainbow Shadow (= 1,00×). Gerechnet: Multiplikator × Ø Cookie-Wert (Dough und Form mit Shape/Dough Luck) × Ø Kunden-Wert (VIP/Dev mit Customer Luck), mit vollem Skilltree und Bakery-Index. Speed-Boosts sind nicht eingerechnet.", "Coins compared to 7× Rainbow Shadow (= 1.00×). Calculated: multiplier × avg. cookie value (dough and shape with Shape/Dough Luck) × avg. customer value (VIP/Dev with Customer Luck), with full skill tree and bakery index. Speed boosts aren't included.")}</p>`;
+}
 let ELF_LUCK = false;
 const ELF_MAX_LUCK = 1.5;   // Stocking Luck I–III im Skilltree: +10 % +15 % +25 % – andere Quellen gibt es nicht
 function elfChancen(c, luck) {   // wie getLuckyRandom im Spiel: seltene zuerst ×Luck, das Häufigste bekommt den Rest
@@ -7015,9 +7069,9 @@ function cprZeichnen() {
 function evTabs() {
   const box = $("gm"); if (!box || $("ev-tabs")) return;
   const gmTeil = document.createElement("div"); gmTeil.className = "evt-panel"; gmTeil.dataset.evt = "gm";
-  [...box.children].filter(c => !["ev", "evg", "est", "cpr", "elf"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
+  [...box.children].filter(c => !["ev", "evg", "est", "cpr", "elf", "elfb"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
   const tabs = document.createElement("div"); tabs.className = "ev-tabs"; tabs.id = "ev-tabs";
-  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["est", "🌳 Bakery Skilltree"], ["cpr", "🎄 Christmas Prestige"], ["elf", "🧝 Elves"]];
+  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["est", "🌳 Bakery Skilltree"], ["cpr", "🎄 Christmas Prestige"], ["elf", "🧝 Elves"], ["elfb", "🏆 Elf Builds"]];
   tabs.innerHTML = liste.map(([k, t]) => `<button data-evt="${k}">${t}</button>`).join("");
   box.prepend(gmTeil); box.prepend(tabs);
   $("ev").classList.add("evt-panel"); $("ev").dataset.evt = "ev";
@@ -7025,10 +7079,12 @@ function evTabs() {
   $("evg").classList.add("evt-panel"); $("evg").dataset.evt = "evg";
   $("est").classList.add("evt-panel"); $("est").dataset.evt = "est";
   $("elf").classList.add("evt-panel"); $("elf").dataset.evt = "elf";
+  $("elfb").classList.add("evt-panel"); $("elfb").dataset.evt = "elfb";
   const zeigen = k => {
     const panel = k === "spiel" || k === "clans" ? "ev" : k;
     if (panel === "est") estZeichnen();
     if (panel === "elf") elfZeichnen();
+    if (panel === "elfb") elfbZeichnen();
     if (panel === "ev") { EV.tab = k; EV.offen = EV.spieler = null; EV.nach = "gesamt"; evZeichnen(); }
     box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== panel);
     tabs.querySelectorAll("button").forEach(b => b.classList.toggle("an", b.dataset.evt === k));
@@ -7274,7 +7330,7 @@ function gmStart() {
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
-  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev" id="est"></div><div class="ev cpr" id="cpr"></div><div class="ev" id="elf"></div>`;
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev" id="est"></div><div class="ev cpr" id="cpr"></div><div class="ev" id="elf"></div><div class="ev" id="elfb"></div>`;
   evTabs();
   evStart(); cprLaden();
 // ---------- Karte: echte Positionen aus der Christmas-Map (Häuser, Wege, Bäume, Laternen) ----------
@@ -17431,7 +17487,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     if (a.hatches && WEB) wbHatches();
     if (a.index) { D.index = new Set(a.index); D.index_neu = a.index_neu || []; D.index_zeit = a.index_zeit; i = true; if (WEB) ixIndexNeu(); }
     if (WEB && (a.hatches || a.index) && D.index) { try { ixNeueHatches(); ixPipZeichnen(); } catch (e) { console.error(e); } }
-    if (a.bilder) { D.bilder = a.bilder; b = true; i = true; try { if ($("elf") && !$("elf").hidden && $("elf").innerHTML) elfZeichnen(); } catch (e) {} }   // Icons kamen nach: offene Elfen-Übersicht neu zeichnen
+    if (a.bilder) { D.bilder = a.bilder; b = true; i = true; try { if ($("elf") && !$("elf").hidden && $("elf").innerHTML) elfZeichnen(); if ($("elfb") && !$("elfb").hidden && $("elfb").innerHTML) elfbZeichnen(); } catch (e) {} }   // Icons kamen nach: offene Elfen-Übersicht neu zeichnen
     if (a.update) { D.update = a.update; zeichneUpdate(); }
     if (a.spieler) { D.spieler = a.spieler; fuelleTeamAuswahl(); zeichneTeams(); zeichneProfile(); }
     if (a.top) { D.top = a.top; b = true; }

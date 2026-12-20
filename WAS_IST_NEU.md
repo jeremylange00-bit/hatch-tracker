@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.15
+## 🆕 Was ist neu in 10.41.16
+
+- **Event (Web):** Neuer Tab „🏆 Elf Builds“ – 17 Elfen-Teams für 7 Plätze im Vergleich (Rainbow/Shiny/normale King, King+Starlight-Mixe, Starlight, Shadow, Aurora) mit Multiplikator, Luck, Coins und Tipps.
+
+## Was war neu in 10.41.15
 
 - **Event (Web):** Spielersuche in der Gingerbread-Rangliste (alle 1000 Plätze).
 
