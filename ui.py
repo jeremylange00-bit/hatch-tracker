@@ -17138,7 +17138,7 @@ async function indexExport() {
   const sortiert = l => l.slice().sort((x, y) => x.name.localeCompare(y.name));
   // je Stufe eine eigene Liste: fehlt der Phoenix normal und in Gold, steht er in „Normal“ und in „Golden“
   const nachStufe = (pets, titel) => [1, 2, 3, 4].map(t => { const n = sortiert(pets.filter(p => fehltIn(p, t))).map(p => "  - " + p.name);
-    anzahl += n.length; return n.length ? `${titel}${STUFE[t]} (${n.length}):\n` + n.join("\n") : null; }).filter(Boolean);
+    anzahl += n.length; return n.length ? `${titel}${STUFE[t]}:\n` + n.join("\n") : null; }).filter(Boolean);
   const teile = []; let anzahl = 0;
   for (const w of ["world1", "world2", "world3", "world4"]) {
     const block = ab.flatMap(r => nachStufe(D.pets.filter(p => p.kat === w && p.rar === r), cap(r) + "s – "));
