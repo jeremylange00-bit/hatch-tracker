@@ -3476,7 +3476,7 @@ HTML = r"""<!DOCTYPE html>
   .et-m { grid-column: 3; text-align: right; font-size: 12px; color: #f5c542; font-weight: 700; }
   .et-neu { padding: 9px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.25); background: transparent; font-weight: 700; } .et-neu small { opacity: .7; font-weight: 600; } .et-warn { color: #ff8a8a; font-size: 13px; font-weight: 700; }
   .et-werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 8px; } .et-werte div { padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.28); } .et-werte small { display: block; font-size: 11px; color: var(--grau, #9fb3a7); } .et-werte b { font-size: 17px; font-variant-numeric: tabular-nums; }
-  .et-werte .gross { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; background: rgba(62,224,74,.12); border: 1px solid rgba(62,224,74,.35); } .et-werte .gross b { font-size: 26px; color: #8ef07a; }
+  .et-werte .gross { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; background: rgba(62,224,74,.12); border: 1px solid rgba(62,224,74,.35); } .et-werte .gross b { font-size: 26px; color: #8ef07a; } .et-werte .gross small { line-height: 1.35; } .et-rang { color: #e8efe9; font-weight: 700; }
   .et-chancen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .et-chancen > div { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); } .et-chancen h4 { margin: 0 0 4px; font-size: 12.5px; } .et-chancen div div { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; padding: 2px 0; } .et-chancen div div span { color: var(--grau, #9fb3a7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .et-chancen b { color: #f5c542; font-variant-numeric: tabular-nums; }
   .et-info { margin: 8px 0 0; font-size: 11.5px; color: var(--grau, #9fb3a7); }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
@@ -7037,7 +7037,8 @@ const ET = (() => { let d = null; try { d = JSON.parse(localStorage.getItem("elf
 function etSpeichern() { try { localStorage.setItem("elf-team", JSON.stringify({slots: ET.slots, team: ET.team})); } catch (e) {} }
 function etVerteilung(t, L) { const c = elfChancen(t.map(([v, ch]) => [ch, v]), L), sum = c.reduce((a, z) => a + z[0], 0); return c.map(([ch, v]) => [v, ch / sum * 100]); }
 function etHtml() {
-  const belegt = ET.team.reduce((a, z) => a + z[2], 0), w = elfBuildWert(ET.team), ohne = elfBuildWert([]);
+  const belegt = ET.team.reduce((a, z) => a + z[2], 0), w = elfBuildWert(ET.team), basis = elfBuildWert([["shadowElf", 4, 7]]).v;
+  const rel = w.v / basis, rang = ELF_BUILDS.filter(([, t]) => elfBuildWert(t).v > w.v).length + 1;
   const pct = v => (v < 0.01 ? +v.toFixed(4) : v < 1 ? +v.toFixed(3) : +v.toFixed(2)) + "%";
   const dough = etVerteilung(ELF_DOUGH, w.l), form = etVerteilung(ELF_FORM, w.l), kunde = etVerteilung(ELF_KUNDE, w.c);
   const DN = ["Gingerbread", "Vanilla", "Chocolate", "Peppermint", "Caramel", "Frozen", "Golden Honey", "Enchanted", "Starlight"], FN = ["Circle", "Gingerbread Man", "Star", "Snowflake", "Reindeer", "Christmas Tree", "Gingerbread House", "Santa", "Tutel"];
@@ -7056,7 +7057,7 @@ function etHtml() {
       <div><small>${arT("Multiplikator", "Multiplier")}</small><b>x${Math.round(w.m * 100) / 100}</b></div>
       <div><small>Shape/Dough Luck</small><b>×${w.l.toFixed(2)}</b></div>
       <div><small>Customer Luck</small><b>×${w.c.toFixed(2)}</b></div>
-      <div class="gross"><small>Coins</small><b>×${(w.v / ohne.v).toFixed(w.v / ohne.v >= 100 ? 0 : 1)}</b><small>${arT("gegenüber ohne Elfen", "vs. no elves")}</small></div></div>
+      <div class="gross"><small>Coins</small><b>${rel >= 10 ? Math.round(rel) : rel.toFixed(2)}×</b><small>${arT("wie in der Elf-Builds-Liste (7× Rainbow Shadow = 1,00×)", "same scale as the Elf Builds list (7× Rainbow Shadow = 1.00×)")}<br><span class="et-rang">${arT(`Würde auf Platz ${rang} von ${ELF_BUILDS.length + 1} stehen`, `Would rank #${rang} of ${ELF_BUILDS.length + 1}`)}</span></small></div></div>
     <div class="et-chancen"><div><h4>🍪 Dough</h4>${top(dough, DN, 4)}</div><div><h4>⭐ ${arT("Form", "Shape")}</h4>${top(form, FN, 4)}</div><div><h4>🧑 ${arT("Kunden", "Customers")}</h4>${top(kunde, ["Normal", "VIP", "Dev"], 2)}</div></div>
     <p class="et-info">${arT("Mit vollem Skilltree und Bakery-Index. Speed-Boosts nicht eingerechnet.", "With full skill tree and bakery index. Speed boosts not included.")}</p>`;
 }

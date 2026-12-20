@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.18
+## 🆕 Was ist neu in 10.41.19
+
+- **Team-Rechner (Web):** Coins jetzt auf derselben Skala wie die Elf-Builds-Liste (7× Rainbow Shadow = 1,00×), dazu der Platz, auf dem dein Team in der Liste stünde.
+
+## Was war neu in 10.41.18
 
 - **Elf Builds (Web):** Team-Rechner jetzt als verschiebbares Fenster auf der Seite (wie das Punktesystem) statt Bild-in-Bild.
 
