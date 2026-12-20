@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.2
+## 🆕 Was ist neu in 10.41.3
+
+- **Bakery Skilltree:** wie im Spiel – mit Mausrad/zwei Fingern zoomen, mit gedrückter Maus verschieben, Felder antippen für Details. Gestochen scharf in jeder Größe.
+
+## Was war neu in 10.41.2
 
 - **1337tracker.com Event-Tab:** neuer Tab „Bakery Skilltree“ – alle Felder mit Preisen, auch die hinter den „?“, im Waben-Design des Spiels.
 
