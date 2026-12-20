@@ -17129,42 +17129,35 @@ if (WEB) {
 ["f-suche", "f-welt", "f-rar", "f-zeige"].forEach(id => $(id).addEventListener("input", () => { indexLimit = 240; zeichneIndex(); }));
 $("index-mehr").onclick = () => { indexLimit += 240; zeichneIndex(); };
 $("index-jetzt").onclick = () => { pywebview.api.index_aktualisieren(); $("index-info").textContent = "Wird aktualisiert ..."; };
-// Index-Export: alle fehlenden Pets/Varianten als Textdatei (nach Egg sortiert, mit Chancen) – für Helfer im Discord
+// Index-Export: was im Index noch fehlt, so wie Helfer im Discord fragen – je Welt ab Secret (nach Rarity), dazu Exclusives und Limiteds komplett
 async function indexExport() {
   const c = D.config || {};
   if (!c.user_id || !c.hat_token || !D.index_zeit) { gtToast(arT("Erst deinen Account mit Token wählen – dann gibt es einen Index zum Exportieren.", "Choose your account with a token first – then there's an index to export.")); return; }
-  if (!IX.eggs) { try { IX.eggs = (await pywebview.api.index_eggs() || []).filter(e => e.voll); } catch (e) { IX.eggs = []; } }
-  const fehlend = p => { const s = petStand(p); return {s, fehlt: s.st.filter(x => x.t <= p.stufen && !x.a && !x.b).map(x => x.t)}; };
-  const zeile = (p, chance) => { const {s, fehlt} = fehlend(p); if (!fehlt.length) return null;
-    const alle = fehlt.length === p.stufen, was = alle ? arT("fehlt komplett", "missing completely") : arT("fehlt: ", "missing: ") + fehlt.map(t => STUFE[t]).join(", ");
-    return `${alle ? "❌" : "◐"} ${p.name} (${cap(p.rar)}${chance != null ? ", " + ixChance(chance) : ""}) – ${was}`; };
-  const pm = ixPetNamen(), erledigt = new Set(), teile = [];
-  let nPets = 0, nVar = 0;
-  D.pets.forEach(p => { if (p.rar === "supreme") return; const {s, fehlt} = fehlend(p); if (!s.n) nPets++; nVar += fehlt.length; });
-  const welten = [...new Set((IX.eggs || []).map(e => e.welt || 0))].sort((a, b) => (a === "event" ? 900 : a || 999) - (b === "event" ? 900 : b || 999));
-  for (const wn of welten) {
+  const ab = ["secret", "divine", "mysterious", "supreme", "ultimate"];
+  const zeile = p => { const s = petStand(p), fehlt = s.st.filter(x => x.t <= p.stufen && !x.a && !x.b).map(x => STUFE[x.t]);
+    if (!fehlt.length) return null; return "  - " + p.name + (fehlt.length < p.stufen ? ` (${fehlt.join(", ")})` : ""); };
+  const sortiert = l => l.slice().sort((x, y) => x.name.localeCompare(y.name));
+  const teile = []; let anzahl = 0;
+  for (const w of ["world1", "world2", "world3", "world4"]) {
     const block = [];
-    for (const e of IX.eggs.filter(x => (x.welt || 0) === wn)) {
-      const z = e.pets.map(x => { const p = pm.get(x.name); if (!p) return null; erledigt.add(p.name); return zeile(p, x.c); }).filter(Boolean);
-      if (z.length) block.push(`  🥚 ${e.egg}${e.kosten ? ` (${evZahl(e.kosten)} ${e.waehrung === "christmasCandy" ? "Candy" : "Gems"})` : ""}\n` + z.map(t => "     " + t).join("\n"));
+    for (const r of ab) {
+      const z = sortiert(D.pets.filter(p => p.kat === w && p.rar === r)).map(zeile).filter(Boolean);
+      if (z.length) { block.push(`${cap(r)}s:\n` + z.join("\n")); anzahl += z.length; }
     }
-    if (block.length) teile.push(`== ${wn === "event" ? "Event" : wn ? arT("Welt ", "World ") + wn : arT("Weitere Eggs", "Other eggs")} ==\n` + block.join("\n\n"));
+    if (block.length) teile.push(`=== ${arT("Welt", "World")} ${w.slice(5)} ===\n` + block.join("\n\n"));
   }
-  const rest = D.pets.filter(p => !erledigt.has(p.name) && p.rar !== "supreme").map(p => [p, zeile(p)]).filter(x => x[1]);
-  if (rest.length) {
-    const nachKat = {}; rest.forEach(([p, z]) => (nachKat[p.kat] = nachKat[p.kat] || []).push(z));
-    teile.push(`== ${arT("Pets ohne Egg-Zuordnung", "Pets without a known egg")} ==\n` + Object.entries(nachKat).map(([k, l]) => `  ${(WELT[k] || k || "–")}\n` + l.map(t => "     " + t).join("\n")).join("\n\n"));
+  for (const [k, titel] of [["exclusives", "Exclusives"], ["limited", "Limiteds"]]) {
+    const z = sortiert(D.pets.filter(p => p.kat === k)).map(zeile).filter(Boolean);
+    if (z.length) { teile.push(`=== ${titel} ===\n` + z.join("\n")); anzahl += z.length; }
   }
-  const stand = new Date(D.index_zeit * 1000).toLocaleString(arEn() ? "en-GB" : "de-DE");
-  const text = [`RCU Index – ${arT("fehlende Pets", "missing pets")}`, `${arT("Spieler", "Player")}: @${c.name} · ${arT("Stand", "As of")}: ${stand}`,
-    `${arT("Noch nicht entdeckt", "Not discovered yet")}: ${nPets} Pets · ${arT("Fehlende Varianten", "Missing variants")}: ${nVar}`,
-    `❌ = ${arT("Pet fehlt komplett", "pet missing completely")} · ◐ = ${arT("nur einzelne Stufen fehlen", "only some tiers missing")} · ${arT("Chancen = Grundchance im Spiel", "chances = base chance in the game")}`,
-    "", ...(teile.length ? teile : [arT("🎉 Nichts mehr offen – dein Index ist komplett!", "🎉 Nothing left – your index is complete!")]), "", "1337tracker.com"].join("\n");
+  const text = [`RCU Index – ${arT("was mir noch fehlt", "what I'm still missing")}`, `@${c.name} · ${new Date(D.index_zeit * 1000).toLocaleDateString(arEn() ? "en-GB" : "de-DE")}`,
+    arT("(in Klammern: nur diese Stufen fehlen)", "(in brackets: only these tiers are missing)"), "",
+    ...(teile.length ? [teile.join("\n\n")] : [arT("🎉 Nichts mehr offen!", "🎉 Nothing left!")]), "", "1337tracker.com"].join("\n");
   const a = document.createElement("a"), datum = new Date().toISOString().slice(0, 10);
   a.href = URL.createObjectURL(new Blob(["\ufeff" + text], {type: "text/plain;charset=utf-8"}));
   a.download = `RCU Index ${arT("fehlend", "missing")} ${c.name} ${datum}.txt`.replace(/[^\w .-]/g, "_");
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  gtToast(arT(`📄 Exportiert: ${nPets} fehlende Pets, ${nVar} Varianten`, `📄 Exported: ${nPets} missing pets, ${nVar} variants`));
+  gtToast(arT(`📄 Exportiert: ${anzahl} fehlende Pets`, `📄 Exported: ${anzahl} missing pets`));
 }
 $("index-export").onclick = indexExport;
 

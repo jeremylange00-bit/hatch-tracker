@@ -1,6 +1,6 @@
 ## 🆕 Was ist neu in 10.41.6
 
-- **Index (Web):** Knopf „📄 Fehlende exportieren“ – Textdatei mit allen fehlenden Pets und Stufen, nach Egg sortiert, mit Chancen. Zum Teilen mit Helfern im Discord.
+- **Index (Web):** Knopf „📄 Fehlende exportieren“ – Textdatei mit allen fehlenden Pets: je Welt ab Secret (Secrets, Divines, Supremes, Ultimates), dazu alle Exclusives und Limiteds. Zum Teilen mit Helfern im Discord.
 
 ## Was war neu in 10.41.5
 
