@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.26
+## 🆕 Was ist neu in 10.41.27
+
+- **Web:** Gift-Map als eigener Tab oben in der Leiste.
+
+## Was war neu in 10.41.26
 
 - **Web:** Tabs oben genau mittig zur Seite.
 

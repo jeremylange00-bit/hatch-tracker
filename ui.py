@@ -3581,6 +3581,7 @@ HTML = r"""<!DOCTYPE html>
     html.web header nav .nav-shop > span:last-child { display: none; }
     html.web .kopf-advent { display: none !important; }
   }
+  #seite-event.nur-gm #ev-tabs { display: none; }
   /* Tabs oben genau mittig zur Seite (links Logo, rechts Profil) */
   @media (min-width: 1280px) {
     html.web header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
@@ -5437,7 +5438,8 @@ if (WEB) {
     pb.querySelector(".nd-pfeil").addEventListener("click", ev => { ev.stopPropagation(); dd.classList.toggle("auf"); });
     document.addEventListener("click", ev => { if (!dd.contains(ev.target)) dd.classList.remove("auf"); else if (ev.target.closest(".nd-menue button")) dd.classList.remove("auf"); });
   }
-  if (document.documentElement.classList.contains("xmas")) { const evb = document.createElement("button"); evb.dataset.seite = "event"; evb.textContent = "Event"; n.appendChild(evb); }
+  if (document.documentElement.classList.contains("xmas")) { const gmb = document.createElement("button"); gmb.dataset.seite = "giftmap"; gmb.textContent = "🎁 Gift-Map"; n.appendChild(gmb);
+    const evb = document.createElement("button"); evb.dataset.seite = "event"; evb.textContent = "Event"; n.appendChild(evb); }
   // 0.47.1: Die Währung heißt im Web „Sterne“
   document.querySelectorAll(".rad-guthaben .l").forEach(l => { if (l.textContent === "Deine Tickets") l.textContent = "Deine Sterne"; });
   r.className = "nav-rechts"; const hb = document.createElement("button"); hb.dataset.seite = "hilfe"; hb.textContent = "Hilfe";
@@ -7938,7 +7940,11 @@ function planen(startK, ziele, anker) {
 function zeige(name) {
   if (WEB && (name === "jackpot" || name === "shop") && !(D.spiele && D.spiele.admin)) name = "start";   // abgeschaltet (0.53.23) – nur der Admin kommt noch hin (alte Bestellungen abwickeln)
   try { sessionStorage.setItem("hd-seite", name); } catch (e) {}   // nach dem Neuladen im selben Tab bleiben
+  const nurGift = WEB && name === "giftmap";   // eigener Tab „Gift-Map“ oben: Event-Seite, nur die Karte
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("aktiv", b.dataset.seite === name));
+  if (nurGift) name = "event";
+  { const se = $("seite-event"); if (se) se.classList.toggle("nur-gm", nurGift); }
+  if (nurGift) setTimeout(() => { const b = document.querySelector('#ev-tabs button[data-evt="gm"]'); if (b && !b.classList.contains("an")) b.click(); }, 0);
   $("kopf-tickets").classList.toggle("aktiv", name === "tickets");
   if (name === "admin" && !(D.config && D.config.darf_belohnen)) name = "start";
   if (name === "spiele" && aktivesSpiel === "advent") document.querySelector('nav button[data-seite="spiele"]').classList.remove("aktiv");
@@ -17625,7 +17631,7 @@ let seiteWiederDa = false;
 function seiteWiederherstellen() {   // nach F5: wieder auf die Seite, die vorher offen war
   if (seiteWiederDa || !D.config) return; seiteWiederDa = true;
   let n = null; try { n = sessionStorage.getItem("hd-seite"); } catch (e) {}
-  if (n && n !== "start" && $("seite-" + n)) { try { zeige(n); } catch (e) { console.error(e); } }
+  if (n && n !== "start" && ($("seite-" + n) || (n === "giftmap" && $("seite-event")))) { try { zeige(n); } catch (e) { console.error(e); } }
 }
 async function hole() {
   const leicht = holeLeicht;
