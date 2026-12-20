@@ -3430,6 +3430,9 @@ HTML = r"""<!DOCTYPE html>
   .est-knoepfe { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; } .est-knoepfe button { width: 42px; height: 42px; border-radius: 12px; border: 2px solid #d6efff; background: linear-gradient(#3fb6ff, #1b6fd6); color: #fff; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #0d3f86; } .est-knoepfe button:hover { filter: brightness(1.1); } .est-knoepfe button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d3f86; }
   .est-hilfe { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: #bfe3ffaa; pointer-events: none; }
   .ix-teilen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; padding: 12px 14px; border: 1px solid var(--rand); border-radius: 14px; background: var(--karte, rgba(255,255,255,.03)); } .ix-teilen input { flex: 1; min-width: 240px; } .ix-teilen small { flex-basis: 100%; color: var(--grau); }
+  .ev-uhr { position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; padding: 9px 14px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); font-size: 13.5px; color: var(--grau, #9fb3a7); overflow: hidden; }
+  .ev-uhr:empty { display: none; } .ev-uhr b { color: #f5c542; font-variant-numeric: tabular-nums; font-size: 15px; } .ev-uhr i { font-style: normal; opacity: .5; }
+  .ev-uhr-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.05); } .ev-uhr-bar i { display: block; height: 100%; background: linear-gradient(90deg, #f5a742, #f5c542); opacity: 1; transition: width 1s linear; }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6922,7 +6925,7 @@ function evZahl(n) {
 const evProH = n => n == null ? "–" : `+${evZahl(n)}/h`;
 async function evLaden() {
   let d = null; try { d = await pywebview.api.event_daten(); } catch (e) {}
-  if (d) { EV.d = d; evZeichnen(); }
+  if (d) { EV.d = d; if (d.rl_uhr) EV.uhrOff = d.rl_uhr.jetzt - Date.now() / 1000; evZeichnen(); }
   const cid = EV.offen || (EV.spieler && ((EV.d.candy || []).find(p => p.uid === EV.spieler) || {}).clan_id);
   if (cid) evClanLaden(cid);
 }
@@ -6970,6 +6973,26 @@ function evTabs() {
   let start = "gm"; try { start = sessionStorage.getItem("hd-evt") || "gm"; } catch (e) {}
   zeigen(liste.some(([k]) => k === start) ? start : "gm");
 }
+// Countdown bis zum nächsten Ranglisten-Update – ist er abgelaufen, lädt der Tab die neuen Plätze von selbst
+let evUhrGeladen = 0;
+function evUhrTick() {
+  const u = EV.d && EV.d.rl_uhr, els = document.querySelectorAll(".ev-uhr[data-uhr]");
+  if (!u || !els.length || !$("seite-event") || !$("seite-event").classList.contains("aktiv")) return;
+  const jetzt = Date.now() / 1000 + (EV.uhrOff || 0), mmss = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+  let faellig = false;
+  els.forEach(el => {
+    if (el.closest("[hidden]")) return;
+    const t = u[el.dataset.uhr]; if (!t) { el.innerHTML = ""; return; }
+    const rest = t + (u.top || 60) + 8 - jetzt;   // +8 s: so lange braucht der Server ungefähr für den Abruf
+    if (rest <= 0) faellig = true;
+    const voll = el.dataset.uhr === "ginger" && u.voll ? u.voll + 20 - jetzt : null;
+    el.innerHTML = `<span class="ev-uhr-ic">🔄</span>` + (rest > 0 ? `<span>${arT("Nächstes Update in", "Next update in")}</span> <b>${mmss(rest)}</b>` : `<span>${arT("Wird aktualisiert …", "Updating …")}</span>`)
+      + (voll != null && voll > 0 ? ` <i>·</i> <span>${arT("Plätze 101–1000 in", "Places 101–1000 in")}</span> <b>${mmss(voll)}</b>` : "")
+      + `<div class="ev-uhr-bar"><i style="width:${Math.max(0, Math.min(100, (1 - rest / ((u.top || 60) + 8)) * 100)).toFixed(1)}%"></i></div>`;
+  });
+  if (faellig && Date.now() - evUhrGeladen > 15000 && !document.hidden) { evUhrGeladen = Date.now(); evLaden(); }
+}
+setInterval(evUhrTick, 1000);
 function evgZeichnen() {
   const box = $("evg"), d = EV.d; if (!box || !d) return;
   const alle = d.ginger_offiziell || [], ich = alle.find(p => p.uid === d.ich);
@@ -6983,6 +7006,7 @@ function evgZeichnen() {
     : `<div class="ev-info evg-nicht">${alle.length ? arT(`Du bist noch nicht in den Top ${alle.length} – back weiter! 🍪`, `You're not in the top ${alle.length} yet – keep baking! 🍪`) : ""}</div>`;
   box.innerHTML = `<h3 class="ev-titel">🍪 Total Gingerbread Coins</h3>
     <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, Top 1000, direkt von PowerfulStudio, jede Minute (Plätze 101–1000 alle 2 Minuten). „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, top 1000, straight from PowerfulStudio, every minute (places 101–1000: every 2 minutes). “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
+    <div class="ev-uhr" data-uhr="ginger"></div>
     ${eigen}
     <div class="evc-liste">${liste.length ? liste.map(z => zeile(z)).join("")
       : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
@@ -7094,7 +7118,7 @@ function evZeichnen() {
   box.innerHTML = `<h3 class="ev-titel">${EV.tab === "clans" ? "🏰 Clans · Christmas Candy" : "🍬 Total Christmas Candies"}</h3>
     <div class="ev-leiste"><div></div>
       <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
-    <p class="ev-info">${hinweis}</p>
+    <p class="ev-info">${hinweis}</p>${EV.tab === "spiel" ? `<div class="ev-uhr" data-uhr="candy"></div>` : ""}
     ${EV.tab === "spiel" ? (ichOff ? `<div class="evc ich evg-ich"><b class="evc-p">${ichOff.platz}</b>${ichOff.avatar ? `<img src="${esc(ichOff.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(ichOff.name)}</b><small>${arT("Dein Platz", "Your rank")}</small></div>
       <div class="evc-w"><b>${evZahl(ichOff.w)}</b><small>Candy</small></div><div class="evc-w gruen"><b>${ichOff.h == null ? "–" : "+" + evZahl(ichOff.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div><div class="evc-bar"><i style="width:100%"></i></div></div>`
       : (d.candy_offiziell || []).length ? `<div class="ev-info evg-nicht">${arT("Du bist noch nicht in den Top 100.", "You're not in the top 100 yet.")}</div>` : "") : ""}

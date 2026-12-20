@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.10
+## 🆕 Was ist neu in 10.41.11
+
+- **Event (Web):** Countdown bis zum nächsten Ranglisten-Update (Gingerbread und Candy) – ist er abgelaufen, lädt die Liste von selbst neu.
+
+## Was war neu in 10.41.10
 
 - **Neu laden:** Nach F5 bleibst du auf der Seite (und im Event-Tab), die du offen hattest, statt auf der Startseite zu landen.
 
