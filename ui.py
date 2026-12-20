@@ -3429,6 +3429,7 @@ HTML = r"""<!DOCTYPE html>
   .est-tip { position: absolute; z-index: 2; max-width: 280px; background: #fff; color: #1c2541; border-radius: 16px; border: 3px solid #d6efff; padding: 10px 16px; box-shadow: 0 8px 24px rgba(0,0,0,.4); pointer-events: none; display: grid; gap: 3px; text-align: center; font-family: "Fredoka", Arial, sans-serif; } .est-tip b { font-size: 19px; } .est-tip small { color: #6b7280; font-weight: 600; } .est-tip em { font-style: normal; font-weight: 800; color: #b7791f; }
   .est-knoepfe { position: absolute; right: 12px; top: 12px; display: grid; gap: 6px; } .est-knoepfe button { width: 42px; height: 42px; border-radius: 12px; border: 2px solid #d6efff; background: linear-gradient(#3fb6ff, #1b6fd6); color: #fff; font-size: 20px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #0d3f86; } .est-knoepfe button:hover { filter: brightness(1.1); } .est-knoepfe button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0d3f86; }
   .est-hilfe { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: #bfe3ffaa; pointer-events: none; }
+  .ix-teilen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; padding: 12px 14px; border: 1px solid var(--rand); border-radius: 14px; background: var(--karte, rgba(255,255,255,.03)); } .ix-teilen input { flex: 1; min-width: 240px; } .ix-teilen small { flex-basis: 100%; color: var(--grau); }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -5187,8 +5188,10 @@ HTML = r"""<!DOCTYPE html>
       </select>
       <button class="knopf grau" id="index-jetzt">Jetzt aktualisieren</button>
       <button class="knopf nur-web" id="index-export" title="Liste aller fehlenden Pets und Varianten als Datei – zum Teilen mit Helfern im Discord">📄 Fehlende exportieren</button>
+      <button class="knopf nur-web" id="index-teilen" title="Link für Helfer: sie haken ab, was sie dir rübergetauscht haben – mit ihren Preisen">🔗 Liste zum Teilen</button>
     </div>
     <div class="hinweis" id="index-info"></div>
+    <div class="ix-teilen" id="index-teilen-box" hidden></div>
     <div id="index-eggs" class="ix-eggs" style="display:none"></div>
     <div class="raster" id="index-raster" style="margin-top:10px"></div>
     <button class="knopf grau mehr" id="index-mehr">Mehr anzeigen</button>
@@ -6969,7 +6972,7 @@ function evTabs() {
 function evgZeichnen() {
   const box = $("evg"), d = EV.d; if (!box || !d) return;
   const alle = d.ginger_offiziell || [], ich = alle.find(p => p.uid === d.ich);
-  const liste = alle.filter(p => p.platz <= 100);
+  const liste = alle.filter(p => p.platz <= 1000);
   const max = Math.max(1, ...liste.map(z => z.w || 0));
   const zeile = (z, extra = "") => `<div class="evc${z.platz === 1 ? " eins" : ""}${z.uid === d.ich ? " ich" : ""}${extra}">
       <b class="evc-p">${z.platz}</b>${z.avatar ? `<img src="${esc(z.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(z.name)}</b>${extra ? `<small>${arT("Dein Platz", "Your rank")}</small>` : ""}</div>
@@ -6978,7 +6981,7 @@ function evgZeichnen() {
   const eigen = ich ? zeile(ich, " evg-ich")
     : `<div class="ev-info evg-nicht">${alle.length ? arT(`Du bist noch nicht in den Top ${alle.length} – back weiter! 🍪`, `You're not in the top ${alle.length} yet – keep baking! 🍪`) : ""}</div>`;
   box.innerHTML = `<h3 class="ev-titel">🍪 Total Gingerbread Coins</h3>
-    <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, straight from PowerfulStudio, every ~10 minutes. “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
+    <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, Top 1000, direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, top 1000, straight from PowerfulStudio, every ~10 minutes. “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
     ${eigen}
     <div class="evc-liste">${liste.length ? liste.map(z => zeile(z)).join("")
       : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
@@ -17158,6 +17161,23 @@ async function indexExport() {
   gtToast(arT(`📄 Exportiert: ${anzahl} fehlende Varianten`, `📄 Exported: ${anzahl} missing variants`));
 }
 $("index-export").onclick = indexExport;
+// Index-Liste zum Teilen: Link für Helfer (öffentliche Seite /liste/<code>)
+async function ixTeilenZeigen(aktion) {
+  const box = $("index-teilen-box"); box.hidden = false;
+  let r; try { r = await pywebview.api.indexliste(aktion || "code"); } catch (e) { r = null; }
+  if (!r || r.fehler) { box.innerHTML = `<span>${r && r.fehler === "kein_index" ? arT("Für diesen Account gibt es noch keinen Index (Token nötig, Abruf alle 5 Min).", "There's no index for this account yet (token needed, refreshed every 5 min).") : arT("Hat nicht geklappt – versuch es gleich nochmal.", "That didn't work – try again in a moment.")}</span>`; return; }
+  if (!r.code) { box.innerHTML = `<span>${arT("Erstelle einen Link: Helfer sehen, was dir fehlt, haken ab, was sie dir rübertauschen, und tragen ihre Preise ein.", "Create a link: helpers see what you're missing, tick what they trade you and enter their prices.")}</span>
+      <button class="knopf" id="ixt-neu">🔗 ${arT("Link erstellen", "Create link")}</button>`; $("ixt-neu").onclick = () => ixTeilenZeigen("erstellen"); return; }
+  const url = location.origin + "/liste/" + r.code;
+  box.innerHTML = `<b>🔗 ${arT("Dein Link für Helfer", "Your link for helpers")}:</b> <input readonly value="${esc(url)}" id="ixt-url">
+    <button class="knopf" id="ixt-kopie">📋 ${arT("Kopieren", "Copy")}</button><a class="knopf grau" href="${esc(url)}" target="_blank" rel="noopener">${arT("Öffnen", "Open")}</a>
+    <button class="knopf grau" id="ixt-neu">↻ ${arT("Neu erstellen", "Recreate")}</button><button class="knopf grau" id="ixt-weg">🗑 ${arT("Löschen", "Delete")}</button>
+    <small>${arT("Was du inzwischen im Index hast, wird auf der Liste automatisch grün. „Neu erstellen“ nimmt deinen aktuellen Index – Häkchen und Preise der alten Liste gehen dabei verloren.", "Anything that lands in your index turns green on the list automatically. “Recreate” uses your current index – ticks and prices of the old list are lost.")}</small>`;
+  $("ixt-kopie").onclick = () => { try { navigator.clipboard.writeText(url); gtToast(arT("Link kopiert", "Link copied")); } catch (e) { $("ixt-url").select(); } };
+  $("ixt-neu").onclick = () => { if (confirm(arT("Neue Liste erstellen? Häkchen und Preise der alten Liste gehen verloren.", "Create a new list? Ticks and prices of the old list will be lost."))) ixTeilenZeigen("erstellen"); };
+  $("ixt-weg").onclick = () => { if (confirm(arT("Link löschen? Helfer können ihn dann nicht mehr öffnen.", "Delete the link? Helpers won't be able to open it anymore."))) ixTeilenZeigen("loeschen"); };
+}
+$("index-teilen").onclick = () => { const b = $("index-teilen-box"); if (!b.hidden) { b.hidden = true; return; } ixTeilenZeigen(); };
 
 // ---------------- Einstellungen
 function zeichneWebEinstellungen() {
