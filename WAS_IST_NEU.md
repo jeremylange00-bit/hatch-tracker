@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.16
+## 🆕 Was ist neu in 10.41.17
+
+- **Elf Builds (Web):** Team-Rechner im Bild-in-Bild-Fenster – eigenes Team mit 5, 6 oder 7 Plätzen zusammenstellen und Multiplikator, Luck, Chancen und Coins live sehen (ohne Chrome/Edge direkt im Tab).
+
+## Was war neu in 10.41.16
 
 - **Event (Web):** Neuer Tab „🏆 Elf Builds“ – 17 Elfen-Teams für 7 Plätze im Vergleich (Rainbow/Shiny/normale King, King+Starlight-Mixe, Starlight, Shadow, Aurora) mit Multiplikator, Luck, Coins und Tipps.
 

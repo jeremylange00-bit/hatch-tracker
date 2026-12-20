@@ -3462,6 +3462,24 @@ HTML = r"""<!DOCTYPE html>
   .elf-b-z small, .elf-b-w small { display: block; font-size: 11.5px; color: var(--grau, #9fb3a7); } .elf-b-z b { font-size: 16px; font-variant-numeric: tabular-nums; }
   .elf-b-w b { font-size: 20px; color: #8ef07a; font-variant-numeric: tabular-nums; } .elf-b-w small { display: inline; margin-left: 4px; } .elf-b-bar { height: 6px; border-radius: 6px; background: rgba(255,255,255,.07); margin-top: 5px; overflow: hidden; } .elf-b-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3ee04a, #ffe14d); }
   @media (max-width: 820px) { .elf-b { grid-template-columns: 34px minmax(0, 1fr) 90px; } .elf-b-z { display: none; } }
+  .et-start { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 0 0 16px; padding: 14px 18px; border-radius: 14px; background: linear-gradient(90deg, rgba(62,224,74,.12), rgba(255,255,255,.03)); border: 1px solid rgba(62,224,74,.35); } .et-start b { display: block; font-size: 16px; } .et-start small { font-size: 13px; color: var(--grau, #9fb3a7); }
+  .et-inline { margin: 0 0 18px; padding: 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); max-width: 560px; }
+  body.etw { margin: 0; padding: 12px; background: #07130f; color: #e8efe9; font-family: inherit; overflow-y: auto; }
+  .et-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; } .et-kopf > b { font-size: 16px; }
+  .et-slots { display: flex; align-items: center; gap: 4px; } .et-slots small { font-size: 12px; color: var(--grau, #9fb3a7); margin-right: 4px; }
+  .et button { font: inherit; color: inherit; cursor: pointer; }
+  .et-slots button, .et-var button { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 4px 10px; font-size: 13px; font-weight: 700; } .et-slots button.an, .et-var button.an { background: rgba(62,224,74,.18); border-color: #3ee04a; color: #b9f7b0; }
+  .et-team { display: grid; gap: 6px; }
+  .et-z { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+  .et-z .elf-b-e { grid-row: 1 / 3; } .et-wahl { display: grid; gap: 5px; min-width: 0; } .et-wahl select { background: rgba(0,0,0,.35); color: inherit; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 4px 6px; font: inherit; font-size: 13.5px; font-weight: 700; }
+  .et-var { display: flex; gap: 4px; } .et-var button { padding: 2px 7px; font-size: 11.5px; }
+  .et-anz { display: flex; align-items: center; gap: 6px; } .et-anz button { width: 28px; height: 28px; border-radius: 8px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); font-size: 16px; font-weight: 800; } .et-anz button:disabled { opacity: .35; cursor: default; } .et-anz b { min-width: 18px; text-align: center; font-size: 16px; }
+  .et-m { grid-column: 3; text-align: right; font-size: 12px; color: #f5c542; font-weight: 700; }
+  .et-neu { padding: 9px; border-radius: 12px; border: 1px dashed rgba(255,255,255,.25); background: transparent; font-weight: 700; } .et-neu small { opacity: .7; font-weight: 600; } .et-warn { color: #ff8a8a; font-size: 13px; font-weight: 700; }
+  .et-werte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0 8px; } .et-werte div { padding: 8px 10px; border-radius: 10px; background: rgba(0,0,0,.28); } .et-werte small { display: block; font-size: 11px; color: var(--grau, #9fb3a7); } .et-werte b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  .et-werte .gross { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; background: rgba(62,224,74,.12); border: 1px solid rgba(62,224,74,.35); } .et-werte .gross b { font-size: 26px; color: #8ef07a; }
+  .et-chancen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .et-chancen > div { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); } .et-chancen h4 { margin: 0 0 4px; font-size: 12.5px; } .et-chancen div div { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; padding: 2px 0; } .et-chancen div div span { color: var(--grau, #9fb3a7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .et-chancen b { color: #f5c542; font-variant-numeric: tabular-nums; }
+  .et-info { margin: 8px 0 0; font-size: 11.5px; color: var(--grau, #9fb3a7); }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6989,7 +7007,14 @@ const ELF_BUILDS = [
   ["", [["shadowElf", 4, 3], ["auroraElf", 4, 3], ["starlightElf", 1, 1]]],
   ["", [["shadowElf", 4, 7]]], ["", [["auroraElf", 4, 7]]],
 ];
-function elfbZeichnen() { const box = $("elfb"); if (box) box.innerHTML = elfBuildsHtml(); }
+function elfbZeichnen() {
+  const box = $("elfb"); if (!box) return;
+  box.innerHTML = `<div class="et-start"><div><b>📺 ${arT("Dein Team im Bild-in-Bild", "Your team in picture-in-picture")}</b><small>${arT("Elfen, Variante und Anzahl wählen (5, 6 oder 7 Plätze) – Multiplikator, Chancen und Coins siehst du sofort, auch über Roblox.", "Pick elves, variant and amount (5, 6 or 7 slots) – see multiplier, chances and coins instantly, even on top of Roblox.")}</small></div>
+    <button class="knopf" id="et-auf">📺 ${arT("Team-Rechner öffnen", "Open team calculator")}</button></div>
+    <div class="et et-inline" id="et-inline" hidden></div>` + elfBuildsHtml();
+  $("et-auf").onclick = etOeffnen;
+  const inl = $("et-inline"); inl.addEventListener("click", etKlick); inl.addEventListener("change", etAenderung);
+}
 function elfBuildsHtml() {
   const basis = elfBuildWert([["shadowElf", 4, 7]]).v;
   const zeilen = ELF_BUILDS.map(([tag, team]) => ({tag, team, w: elfBuildWert(team)})).sort((a, b) => b.w.v - a.w.v);
@@ -7009,6 +7034,67 @@ function elfBuildsHtml() {
         <div class="elf-b-z"><small>Luck</small><b>×${z.w.l.toFixed(2)}</b></div>
         <div class="elf-b-w"><b>${rel >= 10 ? Math.round(rel) : rel.toFixed(2)}×</b><small>${arT("Coins", "coins")}</small><div class="elf-b-bar"><i style="width:${br.toFixed(1)}%"></i></div></div></div>`; }).join("")}</div>
     <p class="ev-info" style="margin-top:8px">${arT("Coins im Vergleich zu 7× Rainbow Shadow (= 1,00×). Gerechnet: Multiplikator × Ø Cookie-Wert (Dough und Form mit Shape/Dough Luck) × Ø Kunden-Wert (VIP/Dev mit Customer Luck), mit vollem Skilltree und Bakery-Index. Speed-Boosts sind nicht eingerechnet.", "Coins compared to 7× Rainbow Shadow (= 1.00×). Calculated: multiplier × avg. cookie value (dough and shape with Shape/Dough Luck) × avg. customer value (VIP/Dev with Customer Luck), with full skill tree and bakery index. Speed boosts aren't included.")}</p>`;
+}
+// Team-Rechner (Bild-in-Bild): eigenes Elfen-Team zusammenstellen – Multiplikator, Chancen und Coins live
+const ET = (() => { let d = null; try { d = JSON.parse(localStorage.getItem("elf-team") || "null"); } catch (e) {} return d && d.team ? d : {slots: 7, team: [["shadowElf", 4, 3], ["auroraElf", 4, 3], ["starlightElf", 1, 1]]}; })();
+let ET_PIP = null;
+function etSpeichern() { try { localStorage.setItem("elf-team", JSON.stringify({slots: ET.slots, team: ET.team})); } catch (e) {} }
+function etVerteilung(t, L) { const c = elfChancen(t.map(([v, ch]) => [ch, v]), L), sum = c.reduce((a, z) => a + z[0], 0); return c.map(([ch, v]) => [v, ch / sum * 100]); }
+function etHtml() {
+  const belegt = ET.team.reduce((a, z) => a + z[2], 0), w = elfBuildWert(ET.team), ohne = elfBuildWert([]);
+  const pct = v => (v < 0.01 ? +v.toFixed(4) : v < 1 ? +v.toFixed(3) : +v.toFixed(2)) + "%";
+  const dough = etVerteilung(ELF_DOUGH, w.l), form = etVerteilung(ELF_FORM, w.l), kunde = etVerteilung(ELF_KUNDE, w.c);
+  const DN = ["Gingerbread", "Vanilla", "Chocolate", "Peppermint", "Caramel", "Frozen", "Golden Honey", "Enchanted", "Starlight"], FN = ["Circle", "Gingerbread Man", "Star", "Snowflake", "Reindeer", "Christmas Tree", "Gingerbread House", "Santa", "Tutel"];
+  const top = (vert, namen, n) => vert.map(([v, ch], i) => [namen[i], ch]).slice(-n).reverse().map(([nm, ch]) => `<div><span>${nm}</span><b>${pct(ch)}</b></div>`).join("");
+  return `<div class="et-kopf"><b>🧝 ${arT("Mein Elf-Team", "My elf team")}</b>
+      <div class="et-slots"><small>${arT("Plätze", "Slots")}</small>${[5, 6, 7].map(n => `<button data-etslots="${n}" class="${ET.slots === n ? "an" : ""}">${n}</button>`).join("")}</div></div>
+    <div class="et-team">${ET.team.map(([k, f, n], i) => { const e = ELF.find(x => x[0] === k) || ELF[0], u = bild(e[2]);
+      return `<div class="et-z"><span class="elf-b-e f${f}">${u ? `<img src="${esc(u)}" alt="">` : "🧝"}</span>
+        <div class="et-wahl"><select data-etelf="${i}">${ELF.slice().reverse().map(x => `<option value="${x[0]}"${x[0] === k ? " selected" : ""}>${esc(x[1])}</option>`).join("")}</select>
+          <div class="et-var">${[[1, "Normal"], [2, "✨ Shiny"], [4, "🌈 Rainbow"]].map(([vf, vn]) => `<button data-etvar="${i}" data-f="${vf}" class="${f === vf ? "an" : ""}">${vn}</button>`).join("")}</div></div>
+        <div class="et-anz"><button data-etminus="${i}">−</button><b>${n}</b><button data-etplus="${i}"${belegt >= ET.slots ? " disabled" : ""}>+</button></div>
+        <small class="et-m">x${+(e[4] * f).toFixed(2)}</small></div>`; }).join("")}
+      ${belegt < ET.slots ? `<button class="et-neu" data-etneu="1">＋ ${arT("Elf hinzufügen", "Add elf")} <small>(${ET.slots - belegt} ${arT("frei", "free")})</small></button>` : ""}
+      ${belegt > ET.slots ? `<div class="et-warn">${arT(`Zu viele Elfen: ${belegt} von ${ET.slots} Plätzen`, `Too many elves: ${belegt} of ${ET.slots} slots`)}</div>` : ""}</div>
+    <div class="et-werte">
+      <div><small>${arT("Multiplikator", "Multiplier")}</small><b>x${Math.round(w.m * 100) / 100}</b></div>
+      <div><small>Shape/Dough Luck</small><b>×${w.l.toFixed(2)}</b></div>
+      <div><small>Customer Luck</small><b>×${w.c.toFixed(2)}</b></div>
+      <div class="gross"><small>Coins</small><b>×${(w.v / ohne.v).toFixed(w.v / ohne.v >= 100 ? 0 : 1)}</b><small>${arT("gegenüber ohne Elfen", "vs. no elves")}</small></div></div>
+    <div class="et-chancen"><div><h4>🍪 Dough</h4>${top(dough, DN, 4)}</div><div><h4>⭐ ${arT("Form", "Shape")}</h4>${top(form, FN, 4)}</div><div><h4>🧑 ${arT("Kunden", "Customers")}</h4>${top(kunde, ["Normal", "VIP", "Dev"], 2)}</div></div>
+    <p class="et-info">${arT("Mit vollem Skilltree und Bakery-Index. Speed-Boosts nicht eingerechnet.", "With full skill tree and bakery index. Speed boosts not included.")}</p>`;
+}
+function etZeichnen() {
+  const ziele = [ET_PIP && ET_PIP.document.getElementById("et"), $("et-inline")].filter(Boolean);
+  ziele.forEach(z => { z.innerHTML = etHtml(); });
+}
+function etKlick(e) {
+  const b = e.target.closest("button"); if (!b) return;
+  const belegt = ET.team.reduce((a, z) => a + z[2], 0);
+  if (b.dataset.etslots) ET.slots = +b.dataset.etslots;
+  else if (b.dataset.etvar) ET.team[+b.dataset.etvar][1] = +b.dataset.f;
+  else if (b.dataset.etminus) { const z = ET.team[+b.dataset.etminus]; z[2]--; if (z[2] <= 0) ET.team.splice(+b.dataset.etminus, 1); }
+  else if (b.dataset.etplus && belegt < ET.slots) ET.team[+b.dataset.etplus][2]++;
+  else if (b.dataset.etneu && belegt < ET.slots) ET.team.push(["starlightElf", 1, 1]);
+  else return;
+  etSpeichern(); etZeichnen();
+}
+function etAenderung(e) { const s = e.target.closest("select[data-etelf]"); if (!s) return; ET.team[+s.dataset.etelf][0] = s.value; etSpeichern(); etZeichnen(); }
+async function etOeffnen() {
+  if (ET_PIP) { try { ET_PIP.focus(); } catch (e) {} return; }
+  if (!("documentPictureInPicture" in window)) {   // Firefox/Safari/Handy: im Tab anzeigen
+    const box = $("et-inline"); if (box) { box.hidden = false; etZeichnen(); box.scrollIntoView({behavior: "smooth", block: "start"}); } return;
+  }
+  let w; try { w = await documentPictureInPicture.requestWindow({width: 420, height: 720}); } catch (e) { return; }
+  ET_PIP = w;
+  for (const ss of document.styleSheets) { try { const st = w.document.createElement("style"); st.textContent = [...ss.cssRules].map(r => r.cssText).join("\n"); w.document.head.appendChild(st); }
+    catch (e) { if (ss.href) { const l = w.document.createElement("link"); l.rel = "stylesheet"; l.href = ss.href; w.document.head.appendChild(l); } } }
+  w.document.documentElement.className = document.documentElement.className;
+  w.document.title = "Elf Team · 1337tracker"; w.document.body.className = "etw";
+  w.document.body.innerHTML = `<div id="et" class="et"></div>`;
+  const et = w.document.getElementById("et"); et.addEventListener("click", etKlick); et.addEventListener("change", etAenderung);
+  w.addEventListener("pagehide", () => { ET_PIP = null; });
+  etZeichnen();
 }
 let ELF_LUCK = false;
 const ELF_MAX_LUCK = 1.5;   // Stocking Luck I–III im Skilltree: +10 % +15 % +25 % – andere Quellen gibt es nicht
