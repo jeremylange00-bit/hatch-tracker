@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.23
+## 🆕 Was ist neu in 10.41.24
+
+- **Candy-Check (Web):** ein- und ausklappbar (standardmäßig zu, letztes Ergebnis klein in der Kopfzeile).
+
+## Was war neu in 10.41.23
 
 - **Candy-Check (Web):** spricht jetzt von Candy-Klicks („pro Klick“, „Candy-Klicks pro Stunde“).
 

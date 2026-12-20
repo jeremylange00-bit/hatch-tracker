@@ -3480,7 +3480,8 @@ HTML = r"""<!DOCTYPE html>
   .et-chancen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .et-chancen > div { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); } .et-chancen h4 { margin: 0 0 4px; font-size: 12.5px; } .et-chancen div div { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; padding: 2px 0; } .et-chancen div div span { color: var(--grau, #9fb3a7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .et-chancen b { color: #f5c542; font-variant-numeric: tabular-nums; }
   .et-info { margin: 8px 0 0; font-size: 11.5px; color: var(--grau, #9fb3a7); }
   .cc { margin: 8px 0 14px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); }
-  .cc-kopf b { font-size: 15.5px; margin-right: 8px; } .cc-kopf small { color: var(--grau, #9fb3a7); font-size: 13px; }
+  .cc.zu { padding: 10px 16px; } .cc-kopf { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; width: 100%; background: none; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .cc-pfeil { width: 12px; color: var(--grau, #9fb3a7); } .cc-kopf b { font-size: 15.5px; } .cc-kopf small { color: var(--grau, #9fb3a7); font-size: 13px; } .cc-kopf em { margin-left: auto; font-style: normal; font-weight: 800; font-size: 14px; }
   .cc-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; } .cc-form label { display: grid; gap: 4px; font-size: 12px; color: var(--grau, #9fb3a7); } .cc-form input { background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14); color: inherit; border-radius: 9px; padding: 8px 10px; font: inherit; width: 180px; } .cc-form input:focus { outline: none; border-color: #f5c542; }
   .cc-fehler { margin-top: 10px; color: #ff9a9a; font-size: 13.5px; }
   .cc-erg { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.08); } .cc-gruen { border-color: rgba(62,224,74,.45); } .cc-gelb { border-color: rgba(245,197,66,.5); } .cc-rot { border-color: rgba(237,66,69,.55); } .cc-hoch { border-color: rgba(74,168,255,.5); }
@@ -7320,7 +7321,7 @@ function evStart() {
   if (!EV.timer) EV.timer = setInterval(() => { const s = $("seite-event"); if (s && s.classList.contains("aktiv") && !document.hidden) evLaden(); }, 30000);
 }
 // Candy-Check: bekommt man so viel Candy, wie der Multiplikator verspricht? (Rechnung offen gezeigt – damit es jeder versteht)
-const CC = (() => { let m = ""; try { m = localStorage.getItem("cc-mult") || ""; } catch (e) {} return {mult: m, name: "", erg: null, laedt: false, fehler: ""}; })();
+const CC = (() => { let m = "", o = false; try { m = localStorage.getItem("cc-mult") || ""; o = localStorage.getItem("cc-offen") === "1"; } catch (e) {} return {mult: m, name: "", erg: null, laedt: false, fehler: "", offen: o}; })();
 const CC_GRUND = {
   ok: ["Alles im grünen Bereich – du bekommst, was dein Multiplikator verspricht.", "All good – you get what your multiplier promises."],
   hoch: ["Mehr als erwartet – meist war eine Potion/ein Boost nur zeitweise aktiv oder der Multiplikator ist zu niedrig eingegeben.", "More than expected – usually a potion/boost was only active part of the time, or the multiplier was entered too low."],
@@ -7346,8 +7347,10 @@ async function ccPruefen() {
 function ccZeichnen() {
   const box = $("cc-box"); if (!box) return;
   const e = CC.erg, g = evZahl, mx = e ? Math.max(...e.balken, 1) : 1;
-  box.innerHTML = `<div class="cc-kopf"><b>🔎 Candy-Check</b><small>${arT("Bekommst du so viel Candy, wie dein Multiplikator verspricht?", "Do you get the candy your multiplier promises?")}</small></div>
-    <div class="cc-form"><label>${arT("Dein Candy-Multiplikator (Settings)", "Your candy multiplier (Settings)")}<input id="cc-mult" placeholder="${arT("z. B. 6.83M", "e.g. 6.83M")}" value="${esc(CC.mult)}" autocomplete="off"></label>
+  const ampel = e ? `${{gruen: "🟢", gelb: "🟡", rot: "🔴", hoch: "🔵"}[e.stufe]} ${Math.round(e.pct)}%` : "";
+  box.classList.toggle("zu", !CC.offen);
+  box.innerHTML = `<button class="cc-kopf" id="cc-auf" aria-expanded="${CC.offen}"><span class="cc-pfeil">${CC.offen ? "▾" : "▸"}</span><b>🔎 Candy-Check</b><small>${arT("Bekommst du so viel Candy, wie dein Multiplikator verspricht?", "Do you get the candy your multiplier promises?")}</small>${!CC.offen && ampel ? `<em>${ampel}</em>` : ""}</button>
+    ${CC.offen ? `<div class="cc-form"><label>${arT("Dein Candy-Multiplikator (Settings)", "Your candy multiplier (Settings)")}<input id="cc-mult" placeholder="${arT("z. B. 6.83M", "e.g. 6.83M")}" value="${esc(CC.mult)}" autocomplete="off"></label>
       <label>${arT("Spieler (leer = du)", "Player (empty = you)")}<input id="cc-name" placeholder="${arT("Roblox-Name", "Roblox username")}" value="${esc(CC.name)}" autocomplete="off"></label>
       <button class="knopf" id="cc-los">${CC.laedt ? "…" : arT("Prüfen", "Check")}</button></div>
     ${CC.fehler ? `<div class="cc-fehler">${arT(...(CC_FEHLER[CC.fehler] || CC_FEHLER.daten))}</div>` : ""}
@@ -7360,7 +7363,9 @@ function ccZeichnen() {
       <div class="cc-ampel"><b>${{gruen: "🟢", gelb: "🟡", rot: "🔴", hoch: "🔵"}[e.stufe]} ${Math.round(e.pct)}%</b><span>${arT(`von dem, was dein Multiplikator verspricht – effektiv ${g(e.effektiv)} pro Klick`, `of what your multiplier promises – effectively ${g(e.effektiv)} per click`)}</span></div>
       <div class="cc-balken" title="${arT("Candy je 10 Minuten", "Candy per 10 minutes")}">${e.balken.map(b => `<i style="height:${b > 0 ? Math.max(6, b / mx * 100) : 0}%" class="${b > 0 ? "" : "leer"}"></i>`).join("")}</div>
       <small class="cc-bl">${arT("Candy je 10 Minuten", "Candy per 10 minutes")}${e.luecken ? ` · ${arT(`${e.luecken} Lücke(n) ohne Candy`, `${e.luecken} gap(s) with no candy`)}` : ""}</small>
-      <p class="cc-grund">${arT(...CC_GRUND[e.grund])}</p></div>` : ""}`;
+      <p class="cc-grund">${arT(...CC_GRUND[e.grund])}</p></div>` : ""}` : ""}`;
+  $("cc-auf").onclick = () => { CC.offen = !CC.offen; try { localStorage.setItem("cc-offen", CC.offen ? "1" : "0"); } catch (e) {} ccZeichnen(); };
+  if (!CC.offen) return;
   $("cc-los").onclick = ccPruefen;
   ["cc-mult", "cc-name"].forEach(id => $(id).addEventListener("keydown", ev => { if (ev.key === "Enter") ccPruefen(); }));
   ["cc-mult", "cc-name"].forEach(id => $(id).addEventListener("input", ev => { CC[id === "cc-mult" ? "mult" : "name"] = ev.target.value; }));
