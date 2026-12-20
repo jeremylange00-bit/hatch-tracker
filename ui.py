@@ -6980,7 +6980,7 @@ function evgZeichnen() {
   const eigen = ich ? zeile(ich, " evg-ich")
     : `<div class="ev-info evg-nicht">${alle.length ? arT(`Du bist noch nicht in den Top ${alle.length} – back weiter! 🍪`, `You're not in the top ${alle.length} yet – keep baking! 🍪`) : ""}</div>`;
   box.innerHTML = `<h3 class="ev-titel">🍪 Total Gingerbread Coins</h3>
-    <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, Top 1000, direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, top 1000, straight from PowerfulStudio, every ~10 minutes. “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
+    <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, Top 1000, direkt von PowerfulStudio, jede Minute (Plätze 101–1000 alle 2 Minuten). „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, top 1000, straight from PowerfulStudio, every minute (places 101–1000: every 2 minutes). “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
     ${eigen}
     <div class="evc-liste">${liste.length ? liste.map(z => zeile(z)).join("")
       : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
@@ -7080,7 +7080,7 @@ function evZeichnen() {
   const max = Math.max(1, ...zeilen.map(z => (EV.nach === "h" ? z.h : z.wert) || 0));
   const einheit = EV.tab === "snow" ? "Snowballs" : "Candy";
   const ichOff = EV.tab === "spiel" ? (d.candy_offiziell || []).find(p => p.uid === d.ich) : null;
-  const hinweis = EV.tab === "spiel" ? arT("Die offizielle Rangliste aus dem Spiel: Total Christmas Candies (alle je gesammelten Candies), Top 100 – direkt von PowerfulStudio, alle ~10 Minuten. „Pro Stunde“ = Zuwachs in der letzten Stunde.", "The official in-game leaderboard: Total Christmas Candies (all candies ever collected), top 100 – straight from PowerfulStudio, every ~10 minutes. “Per hour” = gain in the last hour.")
+  const hinweis = EV.tab === "spiel" ? arT("Die offizielle Rangliste aus dem Spiel: Total Christmas Candies (alle je gesammelten Candies), Top 100 – direkt von PowerfulStudio, jede Minute. „Pro Stunde“ = Zuwachs in der letzten Stunde.", "The official in-game leaderboard: Total Christmas Candies (all candies ever collected), top 100 – straight from PowerfulStudio, every minute. “Per hour” = gain in the last hour.")
     : EV.tab === "snow" ? arT("Snowballs gibt es nur von Spielern, die ihren Token im Tracker hinterlegt haben.", "Snowballs only come from players who added their token to the tracker.")
     : EV.tab === "clans" ? arT("Offizieller Candy-Stand aller Clans aus der Top 100 und der Clans unserer Spieler – direkt von PowerfulStudio, alle ~10 Minuten. Klick auf einen Clan für die Mitglieder.", "Official candy of all top-100 clans and our players' clans – straight from PowerfulStudio, every ~10 minutes. Click a clan to see its members.")
     : arT("Candy, das die Spieler für ihren Clan gesammelt haben – alle ~10 Minuten. Klick auf einen Spieler für seinen Verlauf.", "Candy the players collected for their clan – every ~10 minutes. Click a player for their history.");

@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.8
+## 🆕 Was ist neu in 10.41.9
+
+- **Event (Web):** Gingerbread- und Candy-Rangliste aktualisieren jede Minute (Gingerbread-Plätze 101–1000 alle 2 Minuten).
+
+## Was war neu in 10.41.8
 
 - **Index:** „Zuletzt neu im Index“ entfernt.
 - **Index-Liste (Web):** Exclusives haben jetzt eine eigene Preistabelle.
