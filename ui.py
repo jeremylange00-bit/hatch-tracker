@@ -17134,30 +17134,28 @@ async function indexExport() {
   const c = D.config || {};
   if (!c.user_id || !c.hat_token || !D.index_zeit) { gtToast(arT("Erst deinen Account mit Token wählen – dann gibt es einen Index zum Exportieren.", "Choose your account with a token first – then there's an index to export.")); return; }
   const ab = ["secret", "divine", "mysterious", "supreme", "ultimate"];
-  const zeile = p => { const s = petStand(p), fehlt = s.st.filter(x => x.t <= p.stufen && !x.a && !x.b).map(x => STUFE[x.t]);
-    if (!fehlt.length) return null; return "  - " + p.name + (fehlt.length < p.stufen ? ` (${fehlt.join(", ")})` : ""); };
+  const fehltIn = (p, t) => { if (t > p.stufen) return false; const x = petStand(p).st.find(y => y.t === t); return !x || (!x.a && !x.b); };
   const sortiert = l => l.slice().sort((x, y) => x.name.localeCompare(y.name));
+  // je Stufe eine eigene Liste: fehlt der Phoenix normal und in Gold, steht er in „Normal“ und in „Golden“
+  const nachStufe = (pets, titel) => [1, 2, 3, 4].map(t => { const n = sortiert(pets.filter(p => fehltIn(p, t))).map(p => "  - " + p.name);
+    anzahl += n.length; return n.length ? `${titel}${STUFE[t]} (${n.length}):\n` + n.join("\n") : null; }).filter(Boolean);
   const teile = []; let anzahl = 0;
   for (const w of ["world1", "world2", "world3", "world4"]) {
-    const block = [];
-    for (const r of ab) {
-      const z = sortiert(D.pets.filter(p => p.kat === w && p.rar === r)).map(zeile).filter(Boolean);
-      if (z.length) { block.push(`${cap(r)}s:\n` + z.join("\n")); anzahl += z.length; }
-    }
+    const block = ab.flatMap(r => nachStufe(D.pets.filter(p => p.kat === w && p.rar === r), cap(r) + "s – "));
     if (block.length) teile.push(`=== ${arT("Welt", "World")} ${w.slice(5)} ===\n` + block.join("\n\n"));
   }
   for (const [k, titel] of [["exclusives", "Exclusives"], ["limited", "Limiteds"]]) {
-    const z = sortiert(D.pets.filter(p => p.kat === k)).map(zeile).filter(Boolean);
-    if (z.length) { teile.push(`=== ${titel} ===\n` + z.join("\n")); anzahl += z.length; }
+    const block = nachStufe(D.pets.filter(p => p.kat === k), "");
+    if (block.length) teile.push(`=== ${titel} ===\n` + block.join("\n\n"));
   }
   const text = [`RCU Index – ${arT("was mir noch fehlt", "what I'm still missing")}`, `@${c.name} · ${new Date(D.index_zeit * 1000).toLocaleDateString(arEn() ? "en-GB" : "de-DE")}`,
-    arT("(in Klammern: nur diese Stufen fehlen)", "(in brackets: only these tiers are missing)"), "",
+    arT("Je Stufe eine eigene Liste (Normal, Golden, Toxic, Galaxy)", "One list per tier (Normal, Golden, Toxic, Galaxy)"), "",
     ...(teile.length ? [teile.join("\n\n")] : [arT("🎉 Nichts mehr offen!", "🎉 Nothing left!")]), "", "1337tracker.com"].join("\n");
   const a = document.createElement("a"), datum = new Date().toISOString().slice(0, 10);
   a.href = URL.createObjectURL(new Blob(["\ufeff" + text], {type: "text/plain;charset=utf-8"}));
   a.download = `RCU Index ${arT("fehlend", "missing")} ${c.name} ${datum}.txt`.replace(/[^\w .-]/g, "_");
   document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
-  gtToast(arT(`📄 Exportiert: ${anzahl} fehlende Pets`, `📄 Exported: ${anzahl} missing pets`));
+  gtToast(arT(`📄 Exportiert: ${anzahl} fehlende Varianten`, `📄 Exported: ${anzahl} missing variants`));
 }
 $("index-export").onclick = indexExport;
 
