@@ -3479,6 +3479,16 @@ HTML = r"""<!DOCTYPE html>
   .et-werte .gross { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; background: rgba(62,224,74,.12); border: 1px solid rgba(62,224,74,.35); } .et-werte .gross b { font-size: 26px; color: #8ef07a; } .et-werte .gross small { line-height: 1.35; } .et-rang { color: #e8efe9; font-weight: 700; }
   .et-chancen { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; } .et-chancen > div { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); } .et-chancen h4 { margin: 0 0 4px; font-size: 12.5px; } .et-chancen div div { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; padding: 2px 0; } .et-chancen div div span { color: var(--grau, #9fb3a7); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .et-chancen b { color: #f5c542; font-variant-numeric: tabular-nums; }
   .et-info { margin: 8px 0 0; font-size: 11.5px; color: var(--grau, #9fb3a7); }
+  .cc { margin: 8px 0 14px; padding: 14px 16px; border-radius: 14px; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); }
+  .cc-kopf b { font-size: 15.5px; margin-right: 8px; } .cc-kopf small { color: var(--grau, #9fb3a7); font-size: 13px; }
+  .cc-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; } .cc-form label { display: grid; gap: 4px; font-size: 12px; color: var(--grau, #9fb3a7); } .cc-form input { background: rgba(0,0,0,.3); border: 1px solid rgba(255,255,255,.14); color: inherit; border-radius: 9px; padding: 8px 10px; font: inherit; width: 180px; } .cc-form input:focus { outline: none; border-color: #f5c542; }
+  .cc-fehler { margin-top: 10px; color: #ff9a9a; font-size: 13.5px; }
+  .cc-erg { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.08); } .cc-gruen { border-color: rgba(62,224,74,.45); } .cc-gelb { border-color: rgba(245,197,66,.5); } .cc-rot { border-color: rgba(237,66,69,.55); } .cc-hoch { border-color: rgba(74,168,255,.5); }
+  .cc-rechnung { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; } .cc-rechnung > div { display: grid; } .cc-rechnung span { font-size: 11.5px; color: var(--grau, #9fb3a7); } .cc-rechnung b { font-size: 17px; font-variant-numeric: tabular-nums; } .cc-rechnung small { font-size: 11px; color: var(--grau, #9fb3a7); } .cc-rechnung > i { font-style: normal; font-size: 18px; color: var(--grau, #9fb3a7); }
+  .cc-bek { margin-left: auto; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.12); } .cc-bek b { color: #8ef07a; }
+  .cc-ampel { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 12px 0 8px; } .cc-ampel b { font-size: 26px; } .cc-ampel span { font-size: 13px; color: var(--grau, #9fb3a7); }
+  .cc-balken { display: flex; align-items: flex-end; gap: 3px; height: 46px; overflow: hidden; } .cc-balken i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(#ff8a8a, #ed4245); } .cc-balken i.leer { height: 12px !important; flex: 1; background: repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 4px, transparent 4px 8px); border: 1px dashed rgba(255,255,255,.18); }
+  .cc-bl { display: block; font-size: 11.5px; color: var(--grau, #9fb3a7); margin-top: 4px; } .cc-grund { margin: 10px 0 0; font-size: 13.5px; }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -7309,7 +7319,53 @@ function evStart() {
   evLaden();
   if (!EV.timer) EV.timer = setInterval(() => { const s = $("seite-event"); if (s && s.classList.contains("aktiv") && !document.hidden) evLaden(); }, 30000);
 }
+// Candy-Check: bekommt man so viel Candy, wie der Multiplikator verspricht? (Rechnung offen gezeigt – damit es jeder versteht)
+const CC = (() => { let m = ""; try { m = localStorage.getItem("cc-mult") || ""; } catch (e) {} return {mult: m, name: "", erg: null, laedt: false, fehler: ""}; })();
+const CC_GRUND = {
+  ok: ["Alles im grünen Bereich – du bekommst, was dein Multiplikator verspricht.", "All good – you get what your multiplier promises."],
+  hoch: ["Mehr als erwartet – meist war eine Potion/ein Boost nur zeitweise aktiv oder der Multiplikator ist zu niedrig eingegeben.", "More than expected – usually a potion/boost was only active part of the time, or the multiplier was entered too low."],
+  luecken: ["Es gibt Abschnitte ohne Candy: meist Disconnects, AFK-Kick, Rejoin, Serverwechsel oder Zeit außerhalb des Christmas-Bereichs.", "There are stretches with no candy: usually disconnects, AFK kicks, rejoins, server hops or time outside the Christmas area."],
+  gleichmaessig: ["Gleichmäßig zu wenig: Roblox im Hintergrund/minimiert, wenig FPS oder schwaches Gerät, mehrere Accounts gleichzeitig – oder ein Teil des Multiplikators (Potion/Boost) war nicht die ganze Zeit aktiv.", "Steadily too low: Roblox in the background/minimized, low FPS or a weak device, several accounts at once – or part of the multiplier (potion/boost) wasn't active the whole time."],
+};
+const CC_FEHLER = {
+  mult: ["Gib deinen Multiplikator so ein, wie er in den Settings steht, z. B. 6.83M.", "Enter your multiplier the way it shows in Settings, e.g. 6.83M."],
+  spieler: ["Diesen Roblox-Spieler finde ich nicht – nimm den Roblox-Namen (nicht den Anzeigenamen).", "I can't find that Roblox player – use the Roblox username (not the display name)."],
+  daten: ["Für diesen Spieler gibt es noch keine Candy-Daten: Er muss in einem Clan sein, den wir verfolgen, oder in den Top 100 der Candy-Rangliste – und es braucht mindestens 30 Minuten Verlauf.", "No candy data for this player yet: they need to be in a clan we track or in the top 100 of the candy leaderboard – and it needs at least 30 minutes of history."],
+  zu_viele: ["Kurz warten und nochmal versuchen.", "Wait a moment and try again."],
+};
+async function ccPruefen() {
+  CC.mult = ($("cc-mult") || {}).value || ""; CC.name = ($("cc-name") || {}).value || "";
+  try { localStorage.setItem("cc-mult", CC.mult); } catch (e) {}
+  CC.laedt = true; CC.fehler = ""; ccZeichnen();
+  let r = null; try { r = await pywebview.api.candycheck(CC.mult, CC.name); } catch (e) {}
+  CC.laedt = false;
+  if (!r || r.fehler) { CC.erg = null; CC.fehler = (r && r.fehler) || "daten"; } else CC.erg = r;
+  ccZeichnen();
+}
+function ccZeichnen() {
+  const box = $("cc-box"); if (!box) return;
+  const e = CC.erg, g = evZahl, mx = e ? Math.max(...e.balken, 1) : 1;
+  box.innerHTML = `<div class="cc-kopf"><b>🔎 Candy-Check</b><small>${arT("Bekommst du so viel Candy, wie dein Multiplikator verspricht?", "Do you get the candy your multiplier promises?")}</small></div>
+    <div class="cc-form"><label>${arT("Dein Candy-Multiplikator (Settings)", "Your candy multiplier (Settings)")}<input id="cc-mult" placeholder="${arT("z. B. 6.83M", "e.g. 6.83M")}" value="${esc(CC.mult)}" autocomplete="off"></label>
+      <label>${arT("Spieler (leer = du)", "Player (empty = you)")}<input id="cc-name" placeholder="${arT("Roblox-Name", "Roblox username")}" value="${esc(CC.name)}" autocomplete="off"></label>
+      <button class="knopf" id="cc-los">${CC.laedt ? "…" : arT("Prüfen", "Check")}</button></div>
+    ${CC.fehler ? `<div class="cc-fehler">${arT(...(CC_FEHLER[CC.fehler] || CC_FEHLER.daten))}</div>` : ""}
+    ${e ? `<div class="cc-erg cc-${e.stufe}">
+      <div class="cc-rechnung">
+        <div><span>${arT("Dein Multiplikator", "Your multiplier")}</span><b>${g(e.mult)}</b><small>${arT("pro Candy", "per candy")}</small></div><i>×</i>
+        <div><span>${arT("Candys pro Stunde", "Candies per hour")}</span><b>~${e.ticks_h.toLocaleString("de-DE")}</b><small>${arT(`etwa ${Math.round(e.ticks_s)} pro Sekunde – bei allen gleich`, `about ${Math.round(e.ticks_s)} per second – same for everyone`)}</small></div><i>=</i>
+        <div><span>${arT("Erwartet", "Expected")}</span><b>${g(e.erwartet_h)}/h</b></div>
+        <div class="cc-bek"><span>${arT("Bekommen", "You got")}</span><b>${g(e.candy_h)}/h</b><small>${arT(`letzte ${e.minuten} Min`, `last ${e.minuten} min`)}</small></div></div>
+      <div class="cc-ampel"><b>${{gruen: "🟢", gelb: "🟡", rot: "🔴", hoch: "🔵"}[e.stufe]} ${Math.round(e.pct)}%</b><span>${arT(`von dem, was dein Multiplikator verspricht – effektiv ${g(e.effektiv)} pro Candy`, `of what your multiplier promises – effectively ${g(e.effektiv)} per candy`)}</span></div>
+      <div class="cc-balken" title="${arT("Candy je 10 Minuten", "Candy per 10 minutes")}">${e.balken.map(b => `<i style="height:${b > 0 ? Math.max(6, b / mx * 100) : 0}%" class="${b > 0 ? "" : "leer"}"></i>`).join("")}</div>
+      <small class="cc-bl">${arT("Candy je 10 Minuten", "Candy per 10 minutes")}${e.luecken ? ` · ${arT(`${e.luecken} Lücke(n) ohne Candy`, `${e.luecken} gap(s) with no candy`)}` : ""}</small>
+      <p class="cc-grund">${arT(...CC_GRUND[e.grund])}</p></div>` : ""}`;
+  $("cc-los").onclick = ccPruefen;
+  ["cc-mult", "cc-name"].forEach(id => $(id).addEventListener("keydown", ev => { if (ev.key === "Enter") ccPruefen(); }));
+  ["cc-mult", "cc-name"].forEach(id => $(id).addEventListener("input", ev => { CC[id === "cc-mult" ? "mult" : "name"] = ev.target.value; }));
+}
 function evZeichnen() {
+  const ccFokus = document.activeElement && document.activeElement.closest && document.activeElement.closest("#cc-box") ? document.activeElement.id : null;
   const box = $("ev"), d = EV.d; if (!box || !d) return;
   const m = d.mein;
   const plus = n => n == null ? "…" : "+" + evZahl(n);
@@ -7340,7 +7396,7 @@ function evZeichnen() {
   box.innerHTML = `<h3 class="ev-titel">${EV.tab === "clans" ? "🏰 Clans · Christmas Candy" : "🍬 Total Christmas Candies"}</h3>
     <div class="ev-leiste"><div></div>
       <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
-    <p class="ev-info">${hinweis}</p>${EV.tab === "spiel" ? `<div class="ev-uhr" data-uhr="candy"></div>` : ""}
+    <p class="ev-info">${hinweis}</p>${EV.tab === "spiel" ? `<div class="ev-uhr" data-uhr="candy"></div><div class="cc" id="cc-box"></div>` : ""}
     ${EV.tab === "spiel" ? (ichOff ? `<div class="evc ich evg-ich"><b class="evc-p">${ichOff.platz}</b>${ichOff.avatar ? `<img src="${esc(ichOff.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(ichOff.name)}</b><small>${arT("Dein Platz", "Your rank")}</small></div>
       <div class="evc-w"><b>${evZahl(ichOff.w)}</b><small>Candy</small></div><div class="evc-w gruen"><b>${ichOff.h == null ? "–" : "+" + evZahl(ichOff.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div><div class="evc-bar"><i style="width:100%"></i></div></div>`
       : (d.candy_offiziell || []).length ? `<div class="ev-info evg-nicht">${arT("Du bist noch nicht in den Top 100.", "You're not in the top 100 yet.")}</div>` : "") : ""}
@@ -7356,6 +7412,7 @@ function evZeichnen() {
   box.querySelectorAll("[data-evms]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); EV.msort = b.dataset.evms; evZeichnen(); }));
   box.querySelectorAll("[data-evm]").forEach(r => r.addEventListener("click", e => { e.stopPropagation(); const u = +r.dataset.evm; EV.mitglied = EV.mitglied === u ? null : u; evZeichnen(); }));
   evgZeichnen();
+  if ($("cc-box")) { ccZeichnen(); if (ccFokus && $(ccFokus)) { const f = $(ccFokus); f.focus(); if (f.setSelectionRange) f.setSelectionRange(f.value.length, f.value.length); } }
 }
 // Aufklappen: Mitglieder eines Clans und Verlauf eines Spielers (15 Min / 1 / 6 / 12 / 24 Std)
 EV.clans = {};

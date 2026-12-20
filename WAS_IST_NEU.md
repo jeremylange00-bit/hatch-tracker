@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.20
+## 🆕 Was ist neu in 10.41.21
+
+- **Event (Web):** Candy-Check im Candy-Tab – Multiplikator eingeben und sehen, ob man so viel Candy bekommt, wie er verspricht (mit Rechnung, Verlauf und Tipps). Auch im Discord-Bot als /candycheck.
+
+## Was war neu in 10.41.20
 
 - **Web:** Token-Jackpot und 1337 Shop (Pets/Tokens gegen Sterne) abgeschaltet.
 
