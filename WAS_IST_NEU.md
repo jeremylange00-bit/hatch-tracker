@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.1
+## 🆕 Was ist neu in 10.41.2
+
+- **1337tracker.com Event-Tab:** neuer Tab „Bakery Skilltree“ – alle Felder mit Preisen, auch die hinter den „?“, im Waben-Design des Spiels.
+
+## Was war neu in 10.41.1
 
 - **Gift-Map Live-Erkennung:** stabiler – sucht die Liste nicht mehr unnötig neu, wenn die verschnörkelte Überschrift mal nicht gelesen wird.
 

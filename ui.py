@@ -3421,6 +3421,7 @@ HTML = r"""<!DOCTYPE html>
   .cpr { margin-top: 18px; } .cpr-boni { margin: 6px 0 12px; } .cpr-beds { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 4px; } .cpr-bed { display: inline-flex; align-items: baseline; gap: 4px; } .cpr-bed i { font-style: normal; } .cpr-bed b { font-size: 16px; } .cpr-bed small { opacity: .7; }
   .ev-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; } .ev-tabs button { background: var(--karte, #1f2127); border: 1px solid var(--rand); color: inherit; padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; opacity: .75; } .ev-tabs button:hover { opacity: 1; } .ev-tabs button.an { opacity: 1; border-color: #ed4245; background: rgba(237,66,69,.15); } .evt-panel[hidden] { display: none !important; } .cpr.evt-panel { margin-top: 0; }
   .evg-ich { margin: 4px 0 14px; border-color: #f5c542 !important; box-shadow: 0 0 0 1px rgba(245,197,66,.35); } .evg-nicht { margin: 4px 0 14px; font-weight: 600; }
+  .est-lg { display: flex; gap: 8px 18px; flex-wrap: wrap; margin: 0 0 10px; font-size: 14px; color: var(--grau); } .est-lg span { display: flex; align-items: center; gap: 6px; } .est-lg i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; } .est-w { overflow: auto; background: #06064a; border-radius: 16px; padding: 12px; } .est-t { font: 900 19px "Fredoka", "Arial Rounded MT Bold", Arial, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #0d1640; stroke-width: 4px; } .est-p { font: 900 18px Arial, sans-serif; fill: #ffd34d; text-anchor: middle; paint-order: stroke; stroke: #3a1f00; stroke-width: 4px; }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6938,16 +6939,18 @@ function cprZeichnen() {
 function evTabs() {
   const box = $("gm"); if (!box || $("ev-tabs")) return;
   const gmTeil = document.createElement("div"); gmTeil.className = "evt-panel"; gmTeil.dataset.evt = "gm";
-  [...box.children].filter(c => !["ev", "evg", "cpr"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
+  [...box.children].filter(c => !["ev", "evg", "est", "cpr"].includes(c.id)).forEach(c => gmTeil.appendChild(c));
   const tabs = document.createElement("div"); tabs.className = "ev-tabs"; tabs.id = "ev-tabs";
-  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["cpr", "🎄 Christmas Prestige"]];
+  const liste = [["gm", "🎁 Gift-Map"], ["spiel", "🍬 Candy"], ["clans", "🏰 Clans"], ["evg", "🍪 Gingerbread Coins"], ["est", "🌳 Bakery Skilltree"], ["cpr", "🎄 Christmas Prestige"]];
   tabs.innerHTML = liste.map(([k, t]) => `<button data-evt="${k}">${t}</button>`).join("");
   box.prepend(gmTeil); box.prepend(tabs);
   $("ev").classList.add("evt-panel"); $("ev").dataset.evt = "ev";
   $("cpr").classList.add("evt-panel"); $("cpr").dataset.evt = "cpr";
   $("evg").classList.add("evt-panel"); $("evg").dataset.evt = "evg";
+  $("est").classList.add("evt-panel"); $("est").dataset.evt = "est";
   const zeigen = k => {
     const panel = k === "spiel" || k === "clans" ? "ev" : k;
+    if (panel === "est") estZeichnen();
     if (panel === "ev") { EV.tab = k; EV.offen = EV.spieler = null; EV.nach = "gesamt"; evZeichnen(); }
     box.querySelectorAll(".evt-panel").forEach(p => p.hidden = p.dataset.evt !== panel);
     tabs.querySelectorAll("button").forEach(b => b.classList.toggle("an", b.dataset.evt === k));
@@ -6971,6 +6974,28 @@ function evgZeichnen() {
     ${eigen}
     <div class="evc-liste">${liste.length ? liste.map(z => zeile(z)).join("")
       : `<div class="ev-info" style="padding:16px">${arT("Noch keine Daten – die ersten Werte kommen in ein paar Minuten.", "No data yet – the first numbers arrive in a few minutes.")}</div>`}</div>`;
+}
+// Bakery-Skilltree (aus der Map): alle Felder mit Preis im Waben-Design des Spiels
+const EST = [["Back","",9,690,"b"],["Gingerbread Coins I","50",8,615,"g"],["Gingerbread Coins II","250",7,690,"g"],["Gingerbread Coins III","1K",6,615,"g"],["Gingerbread Coins IV","5K",5,690,"g"],["Gingerbread Coins V","25K",4,615,"g"],["Gingerbread Coins VI","100K",3,690,"g"],["Gingerbread Coins VII","500K",2,615,"g"],["Christmas Candies I","500",10,615,"p"],["Christmas Candies II","2.5K",11,690,"p"],["Christmas Candies III","25K",12,615,"p"],["Christmas Candies IV","150K",13,690,"p"],["Christmas Candies V","1M",14,615,"p"],["Pets Equipped I","5M",15,690,"p"],["Pets Equipped II","7.5M",15,835,"p"],["Max Gifts I","100K",12,470,"p"],["Max Gifts II","1M",13,400,"p"],["Christmas Luck I","2.5K",10,470,"p"],["Christmas Luck II","50K",10,325,"p"],["Christmas Luck III","150K",11,250,"p"],["Christmas Luck IV","1.5M",11,105,"p"],["Christmas Luck V","5M",11,-40,"p"],["Eggs Open I","7.5M",12,-110,"p"],["Eggs Open II","100M",12,-255,"p"],["Better Shapes I","5K",6,470,"g"],["Better Shapes II","400K",5,400,"g"],["Better Shapes III","2.5M",5,250,"g"],["Shape Luck I","25K",7,400,"g"],["Shape Luck II","250K",8,325,"g"],["Shape Luck III","7.5M",8,180,"g"],["Cutting Speed I","1M",2,470,"x"],["Cutting Speed II","2.5M",3,400,"x"],["Cutting Speed III","5M",3,250,"x"],["Cutting Speed IV","7.5M",2,180,"x"],["Cutting Speed V","10M",2,35,"x"],["Decorating Speed I","1M",1,700,"x"],["Decorating Speed II","1.5M",0,615,"x"],["Decorating Speed III","5M",-1,700,"x"],["Decorating Speed IV","7.5M",-2,615,"x"],["Decorating Speed V","10M",-3,700,"x"],["Shelf Capacity V","2.5M",0,470,"x"],["Shelf Capacity VI","7.5M",-1,400,"x"],["Shelf Capacity VII","15M",-1,250,"x"],["Shelf Capacity VIII","50M",0,180,"x"],["Shelf Capacity I","1.5M",1,845,"x"],["Shelf Capacity II","2.5M",0,915,"x"],["Shelf Capacity III","5M",0,1060,"x"],["Shelf Capacity IV","7.5M",1,1130,"x"],["Customer Luck I","750K",3,840,"g"],["Customer Luck II","5M",3,985,"g"],["Customer Luck III","7.5M",3,1130,"g"],["Dough Luck I","100K",5,840,"g"],["Dough Luck II","500K",5,985,"g"],["Dough Luck III","5M",5,1130,"g"],["Baking Speed I","2.5K",7,840,"x"],["Baking Speed II","7.5K",7,985,"x"],["Baking Speed III","100K",7,1130,"x"],["Baking Speed IV","500K",7,1275,"x"],["Baking Speed V","5M",7,1420,"x"],["Stocking Speed I","1.5K",9,840,"e"],["Stocking Speed II","50K",9,985,"x"],["Stocking Speed III","250K",9,1130,"x"],["Elves Equipped I","2.5K",10,910,"e"],["Chocolate Stocking","60K",11,985,"e"],["Stockings Open I","150K",11,1130,"e"],["Elves Equipped II","200K",12,1200,"e"],["Frozen Stocking","1M",12,1345,"e"],["Elves Equipped III","3M",13,1420,"e"],["Stockings Open II","5M",13,1565,"e"],["Elves Equipped IV","10M",14,1640,"e"],["Stocking Luck I","500K",12,910,"e"],["Stocking Luck II","1.5M",13,985,"e"],["Stocking Luck III","2.5M",14,1060,"e"]];
+function estZeichnen() {
+  const box = $("est"); if (!box || box.dataset.fertig) return; box.dataset.fertig = "1";
+  const F = {g: ["#3ee04a", "#178a22"], e: ["#38d6ef", "#137f99"], p: ["#c58cff", "#7a3fc4"], x: ["#8a93a8", "#4b5266"], b: ["#ee2a45", "#9b1226"]};
+  const X = c => 145 + 126.4 * c, R = 66;
+  const hex = (cx, cy, r) => [0, 60, 120, 180, 240, 300].map(a => (cx + r * Math.cos(a * Math.PI / 180)).toFixed(1) + "," + (cy + r * Math.sin(a * Math.PI / 180)).toFixed(1)).join(" ");
+  const xs = EST.map(e => X(e[2])), ys = EST.map(e => e[3]);
+  const x0 = Math.min(...xs) - R - 20, x1 = Math.max(...xs) + R + 20, y0 = Math.min(...ys) - R - 20, y1 = Math.max(...ys) + R + 20;
+  const teile = EST.map(([name, preis, c, y, k]) => {
+    const cx = X(c), [f, st] = F[k], zeilen = [];
+    if (name === "Back") zeilen.push("Back"); else { let cur = ""; for (const w of name.split(" ")) { if ((cur + " " + w).length > 11 && cur) { zeilen.push(cur); cur = w; } else cur = (cur + " " + w).trim(); } zeilen.push(cur); }
+    let yy = y - (zeilen.length - 1) * 9 - (preis ? 8 : 0);
+    return `<polygon points="${hex(cx, y, R + 8)}" fill="#1b2a6b" stroke="#bfe3ff" stroke-width="4"/><polygon points="${hex(cx, y, R - 4)}" fill="${f}" stroke="${st}" stroke-width="3"/>`
+      + zeilen.map(z => { const t = `<text x="${cx.toFixed(0)}" y="${yy.toFixed(0)}" class="est-t">${esc(z)}</text>`; yy += 19; return t; }).join("")
+      + (preis ? `<text x="${cx.toFixed(0)}" y="${(yy + 6).toFixed(0)}" class="est-p">${esc(preis)}</text>` : "");
+  }).join("");
+  box.innerHTML = `<h3 class="ev-titel">🌳 Bakery Skilltree</h3>
+    <div class="est-lg"><span><i style="background:#3ee04a"></i>${arT("mehr Gingerbread Coins", "more Gingerbread Coins")}</span><span><i style="background:#38d6ef"></i>${arT("Stockings & Elfen", "Stockings & elves")}</span><span><i style="background:#c58cff"></i>${arT("Christmas-Event (Eier, Pets, Gifts)", "Christmas event (eggs, pets, gifts)")}</span><span><i style="background:#8a93a8"></i>${arT("bringt kaum etwas", "barely helps")}</span><span>${arT("Preise in Gingerbread Coins · auch die Felder hinter den „?“", "Prices in Gingerbread Coins · including the fields behind the “?”")}</span></div>
+    <div class="est-w"><svg viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${(x1 - x0).toFixed(0)} ${(y1 - y0).toFixed(0)}" style="width:100%;min-width:1150px;display:block" role="img" aria-label="Bakery Skilltree">${teile}</svg></div>`;
+  const w = box.querySelector(".est-w"); if (w) requestAnimationFrame(() => { w.scrollLeft = (w.scrollWidth - w.clientWidth) / 2; });
 }
 function evStart() {
   evLaden();
@@ -7085,7 +7110,7 @@ function gmStart() {
     <ol class="gm-stopps" id="gm-stopps"></ol>
     <button class="gm-alle" id="gm-alle" style="display:none">✓ ${arT("Alle Gifts abgegeben", "All gifts delivered")}</button>
     <p class="gm-tipp">${arT("Häuser auf der Karte antippen, um sie hinzuzufügen oder zu entfernen. Wenn du alles abgeliefert hast: „Alle Gifts abgegeben“ – dann neue Nummern eingeben.", "Tap houses on the map to add or remove them. Once everything is delivered: “All gifts delivered” – then enter your new numbers.")}</p>
-  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev cpr" id="cpr"></div>`;
+  </div><div class="gm-karte"><svg id="gm-svg" viewBox="100 10 880 560" role="img"></svg><div class="gm-lupe"><button id="gm-rechts" title="${arT("Karte drehen", "Rotate map")}">↻</button><button id="gm-links" title="${arT("Karte drehen", "Rotate map")}">↺</button><button id="gm-rein">+</button><button id="gm-raus">−</button></div></div></div><div class="ev" id="ev"></div><div class="ev" id="evg"></div><div class="ev" id="est"></div><div class="ev cpr" id="cpr"></div>`;
   evTabs();
   evStart(); cprLaden();
 // ---------- Karte: echte Positionen aus der Christmas-Map (Häuser, Wege, Bäume, Laternen) ----------
