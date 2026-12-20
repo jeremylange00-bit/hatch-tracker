@@ -3444,6 +3444,9 @@ HTML = r"""<!DOCTYPE html>
   .elf-quellen { display: flex; gap: 6px; flex-wrap: wrap; } .elf-q { display: flex; gap: 5px; align-items: baseline; font-size: 12px; padding: 3px 8px; border-radius: 8px; background: rgba(255,255,255,.05); } .elf-q small { color: var(--grau, #9fb3a7); } .elf-q b { color: #f5c542; }
   .elf-st { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; } .elf-st-k { padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 10px; }
   .elf-st-l div { display: flex; justify-content: space-between; font-size: 13.5px; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); } .elf-st-l b { color: #f5c542; font-variant-numeric: tabular-nums; }
+  .elf-luck { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 10px 16px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); cursor: pointer; user-select: none; } .elf-luck.an { border-color: #3ee04a; background: rgba(62,224,74,.1); }
+  .elf-luck input { display: none; } .elf-luck-sw { flex: none; width: 42px; height: 24px; border-radius: 999px; background: rgba(255,255,255,.15); position: relative; transition: background .2s; } .elf-luck-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: left .2s; }
+  .elf-luck.an .elf-luck-sw { background: #3ee04a; } .elf-luck.an .elf-luck-sw::after { left: 21px; } .elf-luck b { display: block; font-size: 14.5px; } .elf-luck small { font-size: 12.5px; color: var(--grau, #9fb3a7); }
   .gm-live-st { display: flex; align-items: center; gap: 8px; font-size: 14px; } .gm-live-st i { width: 10px; height: 10px; border-radius: 50%; background: #2fa86a; flex: none; animation: gmLivePuls 1.4s ease-in-out infinite; }
   .gm-live.weg { border-color: #e6a23c; background: rgba(230,162,60,.08); } .gm-live.weg .gm-live-st i { background: #e6a23c; }
   @keyframes gmLivePuls { 50% { opacity: .3; } }
@@ -6951,10 +6954,20 @@ const ELF = [["basicElf","Basic Elf",103763452241032,"Common",1.1,{},10,8],["sno
 const ELF_ST = [["Basic Stocking",126869191994945,500,[[45.0,"basicElf"],[30.0,"snowyElf"],[14.0,"gingerbreadElf"],[5.0,"frozenElf"],[1.0,"chocolateElf"],[0.2,"candyCaneElf"],[0.05,"ornamentElf"],[0.01,"crystalElf"],[0.001,"auroraElf"]]],["Chocolate Stocking",90115352457684,4000,[[35.0,"gingerbreadElf"],[28.0,"frozenElf"],[20.0,"chocolateElf"],[11.0,"candyCaneElf"],[4.5,"ornamentElf"],[1.2,"crystalElf"],[0.25,"auroraElf"],[0.05,"shadowElf"]]],["Frozen Stocking",127905692042016,50000,[[40.0,"chocolateElf"],[30.0,"candyCaneElf"],[18.0,"ornamentElf"],[8.01,"crystalElf"],[3.0,"auroraElf"],[0.9,"shadowElf"],[0.08,"starlightElf"],[0.01,"kingElf"]]]];
 const ELF_BOOST = {cuttingSpeed: "Cutting Speed", decoratingSpeed: "Decorating Speed", bakingSpeed: "Baking Speed", customerLuck: "Customer Luck", shapeLuck: "Shape Luck", doughLuck: "Dough Luck"};
 const ELF_FARBE = {Common: "#b8c4bd", Uncommon: "#5fd068", Rare: "#4aa8ff", Epic: "#b36bff", Legendary: "#ffb53b", Mythical: "#ff4d6d", Eternal: "#7af0ff", Secret: "#ff3b3b", Supreme: "#ffe14d"};
+let ELF_LUCK = false;
+const ELF_MAX_LUCK = 1.5;   // Stocking Luck I–III im Skilltree: +10 % +15 % +25 % – andere Quellen gibt es nicht
+function elfChancen(c, luck) {   // wie getLuckyRandom im Spiel: seltene zuerst ×Luck, das Häufigste bekommt den Rest
+  if (luck === 1) return c;
+  let rest = c.reduce((a, z) => a + z[0], 0); const aus = new Map();
+  const sortiert = c.map((z, i) => [z[0], i]).sort((a, b) => a[0] - b[0]);
+  sortiert.forEach(([ch, i], n) => { const v = n === sortiert.length - 1 ? rest : Math.min(ch * luck, rest); aus.set(i, v); rest -= v; });
+  return c.map((z, i) => [aus.get(i), z[1]]);
+}
 function elfZeichnen() {
   const box = $("elf"); if (!box) return;
+  const luck = ELF_LUCK ? ELF_MAX_LUCK : 1, ST = ELF_ST.map(([sn, ico, p, c]) => [sn, ico, p, elfChancen(c, luck)]);
   const x = v => "x" + (+v.toFixed(2)).toLocaleString("en-US");
-  const pct = v => (v < 0.01 ? v.toFixed(3) : v < 1 ? +v.toFixed(2) : +v.toFixed(1)) + "%";
+  const pct = v => (v < 0.1 ? +v.toFixed(4) : v < 1 ? +v.toFixed(3) : +v.toFixed(2)) + "%";
   box.innerHTML = `<h3 class="ev-titel">🧝 Elves</h3>
     <p class="ev-info">${arT("Alle Elfen aus den Stockings – mit Gingerbread-Multiplikator in Normal, Shiny und Rainbow, Extra-Boosts, Crafting-Kosten und Chancen.", "All elves from the stockings – with Gingerbread multiplier in Normal, Shiny and Rainbow, extra boosts, crafting cost and chances.")}</p>
     <div class="elf-regeln">
@@ -6964,7 +6977,7 @@ function elfZeichnen() {
     </div>
     <div class="elf-grid">${ELF.slice().reverse().map(([k, n, ico, r, m, boosts, cs, cr]) => {
       const f = ELF_FARBE[r] || "#ccc", url = bild(ico);
-      const quellen = ELF_ST.map(([sn, , , c]) => { const t = c.find(z => z[1] === k); return t ? `<span class="elf-q"><small>${esc(sn.replace(" Stocking", ""))}</small><b>${pct(t[0])}</b></span>` : ""; }).join("");
+      const quellen = ST.map(([sn, , , c]) => { const t = c.find(z => z[1] === k); return t ? `<span class="elf-q"><small>${esc(sn.replace(" Stocking", ""))}</small><b>${pct(t[0])}</b></span>` : ""; }).join("");
       const b = Object.entries(boosts);
       return `<div class="elf-k" style="--f:${f}">
         <div class="elf-kopf">${url ? `<img src="${esc(url)}" alt="">` : `<i>🧝</i>`}<div><b>${esc(n)}</b><small style="color:${f}">${r}</small></div></div>
@@ -6974,9 +6987,14 @@ function elfZeichnen() {
         ${quellen ? `<div class="elf-quellen">${quellen}</div>` : ""}
       </div>`; }).join("")}</div>
     <h3 class="ev-titel" style="margin-top:26px">🧦 Stockings</h3>
-    <div class="elf-st">${ELF_ST.map(([sn, ico, preis, c]) => `<div class="elf-st-k"><div class="elf-kopf">${bild(ico) ? `<img src="${esc(bild(ico))}" alt="">` : "<i>🧦</i>"}<div><b>${esc(sn)}</b><small>${evZahl(preis)} Gingerbread Coins</small></div></div>
+    <div class="elf-st">${ST.map(([sn, ico, preis, c]) => `<div class="elf-st-k"><div class="elf-kopf">${bild(ico) ? `<img src="${esc(bild(ico))}" alt="">` : "<i>🧦</i>"}<div><b>${esc(sn)}</b><small>${evZahl(preis)} Gingerbread Coins</small></div></div>
       <div class="elf-st-l">${c.map(([ch, k]) => { const e = ELF.find(z => z[0] === k) || []; return `<div><span style="color:${ELF_FARBE[e[3]] || "#ccc"}">${esc(e[1] || k)}</span><b>${pct(ch)}</b></div>`; }).join("")}</div></div>`).join("")}</div>
     <p class="ev-info" style="margin-top:10px">${arT("Chancen ohne Stocking Luck (Skilltree erhöht sie).", "Chances without Stocking Luck (the skill tree raises them).")}</p>`;
+  const luckBox = `<label class="elf-luck${ELF_LUCK ? " an" : ""}"><input type="checkbox" id="elf-luck"${ELF_LUCK ? " checked" : ""}><span class="elf-luck-sw"></span>
+    <span><b>🍀 Max Stocking Luck</b><small>${arT("Skilltree Stocking Luck I–III (+50 %) – mehr Luck gibt es für Stockings nicht", "Skill tree Stocking Luck I–III (+50%) – there's no other luck for stockings")}</small></span></label>`;
+  box.querySelector(".elf-regeln").insertAdjacentHTML("afterend", luckBox);
+  const lp = box.querySelector(".elf-st + .ev-info"); if (lp && ELF_LUCK) lp.textContent = arT("Chancen mit maximaler Stocking Luck (×1,5).", "Chances with max Stocking Luck (×1.5).");
+  $("elf-luck").onchange = e => { ELF_LUCK = e.target.checked; elfZeichnen(); };
 }
 function cprZeichnen() {
   const box = $("cpr"), l = (ACH.daten || {}).prestige; if (!box || !l || !l.length) return;

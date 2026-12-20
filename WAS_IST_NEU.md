@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.13
+## 🆕 Was ist neu in 10.41.14
+
+- **Elves (Web):** Schalter „🍀 Max Stocking Luck“ – zeigt die Stocking-Chancen mit vollem Skilltree-Luck (×1,5, gleiche Formel wie im Spiel).
+
+## Was war neu in 10.41.13
 
 - **Elves (Web):** Crafting-Kosten verständlicher („5 Normal → 1 Shiny · 3 Shiny → 1 Rainbow“); Elfen-Bilder erscheinen auch, wenn sie erst nach dem Öffnen geladen werden.
 
