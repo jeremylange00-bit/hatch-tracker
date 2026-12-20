@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.5
+## 🆕 Was ist neu in 10.41.6
+
+- **Index (Web):** Knopf „📄 Fehlende exportieren“ – Textdatei mit allen fehlenden Pets und Stufen, nach Egg sortiert, mit Chancen. Zum Teilen mit Helfern im Discord.
+
+## Was war neu in 10.41.5
 
 - **Bakery Skilltree:** neues Design im Spiel-Look – echte Icons aus dem Spiel, Preis-Pillen mit Gingerbread Coin, Spiel-Schrift, Hover-Effekte.
 
