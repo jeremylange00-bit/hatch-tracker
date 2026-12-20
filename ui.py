@@ -3431,7 +3431,7 @@ HTML = r"""<!DOCTYPE html>
   .est-hilfe { position: absolute; left: 12px; bottom: 10px; font-size: 12px; color: #bfe3ffaa; pointer-events: none; }
   .ix-teilen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; padding: 12px 14px; border: 1px solid var(--rand); border-radius: 14px; background: var(--karte, rgba(255,255,255,.03)); } .ix-teilen input { flex: 1; min-width: 240px; } .ix-teilen small { flex-basis: 100%; color: var(--grau); }
   .ev-uhr { position: relative; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 6px 0 12px; padding: 9px 14px 12px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); font-size: 13.5px; color: var(--grau, #9fb3a7); overflow: hidden; }
-  .ev-uhr:empty { display: none; } .ev-uhr b { color: #f5c542; font-variant-numeric: tabular-nums; font-size: 15px; } .ev-uhr i { font-style: normal; opacity: .5; }
+  .ev-uhr { min-height: 44px; box-sizing: border-box; } .ev-uhr:empty { display: none; } .ev-uhr b { color: #f5c542; font-variant-numeric: tabular-nums; font-size: 15px; } .ev-uhr i { font-style: normal; opacity: .5; }
   .ev-uhr-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.05); } .ev-uhr-bar i { display: block; height: 100%; background: linear-gradient(90deg, #f5a742, #f5c542); opacity: 1; transition: width 1s linear; }
   .elf-regeln { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 4px 0 16px; } .elf-regeln div { padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); display: grid; gap: 3px; } .elf-regeln b { font-size: 14.5px; } .elf-regeln span { font-size: 13px; color: var(--grau, #9fb3a7); }
   .elf-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
@@ -7195,6 +7195,7 @@ function evTabs() {
 }
 // Countdown bis zum nächsten Ranglisten-Update – ist er abgelaufen, lädt der Tab die neuen Plätze von selbst
 let evUhrGeladen = 0;
+const EV_UHR_HTML = {};   // letzter Inhalt je Countdown – beim Neuzeichnen sofort wieder einsetzen, damit nichts springt
 function evUhrTick() {
   const u = EV.d && EV.d.rl_uhr, els = document.querySelectorAll(".ev-uhr[data-uhr]");
   if (!u || !els.length || !$("seite-event") || !$("seite-event").classList.contains("aktiv")) return;
@@ -7206,7 +7207,7 @@ function evUhrTick() {
     const rest = t + (u.top || 60) + 8 - jetzt;   // +8 s: so lange braucht der Server ungefähr für den Abruf
     if (rest <= 0) faellig = true;
     const voll = el.dataset.uhr === "ginger" && u.voll ? u.voll + 20 - jetzt : null;
-    el.innerHTML = `<span class="ev-uhr-ic">🔄</span>` + (rest > 0 ? `<span>${arT("Nächstes Update in", "Next update in")}</span> <b>${mmss(rest)}</b>` : `<span>${arT("Wird aktualisiert …", "Updating …")}</span>`)
+    el.innerHTML = EV_UHR_HTML[el.dataset.uhr] = `<span class="ev-uhr-ic">🔄</span>` + (rest > 0 ? `<span>${arT("Nächstes Update in", "Next update in")}</span> <b>${mmss(rest)}</b>` : `<span>${arT("Wird aktualisiert …", "Updating …")}</span>`)
       + (voll != null && voll > 0 ? ` <i>·</i> <span>${arT("Plätze 101–1000 in", "Places 101–1000 in")}</span> <b>${mmss(voll)}</b>` : "")
       + `<div class="ev-uhr-bar"><i style="width:${Math.max(0, Math.min(100, (1 - rest / ((u.top || 60) + 8)) * 100)).toFixed(1)}%"></i></div>`;
   });
@@ -7232,7 +7233,7 @@ function evgZeichnen() {
     : `<div class="ev-info evg-nicht">${alle.length ? arT(`Du bist noch nicht in den Top ${alle.length} – back weiter! 🍪`, `You're not in the top ${alle.length} yet – keep baking! 🍪`) : ""}</div>`;
   box.innerHTML = `<h3 class="ev-titel">🍪 Total Gingerbread Coins</h3>
     <p class="ev-info">${arT("Die offizielle Rangliste aus dem Spiel – alle je verdienten Gingerbread Coins, Top 1000, direkt von PowerfulStudio, jede Minute (Plätze 101–1000 alle 2 Minuten). „Pro Stunde“ = Zuwachs in der letzten Stunde (braucht nach dem Start eine Stunde Anlauf).", "The official in-game leaderboard – all Gingerbread Coins ever earned, top 1000, straight from PowerfulStudio, every minute (places 101–1000: every 2 minutes). “Per hour” = gain in the last hour (needs an hour to warm up after launch).")}</p>
-    <div class="ev-uhr" data-uhr="ginger"></div>
+    <div class="ev-uhr" data-uhr="ginger">${EV_UHR_HTML.ginger || ""}</div>
     ${eigen}
     ${liste.length ? `<div class="evg-suche"><input type="search" id="evg-suche" placeholder="🔎 ${arT("Spieler suchen …", "Search player …")}" value="${esc(EV.gsuche || "")}" autocomplete="off"><span id="evg-treffer"></span></div>` : ""}
     <div class="evc-liste">${liste.length ? liste.map(z => zeile(z)).join("")
@@ -7402,7 +7403,7 @@ function evZeichnen() {
   box.innerHTML = `<h3 class="ev-titel">${EV.tab === "clans" ? "🏰 Clans · Christmas Candy" : "🍬 Total Christmas Candies"}</h3>
     <div class="ev-leiste"><div></div>
       <div class="ev-tabs klein"><button data-evnach="gesamt" class="${EV.nach === "gesamt" ? "an" : ""}">${arT("Gesamt", "Total")}</button><button data-evnach="h" class="${EV.nach === "h" ? "an" : ""}">${arT("Pro Stunde", "Per hour")}</button></div></div>
-    <p class="ev-info">${hinweis}</p>${EV.tab === "spiel" ? `<div class="ev-uhr" data-uhr="candy"></div><div class="cc" id="cc-box"></div>` : ""}
+    <p class="ev-info">${hinweis}</p>${EV.tab === "spiel" ? `<div class="ev-uhr" data-uhr="candy">${EV_UHR_HTML.candy || ""}</div><div class="cc" id="cc-box"></div>` : ""}
     ${EV.tab === "spiel" ? (ichOff ? `<div class="evc ich evg-ich"><b class="evc-p">${ichOff.platz}</b>${ichOff.avatar ? `<img src="${esc(ichOff.avatar)}" alt="">` : "<i></i>"}<div class="evc-n"><b>${esc(ichOff.name)}</b><small>${arT("Dein Platz", "Your rank")}</small></div>
       <div class="evc-w"><b>${evZahl(ichOff.w)}</b><small>Candy</small></div><div class="evc-w gruen"><b>${ichOff.h == null ? "–" : "+" + evZahl(ichOff.h)}</b><small>${arT("pro Stunde", "per hour")}</small></div><div class="evc-bar"><i style="width:100%"></i></div></div>`
       : (d.candy_offiziell || []).length ? `<div class="ev-info evg-nicht">${arT("Du bist noch nicht in den Top 100.", "You're not in the top 100 yet.")}</div>` : "") : ""}

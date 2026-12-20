@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.24
+## 🆕 Was ist neu in 10.41.25
+
+- **Event (Web):** Ranglisten springen beim automatischen Aktualisieren nicht mehr hoch und runter.
+
+## Was war neu in 10.41.24
 
 - **Candy-Check (Web):** ein- und ausklappbar (standardmäßig zu, letztes Ergebnis klein in der Kopfzeile).
 
