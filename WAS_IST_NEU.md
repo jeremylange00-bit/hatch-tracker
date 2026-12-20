@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.22
+## 🆕 Was ist neu in 10.41.23
+
+- **Candy-Check (Web):** spricht jetzt von Candy-Klicks („pro Klick“, „Candy-Klicks pro Stunde“).
+
+## Was war neu in 10.41.22
 
 - **Candy-Check (Web):** Multiplikator ohne Einheit („7“) zählt als Millionen; unmögliche Eingaben bekommen einen Hinweis.
 

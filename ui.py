@@ -7353,11 +7353,11 @@ function ccZeichnen() {
     ${CC.fehler ? `<div class="cc-fehler">${arT(...(CC_FEHLER[CC.fehler] || CC_FEHLER.daten))}</div>` : ""}
     ${e ? `<div class="cc-erg cc-${e.stufe}">
       <div class="cc-rechnung">
-        <div><span>${arT("Dein Multiplikator", "Your multiplier")}</span><b>${g(e.mult)}</b><small>${arT("pro Candy", "per candy")}</small></div><i>×</i>
-        <div><span>${arT("Candys pro Stunde", "Candies per hour")}</span><b>~${e.ticks_h.toLocaleString("de-DE")}</b><small>${arT(`etwa ${Math.round(e.ticks_s)} pro Sekunde – bei allen gleich`, `about ${Math.round(e.ticks_s)} per second – same for everyone`)}</small></div><i>=</i>
+        <div><span>${arT("Dein Multiplikator", "Your multiplier")}</span><b>${g(e.mult)}</b><small>${arT("pro Klick", "per click")}</small></div><i>×</i>
+        <div><span>${arT("Candy-Klicks pro Stunde", "Candy clicks per hour")}</span><b>~${e.ticks_h.toLocaleString("de-DE")}</b><small>${arT(`etwa ${Math.round(e.ticks_s)} pro Sekunde – bei allen gleich`, `about ${Math.round(e.ticks_s)} per second – same for everyone`)}</small></div><i>=</i>
         <div><span>${arT("Erwartet", "Expected")}</span><b>${g(e.erwartet_h)}/h</b></div>
         <div class="cc-bek"><span>${arT("Bekommen", "You got")}</span><b>${g(e.candy_h)}/h</b><small>${arT(`letzte ${e.minuten} Min`, `last ${e.minuten} min`)}</small></div></div>
-      <div class="cc-ampel"><b>${{gruen: "🟢", gelb: "🟡", rot: "🔴", hoch: "🔵"}[e.stufe]} ${Math.round(e.pct)}%</b><span>${arT(`von dem, was dein Multiplikator verspricht – effektiv ${g(e.effektiv)} pro Candy`, `of what your multiplier promises – effectively ${g(e.effektiv)} per candy`)}</span></div>
+      <div class="cc-ampel"><b>${{gruen: "🟢", gelb: "🟡", rot: "🔴", hoch: "🔵"}[e.stufe]} ${Math.round(e.pct)}%</b><span>${arT(`von dem, was dein Multiplikator verspricht – effektiv ${g(e.effektiv)} pro Klick`, `of what your multiplier promises – effectively ${g(e.effektiv)} per click`)}</span></div>
       <div class="cc-balken" title="${arT("Candy je 10 Minuten", "Candy per 10 minutes")}">${e.balken.map(b => `<i style="height:${b > 0 ? Math.max(6, b / mx * 100) : 0}%" class="${b > 0 ? "" : "leer"}"></i>`).join("")}</div>
       <small class="cc-bl">${arT("Candy je 10 Minuten", "Candy per 10 minutes")}${e.luecken ? ` · ${arT(`${e.luecken} Lücke(n) ohne Candy`, `${e.luecken} gap(s) with no candy`)}` : ""}</small>
       <p class="cc-grund">${arT(...CC_GRUND[e.grund])}</p></div>` : ""}`;
