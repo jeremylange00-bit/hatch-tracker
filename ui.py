@@ -3581,6 +3581,13 @@ HTML = r"""<!DOCTYPE html>
     html.web header nav .nav-shop > span:last-child { display: none; }
     html.web .kopf-advent { display: none !important; }
   }
+  /* Tabs oben genau mittig zur Seite (links Logo, rechts Profil) */
+  @media (min-width: 1280px) {
+    html.web header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+    html.web header > .kopf-links { justify-self: start; }
+    html.web header > nav:not(.nav-rechts) { justify-self: center; margin-left: 0 !important; }
+    html.web header > nav.nav-rechts { justify-self: end; min-width: 0; }
+  }
   /* ===== Handy (Web) ===== */
   @media (max-width: 760px), (max-height: 520px) and (orientation: landscape) {
     html.web header { flex-wrap: wrap; gap: 6px 8px; padding: 8px 10px 6px; }

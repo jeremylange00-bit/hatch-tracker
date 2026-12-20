@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.25
+## 🆕 Was ist neu in 10.41.26
+
+- **Web:** Tabs oben genau mittig zur Seite.
+
+## Was war neu in 10.41.25
 
 - **Event (Web):** Ranglisten springen beim automatischen Aktualisieren nicht mehr hoch und runter.
 
