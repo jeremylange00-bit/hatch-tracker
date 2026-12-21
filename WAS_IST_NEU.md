@@ -1,4 +1,9 @@
-## 🆕 Was ist neu in 10.41.28
+## 🆕 Was ist neu in 10.41.29
+
+- **Web:** Fredoka-Schrift (wie im Spiel) für Überschriften, Tabs und große Zahlen.
+- **Web:** Einheitliche Rarity-Leuchtringe um Pet-Bilder (Hatches, Live-Band, Rangliste, Punkte) – Supreme/Mysterious/Ultimate pulsieren.
+
+## Was war neu in 10.41.28
 
 - **Web:** Gift-Map aus dem Event-Tab genommen (hat jetzt ihren eigenen Tab oben); Event startet mit Candy.
 

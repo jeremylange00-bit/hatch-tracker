@@ -3581,6 +3581,22 @@ HTML = r"""<!DOCTYPE html>
     html.web header nav .nav-shop > span:last-child { display: none; }
     html.web .kopf-advent { display: none !important; }
   }
+  /* Fredoka (Comic-Look wie im Spiel) für Überschriften, Tabs und große Zahlen */
+  /* Einheitliche Rarity-Rahmen: überall derselbe Leuchtring je Seltenheit (der Rand selbst zeigt weiter Normal/Golden/Toxic/Galaxy) */
+  .kachel.rr-secret { --rr: var(--secret); } .kachel.rr-divine { --rr: var(--divine); } .kachel.rr-mysterious { --rr: var(--mysterious); }
+  .kachel.rr-supreme { --rr: var(--supreme); } .kachel.rr-exclusive { --rr: var(--exclusive); } .kachel.rr-ultimate { --rr: #ff5fd2; }
+  .kachel[class*="rr-secret"], .kachel[class*="rr-divine"], .kachel[class*="rr-mysterious"], .kachel[class*="rr-supreme"], .kachel[class*="rr-exclusive"], .kachel[class*="rr-ultimate"] {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--rr) 85%, transparent), 0 0 16px -3px var(--rr); }
+  .kachel.rr-supreme, .kachel.rr-mysterious { animation: rrPuls 2.4s ease-in-out infinite; }
+  .kachel.rr-ultimate { animation: rrPuls 1.6s ease-in-out infinite; }
+  @keyframes rrPuls { 50% { box-shadow: 0 0 0 2px var(--rr), 0 0 26px 2px var(--rr); } }
+  @media (prefers-reduced-motion: reduce) { .kachel[class*="rr-"] { animation: none !important; } }
+  html.web.fredoka h1, html.web.fredoka h2, html.web.fredoka h3, html.web.fredoka .ev-titel, html.web.fredoka header nav button,
+  html.web.fredoka .ev-tabs button, html.web.fredoka .evc-w b, html.web.fredoka .evc-p, html.web.fredoka .evc-n b, html.web.fredoka #kopf-tickets .kz,
+  html.web.fredoka .cc-ampel b, html.web.fredoka .cc-rechnung b, html.web.fredoka .et-werte b, html.web.fredoka .elf-b-w b, html.web.fredoka .elf-b-z b,
+  html.web.fredoka .elf-var b, html.web.fredoka .elf-kopf b, html.web.fredoka .knopf, html.web.fredoka .stat b, html.web.fredoka .wert
+  { font-family: "Fredoka", "Segoe UI", system-ui, sans-serif; font-weight: 700; letter-spacing: .01em; }
+  html.web.fredoka h2 { text-transform: none; letter-spacing: .02em; font-size: 15px; }
   #seite-event.nur-gm #ev-tabs { display: none; } #ev-tabs button[data-evt="gm"] { display: none; }
   /* Tabs oben genau mittig zur Seite (links Logo, rechts Profil) */
   @media (min-width: 1280px) {
@@ -5411,7 +5427,7 @@ HTML = r"""<!DOCTYPE html>
 // 10.21: Web-Modus – dieselbe Oberfläche läuft auch auf 1337tracker.com (ohne Spiele, Pet Battles, Tickets, Kisten, Türme)
 const WEB = !!window.WEB_MODUS;
 if (WEB) {
-  document.documentElement.classList.add("web");
+  document.documentElement.classList.add("web", "fredoka");   // Fredoka: Comic-Schrift wie im Spiel für Überschriften/Zahlen
   // Kopfzeile: links Profil + Clan, in der Mitte die Tabs, rechts Einstellungen + Sprache
   const h = document.querySelector("header"), n = h.querySelector("nav"), l = document.createElement("div"), r = document.createElement("nav");
   l.className = "kopf-links"; [...h.children].filter(c => c !== n).forEach(c => l.appendChild(c)); h.insertBefore(l, n);
@@ -8257,7 +8273,7 @@ function karteHtml(e, neu, uid) {
   if (tk != null && !WEB) teile.push(`<span class="hticket">+${tk.toLocaleString("de-DE")} 🎟️</span>`);
   teile.push(vorZeit(e.zeit));
   return `<div class="hatch b-${e.rar} ${neu ? "versteckt" : ""}" data-id="${esc(e.id)}">${e.shiny ? '<span class="schimmer"></span>' : ""}
-    <div class="kachel t${e.tier}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
+    <div class="kachel t${e.tier} rr-${e.rar}">${abzeichen(e.serial)}${e.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}
       <img ${bild(e.bild) ? `src="${bild(e.bild)}"` : 'style="visibility:hidden"'} data-bild="${esc(e.bild || "")}">${!bild(e.bild) && NP.has(e.name) ? '<span class="np-ico">🆕</span>' : ""}
       ${e.serial ? `<span class="serial">#${e.serial}</span>` : ""}
       ${(() => { const w = [];   // Wert, dann Candies, dann Tickets – wechseln sich ab
@@ -8494,7 +8510,7 @@ const LB = {x: 0, tempo: 55, pause: false, banner: false, warte: [], alt: [], ge
 const lbFlagge = l => /^[A-Z]{2}$/.test(l || "") ? `<img class="lb-flagge" src="/static/flaggen/${l.toLowerCase()}.svg" alt="${l}" title="${l}">` : "🌍";
 const lbName = h => [h.shiny ? "Shiny" : "", h.tier > 1 ? STUFE[h.tier] : "", h.name].filter(Boolean).join(" ");
 const lbKachel = h => { const b = bild(h.bild);   // genau wie das Bild im Hatches-Tab
-  return `<div class="kachel lb-k t${h.tier}">${h.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${h.wert ? `<span class="wert">${esc(h.wert)}</span>` : ""}</div>`; };
+  return `<div class="kachel lb-k t${h.tier} rr-${h.rar || ""}">${h.shiny ? '<span class="funkeln"><i></i><i></i><i></i><i></i></span>' : ""}${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${h.wert ? `<span class="wert">${esc(h.wert)}</span>` : ""}</div>`; };
 function lbChip(h) {
   const el = document.createElement("div"); el.className = "lb-chip" + (h.shiny ? " sh" : ""); el.style.setProperty("--f", `var(--${h.rar || "secret"})`);
   el.innerHTML = `${lbKachel(h)}
@@ -8826,7 +8842,7 @@ function rlZeile(sp, i, platz, kacheln, alle) {
   return `<div class="rl-z p${platz} ${uid === lvIch() ? "ich" : ""} ${RL.offen.has(uid) ? "auf" : ""} ${RL.start ? "" : "rein"}" style="--i:${i}" data-rl="${esc(uid)}">
     <div class="rl-nr">${platz}</div>${sp.avatar_url ? `<img class="rl-ava" src="${esc(sp.avatar_url)}" alt="">` : '<span class="rl-ava"></span>'}
     <div class="rl-n"><div><b>${esc(sp.anzeige || sp.name)}</b>${lvChip(uid, sp)}${trend}</div><small>${t ? lvTitelHTML(t) + " " : ""}${sp.gesamt} Hatches</small></div>
-    <div class="rl-best"><div class="kachel t${sp.best_tier || 1}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${sp.best_wert ? `<span class="wert">${esc(sp.best_wert)}</span>` : ""}</div>
+    <div class="rl-best"><div class="kachel t${sp.best_tier || 1} rr-${sp.best_rar || ""}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}${sp.best_wert ? `<span class="wert">${esc(sp.best_wert)}</span>` : ""}</div>
       <span><span class="r-${sp.best_rar}">${cap(sp.best_rar)}</span> ${esc(name)}</span></div>
     <div class="rl-bar"><i style="width:${(100 * (sp.punkte_roh || 0) / max).toFixed(1)}%"></i></div>
     <div class="rl-p">${esc(sp.punkte)}<small>Pkt</small></div>
@@ -8842,7 +8858,7 @@ function rlAufschl(sp, daten, tf) {
   const legende = SYSTEM_RAR.filter(r => proRar[r]).map(r => `<span><i class="pa-${r}"></i>${cap(r)} <b>${Math.round(100 * proRar[r] / gesamt)}%</b></span>`).join("");
   const pets = (sp.pets || []).map(pe => {
     const b = bild(pe.bild), fx = "";
-    return `<div class="pa-z"><div class="pa-anz${pe.n > 1 ? " mehr" : ""}">${pe.n}<small>×</small></div><div class="kachel t${pe.tier}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}</div>
+    return `<div class="pa-z"><div class="pa-anz${pe.n > 1 ? " mehr" : ""}">${pe.n}<small>×</small></div><div class="kachel t${pe.tier} rr-${pe.rar}">${b ? `<img src="${esc(b)}" alt="">` : '<img alt="" style="visibility:hidden">'}</div>
       <div class="pa-n"><b>${esc(pe.name)}</b><small>${pe.shiny ? '<span style="color:#fff">Shiny</span> ' : ""}${pe.stufe !== "Normal" ? `<span class="${stufeKlasse(pe.stufe)}">${pe.stufe}</span> ` : ""}<span class="r-${pe.rar}">${cap(pe.rar)}</span>${pe.wert ? ` · <span class="pa-w">${esc(pe.wert)}</span>` : ""}${fx}</small></div>
       <div class="pa-r"><small>${pe.n > 1 ? `${pe.n} × ${zahl(pe.pkt)} Pkt` : `${zahl(pe.pkt)} Pkt`}</small><b>+${zahl(pe.n * pe.pkt)}</b></div></div>`; }).join("");
   const rest = SYSTEM_RAR.filter(r => !["ultimate", "mysterious", "supreme"].includes(r) && proRar[r] != null).map(r => {
