@@ -3342,6 +3342,7 @@ HTML = r"""<!DOCTYPE html>
   .ach-leiter::before { content: ""; position: absolute; left: 25px; top: 14px; bottom: 14px; width: 2px; background: linear-gradient(180deg, rgba(255,201,74,.6), rgba(255,255,255,.06)); }
   .ach-stufe { position: relative; display: grid; grid-template-columns: 44px minmax(0,1fr); gap: 12px; align-items: center; }
   .ach-knoten { width: 44px; height: 44px; display: grid; place-items: center; z-index: 1; }
+  button.ach-knoten { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; } button.ach-knoten:hover span { transform: scale(1.12); border-color: #6be29a; } button.ach-knoten span { transition: transform .12s; }
   .ach-knoten span { min-width: 36px; height: 36px; padding: 0 4px; display: grid; place-items: center; border-radius: 50%; font-weight: 800; font-size: 10.5px; letter-spacing: -.3px; color: #ffe7a6; background: #1d1a2a; border: 2px solid rgba(255,201,74,.55); box-shadow: 0 0 0 4px var(--panel); }
   .ach-karte { display: grid; grid-template-columns: 190px minmax(0,1fr); gap: 14px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--rand); transition: border-color .12s; }
   .ach-karte:hover { border-color: rgba(255,206,92,.4); }
@@ -6291,6 +6292,7 @@ function achZeichnen() {
   const k = kats.find(x => x.k === ACH.wahl), alle = kats.reduce((s, x) => s + x.l.length, 0);
   const gesamt = achBonus(kats.flatMap(x => x.l)).filter(x => ["Luck", "Gems", "Clicks"].includes(x.n));
   const st = stand[k.k], wert = st ? st.w : null, geschafft = wert == null ? 0 : k.l.filter(e => wert >= e.z).length, naechst = wert == null ? null : k.l.find(e => wert < e.z);
+  const manuell = (ACH.daten.ohne_api || []).includes(k.k) && (!st || st.q === "manuell");   // ohne API-Daten: selbst abhaken
   const such = ACH.such.trim().toLowerCase();
   const zeilen = k.l.map((e, i) => ({e, i})).filter(({e}) => (ACH.filter !== "dauer" || e.b.some(b => b.t === "upgrade")) && (ACH.filter !== "pet" || e.b.some(b => b.t === "pet")) && (!such || e.b.some(b => b.n.toLowerCase().includes(such)) || e.n.toLowerCase().includes(such)));
   const bonus = achBonus(k.l);
@@ -6313,7 +6315,8 @@ function achZeichnen() {
       </div>
       ${st ? `<div class="ach-stand"><div class="ach-stand-t"><span>${arT("Dein Stand", "Your progress")}: <b>${achZiel(k, wert)}</b></span><span><b>${geschafft}</b>/${k.l.length} ${arT("geschafft", "done")}${naechst ? ` · ${arT("nächstes", "next")}: <b>${esc(naechst.n)}</b> ${arT("bei", "at")} ${achZiel(k, naechst.z)}` : " · ✓"}</span></div>
         <div class="ach-stand-b"><span style="width:${Math.round(100 * geschafft / k.l.length)}%"></span></div>
-        <div class="hinweis">${st.q === "profil" ? arT("Aus deinen Profil-Stats", "From your profile stats") : st.q === "rangliste" ? arT("Aus der offiziellen Candy-Rangliste (nur Top 100)", "From the official candy leaderboard (top 100 only)") : st.q === "clan" ? arT("Rebirths aus der Clan-Liste (nur wenn du in einem Clan bist)", "Rebirths from the clan list (only if you're in a clan)") : arT("Geöffnete Eggs aus deinem letzten seltenen Hatch", "Eggs opened from your latest rare hatch")} · ${arT("Stand", "as of")} ${new Date(st.zeit * 1000).toLocaleString(arEn() ? "en-US" : "de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}</div></div>` : ""}
+        <div class="hinweis">${st.q === "profil" ? arT("Aus deinen Profil-Stats", "From your profile stats") : st.q === "rangliste" ? arT("Aus der offiziellen Candy-Rangliste (nur Top 100)", "From the official candy leaderboard (top 100 only)") : st.q === "manuell" ? arT("Von dir abgehakt", "Ticked off by you") : st.q === "clan" ? arT("Rebirths aus der Clan-Liste (nur wenn du in einem Clan bist)", "Rebirths from the clan list (only if you're in a clan)") : arT("Geöffnete Eggs aus deinem letzten seltenen Hatch", "Eggs opened from your latest rare hatch")} · ${arT("Stand", "as of")} ${new Date(st.zeit * 1000).toLocaleString(arEn() ? "en-US" : "de-DE", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}</div></div>` : ""}
+      ${manuell ? `<div class="ach-stand"><div class="hinweis">✍️ ${ACH.daten.angemeldet ? arT("Tippe auf den Kreis einer Stufe, um alles bis dahin abzuhaken (nochmal tippen = zurück).", "Tap a tier's circle to tick off everything up to it (tap again to undo).") : arT("Melde dich an, um geschaffte Stufen abzuhaken.", "Log in to tick off finished tiers.")}</div></div>` : ""}
       ${!st && (ACH.daten.ohne_api || []).includes(k.k) ? `<div class="ach-stand"><div class="hinweis">ℹ️ ${k.k === "christmasEvent2026" ? arT("Deine gesammelten Christmas Candies gibt das Spiel nur für die Top 100 der Candy-Rangliste heraus – darum siehst du hier keinen Fortschritt.", "The game only shares collected Christmas Candies for the top 100 of the candy leaderboard – that's why you don't see progress here.") : arT("Für diese Kategorie gibt das Spiel (PowerfulStudio-API) keine Werte heraus – darum kann der Tracker hier keinen Fortschritt zeigen.", "The game (PowerfulStudio API) doesn't share values for this category – that's why the tracker can't show progress here.")}</div></div>` : ""}
       <div class="ach-werkzeug">
         <div class="rl-umschalter"><button data-achf="alle" class="${ACH.filter === "alle" ? "an" : ""}">${arT("Alle Stufen", "All tiers")}</button><button data-achf="dauer" class="${ACH.filter === "dauer" ? "an" : ""}">⬆️ ${arT("Mit dauerhaftem Bonus", "With permanent boost")}</button>${k.l.some(e => e.b.some(b => b.t === "pet")) ? `<button data-achf="pet" class="${ACH.filter === "pet" ? "an" : ""}">🐾 ${arT("Mit Pet", "With pet")}</button>` : ""}</div>
@@ -6321,7 +6324,7 @@ function achZeichnen() {
       </div>
       <div class="ach-leiter">${zeilen.length ? zeilen.map(({e, i}) => { const fertig = wert != null && wert >= e.z, ist = naechst === e;
         return `<div class="ach-stufe${fertig ? " fertig" : ""}${ist ? " jetzt" : ""}">
-          <div class="ach-knoten"><span>${fertig ? "✓" : esc(achNummer(e.n))}</span></div>
+          ${manuell && ACH.daten.angemeldet ? `<button class="ach-knoten" data-achab="${i}" title="${arT("Bis hier abhaken", "Tick off up to here")}"><span>${fertig ? "✓" : esc(achNummer(e.n))}</span></button>` : `<div class="ach-knoten"><span>${fertig ? "✓" : esc(achNummer(e.n))}</span></div>`}
           <div class="ach-karte">
             <div class="ach-ziel"><small>${esc(e.n)}${ist ? ` <i class="ach-tag">${arT("Nächstes", "Next")}</i>` : ""}</small><b title="${esc(String(e.z))}">${achZiel(k, e.z)}</b></div>
             <div class="ach-beloh">${e.b.map(achChip).join("")}</div>
@@ -6329,6 +6332,11 @@ function achZeichnen() {
     </div>`;
   box.querySelectorAll("[data-achk]").forEach(b => b.onclick = () => { ACH.wahl = b.dataset.achk; ACH.such = ""; if (ACH.filter === "pet") ACH.filter = "alle"; achZeichnen(); const p = box.querySelector(".ach-panel"); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({behavior: "smooth", block: "start"}); });
   box.querySelectorAll("[data-achf]").forEach(b => b.onclick = () => { ACH.filter = b.dataset.achf; achZeichnen(); });
+  box.querySelectorAll("[data-achab]").forEach(b => b.onclick = async () => {
+    const i = +b.dataset.achab, n = (st && st.stufen === i + 1) ? i : i + 1;   // nochmal auf die letzte geschaffte = eine zurück
+    const y = window.scrollY; let r = null; try { r = await pywebview.api.erfolg_abhaken(k.k, n); } catch (e) {}
+    if (r && r.ok) { ACH.daten.stand = r.stand; achZeichnen(); window.scrollTo(0, y); }
+  });
   const s = $("ach-such"); s.oninput = () => { ACH.such = s.value; clearTimeout(ACH.t); ACH.t = setTimeout(() => { achZeichnen(); const n = $("ach-such"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 200); };
 }
 async function multLaden() {

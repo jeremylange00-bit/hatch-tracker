@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.32
+## 🆕 Was ist neu in 10.41.33
+
+- **Web – Achievements:** Bei Playtime Rewards, Fruit Eater, Fishing, Honey, Village und Christmas Event kannst du geschaffte Stufen jetzt selbst abhaken (Kreis der Stufe antippen).
+
+## Was war neu in 10.41.32
 
 - **Web – Achievements:** Christmas Event zeigt jetzt deinen Fortschritt, wenn du in den Top 100 der Candy-Rangliste bist. Für Playtime Rewards, Fruit Eater, Fishing, Honey und Village gibt das Spiel keine Werte heraus – dort steht jetzt ein Hinweis statt leerer Anzeige.
 
