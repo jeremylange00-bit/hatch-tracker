@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.27
+## 🆕 Was ist neu in 10.41.28
+
+- **Web:** Gift-Map aus dem Event-Tab genommen (hat jetzt ihren eigenen Tab oben); Event startet mit Candy.
+
+## Was war neu in 10.41.27
 
 - **Web:** Gift-Map als eigener Tab oben in der Leiste.
 

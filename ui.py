@@ -3581,7 +3581,7 @@ HTML = r"""<!DOCTYPE html>
     html.web header nav .nav-shop > span:last-child { display: none; }
     html.web .kopf-advent { display: none !important; }
   }
-  #seite-event.nur-gm #ev-tabs { display: none; }
+  #seite-event.nur-gm #ev-tabs { display: none; } #ev-tabs button[data-evt="gm"] { display: none; }
   /* Tabs oben genau mittig zur Seite (links Logo, rechts Profil) */
   @media (min-width: 1280px) {
     html.web header { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
@@ -7199,8 +7199,9 @@ function evTabs() {
     try { sessionStorage.setItem("hd-evt", k); } catch (e) {}
   };
   tabs.addEventListener("click", e => { const b = e.target.closest("button[data-evt]"); if (b) zeigen(b.dataset.evt); });
-  let start = "gm"; try { start = sessionStorage.getItem("hd-evt") || "gm"; } catch (e) {}
-  zeigen(liste.some(([k]) => k === start) ? start : "gm");
+  let start = "spiel"; try { start = sessionStorage.getItem("hd-evt") || "spiel"; } catch (e) {}
+  if (start === "gm") start = "spiel";   // Gift-Map hat einen eigenen Tab oben
+  zeigen(liste.some(([k]) => k === start) ? start : "spiel");
 }
 // Countdown bis zum nächsten Ranglisten-Update – ist er abgelaufen, lädt der Tab die neuen Plätze von selbst
 let evUhrGeladen = 0;
@@ -7945,6 +7946,7 @@ function zeige(name) {
   if (nurGift) name = "event";
   { const se = $("seite-event"); if (se) se.classList.toggle("nur-gm", nurGift); }
   if (nurGift) setTimeout(() => { const b = document.querySelector('#ev-tabs button[data-evt="gm"]'); if (b && !b.classList.contains("an")) b.click(); }, 0);
+  else if (WEB && name === "event") setTimeout(() => { const an = document.querySelector('#ev-tabs button.an'); if (an && an.dataset.evt === "gm") { const b = document.querySelector('#ev-tabs button[data-evt="spiel"]'); if (b) b.click(); } }, 0);
   $("kopf-tickets").classList.toggle("aktiv", name === "tickets");
   if (name === "admin" && !(D.config && D.config.darf_belohnen)) name = "start";
   if (name === "spiele" && aktivesSpiel === "advent") document.querySelector('nav button[data-seite="spiele"]').classList.remove("aktiv");
