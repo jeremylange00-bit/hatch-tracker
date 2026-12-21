@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.30
+## 🆕 Was ist neu in 10.41.31
+
+- **Web (nur Admin):** Knopf „🧊 3D“ zur versteckten 3D-Halle (Prototyp).
+
+## Was war neu in 10.41.30
 
 - **Web:** Statt eines zweiten Rarity-Rings leuchtet jetzt der Rand der Variante (Golden/Toxic/Galaxy) selbst – Supreme/Mysterious/Ultimate pulsieren.
 
