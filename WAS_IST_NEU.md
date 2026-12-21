@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.31
+## 🆕 Was ist neu in 10.41.32
+
+- **Web – Achievements:** Christmas Event zeigt jetzt deinen Fortschritt, wenn du in den Top 100 der Candy-Rangliste bist. Für Playtime Rewards, Fruit Eater, Fishing, Honey und Village gibt das Spiel keine Werte heraus – dort steht jetzt ein Hinweis statt leerer Anzeige.
+
+## Was war neu in 10.41.31
 
 - **Web (nur Admin):** Knopf „🧊 3D“ zur versteckten 3D-Halle (Prototyp).
 
