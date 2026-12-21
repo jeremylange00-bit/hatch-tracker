@@ -3582,15 +3582,11 @@ HTML = r"""<!DOCTYPE html>
     html.web .kopf-advent { display: none !important; }
   }
   /* Fredoka (Comic-Look wie im Spiel) für Überschriften, Tabs und große Zahlen */
-  /* Einheitliche Rarity-Rahmen: überall derselbe Leuchtring je Seltenheit (der Rand selbst zeigt weiter Normal/Golden/Toxic/Galaxy) */
-  .kachel.rr-secret { --rr: var(--secret); } .kachel.rr-divine { --rr: var(--divine); } .kachel.rr-mysterious { --rr: var(--mysterious); }
-  .kachel.rr-supreme { --rr: var(--supreme); } .kachel.rr-exclusive { --rr: var(--exclusive); } .kachel.rr-ultimate { --rr: #ff5fd2; }
-  .kachel[class*="rr-secret"], .kachel[class*="rr-divine"], .kachel[class*="rr-mysterious"], .kachel[class*="rr-supreme"], .kachel[class*="rr-exclusive"], .kachel[class*="rr-ultimate"] {
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--rr) 85%, transparent), 0 0 16px -3px var(--rr); }
-  .kachel.rr-supreme, .kachel.rr-mysterious { animation: rrPuls 2.4s ease-in-out infinite; }
-  .kachel.rr-ultimate { animation: rrPuls 1.6s ease-in-out infinite; }
-  @keyframes rrPuls { 50% { box-shadow: 0 0 0 2px var(--rr), 0 0 26px 2px var(--rr); } }
-  @media (prefers-reduced-motion: reduce) { .kachel[class*="rr-"] { animation: none !important; } }
+  /* Pet-Bilder: der Rand der Variante (Golden/Toxic/Galaxy) leuchtet überall – kein zweiter Ring; Supreme/Mysterious/Ultimate pulsieren */
+  .kachel[class*="rr-"]::before { opacity: .85; }
+  .kachel.rr-supreme::before, .kachel.rr-mysterious::before { animation: pulsglow 2.4s ease-in-out infinite; }
+  .kachel.rr-ultimate::before { animation: pulsglow 1.6s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .kachel[class*="rr-"]::before { animation: none !important; } }
   html.web.fredoka h1, html.web.fredoka h2, html.web.fredoka h3, html.web.fredoka .ev-titel, html.web.fredoka header nav button,
   html.web.fredoka .ev-tabs button, html.web.fredoka .evc-w b, html.web.fredoka .evc-p, html.web.fredoka .evc-n b, html.web.fredoka #kopf-tickets .kz,
   html.web.fredoka .cc-ampel b, html.web.fredoka .cc-rechnung b, html.web.fredoka .et-werte b, html.web.fredoka .elf-b-w b, html.web.fredoka .elf-b-z b,

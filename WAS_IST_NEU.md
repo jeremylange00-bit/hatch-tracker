@@ -1,4 +1,8 @@
-## 🆕 Was ist neu in 10.41.29
+## 🆕 Was ist neu in 10.41.30
+
+- **Web:** Statt eines zweiten Rarity-Rings leuchtet jetzt der Rand der Variante (Golden/Toxic/Galaxy) selbst – Supreme/Mysterious/Ultimate pulsieren.
+
+## Was war neu in 10.41.29
 
 - **Web:** Fredoka-Schrift (wie im Spiel) für Überschriften, Tabs und große Zahlen.
 - **Web:** Einheitliche Rarity-Leuchtringe um Pet-Bilder (Hatches, Live-Band, Rangliste, Punkte) – Supreme/Mysterious/Ultimate pulsieren.
