@@ -17651,14 +17651,7 @@ function lvTitelNeu() {
 }
 let holeLeicht = true;   // 10.16.4: erster Abruf nur Konten & Co., große Daten (Spiele, Pets, Bilder, Index) direkt danach
 let seiteWiederDa = false;
-function dreiKnopf() {   // versteckter 3D-Prototyp: Knopf nur für den Admin
-  if (!WEB || !(D.spiele && D.spiele.admin) || $("nav-3d")) return;
-  const n = document.querySelector("header nav:not(.nav-rechts)"); if (!n) return;
-  const b = document.createElement("button"); b.id = "nav-3d"; b.textContent = "🧊 3D"; b.title = "3D-Halle (Beta, nur für dich)";
-  b.onclick = () => { location.href = "/3d"; }; n.appendChild(b);
-}
 function seiteWiederherstellen() {   // nach F5: wieder auf die Seite, die vorher offen war
-  dreiKnopf();
   if (seiteWiederDa || !D.config) return; seiteWiederDa = true;
   let n = null; try { n = sessionStorage.getItem("hd-seite"); } catch (e) {}
   if (n && n !== "start" && ($("seite-" + n) || (n === "giftmap" && $("seite-event")))) { try { zeige(n); } catch (e) { console.error(e); } }
