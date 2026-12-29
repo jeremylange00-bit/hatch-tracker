@@ -3513,6 +3513,12 @@ HTML = r"""<!DOCTYPE html>
   .gm-karte .gm-tanne-s { fill: #fff; opacity: .9; }
   .gm-karte .gm-licht { fill: #ffe9a0; opacity: .45; } .gm-karte .gm-laterne { fill: #6b4a12; }
   .gm-karte .route-u { fill: none; stroke: #7a0f22; stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+  .gm-karte .route-rest { fill: none; stroke: #ff3b5c; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 2 7; opacity: .5; }
+  .gm-karte .gm-du .du-ring { fill: #2fa86a; opacity: .35; animation: gmPuls 1.6s ease-out infinite; }
+  .gm-karte .gm-du .du-punkt { fill: #2fa86a; stroke: #fff; stroke-width: 3; }
+  .gm-karte .gm-du text { font: 900 11px "Segoe UI", sans-serif; fill: #fff; paint-order: stroke; stroke: #0d4a2c; stroke-width: 3.5px; text-anchor: middle; }
+  .gm-karte svg.hat-route .haus.an:not(.naechst) { opacity: .8; }
+  .gm-karte .haus.naechst .gm-hk { transform: scale(1.7); }
   .gm-karte .route { fill: none; stroke: #ff3b5c; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 14 10; animation: gmLauf 1s linear infinite; }
   @keyframes gmLauf { to { stroke-dashoffset: -24; } }
   .gm-karte .haus { cursor: pointer; outline: none; }   /* kein eckiger Fokus-Kasten beim Anklicken */
@@ -7625,9 +7631,13 @@ function planen(startK, ziele, anker) {
       <rect x="-2.8" y="6" width="5.6" height="4.5" fill="#d99a00"/><rect x="-8" y="10.5" width="16" height="3.6" rx="1.4" fill="#b07d00"/>`);
   for (const k of ["p2027", "part2"]) auf(P[k][0][0], P[k][0][1], `<circle r="17" fill="#1c2b5e" stroke="#8fd3ff" stroke-width="3"/><circle r="11" fill="none" stroke="#c9b6ff" stroke-width="3" stroke-dasharray="14 6"/><circle r="4" fill="#fff"/>`);
   auf(P.spawn[0][0], P.spawn[0][1] - 2, `<circle r="9" fill="#2fa86a" stroke="#fff" stroke-width="2"/><path d="M-3.5,0 l2.5,2.5 4.5,-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`);
+  const routeRest = el("path", {d: "", class: "route-rest"});   // spätere Stopps: nur dünn gepunktet
   const routeU = el("path", {d: "", class: "route-u"});
-  const routeEl = el("path", {d: "", class: "route"});
-  const startEl = el("circle", {r: 8, fill: "#2fa86a", stroke: "#fff", "stroke-width": 3, style: "display:none"});
+  const routeEl = el("path", {d: "", class: "route"});   // nur der Weg zum nächsten Haus: dick und animiert
+  // „Du“-Punkt: wo du laut Liste gerade bist (Start oder das zuletzt abgegebene Haus)
+  const startEl = el("g", {class: "gm-du gm-auf", "data-x": 0, "data-y": 0, style: "display:none"});
+  el("circle", {r: 15, class: "du-ring"}, startEl); el("circle", {r: 8, class: "du-punkt"}, startEl);
+  el("text", {x: 0, y: -14}, startEl).textContent = arT("DU", "YOU");
   for (const [name, [x, y]] of ORTE) { const t = el("text", {x, y, "text-anchor": "middle", "dominant-baseline": "central", class: "gm-auf-t", "data-x": x, "data-y": y}, el("g", {class: "ort"})); t.textContent = name; }
   // Häuser: Lebkuchenhaus mit Schatten, Dach, Zuckerguss und Nummernschild
   const HAUS = {};
@@ -7665,14 +7675,18 @@ function planen(startK, ziele, anker) {
     const offen = gewaehlt;
     const letzter = vonHaus ?? STARTS[startSel.value] ?? STARTS.gifts;
     const ord = planen(letzter, offen, ANKER); letzteOrd = ord;
-    let pts = [], cur = letzter;
-    for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
-    routeEl.setAttribute("d", pts.length ? pfad(pts) : ""); routeU.setAttribute("d", pts.length ? pfad(pts) : "");
-    const sp = knoten[letzter]; startEl.setAttribute("cx", sp[0]); startEl.setAttribute("cy", sp[1]); startEl.style.display = ord.length ? "" : "none";
+    let pts = [], erst = [], cur = letzter;
+    for (const n of ord) { pts = pts.concat(weg(cur, ANKER[n])); pts.push(lage(n)); if (!erst.length) erst = pts.slice(); pts.push(knoten[ANKER[n]]); cur = ANKER[n]; }
+    const rest = pts.slice(Math.max(0, erst.length - 1));
+    routeEl.setAttribute("d", erst.length ? pfad(erst) : ""); routeU.setAttribute("d", erst.length ? pfad(erst) : "");
+    routeRest.setAttribute("d", ord.length > 1 ? pfad(rest) : "");
+    const sp = knoten[letzter], w = welt.dataset.winkel || 0; startEl.dataset.x = sp[0]; startEl.dataset.y = sp[1];
+    startEl.setAttribute("transform", `translate(${sp[0]},${sp[1]}) rotate(${-w})`); startEl.style.display = ord.length || gewaehlt.length || (typeof LIVE !== "undefined" && LIVE.an) ? "" : "none";
+    startEl.parentNode.appendChild(startEl);
     svg.classList.toggle("hat-route", ord.length > 0);   // andere Häuser treten zurück, solange eine Route da ist
     for (const [n, h] of Object.entries(HAUS)) { const i = ord.indexOf(+n);
       if (i >= 0) h.g.parentNode.appendChild(h.g);   // gewählte Häuser obenauf zeichnen
-      h.g.classList.toggle("an", i >= 0); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
+      h.g.classList.toggle("an", i >= 0); h.g.classList.toggle("naechst", i === 0); h.m.style.display = i >= 0 ? "" : "none"; h.mt.textContent = i + 1; }
     for (const b of chips.children) { const n = +b.dataset.n; b.classList.toggle("an", offen.includes(n)); }
     if (document.activeElement !== eingabe) eingabe.value = gewaehlt.join(" ");
     $("gm-alle").style.display = gewaehlt.length ? "" : "none";
@@ -7882,12 +7896,15 @@ function planen(startK, ziele, anker) {
     // fast jedes Mal irgendeine Zeile anders (oder gar nicht) – dann wäre nie etwas übernommen worden.
     // Haus kommt dazu, wenn es in 2 der letzten 3 Lesungen stand; es fliegt raus, wenn es in den letzten 3 fehlte.
     const H = LIVE.hist = (LIVE.hist || []).concat([r.n.slice()]).slice(-5);
+    const K = LIVE.khist = (LIVE.khist || []).concat([!!r.kopf && r.n.length > 0]).slice(-5);   // Lesung mit Überschrift = verlässlich
     const zaehl = n => H.slice(-3).filter(l => l.includes(n)).length;
     const alleN = [...new Set(H.flat())];
     const frisch = !gewaehlt.length && r.n.length > 0;
     const basis = LIVE.erst ? [] : gewaehlt.slice();
     const dazuK = alleN.filter(n => !basis.includes(n) && (frisch || zaehl(n) >= 2));
-    const wegK = H.length >= 3 ? basis.filter(n => zaehl(n) === 0) : [];
+    // Abgegeben: fehlt in den letzten 2 verlässlichen Lesungen (statt 3) → Haus verschwindet nach ~1–2 s
+    const sicher2 = H.length >= 2 && K[K.length - 1] && K[K.length - 2];
+    const wegK = basis.filter(n => (H.length >= 3 && zaehl(n) === 0) || (sicher2 && !H[H.length - 1].includes(n) && !H[H.length - 2].includes(n)));
     const sollte = basis.filter(n => !wegK.includes(n)).concat(dazuK.filter(n => r.n.includes(n) || zaehl(n) >= 2));
     const key = [...sollte].sort((a, b) => a - b).join(",");
     const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = sollte.length; if (!LIVE.gefunden) { LIVE.gefunden = true; liveAnzeigen(); }
@@ -7938,6 +7955,7 @@ function planen(startK, ziele, anker) {
   // Drehen: die Karte dreht sich, Häuser, Namen und Symbole bleiben aufrecht
   function drehen(w) {
     winkel = ((w % 360) + 360) % 360;
+    welt.dataset.winkel = winkel;
     welt.setAttribute("transform", `rotate(${winkel} ${MITTE[0]} ${MITTE[1]})`);
     svg.querySelectorAll(".gm-auf").forEach(e => e.setAttribute("transform", `translate(${e.dataset.x},${e.dataset.y}) rotate(${-winkel})`));
     svg.querySelectorAll(".gm-auf-t").forEach(e => e.setAttribute("transform", `rotate(${-winkel} ${e.dataset.x} ${e.dataset.y})`));
