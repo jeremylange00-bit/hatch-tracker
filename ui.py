@@ -7771,7 +7771,7 @@ function planen(startK, ziele, anker) {
   const LIVE = {an: false, stream: null, video: null, cap: null, worker: null, takt: null, letzter: null, angewandt: null, status: "", n: 0, beschaeftigt: false};
   function liveText() {
     return LIVE.status === "laden" ? arT("Live-Erkennung startet …", "Live detection starting …")
-      : LIVE.status === "ok" ? arT(`Live: ${LIVE.n} Häuser in der Liste`, `Live: ${LIVE.n} houses on the list`)
+      : LIVE.status === "ok" ? arT(`Live: ${LIVE.n} Häuser in der Liste`, `Live: ${LIVE.n} houses on the list`) + (LIVE.ms ? ` · ${(LIVE.ms / 1000).toFixed(1).replace(".", arT(",", "."))} s` : "")
       : LIVE.status === "weg" ? arT("Live: Delivery List nicht im Bild", "Live: Delivery List not visible") : arT("Live: suche Delivery List …", "Live: looking for the Delivery List …");
   }
   function liveAnzeigen() {
@@ -7874,7 +7874,7 @@ function planen(startK, ziele, anker) {
           else if (LIVE.an && LIVE.status !== "weg" && LIVE.status !== "suche") { LIVE.status = "suche"; liveAnzeigen(); }
         }
         if (LIVE.bereich) {
-          const r = LIVE.bereich, bw = r.x1 - r.x0, bh = r.y1 - r.y0, s = Math.max(1, Math.min(4, 48 / r.h)); g.imageSmoothingQuality = "high";
+          const r = LIVE.bereich, bw = r.x1 - r.x0, bh = r.y1 - r.y0, s = Math.max(1, Math.min(3, 38 / r.h)); g.imageSmoothingQuality = "high";
           c.width = Math.round(bw * s); c.height = Math.round(bh * s); g.drawImage(b, r.x0, r.y0, bw, bh, 0, 0, c.width, c.height);
           const t0 = performance.now(), {data} = await LIVE.worker.recognize(c);
           const e = gmListeLesen(data.text); LIVE.ms = Math.round(performance.now() - t0);
@@ -7887,6 +7887,7 @@ function planen(startK, ziele, anker) {
       }
     } catch (e) {}
     LIVE.beschaeftigt = false;
+    if (LIVE.an && LIVE.bereich) { const k = LIVE.kanal || (LIVE.kanal = new MessageChannel()); k.port1.onmessage = liveRunde; k.port2.postMessage(0); }   // gleich weiterlesen (kein Warten auf den Takt, wird im Hintergrund nicht gebremst)
   }
   function liveAnwenden(r) {
     if (!r.sichtbar) {
@@ -7904,7 +7905,12 @@ function planen(startK, ziele, anker) {
     const dazuK = alleN.filter(n => !basis.includes(n) && (frisch || zaehl(n) >= 2));
     // Abgegeben: fehlt in den letzten 2 verlässlichen Lesungen (statt 3) → Haus verschwindet nach ~1–2 s
     const sicher2 = H.length >= 2 && K[K.length - 1] && K[K.length - 2];
-    const wegK = basis.filter(n => (H.length >= 3 && zaehl(n) === 0) || (sicher2 && !H[H.length - 1].includes(n) && !H[H.length - 2].includes(n)));
+    // Das Haus, das laut Route als Nächstes (oder Übernächstes) dran ist, schon nach 1 verlässlichen Lesung abhaken,
+    // wenn alle anderen Häuser in dieser Lesung da sind – so sieht eine echte Abgabe aus. Alles andere: 2 Lesungen.
+    const jetzt = H[H.length - 1], sicher1 = K[K.length - 1];
+    const fehltJetzt = basis.filter(n => !jetzt.includes(n));
+    const schnell = sicher1 && fehltJetzt.length >= 1 && fehltJetzt.length <= 2 && fehltJetzt.every(n => letzteOrd.slice(0, 3).includes(n)) ? fehltJetzt : [];
+    const wegK = basis.filter(n => schnell.includes(n) || (H.length >= 3 && zaehl(n) === 0) || (sicher2 && !H[H.length - 1].includes(n) && !H[H.length - 2].includes(n)));
     const sollte = basis.filter(n => !wegK.includes(n)).concat(dazuK.filter(n => r.n.includes(n) || zaehl(n) >= 2));
     const key = [...sollte].sort((a, b) => a - b).join(",");
     const vorher = LIVE.status; LIVE.status = "ok"; LIVE.n = sollte.length; if (!LIVE.gefunden) { LIVE.gefunden = true; liveAnzeigen(); }
