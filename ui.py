@@ -8659,6 +8659,7 @@ function zeichneHatches(animieren) {
   $("seite-hatches").classList.remove("wackelt");   // laufende Animation nicht abwürgen   // neue Hatches rollen beim Öffnen der Seite rein
   webKontoLeiste("hatches");
   const konten = sichtbareKonten("hatches", D.konten);
+  if (window.hatchDesign && hatchDesign(konten, animieren)) return;   // andere Designs (nur Web, static/hatchdesigns.js)
   const box = $("spalten");
   if (!konten.length) {
     box.style.gridTemplateColumns = "1fr";
@@ -8718,7 +8719,7 @@ $("test-hatch").onclick = () => {
 };
 
 function bilderNachtragen() {
-  document.querySelectorAll(".hatch .kachel:not(.rollt) > img[data-bild]").forEach(img => {
+  document.querySelectorAll(".hatch .kachel:not(.rollt) > img[data-bild], .hv-pet > img[data-bild]").forEach(img => {
     const url = bild(img.dataset.bild);
     if (url && img.getAttribute("src") !== url) { img.src = url; img.style.visibility = "visible"; }
   });
