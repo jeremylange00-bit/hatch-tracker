@@ -17315,9 +17315,7 @@ function zeichneIndex() {
      <div class="gross">${prozent(a, b)}% <span style="font-size:14px;color:var(--grau)">${a.toLocaleString("de-DE")} / ${b.toLocaleString("de-DE")}</span></div>
      <div class="balken"><div style="width:${prozent(a, b)}%;background:${farbe}"></div></div></div>`;
   $("index-balken").innerHTML = balken("Pets entdeckt", pets, D.pets.length, "#5865f2") + balken("Varianten", pn, pmax, "#f1c40f");
-  $("index-neu").innerHTML = D.index_neu.length ? D.index_neu.slice(0, 20).map(n =>
-    `<span class="chip">${esc(n.text)} <span style="color:var(--grau);font-weight:400">${vorZeit(n.zeit)}</span></span>`).join("")
-    : '<span class="hinweis">Noch nichts – neue Einträge seit dem Start erscheinen hier.</span>';
+  $("index-neu").innerHTML = ""; $("index-neu").style.display = "none";   // Liste der letzten Index-Einträge entfernt (Wunsch: zu viel)
   $("index-info").textContent = D.index_zeit ? `Index von @${c.name} · Stand: ${new Date(D.index_zeit * 1000).toLocaleTimeString("de-DE")} · ${D.index.size} Einträge · aktualisiert sich alle 5 Minuten` : "Index wird geladen ...";
   const such = $("f-suche").value.trim().toLowerCase(), welt = $("f-welt").value, rar = $("f-rar").value, zeig = $("f-zeige").value;
   const rang = r => { const i = RAR_REIHE.indexOf(r); return i < 0 ? 99 : i; };
