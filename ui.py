@@ -8885,7 +8885,7 @@ async function clDetail(id) {
         <div class="cl-stat"><b>${d.level ?? "–"}</b><small>LEVEL</small></div><div class="cl-stat"><b>${d.mitglieder.length}</b><small>MITGLIEDER</small></div></div></div>
     <div class="cl-raster"><div class="karte"><div class="label">Mitglieder · nach Rebirths · klicken für den Zuwachs</div>${d.mitglieder.map((m, i) => `<div class="cl-m ${CL.offen.has(m.uid) ? "auf" : ""}" data-cm="${m.uid}"><b style="color:var(--grau)">${i + 1}</b>
         ${m.avatar ? `<img class="ava" src="${esc(m.avatar)}" alt="">` : '<span class="ava"></span>'}<div><b>${esc(m.name)}</b>${m.leader ? '<span class="rk">Leader</span>' : ""}<div class="bb"><i style="width:${((m.rebirths || 0) / maxB * 100).toFixed(1)}%"></i></div></div>
-        <div class="r">${esc(m.rebirths_text)}<small>Rebirths</small></div><div class="cl-zws">${zw(m)}</div></div>`).join("")}</div>
+        <div class="r">${esc(m.rebirths_text)}<small>Rebirths</small></div><div class="cl-zws">${zw(m)}${m.season != null ? `<div class="cl-zw"><b>${esc(m.season)}</b><small>Season ${esc(d.season)}</small></div>` : ""}${m.seit ? `<div class="cl-zw"><b>${new Date(m.seit).toLocaleDateString(arEn() ? "en-GB" : "de-DE", {day: "2-digit", month: "2-digit", year: "numeric"})}</b><small>im Clan seit</small></div>` : ""}</div></div>`).join("")}</div>
       <div><div class="karte"><div class="label">🔴 Hatches des Clans · live</div>${d.hatches.length ? d.hatches.map(h => `<div class="cl-h">${lbKachel(h)}<div><span class="r-${h.rar}">${esc(cap(h.rar))}</span> ${esc(lbName(h))}<small>${esc(h.spieler)} · ${vorZeit(h.zeit * 1000)}</small></div></div>`).join("") : '<div class="hinweis">Noch keine Hatches von Mitgliedern gesehen.</div>'}</div>
         <div class="karte" style="margin-top:14px"><div class="label">Clan-Hatch der Woche</div>${d.woche ? `<div class="cl-h">${lbKachel(d.woche)}<div style="font-size:16px"><span class="r-${d.woche.rar}">${esc(cap(d.woche.rar))}</span> ${esc(lbName(d.woche))}<small>${esc(d.woche.spieler)} · ${vorZeit(d.woche.zeit * 1000)}</small></div></div>` : '<div class="hinweis">Diese Woche noch nichts.</div>'}</div></div></div></div>`;
   $("cl-zur").onclick = () => { CL.id = null; CL.daten = null; zeichneClans(); };
@@ -17458,6 +17458,7 @@ function ixKaesten(x) {
   const s = x.s, k = s.st.filter(y => y.t <= x.p.stufen).map(y => `<span class="ixn-k t${y.t}${y.a || y.b ? " ja" : ""}" title="${STUFE[y.t]}">${KURZ[y.t]}</span>`).join("");
   return `<span class="ixn-ks">${k}<span class="ixn-k sh${s.st.some(y => y.b) ? " ja" : ""}" title="Shiny">✨</span></span>`;
 }
+const ixEggKey = n => String(n).toLowerCase().replace(/[^a-z0-9]/g, "").replace(/egg$/, "");
 function ixEggsZeichnen(liste, staende) {
   const box = $("index-eggs");
   if (!IX.eggs) { box.innerHTML = '<div class="leer">Eggs werden geladen ...</div>'; ixEggsLaden(); return; }
@@ -17474,7 +17475,10 @@ function ixEggsZeichnen(liste, staende) {
   const bilderFehlen = []; eggs.forEach(o => o.zeige.forEach(x => { if (x.p.bild && !D.bilder[x.p.bild]) bilderFehlen.push(x.p.bild); }));
   if (bilderFehlen.length) pywebview.api.bilder_anfordern([...new Set(bilderFehlen)].slice(0, 300));
   // 1) Wohin als Nächstes?
-  const tipp = eggs.filter(o => o.p > 0).sort((a, b) => b.p - a.p || b.neu - a.neu).slice(0, 3);
+  // nur Eggs, die der Spieler schon geöffnet hat (offizielle Stats) – sonst kämen Vorschläge, die er sich noch nicht leisten kann
+  if (IX.offenEggs === undefined) { IX.offenEggs = null; pywebview.api.eggs_geoeffnet().then(l => { IX.offenEggs = new Set((l || []).map(ixEggKey)); zeichneIndex(); }).catch(() => {}); }
+  const lohnt = eggs.filter(o => o.p > 0), schon = IX.offenEggs ? lohnt.filter(o => IX.offenEggs.has(ixEggKey(o.e.egg))) : [];
+  const tipp = (schon.length ? schon : lohnt).sort((a, b) => b.p - a.p || b.neu - a.neu).slice(0, 3);
   const tippHtml = tipp.length ? `<div class="ixn-tipp"><div class="ixn-tipp-t">🧭 <span>Wohin als Nächstes?</span></div><div class="ixn-tipp-r">${tipp.map((o, i) => {
       return `<button class="ixn-tk" data-ixgo="${esc(o.e.egg)}"><span class="ixn-platz">${["🥇", "🥈", "🥉"][i]}</span>${ixEggIcon(o.e, o.st.v, o.st.vmax, false, true)}
         <div><b>${esc(o.e.egg)}</b><small>${o.neu ? `<em>${o.neu}</em> <span>${o.neu === 1 ? "neues Pet" : "neue Pets"}</span> · ` : ""}<em>${o.st.fehlt}</em> <span>${o.st.fehlt === 1 ? "Variante fehlt" : "Varianten fehlen"}</span></small>
