@@ -412,6 +412,38 @@ HTML = r"""<!DOCTYPE html>
   .ixf { text-align: center; min-width: 0; } .ixf img, .ixf .ixk-l { width: 48px; height: 48px; object-fit: contain; display: block; margin: 0 auto; filter: grayscale(.6) brightness(.8); }
   .ixf b { display: block; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ixf small { font-size: 10px; font-weight: 700; }
   .ixe-welt { font-size: 13px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--grau); margin: 4px 0 8px; }
+  /* 1.56: Index neu */
+  .ixn-tipp { background: linear-gradient(135deg, rgba(88,101,242,.22), rgba(241,196,15,.12)); border: 2px solid rgba(241,196,15,.45); border-radius: 16px; padding: 12px 14px; margin: 0 0 14px; }
+  .ixn-tipp-t { font-weight: 900; font-size: 17px; margin-bottom: 8px; }
+  .ixn-tipp-r { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .ixn-tk { display: flex; align-items: center; gap: 10px; text-align: left; background: rgba(0,0,0,.28); border: 2px solid var(--rand); border-radius: 13px; padding: 9px 11px; color: #fff; font: inherit; cursor: pointer; }
+  .ixn-tk:hover { border-color: #f1c40f; } .ixn-tk b { display: block; font-size: 15px; } .ixn-tk small { display: block; color: var(--grau); font-size: 12px; } .ixn-tk em { font-style: normal; color: #fff; font-weight: 800; }
+  .ixn-tk .ixn-jeder em { color: #f1c40f; } .ixn-platz { font-size: 22px; }
+  .ixn-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+  .ixn-filter button { padding: 7px 14px; border-radius: 11px; border: 2px solid var(--rand); background: rgba(255,255,255,.05); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+  .ixn-filter button.an { background: #f1c40f; color: #1a1406; border-color: transparent; }
+  .ixn-fertig { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 12px; margin: 0 0 12px; border-radius: 12px; background: rgba(46,204,113,.1); border: 1.5px solid rgba(46,204,113,.35); }
+  .ixn-fertig-t { color: #2ecc71; font-weight: 800; margin-right: 6px; } .ixn-fertig-t em { font-style: normal; }
+  .ixn-fe .ixegg-echt.klein, .ixn-fe .ixegg.klein { width: 30px; height: 34px; }
+  .ixn-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; margin-bottom: 14px; align-items: start; }
+  .ixn-ei { background: var(--panel); border: 2px solid var(--rand); border-radius: 16px; padding: 10px 12px; scroll-margin-top: 80px; }
+  .ixn-ei.blink { animation: ixnBlink 1.4s ease-out 2; } @keyframes ixnBlink { 30% { border-color: #f1c40f; box-shadow: 0 0 22px rgba(241,196,15,.6); } }
+  .ixn-kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; } .ixn-t { flex: 1; min-width: 0; } .ixn-t > b { font-size: 16px; display: block; }
+  .ixn-t small { color: var(--grau); font-size: 12px; } .ixn-t small b { color: #fff; } .ixn-t .balken { margin-top: 4px; height: 6px; }
+  .ixn-pz { font-weight: 900; font-size: 18px; color: #f1c40f; }
+  .ixn-pets { display: grid; gap: 5px; }
+  .ixn-pet { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 8px; padding: 5px 7px; border-radius: 10px; background: rgba(0,0,0,.22); }
+  .ixn-pet.neu { box-shadow: inset 0 0 0 1.5px rgba(241,196,15,.55); }
+  .ixn-pet > img, .ixn-pet > .ixk-l { width: 40px; height: 40px; object-fit: contain; }
+  .ixn-pet.neu > img { filter: grayscale(1) brightness(.55); }
+  .ixn-pn { min-width: 0; } .ixn-pn b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ixn-pn small { font-size: 11px; color: var(--grau); }
+  .ixn-neu { font-style: normal; color: #f1c40f; font-weight: 900; }
+  .ixn-ks { display: flex; gap: 3px; }
+  .ixn-k { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; font-size: 9px; font-weight: 900; color: rgba(255,255,255,.4); border: 1.5px dashed rgba(255,255,255,.28); }
+  .ixn-k.ja { border-style: solid; color: #1a1406; } .ixn-k.t1.ja { background: #dfe3ea; border-color: #dfe3ea; } .ixn-k.t2.ja { background: #f4c51a; border-color: #f4c51a; }
+  .ixn-k.t3.ja { background: #4cd964; border-color: #4cd964; } .ixn-k.t4.ja { background: #a35cff; border-color: #a35cff; color: #fff; } .ixn-k.t5.ja { background: linear-gradient(135deg,#ff5e5e,#ffd35e,#5eff8b,#5ec8ff,#b45eff); }
+  .ixn-k.sh { font-size: 11px; } .ixn-k.sh.ja { background: rgba(255,230,102,.25); border-color: #ffe066; }
+  @media (max-width: 520px) { .ixn-raster { grid-template-columns: 1fr; } .ixn-k { width: 21px; height: 21px; } }
   .ixe-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; margin-bottom: 12px; }
   .ixei { display: grid; justify-items: center; gap: 3px; padding: 10px 6px 9px; border-radius: 14px; background: var(--panel); border: 2px solid var(--rand); color: #fff; cursor: pointer; font: inherit; min-width: 0; }
   .ixei:hover { border-color: rgba(255,255,255,.25); } .ixei.an { border-color: #f1c40f; box-shadow: 0 0 0 3px rgba(241,196,15,.18); } .ixei.fertig { border-color: rgba(59,165,93,.55); }
@@ -17330,6 +17362,7 @@ function zeichneIndex() {
   liste.sort((a, b) => rang(a.rar) - rang(b.rar) || a.name.localeCompare(b.name));
   if (WEB) { $("ix-kopf").style.display = ""; const eg = IX.ansicht === "eggs";
     $("index-eggs").style.display = eg ? "" : "none"; $("index-raster").style.display = eg ? "none" : "";
+    ["f-welt", "f-rar", "f-zeige", "index-jetzt"].forEach(id => { $(id).style.display = eg ? "none" : ""; });
     if (eg) { $("index-mehr").style.display = "none"; ixEggsZeichnen(liste, staende); return; } }
   const sichtbar = liste.slice(0, indexLimit);
   $("index-mehr").style.display = liste.length > indexLimit ? "block" : "none";
@@ -17406,43 +17439,79 @@ function ixWeltKopf(wn, staende) {
     ${fehlt.length ? `<button class="knopf grau klein" data-ixw="${wn}">${auf ? "Ausblenden" : `${fehlt.length} <span>fehlende Pets</span>`}</button>` : '<span class="ixw-ok">✓ komplett</span>'}` : ""}</div>
     ${auf && fehlt.length ? `<div class="ixw-fehlt">${fehlt.map(p => { const b = bild(p.bild); return `<div class="ixf" title="${esc(p.name)}">${b ? `<img src="${esc(b)}" alt="" loading="lazy">` : '<span class="ixk-l"></span>'}<b>${esc(p.name)}</b><small class="r-${p.rar}">${cap(p.rar)}</small></div>`; }).join("")}</div>` : ""}`;
 }
+// ---------------- 1.56 (Web): Index neu – „Wohin als Nächstes?“, Ei-Karten mit den fehlenden Pets, Filter nach Stufe
+// Eine Variante zählt wie im Spiel als „hast du“, wenn Normal oder Shiny dieser Stufe da ist. Der ✨-Kasten = irgendein Shiny vom Pet.
+const IXF = [["alles", "Alles Fehlende"], ["neu", "Neue Pets"], ["2", "Golden fehlt"], ["3", "Toxic fehlt"], ["4", "Galaxy fehlt"], ["s", "✨ Shiny fehlt"]];
+try { IX.filter = localStorage.getItem("ix-filter") || "alles"; } catch (e) { IX.filter = "alles"; }
+function ixPetFehlt(x) {   // was fehlt diesem Pet? {stufen: [t…], neu, shiny}
+  const s = x.s, st = s.st.filter(y => y.t <= x.p.stufen);
+  return {stufen: st.filter(y => !(y.a || y.b)).map(y => y.t), neu: !s.n, shiny: !s.st.some(y => y.b)};
+}
+function ixPasst(x, f) {
+  const m = ixPetFehlt(x);
+  if (f === "neu") return m.neu;
+  if (f === "s") return m.shiny;
+  if (f === "2" || f === "3" || f === "4") return m.stufen.includes(+f) && x.p.stufen >= +f;
+  return m.stufen.length > 0;
+}
+function ixKaesten(x) {
+  const s = x.s, k = s.st.filter(y => y.t <= x.p.stufen).map(y => `<span class="ixn-k t${y.t}${y.a || y.b ? " ja" : ""}" title="${STUFE[y.t]}">${KURZ[y.t]}</span>`).join("");
+  return `<span class="ixn-ks">${k}<span class="ixn-k sh${s.st.some(y => y.b) ? " ja" : ""}" title="Shiny">✨</span></span>`;
+}
 function ixEggsZeichnen(liste, staende) {
   const box = $("index-eggs");
   if (!IX.eggs) { box.innerHTML = '<div class="leer">Eggs werden geladen ...</div>'; ixEggsLaden(); return; }
   if (!IX.eggs.length) { box.innerHTML = '<div class="leer">Noch keine Egg-Daten.</div>'; return; }
-  const erlaubt = new Set(liste.map(p => p.name)), such = $("f-suche").value.trim().toLowerCase(), jetzt = null;   // „Gerade am Hatchen“ entfernt: der Hatch-Feed kennt nur Secrets & Co., das Egg war oft falsch
-  const eggs = IX.eggs.map(e => ({e, st: ixEggStand(e, staende)})).map(o => ({...o, sicht: o.st.pets.filter(x => erlaubt.has(x.name) || (such && o.e.egg.toLowerCase().includes(such)))}))
-    .filter(o => o.st.pets.length && o.sicht.length);
-  if (IX.wahl === null && jetzt) IX.wahl = jetzt;   // null = noch nichts gewählt, "" = bewusst zugeklappt
-  eggs.sort((a, b) => (b.e.egg === jetzt) - (a.e.egg === jetzt) || (!a.st.fehlt) - (!b.st.fehlt) || a.st.fehlt - b.st.fehlt || b.e.zuletzt - a.e.zuletzt);
-  const fehlt = []; eggs.forEach(o => o.sicht.forEach(x => [x.p.bild, ...(o.e.egg === IX.wahl ? x.p.bilder || [] : [])].forEach(id => { if (id && !D.bilder[id]) fehlt.push(id); })));
-  if (fehlt.length) pywebview.api.bilder_anfordern([...new Set(fehlt)].slice(0, 300));
-  if (!eggs.length) { box.innerHTML = '<div class="leer">Keine Pets für diesen Filter.</div>'; return; }
-  if (IX.wahl && !eggs.some(o => o.e.egg === IX.wahl)) IX.wahl = "";
-  const w = eggs.find(o => o.e.egg === IX.wahl), wpz = w && w.st.vmax ? Math.round(100 * w.st.v / w.st.vmax) : 0;
+  const such = $("f-suche").value.trim().toLowerCase(), f = IX.filter || "alles";
+  const eggs = IX.eggs.map(e => ({e, st: ixEggStand(e, staende)})).filter(o => o.st.pets.length);
+  eggs.forEach(o => {
+    o.zeige = o.st.pets.filter(x => ixPasst(x, f) && (!such || x.name.toLowerCase().includes(such) || o.e.egg.toLowerCase().includes(such)));
+    o.zeige.sort((a, b) => ixPetFehlt(b).neu - ixPetFehlt(a).neu || (b.c || 0) - (a.c || 0) || a.name.localeCompare(b.name));
+    o.neu = o.st.pets.filter(x => !x.s.n).length;
+    // Chance pro Hatch, ein Pet zu ziehen, bei dem dir noch eine Stufe fehlt (nur Eggs mit echten Chancen)
+    o.p = o.e.chancen ? o.st.pets.filter(x => ixPetFehlt(x).stufen.length).reduce((a, x) => a + (x.c || 0), 0) : 0;
+  });
+  const bilderFehlen = []; eggs.forEach(o => o.zeige.forEach(x => { if (x.p.bild && !D.bilder[x.p.bild]) bilderFehlen.push(x.p.bild); }));
+  if (bilderFehlen.length) pywebview.api.bilder_anfordern([...new Set(bilderFehlen)].slice(0, 300));
+  // 1) Wohin als Nächstes?
+  const tipp = eggs.filter(o => o.p > 0).sort((a, b) => b.p - a.p || b.neu - a.neu).slice(0, 3);
+  const tippHtml = tipp.length ? `<div class="ixn-tipp"><div class="ixn-tipp-t">🧭 <span>Wohin als Nächstes?</span></div><div class="ixn-tipp-r">${tipp.map((o, i) => {
+      return `<button class="ixn-tk" data-ixgo="${esc(o.e.egg)}"><span class="ixn-platz">${["🥇", "🥈", "🥉"][i]}</span>${ixEggIcon(o.e, o.st.v, o.st.vmax, false, true)}
+        <div><b>${esc(o.e.egg)}</b><small>${o.neu ? `<em>${o.neu}</em> <span>${o.neu === 1 ? "neues Pet" : "neue Pets"}</span> · ` : ""}<em>${o.st.fehlt}</em> <span>${o.st.fehlt === 1 ? "Variante fehlt" : "Varianten fehlen"}</span></small>
+        <small class="ixn-jeder"><span>Chance auf etwas Neues pro Hatch:</span> <em>${ixChance(Math.min(100, o.p))}</em></small></div></button>`; }).join("")}</div></div>` : "";
+  // 2) Filter nach Stufe
+  const filterHtml = `<div class="ixn-filter">${IXF.map(([id, n]) => `<button data-ixf="${id}" class="${f === id ? "an" : ""}">${n}</button>`).join("")}</div>`;
+  // 3) Ei-Karten nach Welt, fertige Eier zusammengeklappt
   const wRang = w => w === "event" ? 900 : (w || 999);
   const welten = [...new Set(eggs.map(o => o.e.welt || 0))].sort((a, b) => wRang(a) - wRang(b));
-  const eiKnopf = o => { const {e, st} = o;
-      const fehltV = st.vmax - st.v;   // „41/72“ = 41 von 72 Varianten (alle Stufen aller Pets) im Index
-      const fehltPets = fehltV;
-      return `<button class="ixei${e.egg === IX.wahl ? " an" : ""}${!fehltPets ? " fertig" : ""}" data-ixe="${esc(e.egg)}">
-        ${ixEggIcon(e, st.v, st.vmax, e.egg === jetzt)}
-        <b>${esc(e.egg)}</b>${e.voll ? "" : '<span class="ixei-tag">ab Secret</span>'}<small class="${!fehltPets ? "ok" : ""}">${!fehltPets ? "✓ komplett" : `<em>${fehltV}</em> ${fehltV === 1 ? "Variante fehlt" : "Varianten fehlen"}`}</small></button>`; };
-  box.innerHTML = `${eggs.some(o => !o.e.voll) ? '<div class="hinweis" style="margin:0 0 10px">Bei Eiern mit „ab Secret“ kennt die Seite bisher nur die seltenen Pets aus dem Hatch-Feed.</div>' : ""}
-    ${welten.map(wn => `${wn === "event" ? '<div class="ixe-welt"><span>Event</span></div>' : wn ? ixWeltKopf(wn, staende) : welten.length > 1 ? '<div class="ixe-welt"><span>Weitere Eggs</span></div>' : ""}<div class="ixe-raster">${eggs.filter(o => (o.e.welt || 0) === wn).map(eiKnopf).join("")}</div>`).join("")}
-    ${w ? `<div class="ixe auf" data-ixe="${esc(w.e.egg)}"><div class="ixe-kopf">${ixEggIcon(w.e, w.st.v, w.st.vmax, false, true)}
-      <div class="ixe-t"><b>${esc(w.e.egg)}</b>${w.e.egg === jetzt ? '<span class="ixe-jetzt">Gerade am Hatchen</span>' : ""}
-        <small><b>${w.st.hat}/${w.st.pets.length}</b> Pets · <b>${w.st.v}/${w.st.vmax}</b> Varianten${w.e.kosten ? ` · <span>${arT("Preis", "Price")}</span> <b>${evZahl(w.e.kosten)}</b> ${w.e.waehrung === "christmasCandy" ? "Candy" : "Gems"}` : ""}</small><div class="balken"><div style="width:${wpz}%"></div></div></div>
-      <div class="ixe-pz">${!w.st.fehlt ? "✓" : wpz + "%"}</div></div>
-      <div class="ixe-pets">${w.sicht.map(x => ixKachel(x)).join("")}</div>
-      <div class="hinweis ixe-leg"><span>Farbig = hast du · blass = fehlt noch</span>${w.e.chancen ? ` · <span>${arT("Chancen = Grundchance im Spiel, ohne Luck", "Chances = base chance in the game, without luck")}</span>` : ""}</div></div>` : ""}`;
-  // aufgeklapptes Egg direkt unter die Reihe des angeklickten Eis setzen (nicht ganz unten auf der Seite)
-  const panel = box.querySelector(".ixe.auf"), knopf = w && [...box.querySelectorAll(".ixei")].find(k => k.dataset.ixe === w.e.egg);
-  if (panel && knopf) { let letzt = knopf; for (let n = knopf.nextElementSibling; n && n.classList.contains("ixei") && n.offsetTop === knopf.offsetTop; n = n.nextElementSibling) letzt = n;
-    panel.style.gridColumn = "1 / -1"; letzt.after(panel);
-    if (IX.scrollen) { IX.scrollen = false; const r = panel.getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) panel.scrollIntoView({block: r.height > innerHeight ? "start" : "nearest", behavior: "smooth"}); } }
-  box.querySelectorAll(".ixei").forEach(k => k.onclick = () => { IX.wahl = IX.wahl === k.dataset.ixe ? "" : k.dataset.ixe; IX.scrollen = !!IX.wahl; zeichneIndex(); });   // nochmal klicken = zuklappen
-  box.querySelectorAll("[data-ixw]").forEach(k => k.onclick = () => { const n = +k.dataset.ixw; IX.weltAuf.has(n) ? IX.weltAuf.delete(n) : IX.weltAuf.add(n); zeichneIndex(); });
+  const karte = o => {
+    const {e, st} = o, pz = st.vmax ? Math.round(100 * st.v / st.vmax) : 0;
+    return `<div class="ixn-ei" id="ixn-${esc(e.egg).replace(/[^a-zA-Z0-9]/g, "_")}" data-egg="${esc(e.egg)}">
+      <div class="ixn-kopf">${ixEggIcon(e, st.v, st.vmax, false, true)}<div class="ixn-t"><b>${esc(e.egg)}</b>
+        <small><b>${st.v}/${st.vmax}</b> <span>Varianten</span>${e.kosten ? ` · <b>${evZahl(e.kosten)}</b> ${e.waehrung === "christmasCandy" ? "Candy" : "Gems"}` : ""}</small>
+        <div class="balken"><div style="width:${pz}%"></div></div></div><div class="ixn-pz">${pz}%</div></div>
+      <div class="ixn-pets">${o.zeige.map(x => { const b = bild(x.p.bild), m = ixPetFehlt(x);
+        return `<div class="ixn-pet${m.neu ? " neu" : ""}">${b ? `<img src="${esc(b)}" alt="" loading="lazy">` : '<span class="ixk-l"></span>'}
+          <div class="ixn-pn"><b>${esc(x.name)}</b><small><span class="r-${x.p.rar}">${cap(x.p.rar)}</span>${x.c != null ? ` · ${ixChance(x.c)}` : ""}${m.neu ? ' · <em class="ixn-neu">NEU</em>' : ""}</small></div>${ixKaesten(x)}</div>`; }).join("")}</div></div>`;
+  };
+  const kompletteEier = eggs.filter(o => !o.st.fehlt);
+  let koerper = "", gezeigt = 0;
+  for (const wn of welten) {
+    const inWelt = eggs.filter(o => (o.e.welt || 0) === wn && o.zeige.length).sort((a, b) => (a.e.kosten || 0) - (b.e.kosten || 0) || a.e.egg.localeCompare(b.e.egg));
+    if (!inWelt.length) continue;
+    gezeigt += inWelt.length;
+    koerper += `<div class="ixe-welt">${wn === "event" ? "<span>Event</span>" : wn ? `<span>Welt</span> ${wn}` : "<span>Weitere Eggs</span>"}</div><div class="ixn-raster">${inWelt.map(karte).join("")}</div>`;
+  }
+  const leer = !gezeigt ? `<div class="leer">${f === "alles" && !such ? "🎉 <span>Dir fehlt in keinem Ei mehr etwas!</span>" : "<span>Für diesen Filter fehlt dir nichts.</span>"}</div>` : "";
+  const fertigHtml = kompletteEier.length ? `<div class="ixn-fertig"><span class="ixn-fertig-t">✓ <em>${kompletteEier.length}</em> <span>${kompletteEier.length === 1 ? "Ei komplett" : "Eier komplett"}</span></span>
+    ${kompletteEier.map(o => `<span class="ixn-fe" title="${esc(o.e.egg)}">${ixEggIcon(o.e, 1, 1, false, true)}</span>`).join("")}</div>` : "";
+  box.innerHTML = tippHtml + filterHtml + fertigHtml + koerper + leer +
+    `<div class="hinweis ixe-leg"><span>Kästchen: N = Normal · G = Golden · T = Toxic · Gx = Galaxy · ✨ = Shiny. Farbig = hast du, leer = fehlt.</span>${eggs.some(o => o.e.chancen) ? ` <span>${arT("Chancen = Grundchance im Spiel, ohne Luck", "Chances = base chance in the game, without luck")}</span>` : ""}</div>`;
+  box.querySelectorAll("[data-ixf]").forEach(b => b.onclick = () => { IX.filter = b.dataset.ixf; try { localStorage.setItem("ix-filter", IX.filter); } catch (e) {} zeichneIndex(); });
+  box.querySelectorAll("[data-ixgo]").forEach(b => b.onclick = () => {
+    if ((IX.filter || "alles") !== "alles") { IX.filter = "alles"; zeichneIndex(); }
+    const k = [...$("index-eggs").querySelectorAll(".ixn-ei")].find(x => x.dataset.egg === b.dataset.ixgo); if (!k) return;
+    k.scrollIntoView({block: "start", behavior: "smooth"}); k.classList.remove("blink"); void k.offsetWidth; k.classList.add("blink"); });
 }
 // neue eigene Hatches sofort als Index-Eintrag werten (der echte Index kommt nur alle 5 Minuten)
 function ixNeueHatches() {
