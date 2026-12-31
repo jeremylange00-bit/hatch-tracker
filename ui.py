@@ -8192,8 +8192,8 @@ function zeichneTopHatches() {
   $("top-tag").parentElement.style.display = "";
   const monat = new Date().toLocaleDateString("de-DE", {month: "long"});
   const webTop = k => D.top && D.top[k] ? {e: D.top[k].e, k: D.top[k].k} : null;   // Web: bester Hatch aller angemeldeten Spieler
-  zeichneTopHatch("top-tag", "🏆 Hatch des Tages", "HATCH DES TAGES!", WEB ? webTop("tag") : besterHatch(e => heute(e.zeit)), "Heute noch nichts Seltenes gehatcht.");
-  zeichneTopHatch("top-monat", `👑 Hatch des Monats · ${monat}`, "HATCH DES MONATS!", WEB ? webTop("monat") : besterHatch(e => imMonat(e.zeit)), "Diesen Monat noch nichts Seltenes gehatcht.");
+  zeichneTopHatch("top-tag", "🏆 Hatch des Tages", arT("HATCH DES TAGES!", "HATCH OF THE DAY!"), WEB ? webTop("tag") : besterHatch(e => heute(e.zeit)), "Heute noch nichts Seltenes gehatcht.");
+  zeichneTopHatch("top-monat", `👑 Hatch des Monats · ${monat}`, arT("HATCH DES MONATS!", "HATCH OF THE MONTH!"), WEB ? webTop("monat") : besterHatch(e => imMonat(e.zeit)), "Diesen Monat noch nichts Seltenes gehatcht.");
 }
 
 // ---------------- 10.6.1: Schnee
