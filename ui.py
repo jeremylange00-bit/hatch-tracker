@@ -8679,7 +8679,7 @@ function zeichneHatches(animieren) {
     const kopf = $("kopf-" + uid);
     kopf.className = "spalte-kopf" + (k.eigen ? " eigen" : "");
     kopf.innerHTML = `${k.avatar ? `<img src="${k.avatar}">` : "<img>"}<div><b>${esc(k.anzeige || k.name)}</b>
-      <span>Heute: ${liste.filter(e => heute(e.zeit)).length} · Gesamt: ${liste.length}</span></div>`;
+      <span>Heute: ${liste.filter(e => heute(e.zeit)).length} · Gesamt: ${Math.max(liste.length, (D.hatch_zahl || {})[uid] || 0)}</span></div>`;
     const walze = $("walze-" + uid);
     const alt = bekannt[uid];
     const neue = alt && animieren ? liste.filter(e => !alt.has(e.id)) : [];
@@ -9544,6 +9544,11 @@ function zeichneRangliste() {
   $("r-info").textContent = (daten.stand ? `Wöchentliches Ranking · Stand ${vorZeit(daten.stand)}` : (R.status || "Wird geladen ...")) +
     (mr && mr.zeit ? ` · zurückgesetzt ${new Date(mr.zeit).toLocaleString("de-DE", {weekday: "short", hour: "2-digit", minute: "2-digit"})}${mr.von ? " von " + mr.von : ""}` : "");
   $("r-countdown").textContent = countdown(daten.naechster_reset) || "–";
+  if (WEB && daten.naechster_reset) {      // viele wundern sich nach dem Reset, wo ihre Hatches geblieben sind
+    let s = $("r-seit"); if (!s) { s = document.createElement("div"); s.id = "r-seit"; s.className = "rang-unter"; s.style.fontSize = "12.5px"; $("r-info").after(s); }
+    const ab = mr && mr.zeit ? new Date(mr.zeit) : new Date(new Date(daten.naechster_reset).getTime() - 7 * 864e5), zeit = ab.toLocaleString(arEn() ? "en-GB" : "de-DE", {weekday: "long", hour: "2-digit", minute: "2-digit"});
+    s.textContent = arT(`Gezählt wird seit ${zeit} Uhr. Hatches davor gehören zur letzten Woche.`, `Counting since ${zeit}. Earlier hatches belong to last week.`);
+  }
   // Preis
   $("preis").classList.toggle("an", !!preis);
   $("preis").innerHTML = preis ? `<div class="pokal">🏆</div><div><div class="pl">Preis für Platz 1 diese Woche</div>
@@ -17767,7 +17772,7 @@ async function hole1() {   // 10.21: ein einzelner Abruf (auch direkt nach einer
     let h = false, i = false, cfg = false, b = false;
     if (a.config) { D.config = a.config; D.konten = a.konten || []; D.gruppe = a.gruppe || []; cfg = true; }
     if (a.pets) { D.pets = a.pets; fuelleFilter(); i = true; }
-    if (a.hatches) { D.hatches = a.hatches; h = true; }
+    if (a.hatches) { D.hatches = a.hatches; D.hatch_zahl = a.hatch_zahl || null; h = true; }      // im Web kommen nur die letzten 60 je Account, die echte Zahl steht in hatch_zahl
     if (a.hatches && D.config) neueJackpotsPruefen();
     if (a.hatches && WEB) wbHatches();
     if (a.index) { D.index = new Set(a.index); D.index_neu = a.index_neu || []; D.index_zeit = a.index_zeit; i = true; if (WEB) ixIndexNeu(); }
